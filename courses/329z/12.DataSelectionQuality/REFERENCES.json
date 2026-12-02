@@ -1,0 +1,26 @@
+[
+  {
+    "title": "The Verification Horizon: No Silver Bullet for Coding Agent Rewards",
+    "url": "https://arxiv.org/abs/2606.26300v2",
+    "path": "references/The_Verification_Horizon_No_Silver_Bullet_for_Coding_Agent_Rewards.pdf",
+    "status": "saved",
+    "sha256": "3529df1fb69b9c4c24fd5f29972b9d60216892bc1982eca11e89c6b31a8d562c",
+    "version_note": "arXiv:2606.26300v2，讲义引用论文，非官网指定阅读。"
+  },
+  {
+    "title": "LIMI: Less is More for Agency",
+    "url": "https://arxiv.org/abs/2509.17567v2",
+    "path": "references/LIMI_Less_is_More_for_Agency.pdf",
+    "status": "saved",
+    "sha256": "cd0c87edcd3ac45606a81acaa1fdd36f3cd8cafa7b8bc3b3a42cbe0270a25665",
+    "version_note": "arXiv:2509.17567v2，讲义引用论文，非官网指定阅读。"
+  },
+  {
+    "title": "Orchard: An Open-Source Agentic Modeling Framework",
+    "url": "https://arxiv.org/abs/2605.15040v3",
+    "path": "references/Orchard_An_Open-Source_Agentic_Modeling_Framework.pdf",
+    "status": "saved",
+    "sha256": "30a8833163949c0b10fad3c75a90077dfd8bb00b9ca9ca6fcb473fe69f522e29",
+    "version_note": "arXiv:2605.15040v3，讲义引用论文，非官网指定阅读。"
+  }
+]

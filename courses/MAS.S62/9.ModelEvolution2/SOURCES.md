@@ -2,7 +2,7 @@
 
 - Date: 2026-11-04
 - Source: https://mit-mi.github.io/how2ai-course/fall2026/schedule/
-- 资料归档日期：2026-11-20；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
+- 资料归档日期：2026-12-02；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
 - 目录编号保持稳定；当前官方 Week、日期单独记录，原 PDF 内的 Lecture 编号和文件名保持原样。
 
 ## Topics（归档快照）
@@ -34,6 +34,15 @@
 - R03: [Propose, Solve, Verify: Self-Play Through Formal Verification](readings/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf)
   - Source: https://arxiv.org/abs/2512.18160
   - PDF version: 2512.18160v1
+- R04: [Language Self-Play For Data-Free Training](readings/Language_Self-Play_For_Data-Free_Training.pdf)
+  - Source: https://arxiv.org/abs/2509.07414
+  - PDF version: 2509.07414v3
+- R05: [Self-Challenging Language Model Agents](readings/Self-Challenging_Language_Model_Agents.pdf)
+  - Source: https://arxiv.org/abs/2506.01716
+  - PDF version: 2506.01716v1
+- R06: [Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf)
+  - Source: https://arxiv.org/abs/2603.19329
+  - PDF version: 2603.19329v3
 
 ## References and local study guide
 

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-09
 - Source: https://mit-mi.github.io/how2ai-course/fall2026/schedule/
-- 资料归档日期：2026-11-20；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
+- 资料归档日期：2026-12-02；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
 - 目录编号保持稳定；当前官方 Week、日期单独记录，原 PDF 内的 Lecture 编号和文件名保持原样。
 
 - 当前安排依据[官方大纲及冲突处理](../SCHEDULE_OVERRIDES.json)；网页旧课表正文保留，未据此改写。
@@ -16,8 +16,8 @@
 
 ## Lecture, guest lectures and tutorials（归档快照）
 
-- 此次归档未取得本周讲义；项目展示周另见项目要求。
-- 此次归档时 [slides] 指回课表，为占位链接；这不代表最新完整课表的发布状态。
+- 已核查的公开课表尚无本周讲义正文。
+- 归档课表的 [slides] 链接指回课表，为占位链接。
 
 ## Assigned readings（归档快照）
 

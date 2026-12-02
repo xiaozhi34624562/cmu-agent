@@ -1,20 +1,20 @@
 # Week 7：Model evolution 1——从奖励学习到自蒸馏与持续适应
 
-> **课程日期：**2026-10-21。主讲 Paul Liang；实践教程 Ao Qu；嘉宾 Idan Shenfeld。  
-> **主线：**生成轨迹从哪里来 → 反馈怎样变成更新 → 怎样保持稳定 → 怎样获得新能力并检查遗忘。  
-> **材料核查：**2026-10-28。正文以本周三份讲义为主，原始论文补充公式、实验、实现细节与局限。所有页码都是 PDF 实际页序，从 1 开始。
+> **课程日期。** 2026-10-21。主讲 Paul Liang，嘉宾 Idan Shenfeld。  
+> **主线。** 反馈如何更新模型，更新怎样保持稳定，学会新能力后怎样检查遗忘。  
+> **材料核查。** 2026-12-02。本文以第 7 周主讲和嘉宾讲义为主，保留 Ao Qu 旧版教程的实践说明。页码从各自 PDF 第 1 页开始。
 
-## 0. 先看清本周三份文件
+## 0. 主讲、嘉宾与教程版本
 
-文件名、课表主题和封面并不完全相同，学习时以内容及来源关系为准。
+当前官网将 19 页实践教程列在第 9 周。下表的 P6 始终指旧版 15 页，用于回读原有实践例子。
 
 | 标识 | 本地材料 | 页数与实际内容 |
 |---|---|---|
 | **L6** | [lec6 - training.pdf](slides/lec6%20-%20training.pdf) | 45 页。封面 *Lecture 6 — Test-time Training*；实际从 RL 基础讲到 PPO、GRPO、DPO、测试时训练与蒸馏 |
-| **P6** | [lec6 - rl in practice.pdf](tutorials/lec6%20-%20rl%20in%20practice.pdf) | 15 页。前两页为 Self-Distillation 嘉宾介绍与 OpenClaw-RL；p.3 起是 Ao Qu 的 RL 与自蒸馏实践教程 |
 | **G6** | [model_guest.pdf](slides/model_guest.pdf) | 51 页。Idan Shenfeld 的 *Continual Learning via Self-Distillation*，包括 RL's Razor、在策略学习与 SDFT |
+| **P6** | [实践教程，历史 15 页版](tutorials/lec6%20-%20rl%20in%20practice.pdf#page=1) | pp.1–2 为嘉宾介绍与 OpenClaw-RL，p.3 是 Ao Qu 的 *RL & Self-Distillation in Practice* 封面。本文保留这一版的页码与版本绑定。 |
 
-课表没有为本周单独列出 Readings。本目录 `references/` 因而按讲义所引用的方法补充一手论文；不能把这些补充材料伪称为官网本周必读清单。全部来源见 [SOURCES.md](SOURCES.md) 和文末索引。
+当前实践教程的中文讲解见第 9 周。新版将 OpenClaw-RL 从旧版 p.2 移到新版 p.7，将批次算例从 p.7 移到 p.11，并增加 pp.4–6 的算法回顾及 p.9 的生成引擎与训练器资源比较。第 7 周当前有 10 篇指定阅读，按正文问题分组列在下文。讲义引文及补充材料见本周来源索引。[新版教程](../9.ModelEvolution2/tutorials/lec6%20-%20rl%20in%20practice.pdf#page=1) · [第 9 周完整讲解](../9.ModelEvolution2/notes.zh-CN.md) · [本周来源索引](SOURCES.md)
 
 ### 0.1 这课在整门课程中的位置
 
@@ -42,10 +42,22 @@
 | G6 pp.2–8 | 为什么需要持续学习，记忆与参数更新 | 第 1、11 章 |
 | G6 pp.10–36 | 灾难性遗忘、KL 变化、在策略与负样本 | 第 11 章；RL's Razor 原论文 |
 | G6 pp.38–50 | 从 ICL 到自蒸馏，序列任务与能力保留 | 第 10—12 章；SDFT v2 及其方法、消融 |
-| P6 pp.5–10 | 训练循环、批次、OPD、自蒸馏和损失 | 第 13—14 章；固定版本 verl 源码与教学数值实验 |
-| P6 pp.11–15 | 曲线、训练入口、权重同步、reef | 第 15—16 章；区分教材示例、运行证据与工程设计 |
+| P6 历史版 p.2、pp.5–10 | OpenClaw-RL、训练循环、批次、OPD 和损失 | 第 4、7、9、13—14 章，另查归档 verl 源码 |
+| P6 历史版 pp.11–15 | 曲线、训练入口、权重同步、reef | 第 13、15—16 章，包含注明边界的算例与工程设计 |
 
 本文把“来源结果”“教学推导”“工程设计”分开。没有运行 GPU 训练或论文复现；附带的标准库小实验只检验概率、裁剪和批次算术，不能证明任何模型任务收益。
+
+### 0.3 当前指定阅读怎么接到正文
+
+以下论文已按官网清单归档，版本取自本地 PDF 首页。部分正文引用沿用先前归档的参考资料副本。
+
+| 学习问题 | 本周指定阅读和读法 |
+|---|---|
+| 推理训练为什么需要验证、基准和消融？ | 第 4 章用 DeepSeek-R1 区分规则奖励与完整 R1 训练流程，用两篇分析论文检查长度加权、底座行为和多次采样覆盖。相关结论分别绑定各自实验协议。[DeepSeek-R1 v2](readings/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf#page=2) · [R1-Zero-Like Training v2](readings/Understanding_R1-Zero-Like_Training_A_Critical_Perspective.pdf#page=6) · [RLVR 能力边界 v5](readings/Does_Reinforcement_Learning_Really_Incentivize_Reasoning_Capacity_in_LLMs_Beyond_the_Base_Model.pdf#page=5) |
+| 模型能不能给自己提供训练反馈？ | 第 6 章结合 Self-Rewarding Language Models 的模型评分与迭代 DPO，比较规则验证、模型评委和教师分布的信号。[Self-Rewarding Language Models v3](readings/Self-Rewarding_Language_Models.pdf#page=2) |
+| 同一问题增加测试预算时，要改解码还是改参数？ | 第 7 章比较 s1 对推理长度的控制和 TTRL 用多次采样构造伪奖励再进行更新。[s1 v3](readings/s1_Simple_Test-Time_Scaling.pdf#page=3) · [TTRL v3](readings/TTRL_Test-Time_Reinforcement_Learning.pdf#page=3) |
+| 学生走到的前缀怎样获得更密集的反馈？ | 第 9—10 章用 GKD 解释学生前缀，用 OPSD、SDPO 对照参考解与环境反馈，以及不同的局部损失和教师约束。[GKD v3](readings/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf#page=3) · [OPSD v3](readings/Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf#page=3) · [SDPO v2](readings/Reinforcement_Learning_via_Self-Distillation.pdf#page=4) |
+| 新任务学会以后，怎样检查已有能力？ | 第 11 章读 RL's Razor 的等新任务效果对照、base→adapted KL 与采样分布消融。[RL's Razor v1](readings/RL_s_Razor_Why_Online_Reinforcement_Learning_Forgets_Less.pdf#page=4) |
 
 ## 1. 模型演化，究竟把什么写进了系统
 
@@ -241,6 +253,14 @@ $$
 
 组归一化还可能改变任务权重。例如同样一个正确回答，在组内方差不同的任务上得到不同放大。回答按序列等权与按 token 等权的归约也会影响长答案权重。实现审查应写出完整损失、mask 和归约分母，而不是只展示优势公式。[DSM, §4.1；此处为基于公式的工程分析]
 
+### 4.6 推理训练到底改变了什么
+
+**指定阅读。** DeepSeek-R1 v2 的 R1-Zero 从基础模型开始用 RL 训练，奖励包括验证答案和约束输出格式。完整 R1 另有少量冷启动数据，以及后续拒绝采样、监督微调和强化学习。比较两套流程时，要保留底座、示范、奖励和训练阶段的差异。[DeepSeek-R1，§2–3、Fig. 2](readings/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf#page=2)
+
+*Understanding R1-Zero-Like Training* 在 §3.1 拆开两种加权。逐回答按长度归约，会降低长回答中每个 token 的权重，因此带负优势的长回答会更轻地受罚。逐题除以奖励标准差，则会改变不同题目之间的更新权重，有少量正负例的低方差组可能放大这些差异。这个分析接在第 4.4 节的分母算例之后。偏差方向依赖损失和归约方式，复现时应对照实际代码。[R1-Zero-Like Training，§3.1–3.2，PDF pp.5–8](readings/Understanding_R1-Zero-Like_Training_A_Critical_Perspective.pdf#page=5)
+
+一篇研究可验证奖励强化学习（RLVR）的论文把一次答对的概率与多次采样至少答对一次的覆盖率分开。在论文的若干受测模型和任务中，RLVR 模型在较小 $k$ 时通过率更高，基础模型在较大的 $k$ 时可以覆盖更多题目。增大 $k$ 会消耗更多生成预算，且 pass@$k$ 由评测器回看多份回答是否命中。工程比较可并列报告固定预算下的一次成功率、可验证重试和多样本覆盖。[RLVR 能力边界，§2.2、§3.1–3.3、Fig. 2–4，PDF pp.4–7](readings/Does_Reinforcement_Learning_Really_Incentivize_Reasoning_Capacity_in_LLMs_Beyond_the_Base_Model.pdf#page=4)
+
 ## 5. DPO：偏好优化为什么可以不用在线奖励循环
 
 讲义 p.28 将 DPO 放在离线偏好优化位置。给定同一问题的偏好对 $(y_w,y_l)$，DPO 可以使用：
@@ -277,6 +297,8 @@ $$
 
 **反馈可学习，不等于反馈真实可靠。** 这是从 Harness 演化进入参数演化后更需要重视的界限：一次错误反馈如果写入权重，可能影响许多未来请求，撤回粒度也比删一条记忆更粗。
 
+**指定阅读补充。** *Self-Rewarding Language Models* 让同一轮模型为新问题生成多个回答，再通过评委提示给回答评分。作者从评分中组成偏好对，用 DPO 更新下一轮模型。初始模型先通过指令跟随和评判示例做 SFT。此处的反馈是模型产生的偏好标签，与第 9—10 章中教师沿学生前缀输出的 token 分布是两种训练信号。若用于新环境，可以用独立人工或规则验收样本检查评委，并在模型更新后复核评分是否漂移。[Self-Rewarding Language Models，§2.1–2.4、Fig. 1，PDF pp.2–4](readings/Self-Rewarding_Language_Models.pdf#page=2)
+
 ## 7. Test-Time Training：部署时哪些信息可以用于更新
 
 ### 7.1 TTT 是更新时机，不是某一种优化算法
@@ -286,6 +308,8 @@ $$
 必须明确五个选择：适应对象是一条请求还是一个任务族；允许看到哪些信息；更新几步；参数是否重置；适应后的结果怎样评价。这些选择决定协议是否可复现，也决定不同方法是否可公平比较。
 
 这里的 Adapter 是附加或选定的一小部分可训练参数。以 LoRA 为例，它把某个权重矩阵的增量写成 $\Delta W=BA$，原矩阵 $W$ 冻结；若 $W$ 为 $1024\times1024$、低秩维数为 8，则 $B$ 为 $1024\times8$，$A$ 为 $8\times1024$，只为这个增量训练 16,384 个参数，是原矩阵参数量的 $1/64$。这个算例不包含其他层与偏置；少训练参数也不会省掉样本生成、反向传播及独立评价。你可以把 Adapter 当作需要单独标记版本的适应组件，但其行为由数值训练产生，并不是一组手写的分支规则。[TTT, §3；LoRA 形状与算术为教学说明]
+
+**指定阅读中的解码对照。** s1 先用筛选出的推理示例做监督微调，再在推理时控制生成预算。达到预算时可以让模型结束推理。希望延长推理时，可以忽略一次结束标记，再追加 “Wait” 让模型继续检查。这一步改变的是一次请求的生成过程。第 7.4 节的 TTRL 会把多次生成的结果用作奖励，随后更新参数。比较二者时，可用同一任务记录 token、验证成本和持久状态是否变化。[s1，§2–3、Fig. 2–3，PDF pp.2–4](readings/s1_Simple_Test-Time_Scaling.pdf#page=3)
 
 ### 7.2 Few-shot TTT 不能直接等同测试时 RL
 
@@ -326,7 +350,7 @@ $$
 
 例如“太简略，请说明每一步”提供写作方向；“命令不存在”则提示动作不可执行。并非所有下一状态都适合作为正面教师提示：用户可以误解任务、工具日志可能不完整、外部内容还可能含无关指令。数据流水线要保存反馈来源、关联动作和可信范围。
 
-主讲 p.32 将该工作标为 ICML 2025；同周教程 p.2 标为 arXiv 2026。本地原论文 arXiv:2603.10165 首页是 2026 年记录，讲解按该原始文件解释，不复述不一致的年份。
+主讲 p.32 标为 ICML 2025。P6 历史版 p.2、新版 p.7 及本地论文首页均给出 arXiv 2026。本文按本地论文 arXiv:2603.10165 对应版本解释。[P6 历史版 p.2](tutorials/lec6%20-%20rl%20in%20practice.pdf#page=2) · [第 9 周新版 p.7](../9.ModelEvolution2/tutorials/lec6%20-%20rl%20in%20practice.pdf#page=7)
 
 ## 8. Discovery 时训练：最好解与平均策略是不同目标
 
@@ -531,7 +555,7 @@ RL 可以让低回报轨迹降低概率，也训练在当前策略生成的状�
 
 ### 12.1.1 把 SDFT 的实际设置读到能复现的粒度
 
-主技能实验使用 Qwen2.5-7B-Instruct，基于 Hugging Face TRL，在单张 NVIDIA H200 上做**全参数微调**。默认每个训练例只生成一条学生轨迹，使用完整词表的局部分布损失与 EMA 教师；这与教程中的 8 卡 verl/GRPO 命令是两套实验，不能拼成 SDFT 的默认配方。论文扫描学习率、batch size 与 epoch，以新任务验证集选检查点，再报告测试结果；常规准确率使用贪心解码，pass@k 使用 temperature=1、top-p=0.95，除注明外运行 3 个种子并报告 95% 置信区间。[SDFT, Appendix A.1、B.1–B.2，PDF pp.16–18]
+主技能实验使用 Qwen2.5-7B-Instruct，基于 Hugging Face TRL，在单张 NVIDIA H200 上做**全参数微调**。默认每个训练例只生成一条学生轨迹，使用完整词表的局部分布损失与 EMA 教师；这与 P6 历史版 pp.12–13 的 8 卡 verl/GRPO 示例是两套实验，不能拼成 SDFT 的默认配方。论文扫描学习率、batch size 与 epoch，以新任务验证集选检查点，再报告测试结果；常规准确率使用贪心解码，pass@k 使用 temperature=1、top-p=0.95，除注明外运行 3 个种子并报告 95% 置信区间。[SDFT, Appendix A.1、B.1–B.2，PDF pp.16–18]
 
 数据与评分同样影响结论。科学问答的示范由 GPT-4o 最多尝试 8 次后保留答案正确的一条；工具调用沿用 ToolAlpaca 示范，以允许参数顺序变化的正则匹配评分，不能等同于真实 API 执行成功；医疗任务使用约 20,000 条英文训练例，并由 GPT-5-mini 比较模型回答与参考答案评价 1,000 条可验证题。知识注入中，SDFT 教师还看到了文章正文和 worked answer；只给文章的消融严格准确率为 75%，文章加答案为 89%。这些设置表明它不依赖显式 RL 奖励函数，但依然依赖外部数据、示范和评价器。[SDFT, Appendix A.2、B.3，PDF pp.17–20]
 
@@ -551,7 +575,9 @@ Agent 记忆可能包含未验证推断、用户偏好、临时状态和失败�
 
 持续更新至少需要事件 ID、原动作、后续反馈、任务归属、数据权限与验证状态，以及使用该事件训练的检查点血缘。这样才能发现某批反馈导致退化，并决定撤回哪个数据批次或模型版本。这是基于本课机制构造的工程设计，不是 SDFT 论文提供的完整生产方案。
 
-## 13. 从算法到训练流水线：读懂 verl 教程
+## 13. 从算法到训练流水线：读懂旧版 verl 示例
+
+本节保留 P6 历史 15 页版的流程、批次算例和固定代码提交。第 9 周完整讲解给出了新版页序和新增内容。[旧版 p.5](tutorials/lec6%20-%20rl%20in%20practice.pdf#page=5) · [第 9 周完整讲解](../9.ModelEvolution2/notes.zh-CN.md)
 
 ### 13.1 一个训练 step 实际经过五段
 
@@ -618,7 +644,7 @@ P6 pp.12–13 给出简化 `PPOTrainer.step()` 和配置命令，引用了 verl 
 
 例如归档 `trainer_base.py` 的 `step()` 是调用 `_step_once()` 的包装层，完整流程分散在多处；教程将主要职责放到一个短函数里是教学简化，不能按那几行定位所有真实控制流。读源码时可沿“样本输入 → 概率计算 → 优势 → Actor 更新”的调用链查找，再单独确认同步边界。
 
-本目录保留能取得的原始源码或相应访问状态。本文没有安装并启动 verl，没有下载模型检查点，没有验证八卡命令实际可运行。若要开展实验，应另行锁定提交、依赖、CUDA、模型与资源，再用小批次打通数据与奖励流程。
+本目录保留当时能取得的原始源码及其来源。本文没有安装并启动 verl，没有下载模型检查点，没有验证八卡命令实际可运行。若要开展实验，应另行锁定提交、依赖、CUDA、模型与资源，再用小批次打通数据与奖励流程。
 
 ## 14. 一个实际运行的概率与损失教学实验
 
@@ -652,7 +678,7 @@ $$
 
 ### 15.1 奖励只是观测的一条曲线
 
-教程 p.11 展示奖励、验证、熵、长度、KL、梯度等信号。该图中的 KL 数量级属于指定公开运行，不是普适阈值。应关注相对基线、变化趋势、测量方法以及是否伴随任务退化。[P6, p.11]
+P6 历史版 p.11 展示奖励、验证、熵、长度、KL、梯度等信号。该图中的 KL 数量级属于指定公开运行，不是普适阈值。应关注相对基线、变化趋势、测量方法以及是否伴随任务退化。[P6, p.11]
 
 | 现象 | 可能原因 | 能区分原因的检查 |
 |---|---|---|
@@ -772,7 +798,7 @@ P6 pp.14–15 对照 verl 的数据集训练流程与 reef 的实时交互学习
 3. **GRPO 与规则奖励。** L6 p.27 描述某些推理训练配方。GRPO 的组基线机制不要求必须放弃奖励模型，DeepSeekMath 原文就包含奖励模型与参考 KL。[DSM, §4.1]
 4. **DPO 与隐式奖励。** 它通常省去独立奖励模型和在线 RL 循环；数学上仍可建立策略与隐式奖励的对应。[DPO, §3–4]
 5. **TTT 与 RL。** Akyürek 等人的 few-shot TTT 使用示范构造 CE 训练任务；不能把它统一改称测试时 RL。[TTT, §3]
-6. **OpenClaw-RL 年份。** 主讲的 ICML 2025 标注与教程、原始 arXiv 2026 不一致；正文按原论文解释。
+6. **OpenClaw-RL 年份。** 主讲标注为 ICML 2025，两版教程和原始论文标注为 arXiv 2026，正文按本地论文解释。
 7. **SDFT 的损失方向。** 讲义突出 reverse KL 的解释；本地论文 v2 报告实践使用 forward KL 更好，并有 EMA 教师与估计器消融。[SDFT, p.4, Appendix A]
 8. **不同角色的 KL 不应混用。** PPO 对旧策略的更新控制、对参考策略的训练约束、RL's Razor 的遗忘预测，以及蒸馏的师生散度有不同角色、方向与输入分布。
 9. **G6 的 Qwen 名称。** 某些幻灯片使用“Qwen 3B”简写，RL's Razor 论文具体列出 Qwen2.5-3B-Instruct；SDFT 主实验多为 Qwen2.5-7B-Instruct，需按论文区分。
@@ -817,7 +843,7 @@ P6 pp.14–15 对照 verl 的数据集训练流程与 reef 的实时交互学习
 | 标识 | 原始材料与本地文件 | 重点回读 |
 |---|---|---|
 | L6 | [主讲义](slides/lec6%20-%20training.pdf) | pp.4–29 RL；pp.30–35 TTT；pp.36–45 蒸馏 |
-| P6 | [实践教程](tutorials/lec6%20-%20rl%20in%20practice.pdf) | pp.5–13 流水线、批次、损失与监控 |
+| P6 | [历史 15 页版实践教程](tutorials/lec6%20-%20rl%20in%20practice.pdf#page=1) | pp.5–13 流水线、批次、损失与监控。当前 [第 9 周新版](../9.ModelEvolution2/tutorials/lec6%20-%20rl%20in%20practice.pdf#page=1) 共 19 页，并在第 9 周讲解中独立引用。 |
 | G6 | [嘉宾讲义](slides/model_guest.pdf) | pp.10–36 遗忘；pp.38–50 自蒸馏 |
 | PPO | [Proximal_Policy_Optimization_Algorithms.pdf](references/Proximal_Policy_Optimization_Algorithms.pdf) | §2–3，Eq.7 与 Fig.1 |
 | DSM | [DeepSeekMath，DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf](references/DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf) | §4.1，Fig.4 的 PPO/GRPO 比较 |

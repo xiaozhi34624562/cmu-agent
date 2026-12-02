@@ -1,0 +1,19 @@
+[
+  {
+    "title": "InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback",
+    "url": "https://arxiv.org/abs/2306.14898",
+    "path": "references/InterCode_Standardizing_and_Benchmarking_Interactive_Coding_with_Execution_Feedback.pdf",
+    "status": "saved",
+    "sha256": "0555a3f6b3598cf5e38925e7201544cc1b151f54efa17bc800f9a5f834e9ab2c",
+    "version_note": "实验范围以归档论文 §§3–4 为准"
+  },
+  {
+    "title": "Evaluating Large Language Models Trained on Code",
+    "url": "https://arxiv.org/abs/2107.03374",
+    "path": "references/Evaluating_Large_Language_Models_Trained_on_Code.pdf",
+    "status": "saved",
+    "sha256": "ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "version_note": "复用仓库归档正文，HumanEval 设置见 §2",
+    "reused_from": "courses/11-768/6.CodingAgents/references/Evaluating_Large_Language_Models_Trained_on_Code.pdf"
+  }
+]

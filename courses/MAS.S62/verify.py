@@ -68,11 +68,14 @@ def main():
     except (ValueError, OSError) as exc:
         errors.append(str(exc))
         timetable = []
-    layout_keys = ("week", "date", "title", "folder")
-    archived_layout = [tuple(w[k] for k in layout_keys) for w in timetable]
-    indexed_layout = [tuple(w[k] for k in layout_keys) for w in manifest["weeks"]]
-    if archived_layout != indexed_layout:
-        errors.append("Course folders/dates/titles do not match the archived official timetable")
+    def schedule_rows(weeks):
+        layout_keys = ("week", "date", "title", "folder", "topics", "readings")
+        return [(tuple(week[key] for key in layout_keys),
+                 [(item["label"], item["url"]) for item in week["materials"]])
+                for week in weeks]
+
+    if schedule_rows(timetable) != schedule_rows(manifest["weeks"]):
+        errors.append("Course folder, calendar or materials differ from the archived timetable after overrides")
     indexed_folders = {w["folder"] for w in manifest["weeks"] if w.get("folder")} | {"0.CourseInformation"} | set(manifest.get("retained_folders", {}))
     for folder in ROOT.iterdir():
         if folder.is_dir() and re.match(r"^\d+\.", folder.name) and folder.name not in indexed_folders:
@@ -109,6 +112,14 @@ def main():
         folder = ROOT/week["folder"]
         if not (folder/"SOURCES.md").exists():
             errors.append(f"Missing weekly index: {week['folder']}")
+        for source_link in week["materials"] + week["readings"]:
+            if source_link.get("status") == "placeholder":
+                continue
+            item = sources.get(source_link["url"])
+            if item is None:
+                errors.append(f"Schedule source absent from manifest: {week['week']} {source_link['url']}")
+            elif week["week"] not in item["weeks"]:
+                errors.append(f"Schedule source assigned to wrong week: {week['week']} {source_link['url']}")
         materials = [r for r in manifest["resources"] if week["week"] in r["weeks"] and r["kind"] in {"lecture", "guest", "tutorial", "notebook", "homework"}]
         if any(r["status"] == "saved" and r["kind"] in {"lecture", "guest", "tutorial"} for r in materials):
             required_weeks.append(week["week"])
@@ -121,8 +132,8 @@ def main():
                     errors.append(f"Missing or review-required study guide: {week['folder']}")
         expected = [(r, material_target(r, folder)) for r in materials if r["status"] == "saved"]
         for index, reading in enumerate(week["readings"], 1):
-            r = sources[reading["url"]]
-            if r["status"] == "saved":
+            r = sources.get(reading["url"])
+            if r is not None and r["status"] == "saved":
                 expected.append((r, material_target(r, folder, index)))
         for historical in manifest.get("historical_resources", []):
             for relative in historical.get("retained_copies", []):

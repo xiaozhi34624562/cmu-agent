@@ -1,6 +1,6 @@
 # CS329Z 全部来源
 
-- 学期：Fall 2026；索引日期：2026-11-04
+- 学期：Fall 2026；索引日期：2026-12-02
 - saved 表示已检查正文；reused_from 表示复用旧归档，不是本次新下载。
 - 未公开、登录限制、下载失败分别保留；页面 HTTP 200 不足以证明有正文。
 
@@ -10,7 +10,7 @@
 | site | Course logistics.html | [saved](site/logistics.html) | https://cs329z.stanford.edu/logistics.html |
 | site | Course project.html | [saved](site/project.html) | https://cs329z.stanford.edu/project.html |
 | asset | stanford.png | [saved](site/static/images/stanford.png) | https://cs329z.stanford.edu/static/images/stanford.png |
-| asset | main.css | [saved](site/static/css/main.css) | https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e |
+| asset | main.css | [saved](site/static/css/main.css) | https://cs329z.stanford.edu/static/css/main.css?v=d82064cb |
 | asset | Stanford-NLP-stack.jpg | [saved](site/static/images/Stanford-NLP-stack.jpg) | https://cs329z.stanford.edu/static/images/Stanford-NLP-stack.jpg |
 | asset | stanfordlogo.jpg | [saved](site/static/images/stanfordlogo.jpg) | https://cs329z.stanford.edu/static/images/stanfordlogo.jpg |
 | asset | diyiy.jpg | [saved](site/static/images/diyiy.jpg) | https://cs329z.stanford.edu/static/images/diyiy.jpg |
@@ -68,23 +68,28 @@
 | lecture | What Data Do Agents Need? | [saved](site/slides/lecture11.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture11.pdf |
 | reading | Data Flywheels for LLM Applications | [saved](readings/web/Data_Flywheels_for_LLM_Applications.html) | https://www.sh-reya.com/blog/ai-engineering-flywheel/ |
 | reading | Large Language Models for Data Annotation and Synthesis: A Survey | [saved](readings/papers/Large_Language_Models_for_Data_Annotation_and_Synthesis_A_Survey.pdf) | https://aclanthology.org/2024.emnlp-main.54/ |
+| lecture | Data Selection & Quality | [saved](site/slides/lecture12.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture12.pdf |
 | reading | SWE-smith: Scaling Data for Software Engineering Agents | [saved](readings/papers/SWE-smith_Scaling_Data_for_Software_Engineering_Agents.pdf) | https://arxiv.org/abs/2504.21798 |
 | reading | Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences | [saved](readings/papers/Who_Validates_the_Validators_Aligning_LLM-Assisted_Evaluation_with_Human_Preferences.pdf) | https://arxiv.org/abs/2404.12272 |
 | reading | LIMA: Less Is More for Alignment | [saved](readings/papers/LIMA_Less_Is_More_for_Alignment.pdf) | https://arxiv.org/abs/2305.11206 |
+| lecture | Evaluation Fundamentals & Benchmark Design | [saved](site/slides/lecture13.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture13.pdf |
 | reading | Establishing Best Practices for Building Rigorous Agentic Benchmarks | [saved](readings/papers/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf) | https://arxiv.org/abs/2507.02825 |
 | reading | How to Build Good Language Modeling Benchmarks | [saved](readings/web/How_to_Build_Good_Language_Modeling_Benchmarks.html) | https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/ |
 | reading | tinyBenchmarks: Evaluating LLMs with Fewer Examples | [saved](readings/papers/tinyBenchmarks_Evaluating_LLMs_with_Fewer_Examples.pdf) | https://arxiv.org/abs/2402.14992 |
+| lecture | LLM-as-Judge & Evaluation Infrastructure | [saved](site/slides/lecture15.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture15.pdf |
 | reading | Demystifying Evals for AI Agents | [saved](readings/web/Demystifying_Evals_for_AI_Agents.html) | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents |
 | reading | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena | [saved](readings/papers/Judging_LLM-as-a-Judge_with_MT-Bench_and_Chatbot_Arena.pdf) | https://arxiv.org/abs/2306.05685 |
 | reading | AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators | [saved](readings/papers/AutoMetrics_Approximate_Human_Judgements_with_Automatically_Generated_Evaluators.pdf) | https://arxiv.org/abs/2512.17267 |
 | reading | AutoLibra: Agent Metric Induction from Open-Ended Human Feedback | unavailable | https://openreview.net/forum?id=4BjGVZ7Bxn |
 | reading | SWE-bench: Can Language Models Resolve Real-World GitHub Issues? | [saved](readings/papers/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf) | https://arxiv.org/abs/2310.06770 |
+| lecture | Agent Safety & Guardrails | [saved](site/slides/lecture17.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture17.pdf |
 | reading | PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action | [saved](readings/papers/PrivacyLens_Evaluating_Privacy_Norm_Awareness_of_LMs_in_Action.pdf) | https://arxiv.org/abs/2409.00138 |
 | reading | Searching for Privacy Risks in LLM Agents via Simulation | [saved](readings/papers/Searching_for_Privacy_Risks_in_LLM_Agents_via_Simulation.pdf) | https://arxiv.org/abs/2508.10880 |
 | reading | Agentic LLMs as Powerful Deanonymizers | [saved](readings/papers/Agentic_LLMs_as_Powerful_Deanonymizers.pdf) | https://arxiv.org/abs/2601.05918 |
 | reading | Contextualized Privacy Defense for LLM Agents | [saved](readings/papers/Contextualized_Privacy_Defense_for_LLM_Agents.pdf) | https://arxiv.org/abs/2603.02983 |
-| reading | Understanding Prompt Injections: A Frontier Security Challenge | unavailable | https://openai.com/index/prompt-injections/ |
+| reading | Understanding Prompt Injections: A Frontier Security Challenge | [saved](readings/web/Understanding_Prompt_Injections_A_Frontier_Security_Challenge.html) | https://openai.com/index/prompt-injections/ |
 | reading | Anthropic's Responsible Scaling Policy | [saved](readings/web/Anthropic_s_Responsible_Scaling_Policy.html) | https://www.anthropic.com/news/anthropics-responsible-scaling-policy |
+| lecture | Coding & Software Agents | [saved](site/slides/lecture18.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture18.pdf |
 | reading | SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering | [saved](readings/papers/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf) | https://arxiv.org/abs/2405.15793 |
 | reading | OpenHands: An Open Platform for AI Software Developers | [saved](readings/papers/OpenHands_An_Open_Platform_for_AI_Software_Developers.pdf) | https://arxiv.org/abs/2407.16741 |
 | reading | Claude Code: Best Practices for Agentic Coding | [saved](readings/web/Claude_Code_Best_Practices_for_Agentic_Coding.html) | https://www.anthropic.com/engineering/claude-code-best-practices |
@@ -102,5 +107,5 @@
 ## 其他来源与限制
 
 - [作业来源](assignment/SOURCES.md)；[项目来源](project/SOURCES.md)；[课堂代码](code/SOURCES.md)。
-- Canvas 录像需课程权限；本次未取得录像正文。
-- HW2 以官网当前实际链接为准，不通过猜测 URL 宣称已获取。
+- 官网列出 17 个录像链接，见逐课索引和 manifest；本地未归档录像或逐字稿。Canvas 录像需课程权限。
+- HW2 按官网链接归档固定提交，见作业索引。

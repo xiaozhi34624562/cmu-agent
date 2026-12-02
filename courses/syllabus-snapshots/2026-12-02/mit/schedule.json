@@ -1,0 +1,531 @@
+[
+  {
+    "website_week": 1,
+    "raw_cells": [
+      "9/9",
+      "Week 1 Course introduction [slides] Basics of LLMs and foundation models AI agents and self-evolution",
+      ""
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": "lec1 - intro.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec1 - intro.pdf"
+      }
+    ],
+    "reading_links": []
+  },
+  {
+    "website_week": 2,
+    "raw_cells": [
+      "9/16",
+      "Week 2 Context evolution 1 [slides 1] [tutorial] [slides 2] Prompt optimization Memory, tools, knowledge",
+      "Large Language Models Are Human-Level Prompt Engineers TextGrad: Automatic \"Differentiation\" via Text DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines Reflexion: Language Agents with Verbal Reinforcement Learning Evolving Prompts In-Context: An Open-ended, Self-replicating Perspective GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides 1]",
+        "href": "lec2 - context.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec2 - context.pdf"
+      },
+      {
+        "label": "[tutorial]",
+        "href": "https://colab.research.google.com/drive/1rL24Ydm9yQKRUPoGXHr2-zJumFbBRfvJ",
+        "url": "https://colab.research.google.com/drive/1rL24Ydm9yQKRUPoGXHr2-zJumFbBRfvJ"
+      },
+      {
+        "label": "[slides 2]",
+        "href": "context_guest.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/context_guest.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Large Language Models Are Human-Level Prompt Engineers",
+        "href": "https://arxiv.org/abs/2211.01910",
+        "url": "https://arxiv.org/abs/2211.01910"
+      },
+      {
+        "label": "TextGrad: Automatic \"Differentiation\" via Text",
+        "href": "https://arxiv.org/abs/2406.07496",
+        "url": "https://arxiv.org/abs/2406.07496"
+      },
+      {
+        "label": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+        "href": "https://arxiv.org/abs/2310.03714",
+        "url": "https://arxiv.org/abs/2310.03714"
+      },
+      {
+        "label": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2303.11366",
+        "url": "https://arxiv.org/abs/2303.11366"
+      },
+      {
+        "label": "Evolving Prompts In-Context: An Open-ended, Self-replicating Perspective",
+        "href": "https://arxiv.org/abs/2506.17930",
+        "url": "https://arxiv.org/abs/2506.17930"
+      },
+      {
+        "label": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2507.19457",
+        "url": "https://arxiv.org/abs/2507.19457"
+      },
+      {
+        "label": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+        "href": "https://arxiv.org/abs/2509.25140",
+        "url": "https://arxiv.org/abs/2509.25140"
+      }
+    ]
+  },
+  {
+    "website_week": 3,
+    "raw_cells": [
+      "9/23",
+      "Week 3 Context evolution 2 [slides] LLMs as optimizers LLMs for discovery",
+      "FunSearch: Mathematical discoveries from program search with large language models Large Language Models as Optimizers AlphaEvolve: A coding agent for scientific and algorithmic discovery The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers Towards End-to-End Automation of AI Research"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": "lec3 - llm optimizers.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec3 - llm optimizers.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "FunSearch: Mathematical discoveries from program search with large language models",
+        "href": "https://www.nature.com/articles/s41586-023-06924-6",
+        "url": "https://www.nature.com/articles/s41586-023-06924-6"
+      },
+      {
+        "label": "Large Language Models as Optimizers",
+        "href": "https://arxiv.org/abs/2309.03409",
+        "url": "https://arxiv.org/abs/2309.03409"
+      },
+      {
+        "label": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+        "href": "https://arxiv.org/abs/2506.13131",
+        "url": "https://arxiv.org/abs/2506.13131"
+      },
+      {
+        "label": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+        "href": "https://arxiv.org/abs/2408.06292",
+        "url": "https://arxiv.org/abs/2408.06292"
+      },
+      {
+        "label": "Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers",
+        "href": "https://arxiv.org/abs/2409.04109",
+        "url": "https://arxiv.org/abs/2409.04109"
+      },
+      {
+        "label": "Towards End-to-End Automation of AI Research",
+        "href": "https://arxiv.org/abs/2606.15497",
+        "url": "https://arxiv.org/abs/2606.15497"
+      }
+    ]
+  },
+  {
+    "website_week": 4,
+    "raw_cells": [
+      "9/30",
+      "Week 4 Project proposal presentations",
+      ""
+    ],
+    "topic_links": [],
+    "reading_links": []
+  },
+  {
+    "website_week": 5,
+    "raw_cells": [
+      "10/7",
+      "Week 5 Harness evolution 1 [slides 1] [slides 2] Harness components Agent memory Harness evolution",
+      "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents Recursive Language Models Context Language Models MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-horizon Agents Reflexion: Language Agents with Verbal Reinforcement Learning Meta-Harness: End-to-End Optimization of Model Harnesses Continual Harness: Online Adaptation for Self-Improving Foundation Agents HarnessTax: How Much Does the Harness Matter for Coding Agents? Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides 1]",
+        "href": "lec4 - harness.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec4 - harness.pdf"
+      },
+      {
+        "label": "[slides 2]",
+        "href": "harness_guest.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/harness_guest.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
+        "href": "https://arxiv.org/abs/2505.22954",
+        "url": "https://arxiv.org/abs/2505.22954"
+      },
+      {
+        "label": "Recursive Language Models",
+        "href": "https://arxiv.org/abs/2512.24601",
+        "url": "https://arxiv.org/abs/2512.24601"
+      },
+      {
+        "label": "Context Language Models",
+        "href": "https://arxiv.org/abs/2609.37725",
+        "url": "https://arxiv.org/abs/2609.37725"
+      },
+      {
+        "label": "MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-horizon Agents",
+        "href": "https://arxiv.org/abs/2506.15841",
+        "url": "https://arxiv.org/abs/2506.15841"
+      },
+      {
+        "label": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2303.11366",
+        "url": "https://arxiv.org/abs/2303.11366"
+      },
+      {
+        "label": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+        "href": "https://arxiv.org/abs/2603.28052",
+        "url": "https://arxiv.org/abs/2603.28052"
+      },
+      {
+        "label": "Continual Harness: Online Adaptation for Self-Improving Foundation Agents",
+        "href": "https://arxiv.org/abs/2605.09998",
+        "url": "https://arxiv.org/abs/2605.09998"
+      },
+      {
+        "label": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+        "href": "https://arena.ai/blog/coding-agents-harness-tax",
+        "url": "https://arena.ai/blog/coding-agents-harness-tax"
+      },
+      {
+        "label": "Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents",
+        "href": "https://arxiv.org/abs/2605.30621",
+        "url": "https://arxiv.org/abs/2605.30621"
+      }
+    ]
+  },
+  {
+    "website_week": 6,
+    "raw_cells": [
+      "10/14",
+      "Week 6 Harness evolution 2 [slides 1] [slides 2] Harness engineering tutorial Tool and skill evolution Multi-agent evolution",
+      "Toolformer: Language Models Can Teach Themselves to Use Tools ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks Voyager: An Open-Ended Embodied Agent with Large Language Models CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery Towards a Science of Scaling Agent Systems Why Do Multi-Agent LLM Systems Fail?"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides 1]",
+        "href": "harness engineering tutorial.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/harness engineering tutorial.pdf"
+      },
+      {
+        "label": "[slides 2]",
+        "href": "lec5 - multi agent.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec5 - multi agent.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "href": "https://arxiv.org/abs/2302.04761",
+        "url": "https://arxiv.org/abs/2302.04761"
+      },
+      {
+        "label": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "href": "https://arxiv.org/abs/2307.16789",
+        "url": "https://arxiv.org/abs/2307.16789"
+      },
+      {
+        "label": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+        "href": "https://arxiv.org/abs/2602.12670",
+        "url": "https://arxiv.org/abs/2602.12670"
+      },
+      {
+        "label": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+        "href": "https://arxiv.org/abs/2305.16291",
+        "url": "https://arxiv.org/abs/2305.16291"
+      },
+      {
+        "label": "CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery",
+        "href": "https://arxiv.org/abs/2604.01658",
+        "url": "https://arxiv.org/abs/2604.01658"
+      },
+      {
+        "label": "Towards a Science of Scaling Agent Systems",
+        "href": "https://arxiv.org/abs/2512.08296",
+        "url": "https://arxiv.org/abs/2512.08296"
+      },
+      {
+        "label": "Why Do Multi-Agent LLM Systems Fail?",
+        "href": "https://arxiv.org/abs/2503.13657",
+        "url": "https://arxiv.org/abs/2503.13657"
+      }
+    ]
+  },
+  {
+    "website_week": 7,
+    "raw_cells": [
+      "10/21",
+      "Week 7 Model evolution 1 [slides 1] [slides 2] Reinforcement learning Distillation Test-time training",
+      "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes TTRL: Test-Time Reinforcement Learning Self-Rewarding Language Models s1: Simple Test-Time Scaling Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? Understanding R1-Zero-Like Training: A Critical Perspective RLs Razor: Why Online Reinforcement Learning Forgets Less Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models Reinforcement Learning via Self-Distillation"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides 1]",
+        "href": "lec6 - training.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec6 - training.pdf"
+      },
+      {
+        "label": "[slides 2]",
+        "href": "model_guest.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/model_guest.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2501.12948",
+        "url": "https://arxiv.org/abs/2501.12948"
+      },
+      {
+        "label": "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes",
+        "href": "https://arxiv.org/abs/2306.13649",
+        "url": "https://arxiv.org/abs/2306.13649"
+      },
+      {
+        "label": "TTRL: Test-Time Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2504.16084",
+        "url": "https://arxiv.org/abs/2504.16084"
+      },
+      {
+        "label": "Self-Rewarding Language Models",
+        "href": "https://arxiv.org/abs/2401.10020",
+        "url": "https://arxiv.org/abs/2401.10020"
+      },
+      {
+        "label": "s1: Simple Test-Time Scaling",
+        "href": "https://arxiv.org/abs/2501.19393",
+        "url": "https://arxiv.org/abs/2501.19393"
+      },
+      {
+        "label": "Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+        "href": "https://arxiv.org/abs/2504.13837",
+        "url": "https://arxiv.org/abs/2504.13837"
+      },
+      {
+        "label": "Understanding R1-Zero-Like Training: A Critical Perspective",
+        "href": "https://arxiv.org/abs/2503.20783",
+        "url": "https://arxiv.org/abs/2503.20783"
+      },
+      {
+        "label": "RLs Razor: Why Online Reinforcement Learning Forgets Less",
+        "href": "https://arxiv.org/abs/2509.04259",
+        "url": "https://arxiv.org/abs/2509.04259"
+      },
+      {
+        "label": "Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models",
+        "href": "https://arxiv.org/abs/2601.18734",
+        "url": "https://arxiv.org/abs/2601.18734"
+      },
+      {
+        "label": "Reinforcement Learning via Self-Distillation",
+        "href": "https://arxiv.org/abs/2601.20802",
+        "url": "https://arxiv.org/abs/2601.20802"
+      }
+    ]
+  },
+  {
+    "website_week": 8,
+    "raw_cells": [
+      "10/28",
+      "Week 8 Project midterm presentations",
+      ""
+    ],
+    "topic_links": [],
+    "reading_links": []
+  },
+  {
+    "website_week": 9,
+    "raw_cells": [
+      "11/4",
+      "Week 9 Model evolution 2 [slides 1] [slides 2] RL in practice Self-play approaches",
+      "Absolute Zero: Reinforced Self-play Reasoning with Zero Data R-Zero: Self-Evolving Reasoning LLM from Zero Data Propose, Solve, Verify: Self-Play Through Formal Verification Language Self-Play For Data-Free Training Self-Challenging Language Model Agents Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides 1]",
+        "href": "lec6 - rl in practice.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec6 - rl in practice.pdf"
+      },
+      {
+        "label": "[slides 2]",
+        "href": "lec7 - self play.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec7 - self play.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+        "href": "https://arxiv.org/abs/2505.03335",
+        "url": "https://arxiv.org/abs/2505.03335"
+      },
+      {
+        "label": "R-Zero: Self-Evolving Reasoning LLM from Zero Data",
+        "href": "https://arxiv.org/abs/2508.05004",
+        "url": "https://arxiv.org/abs/2508.05004"
+      },
+      {
+        "label": "Propose, Solve, Verify: Self-Play Through Formal Verification",
+        "href": "https://arxiv.org/abs/2512.18160",
+        "url": "https://arxiv.org/abs/2512.18160"
+      },
+      {
+        "label": "Language Self-Play For Data-Free Training",
+        "href": "https://arxiv.org/abs/2509.07414",
+        "url": "https://arxiv.org/abs/2509.07414"
+      },
+      {
+        "label": "Self-Challenging Language Model Agents",
+        "href": "https://arxiv.org/abs/2506.01716",
+        "url": "https://arxiv.org/abs/2506.01716"
+      },
+      {
+        "label": "Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification",
+        "href": "https://arxiv.org/abs/2603.19329",
+        "url": "https://arxiv.org/abs/2603.19329"
+      }
+    ]
+  },
+  {
+    "website_week": 10,
+    "raw_cells": [
+      "11/11",
+      "Week 10 Environment evolution 1 [slides] Synthetic data and tasks Environment generation",
+      "Open-Ended Learning Leads to Generally Capable Agents AutoEnvScaling: Automating the Data Flywheel with Terminal Agents Paper2Agent: Reimagining Research Papers as Interactive and Reliable AI Agents SPADE: Self-Play in Adaptive Synthetic Executable Environments SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": "env_guest.pdf",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/env_guest.pdf"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Open-Ended Learning Leads to Generally Capable Agents",
+        "href": "https://arxiv.org/abs/2107.12808",
+        "url": "https://arxiv.org/abs/2107.12808"
+      },
+      {
+        "label": "AutoEnvScaling: Automating the Data Flywheel with Terminal Agents",
+        "href": "https://arxiv.org/abs/2610.14163",
+        "url": "https://arxiv.org/abs/2610.14163"
+      },
+      {
+        "label": "Paper2Agent: Reimagining Research Papers as Interactive and Reliable AI Agents",
+        "href": "https://arxiv.org/abs/2509.06917",
+        "url": "https://arxiv.org/abs/2509.06917"
+      },
+      {
+        "label": "SPADE: Self-Play in Adaptive Synthetic Executable Environments",
+        "href": "https://arxiv.org/abs/2608.19197",
+        "url": "https://arxiv.org/abs/2608.19197"
+      },
+      {
+        "label": "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents",
+        "href": "https://arxiv.org/abs/2310.11667",
+        "url": "https://arxiv.org/abs/2310.11667"
+      }
+    ]
+  },
+  {
+    "website_week": 11,
+    "raw_cells": [
+      "11/18",
+      "Week 11 Environment evolution 2 [slides] World models Evolving evaluation and rewards",
+      "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning POET: Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions World Models Training Agents Inside of Scalable World Models Genie: Generative Interactive Environments Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research"
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": " ",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
+      }
+    ],
+    "reading_links": [
+      {
+        "label": "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning",
+        "href": "https://arxiv.org/abs/2602.10090",
+        "url": "https://arxiv.org/abs/2602.10090"
+      },
+      {
+        "label": "POET: Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions",
+        "href": "https://arxiv.org/abs/1901.01753",
+        "url": "https://arxiv.org/abs/1901.01753"
+      },
+      {
+        "label": "World Models",
+        "href": "https://arxiv.org/abs/1803.10122",
+        "url": "https://arxiv.org/abs/1803.10122"
+      },
+      {
+        "label": "Training Agents Inside of Scalable World Models",
+        "href": "https://arxiv.org/abs/2509.24527",
+        "url": "https://arxiv.org/abs/2509.24527"
+      },
+      {
+        "label": "Genie: Generative Interactive Environments",
+        "href": "https://arxiv.org/abs/2402.15391",
+        "url": "https://arxiv.org/abs/2402.15391"
+      },
+      {
+        "label": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+        "href": "https://arxiv.org/abs/2507.17746",
+        "url": "https://arxiv.org/abs/2507.17746"
+      },
+      {
+        "label": "DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research",
+        "href": "https://arxiv.org/abs/2511.19399",
+        "url": "https://arxiv.org/abs/2511.19399"
+      }
+    ]
+  },
+  {
+    "website_week": 12,
+    "raw_cells": [
+      "11/25",
+      "Week 12 Future topics [slides] AI for scientific discovery Multimodal agents",
+      ""
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": " ",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
+      }
+    ],
+    "reading_links": []
+  },
+  {
+    "website_week": 13,
+    "raw_cells": [
+      "12/2",
+      "Week 13 Project final presentations",
+      ""
+    ],
+    "topic_links": [],
+    "reading_links": []
+  },
+  {
+    "website_week": 14,
+    "raw_cells": [
+      "12/9",
+      "Week 14 Future topics [slides] Embodied harnesses Safe evolution",
+      ""
+    ],
+    "topic_links": [
+      {
+        "label": "[slides]",
+        "href": " ",
+        "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
+      }
+    ],
+    "reading_links": []
+  }
+]

@@ -7,7 +7,7 @@
 
 ## 当前日程
 
-2026-11-04 核对官网：中期 demo 视频和 midway report 均在 **11-06 11:59 p.m.** 截止；最终现场演示为 **12-09 3:30–6:30 p.m.**，地点待定，最终报告日期仍记为 **Dec 7–11 / TBA**。以上均为 Pacific Time。完整日期见 [COURSE_SCHEDULE.md](../COURSE_SCHEDULE.md)。
+2026-12-02 核对官网。中期 demo 视频和 midway report 均在 **11-06 11:59 p.m.** 截止。最终现场演示为 **12-09 3:30–6:30 p.m.**，地点待定。最终报告截止时间已确定为 **12-11 11:59 p.m.**。以上均为 Pacific Time。完整日期见 [COURSE_SCHEDULE.md](../COURSE_SCHEDULE.md)。
 
 ## 项目主线
 

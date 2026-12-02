@@ -1,6 +1,6 @@
 # MAS.S62 全部来源
 
-- 同步日期：2026-11-20
+- 同步日期：2026-12-02
 - 本学期官网：https://mit-mi.github.io/how2ai-course/fall2026/
 - 下载状态及 SHA256 见 [manifest.json](manifest.json)；HTTP 200 的登录/验证页面不计为阅读正文。
 - [完整课表](COURSE_SCHEDULE.md)可能更新于此归档；新发布但未取得的资料入口保留在逐周 SOURCES.md。
@@ -68,12 +68,27 @@
 | reading | RL's Razor: Why Online Reinforcement Learning Forgets Less | [RL_s_Razor_Why_Online_Reinforcement_Learning_Forgets_Less.pdf](readings/papers/RL_s_Razor_Why_Online_Reinforcement_Learning_Forgets_Less.pdf) | https://arxiv.org/abs/2509.04259 |
 | reading | Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models | [Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf](readings/papers/Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf) | https://arxiv.org/abs/2601.18734 |
 | reading | Reinforcement Learning via Self-Distillation | [Reinforcement_Learning_via_Self-Distillation.pdf](readings/papers/Reinforcement_Learning_via_Self-Distillation.pdf) | https://arxiv.org/abs/2601.20802 |
-| reading | Scaling Test-Time Compute Without Verification or RL is Suboptimal | [Scaling_Test-Time_Compute_Without_Verification_or_RL_is_Suboptimal.pdf](readings/papers/Scaling_Test-Time_Compute_Without_Verification_or_RL_is_Suboptimal.pdf) | https://arxiv.org/abs/2502.12118 |
 | tutorial | Tutorial — RL and Self-Distillation in Practice | [lec6 - rl in practice.pdf](site/schedule/lec6%20-%20rl%20in%20practice.pdf) | https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec6 - rl in practice.pdf |
 | lecture | LLM Self-Play (Alex Wilf, 2026-11-04) | [lec7 - self play.pdf](site/schedule/lec7%20-%20self%20play.pdf) | https://mit-mi.github.io/how2ai-course/fall2026/schedule/lec7 - self play.pdf |
 | reading | Absolute Zero: Reinforced Self-play Reasoning with Zero Data | [Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf](readings/papers/Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf) | https://arxiv.org/abs/2505.03335 |
 | reading | R-Zero: Self-Evolving Reasoning LLM from Zero Data | [R-Zero_Self-Evolving_Reasoning_LLM_from_Zero_Data.pdf](readings/papers/R-Zero_Self-Evolving_Reasoning_LLM_from_Zero_Data.pdf) | https://arxiv.org/abs/2508.05004 |
 | reading | Propose, Solve, Verify: Self-Play Through Formal Verification | [Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf](readings/papers/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf) | https://arxiv.org/abs/2512.18160 |
+| reading | Language Self-Play For Data-Free Training | [Language_Self-Play_For_Data-Free_Training.pdf](readings/papers/Language_Self-Play_For_Data-Free_Training.pdf) | https://arxiv.org/abs/2509.07414 |
+| reading | Self-Challenging Language Model Agents | [Self-Challenging_Language_Model_Agents.pdf](readings/papers/Self-Challenging_Language_Model_Agents.pdf) | https://arxiv.org/abs/2506.01716 |
+| reading | Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification | [Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf](readings/papers/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf) | https://arxiv.org/abs/2603.19329 |
+| guest | Guest — AutoEnvScaling: Automating the Data Flywheel with Terminal Agents (Simon Yu) | [env_guest.pdf](site/schedule/env_guest.pdf) | https://mit-mi.github.io/how2ai-course/fall2026/schedule/env_guest.pdf |
+| reading | Open-Ended Learning Leads to Generally Capable Agents | [Open-Ended_Learning_Leads_to_Generally_Capable_Agents.pdf](readings/papers/Open-Ended_Learning_Leads_to_Generally_Capable_Agents.pdf) | https://arxiv.org/abs/2107.12808 |
+| reading | AutoEnvScaling: Automating the Data Flywheel with Terminal Agents | [AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf](readings/papers/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf) | https://arxiv.org/abs/2610.14163 |
+| reading | Paper2Agent: Reimagining Research Papers as Interactive and Reliable AI Agents | [Paper2Agent_Reimagining_Research_Papers_as_Interactive_and_Reliable_AI_Agents.pdf](readings/papers/Paper2Agent_Reimagining_Research_Papers_as_Interactive_and_Reliable_AI_Agents.pdf) | https://arxiv.org/abs/2509.06917 |
+| reading | SPADE: Self-Play in Adaptive Synthetic Executable Environments | [SPADE_Self-Play_in_Adaptive_Synthetic_Executable_Environments.pdf](readings/papers/SPADE_Self-Play_in_Adaptive_Synthetic_Executable_Environments.pdf) | https://arxiv.org/abs/2608.19197 |
+| reading | SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents | [SOTOPIA_Interactive_Evaluation_for_Social_Intelligence_in_Language_Agents.pdf](readings/papers/SOTOPIA_Interactive_Evaluation_for_Social_Intelligence_in_Language_Agents.pdf) | https://arxiv.org/abs/2310.11667 |
+| reading | Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning | [Agent_World_Model_Infinity_Synthetic_Environments_for_Agentic_Reinforcement_Learning.pdf](readings/papers/Agent_World_Model_Infinity_Synthetic_Environments_for_Agentic_Reinforcement_Learning.pdf) | https://arxiv.org/abs/2602.10090 |
+| reading | Paired Open-Ended Trailblazer (POET): Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions | [Paired_Open-Ended_Trailblazer_POET_Endlessly_Generating_Increasingly_Complex_and_Diverse_Learning_Environments_and_Their_Solutions.pdf](readings/papers/Paired_Open-Ended_Trailblazer_POET_Endlessly_Generating_Increasingly_Complex_and_Diverse_Learning_Environments_and_Their_Solutions.pdf) | https://arxiv.org/abs/1901.01753 |
+| reading | World Models | [World_Models.pdf](readings/papers/World_Models.pdf) | https://arxiv.org/abs/1803.10122 |
+| reading | Training Agents Inside of Scalable World Models | [Training_Agents_Inside_of_Scalable_World_Models.pdf](readings/papers/Training_Agents_Inside_of_Scalable_World_Models.pdf) | https://arxiv.org/abs/2509.24527 |
+| reading | Genie: Generative Interactive Environments | [Genie_Generative_Interactive_Environments.pdf](readings/papers/Genie_Generative_Interactive_Environments.pdf) | https://arxiv.org/abs/2402.15391 |
+| reading | Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains | [Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf](readings/papers/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf) | https://arxiv.org/abs/2507.17746 |
+| reading | DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research | [DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf](readings/papers/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf) | https://arxiv.org/abs/2511.19399 |
 | notebook | TextGrad Tutorial | [Textgrad_tutorial.ipynb](site/tutorials/Textgrad_tutorial.ipynb) | https://colab.research.google.com/drive/1rL24Ydm9yQKRUPoGXHr2-zJumFbBRfvJ |
 | homework | Homework 1 (linked from Lecture 3 p.38) | [OpenEvolve_assignment.ipynb](site/assignments/OpenEvolve_assignment.ipynb) | https://colab.research.google.com/drive/1aavmbVb3ykhv--jnhoCA_q6AylUhq0EW |
 | syllabus | Official syllabus (pdf) | [ai4ai-syllabus.pdf](site/syllabus/ai4ai-syllabus.pdf) | https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=pdf |
@@ -119,12 +134,13 @@
 | asset | academicons.ttf | [academicons.ttf](site/assets/fonts/academicons.ttf) | https://mit-mi.github.io/how2ai-course/assets/fonts/academicons.ttf?v=1.8.2 |
 | asset | academicons.woff | [academicons.woff](site/assets/fonts/academicons.woff) | https://mit-mi.github.io/how2ai-course/assets/fonts/academicons.woff?v=1.8.2 |
 | asset | academicons.svg | [academicons.svg](site/assets/fonts/academicons.svg) | https://mit-mi.github.io/how2ai-course/assets/fonts/academicons.svg?v=1.8.2 |
+| former_reading | Scaling Test-Time Compute Without Verification or RL is Suboptimal | [Scaling_Test-Time_Compute_Without_Verification_or_RL_is_Suboptimal.pdf](readings/papers/Scaling_Test-Time_Compute_Without_Verification_or_RL_is_Suboptimal.pdf) | https://arxiv.org/abs/2502.12118 |
 
 ## 已保留的历史来源版本
 
 旧讲解不自动改绑新版；以下旧字节及版本关系保留用于追溯。
 
-- [Tutorial — RL and Self-Distillation in Practice](site/versions/a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38/lec6%20-%20rl%20in%20practice.pdf)：SHA256 `a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38`；Existing unchanged W7 guide cites this 15-page edition; current tutorial is W9。
+- [Tutorial — RL and Self-Distillation in Practice](site/versions/a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38/lec6%20-%20rl%20in%20practice.pdf)：SHA256 `a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38`；The original W7 guide cited this 15-page edition; the current tutorial belongs to W9。
 - [Official syllabus (pdf)](site/versions/204f9edde27ed5ee5b2a4001df78ad07d41cd273c6ae3a6dd57e171b3badbdb9/ai4ai-syllabus.pdf)：SHA256 `204f9edde27ed5ee5b2a4001df78ad07d41cd273c6ae3a6dd57e171b3badbdb9`；Superseded official source retained for provenance。
 - [Official syllabus (pdf)](site/versions/c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725/ai4ai-syllabus.pdf)：SHA256 `c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725`；Previous Google Docs PDF export retained; current m160 export has identical extracted text and all five page renders to this m159 export, so no substantive content change was observed.。
 - [Official syllabus (txt)](site/versions/62a0e9c97669b007ab74ccd9b440c92846b821445420965b0e0c602790a210ee/ai4ai-syllabus.txt)：SHA256 `62a0e9c97669b007ab74ccd9b440c92846b821445420965b0e0c602790a210ee`；Superseded official source retained for provenance。

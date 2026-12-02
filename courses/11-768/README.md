@@ -43,7 +43,7 @@
 | 作业 | 原始说明与代码 | 本地归档状态 |
 |---|---|---|
 | 1 · Agent Harness | [官方 README](assignment/assignment-1/README.md) · [作业说明](assignment/assignment-1/ASSIGNMENT.md) | 保留既有归档 |
-| 2 · 数据可视化 Agent 评测 | [官方 README](assignment/assignment-2/README.md) · [作业说明](assignment/assignment-2/ASSIGNMENT.md) | 保留既有归档 |
+| 2 · 数据可视化 Agent 评测 | [作业说明](assignment/assignment-2/ASSIGNMENT.md) · [来源与版本](assignment/assignment-2/SOURCES.md) | 补齐上游部署配置修订 |
 | 3 · 强化学习训练 | [来源和阅读入口](assignment/assignment-3/SOURCES.md) · [官方作业说明](assignment/assignment-3/ASSIGNMENT.md) | 2026-10-28 收录固定提交 `88d1b1f` 的 59 个原始文件；包含待实现函数，未进行训练 |
 
 ## 阅读与维护

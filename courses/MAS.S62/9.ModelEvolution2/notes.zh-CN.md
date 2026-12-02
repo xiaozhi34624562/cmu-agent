@@ -18,7 +18,7 @@
 | RL 教程 pp.18–19 | 怎样把部署、观察和学习连接起来？ | 第 13 节 |
 | Self-Play pp.1–8 | 题目、求解和验证分别交给谁？ | 第 12 节导入 |
 | Self-Play pp.9–30 | 自己与自己对局时，怎样产生训练目标？ | 第 12.1 节 |
-| Self-Play pp.31–42 + 三篇指定阅读 | 为什么角色目标会竞争？怎样可靠验收？ | 第 12.2–12.3 节 |
+| Self-Play pp.31–42 + 指定阅读 | 为什么角色目标会竞争？怎样可靠验收？ | 第 12.2–12.3 节 |
 | Self-Play pp.43–53 | 哪些题学了有用？学习收益怎样回给出题者？ | 第 12.4 节 |
 | Self-Play pp.54–63 | 何时可用验证推动训练？如何做对照？ | 第 12.5–12.6 节 |
 
@@ -538,7 +538,7 @@ $$
 
 Table 3 中去掉重复惩罚或难度过滤都会影响结果，提示任务分布治理不是可有可无。附录还比较了更一般的出题提示，显示训练主题并非必须永远限定数学。但这些结果都依赖初始模型能力和伪标签质量。若没有可靠 judge，工程起点应是可审计的小题集、标签抽检、重复率与难度分布监控，而不是让模型无限自动自训。[PDF pp.6、20；后一句为工程建议]
 
-#### 12.3.3 对比三篇指定阅读的监督与更新
+#### 12.3.3 对比三种监督与更新机制
 
 | 要追踪的对象 | AZR | R-Zero | PSV |
 |---|---|---|---|
@@ -549,10 +549,17 @@ Table 3 中去掉重复惩罚或难度过滤都会影响结果，提示任务分
 | 主要持久状态 | 参数、分任务题目 buffer | 两套参数、候选与过滤题集 | 参数版本、增长的规范集、验证结果 |
 | 最需要防止的误读 | 测试通过等于普遍正确；零数据等于无先验 | 一致性等于正确率；迭代必然持续改善 | 形式验证等于需求正确；RFT 等于 GRPO |
 
-在工程中，这张表首先帮助选择反馈来源。若能可靠执行任务，优先保留可复核的执行反馈；若只有模型共识，就要承担伪标签和共同错误的风险；若任务能写出可验证规范，形式验证提供更强的正确性依据，但规范、证明负担与工具能力成为约束。这是从三篇机制推出的选型原则，不是论文已经完成的跨方法公平竞赛。
+在工程中，这张表首先帮助选择反馈来源。若能可靠执行任务，优先保留可复核的执行反馈；若只有模型共识，就要承担伪标签和共同错误的风险；若任务能写出可验证规范，形式验证提供更强的正确性依据，但规范、证明负担与工具能力成为约束。这些选型原则来自对三种反馈机制的比较。各论文的实验任务与预算各自独立。
 
+#### 12.3.4 新列的三篇指定阅读怎样接回这条主线
 
-同页其他参考填补了不同的反馈来源。Language Self-Play 用共享参数的两个角色和学得的反馈处理开放式语言任务，并用正则抑制构造无意义的题。STP 把 Lean 猜想和证明交替纳入训练，证明内核提供可检查的信号。Self-Challenging 让出题者先探索工具环境再构造任务与检查条件，Skill Self-Play 进一步让技能控制器维护技能库。这两支用于理解环境接口和持久状态，不能只看 solver 的一项分数。对应论文及重点位置见文末地图。第 42 页接着问，求解失败能表示难度，却怎样区分真正有用和只碰巧卡住 solver 的题？
+官网新增了下列三篇指定阅读。本地沿用此前作为参考核读的版本。
+
+- **Language Self-Play** 让同一策略扮演 Challenger 和 Solver。前者提出任务，后者对每题采样多份回复，任务奖励可来自验证函数或偏好模型。Solver 追求高分，Challenger 寻找平均得分低的题。LSP 还给两角色加入由参考模型计算的质量奖励，减少没有意义的问答。参考模型的 KL 约束和这项质量奖励分别约束策略偏移和交互质量。[论文 §2–3、图 1](readings/Language_Self-Play_For_Data-Free_Training.pdf#page=2)
+- **Self-Challenging Language Model Agents** 让 Challenger 先在已有工具环境中亲自尝试，再提交指令、检查函数、示范解和应被拒绝的常见失败方案。四项一起测试更容易发现“题目看起来合理但无法执行”或“检查认不出错误”的候选。训练所学的是已有环境中的多步行动，这一思路接到第 11 周的可执行训练环境。[论文 §4.1–4.2、图 1](readings/Self-Challenging_Language_Model_Agents.pdf#page=4)
+- **Goedel-Code-Prover** 讨论已经形式化的程序验证怎样从完整目标分出子引理，再由证明器逐一确认。它补足的是验证与搜索环节，具体训练设置和推理预算见第 12.4 节。[论文 §2–5](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf#page=2)
+
+同页其他参考扩展了环境接口和持久状态。STP 把 Lean 猜想和证明交替纳入训练，由证明内核提供可检查的信号。Skill Self-Play 中技能控制器维护技能库。对应资料见文末。第 42 页接着问，求解失败能表示难度，却怎样区分真正有用和只碰巧卡住 solver 的题？
 
 ### 12.4 协作式自博弈：把“难”改成“学了有用”
 
@@ -564,7 +571,7 @@ Table 3 中去掉重复惩罚或难度过滤都会影响结果，提示任务分
 
 **从挑题走到拆证明。** 讲义第 49–50 页把大循环简化成 few-shot 与结果评估，有助于理解「用已有题与解作为上下文」也能改变下一次搜索。第 51–52 页切到 Goedel-Code-Prover 的分层证明搜索。实际论文使用 Lean 中已经形式化的程序和规格，把证明分解成可组合的子引理。候选分解需要能拼回原证明，通过反例筛查，并在运算符规模等代理指标上确实简化。然后逐个补全小引理，让 Lean 的反馈驱动求解，最后检查合起的证明。可以用「先证明累加器不变量，再证明退出时覆盖闭区间」理解子引理与总目标的关系。反例筛查发现反例能推翻一条猜想，没找到反例仍需正式证明。
 
-Goedel-Code-Prover 结合分解和补全训练、监督回放与强化学习，再在推理时做分层搜索。以讲义第 52 页的 Verina 为例，论文用 189 个 Lean 4 任务报告求证成功率 68.8%，BFS-Prover-V2-32B 基线报 24.3%。基线采用自己的 pass@128 设置，本文方法使用每题 30 分钟时限及多阶段搜索。该比较的意义是各自设置下的成功率，算力没有匹配。论文另用消融分辨分层搜索、监督训练和 RL 的贡献。第 50 页的 few-shot 是课堂桥接，Goedel-Code-Prover 本身还训练模型和配置独立的搜索流程。[Goedel-Code-Prover 论文 §2–5、附录 H.4](references/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf#page=2)
+Goedel-Code-Prover 结合分解和补全训练、监督回放与强化学习，再在推理时做分层搜索。以讲义第 52 页的 Verina 为例，论文用 189 个 Lean 4 任务报告求证成功率 68.8%，BFS-Prover-V2-32B 基线报 24.3%。基线采用自己的 pass@128 设置，本文方法使用每题 30 分钟时限及多阶段搜索。该比较的意义是各自设置下的成功率，算力没有匹配。论文另用消融分辨分层搜索、监督训练和 RL 的贡献。第 50 页的 few-shot 是课堂桥接，Goedel-Code-Prover 本身还训练模型和配置独立的搜索流程。[Goedel-Code-Prover 论文 §2–5、附录 H.4](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf#page=2)
 
 讲义第 53 页的其他工作补了几种「有用」的定义。SGS 让 Guide 关联未解目标和数学自然度，LADDER 生成通向原题的较简单变体。SEAL 用模型生成的 self-edit 改写可用于微调的数据和更新指令，再用更新后的表现回评，直接优化的是自我编辑行为。CPMobius 分工为教练和选手，让课程和求解能力相互推进。CompassPlay 用候选题和参照目标在 solver 上的梯度方向近似学习收益，省去逐题完整内层训练，但依赖参照任务和局部近似。Self-Play Pretraining 把题目换成程序产生的字节流，学习者做下一字节预测，关注从合成数据到自然数据的迁移。它们对应不同的训练对象和独立评估范围，阅读索引按机制列出。
 
@@ -684,7 +691,7 @@ python3 examples/learning_signals.py
 
 ## 来源与阅读路径
 
-本篇对照 19 页 RL 教程、63 页 Self-Play 讲义、三篇指定阅读和下表所列一手参考。表中区分两份讲义的直接材料与相邻机制的参考。原始文件没有被翻译或改写；补充材料的版本、复用位置和 SHA-256 见 [REFERENCES.json](REFERENCES.json)，课程主来源见 [SOURCES.md](SOURCES.md)。来源页码用于支撑相邻机制与原文观察；本文的小函数、数值简化、排障与实验安排均在相应位置标为教学展开或工程建议。
+本篇对照 19 页 RL 教程、63 页 Self-Play 讲义、六篇指定阅读和下表所列一手参考。表中区分两份讲义的直接材料与相邻机制的参考。原始文件没有被翻译或改写；补充材料的版本、复用位置和 SHA-256 见 [REFERENCES.json](REFERENCES.json)，课程主来源见 [SOURCES.md](SOURCES.md)。来源页码用于支撑相邻机制与原文观察；本文的小函数、数值简化、排障与实验安排均在相应位置标为教学展开或工程建议。
 
 | 材料 | 重点位置与在本课中的作用 |
 |---|---|
@@ -693,6 +700,9 @@ python3 examples/learning_signals.py
 | [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](readings/Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf) | v3；正文 pp.1–14，算法/执行检查/提示及失败实验见 pp.23–28、34、41–46、51–52 |
 | [R-Zero: Self-Evolving Reasoning LLM from Zero Data](readings/R-Zero_Self-Evolving_Reasoning_LLM_from_Zero_Data.pdf) | v4；正文 pp.1–10，附录 pp.14–21；机制、评估协议与多轮退化；保留数字冲突说明 |
 | [Propose, Solve, Verify: Self-Play Through Formal Verification](readings/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf) | v1；正文 pp.1–8，附录 pp.12–16；RFT、规范检查、验证的正确性边界 |
+| [Language Self-Play For Data-Free Training](readings/Language_Self-Play_For_Data-Free_Training.pdf) | v3；§2–3，竞争式偏好反馈与退化题目 |
+| [Self-Challenging Language Model Agents](readings/Self-Challenging_Language_Model_Agents.pdf) | v1；§3–5，探索工具环境及检查任务，区分蒸馏与自改进设置 |
+| [Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf) | v3；§2–5、附录 H.4，分解、补全及推理预算 |
 | [Proximal Policy Optimization Algorithms](references/Proximal_Policy_Optimization_Algorithms.pdf) | v2，pp.2–5；概率比与 clipped surrogate |
 | [High-Dimensional Continuous Control Using Generalized Advantage Estimation](references/High-Dimensional_Continuous_Control_Using_Generalized_Advantage_Estimation.pdf) | pp.2–5；价值基准、TD error 与 GAE |
 | [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](references/DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf) | v3，pp.11、13–14；GRPO 的组优势和 reference KL |
@@ -717,10 +727,10 @@ python3 examples/learning_signals.py
 |---|---|
 | [LLM Self-Play](slides/lec7%20-%20self%20play.pdf) | 63 页，见导读的阅读顺序。第 63 页为结束页 |
 | [AlphaZero 作者接受稿](../../11-768/21.TreeSearch/references/A_General_Reinforcement_Learning_Algorithm_That_Masters_Chess_Shogi_and_Go_through_Self-Play.pdf) | 方法与补充算法，区分 MCTS 的搜索统计、策略训练目标和终局价值 |
-| [Language Self-Play](references/Language_Self-Play_For_Data-Free_Training.pdf)、[STP](references/STP_Self-play_LLM_Theorem_Provers_with_Iterative_Conjecturing_and_Proving.pdf) | Self-Play 第 41 页，分别看共享策略的奖惩和 Lean 证明闭环 |
-| [Self-Challenging Language Model Agents](references/Self-Challenging_Language_Model_Agents.pdf)、[Skill Self-Play](references/Skill_Self-Play_Pushing_the_Frontier_of_LLM_Capability_with_Co-Evolving_Skills.pdf) | 第 41 页，环境探索验证与技能库持久状态 |
+| [Language Self-Play](readings/Language_Self-Play_For_Data-Free_Training.pdf)、[STP](references/STP_Self-play_LLM_Theorem_Provers_with_Iterative_Conjecturing_and_Proving.pdf) | Self-Play 第 41 页，分别看共享策略的奖惩和 Lean 证明闭环 |
+| [Self-Challenging Language Model Agents](readings/Self-Challenging_Language_Model_Agents.pdf)、[Skill Self-Play](references/Skill_Self-Play_Pushing_the_Frontier_of_LLM_Capability_with_Co-Evolving_Skills.pdf) | 第 41 页，环境探索验证与技能库持久状态 |
 | [SOAR](references/Teaching_Models_to_Teach_Themselves_Reasoning_at_the_Edge_of_Learnability.pdf) | 第 47–48 页，§3–5 与附录 C，出题者外层反馈与 fail@128 测试口径 |
-| [Goedel-Code-Prover](references/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf) | 第 51–52 页，§2–5，分解、多步补全和推理预算边界 |
+| [Goedel-Code-Prover](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf) | 第 51–52 页，§2–5，分解、多步补全和推理预算边界 |
 | [Scaling Self-Play with Self-Guidance](references/Scaling_Self-Play_with_Self-Guidance.pdf)、[LADDER](references/LADDER_Self-Improving_LLMs_Through_Recursive_Problem_Decomposition.pdf)、[SEAL](references/Self-Adapting_Language_Models.pdf) | 第 53 页，对照目标相关性、难题的较简变体与 self-edit 更新 |
 | [CPMobius](references/CPMobius_Iterative_Coach-Player_Reasoning_for_Data-Free_Reinforcement_Learning.pdf)、[CompassPlay](references/CompassPlay_Rewarding_the_Proposer_for_Where_It_Moves_the_Solver.pdf)、[Self-Play Pretraining](references/Self-Play_Pretraining_with_Zero_Data.pdf) | 第 53 页，对照教练和选手循环、梯度对齐代理值与字节级合成预训练 |
 | [Mind the Gap](references/Mind_the_Gap_Examining_the_Self-Improvement_Capabilities_of_Large_Language_Models.pdf)、[T1](references/T1_Tool-integrated_Self-verification_for_Test-time_Compute_Scaling_in_Small_Language_Models.pdf) | 第 55–60 页，§2、§4 的效用差与验证规则，工具辅助验证的算力和语义前提 |

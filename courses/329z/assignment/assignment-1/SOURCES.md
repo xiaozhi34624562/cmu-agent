@@ -1,4 +1,4 @@
-# HW1：Building an Agentic Harness
+# HW1：Building an Agent Harness
 
 本目录归档 Stanford CS329Z Fall 2026 官方作业 1 的原始 starter；不包含作业答案。
 
@@ -12,14 +12,14 @@
 | 压缩邮件数据及官方校验信息 | [emails.jsonl.gz](upstream/data/emails.jsonl.gz)、[source.json](upstream/data/source.json) |
 | 官方许可证 | [MIT LICENSE](upstream/LICENSE) |
 | 来源版本及逐文件校验值 | [SNAPSHOT.json](SNAPSHOT.json) |
-| 本次真实检查结果 | [BASELINE.json](BASELINE.json) |
+| 初次归档时的运行记录 | [BASELINE.json](BASELINE.json) |
 
 ## 来源与版本
 
 - 上游：https://github.com/cs329z/assignment1-harness 。
-- 固定提交：`c6cab03d161e4e8db8a9e2c12caf8e353b079beb`。
-- 原始归档：https://codeload.github.com/cs329z/assignment1-harness/tar.gz/c6cab03d161e4e8db8a9e2c12caf8e353b079beb 。
-- 获取元数据、归档 SHA-256 和 `upstream/` 的 109 个原文件校验值见 `SNAPSHOT.json`；原始层级、许可证、测试、样例配置和压缩数据均保留。
+- 固定提交：`95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3`。
+- 原始归档：https://codeload.github.com/cs329z/assignment1-harness/tar.gz/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3 。
+- 2026-12-02 从 `c6cab03d161e` 更新。新快照包含 110 个原始文件，增加 README 横幅，更新标题及描述，26 页 handout 保持 Version 26.1.0，并修正命令参数 `--slice`、`--only` 和代码引号。适配器、测试、依赖声明的版本约束和样例数据字节一致，来源与校验值见 [SNAPSHOT.json](SNAPSHOT.json)。
 
 ## 作业主线与学习入口
 
@@ -32,6 +32,8 @@ Part 1 从邮件优先级分类、日报、BM25 检索和多跳邮件问答开�
 学习时先阅读手册、对应 adapter 的契约和该题测试，再在独立工作副本中实现。课程资料归档中的 `upstream/` 保持固定快照，学习实现应放在另外的工作目录。
 
 ## 实际验证与运行限制
+
+当前提交校对了 110 个文件及新版 handout，对原始 Python 文件进行 AST 语法检查。以下测试记录属于 `c6cab03d161e`，更新后未重跑路由、模拟用户或模型实验。
 
 - 109 个原文件与快照记录逐一核对一致；45 个 Python 文件通过 AST 语法解析。
 - `data/emails.jsonl.gz` 的大小和 SHA-256 与官方 `source.json` 一致；流式解压检查得到 26,278 行有效 JSON，未将展开后的 58 MB 数据写入归档。

@@ -11,7 +11,7 @@
 1. **一行对应一讲或一份作业。** 先沿“主讲义”确定本讲的问题，再配合“中文讲解”逐段学习；“全部资料”包含指定 readings、references、嘉宾和其他学习材料，按讲义主线穿插阅读。四门课的所有内容均保留。
 2. **遇到作业行就做作业。** 按正式原题完成必做要求，不等四门课全部看完才开始；同一时间只推进一项主要编码作业。
 3. **遇到“回访”只补本行明确的章节/目标。** 本讲所有部分、指定阅读与相应练习完成后，才标记整讲完成；不是把同一讲重新从头看一遍。
-4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** CMU 归档更新至 11/26（新增第 22 课讲解），Harvard、MIT 沿用 11/20 的归档，Stanford 沿用 11/4 版本。MIT W7 的历史讲解仍待复核，版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
+4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** 12/2 核对后已更新 MIT 与 Stanford 资料，CMU 与 Harvard 未新增公开讲义。MIT W7 已复核旧版教程的引用，W9 使用现行版。版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
 
 你当前的掌握程度和每周投入时间尚未测量，所以这里给出明确顺序和验收，不编造完成日期或已学进度。
 
@@ -93,8 +93,8 @@
 | <a id="step-26"></a>26 | CMU 06 · Coding Agents | [中文讲解](11-768/6.CodingAgents/coding_agent_lecture06_integrated_notes.md) · [主讲义](11-768/6.CodingAgents/lecture-06-coding-agents.pdf) · [全部资料](11-768/6.CodingAgents/SOURCES.md) | 理解代码任务、补丁、测试、环境和失败反馈怎样组成闭环。 |
 | <a id="step-27"></a>27 | CMU 14 · OpenHands | [中文讲解](11-768/14.OpenHands/Lecture14_OpenHands_Integrated_Notes.md) · [主讲义](11-768/14.OpenHands/lecture-14-openhands.pdf) · [全部资料](11-768/14.OpenHands/SOURCES.md) | 用 OpenHands 对照 agent SDK、执行环境与可复用 harness 结构。 |
 | <a id="step-28"></a>28 | Stanford 10 · Terminal-Bench 嘉宾课（后续 [第 41 步](#step-41)） | [讲解定位](329z/10.GuestLectureTerminalBench/notes.zh-CN.md#1-从写规则到观察结果工程责任如何移动) · [主讲义](329z/10.GuestLectureTerminalBench/slides/lecture10.pdf) · [全部资料](329z/10.GuestLectureTerminalBench/SOURCES.md) | **本次读 §1–5**：任务、尝试、轨迹、harness 与终端环境；评分与统计放到阶段 3。 |
-| <a id="step-29"></a>29 | Stanford 16 · SWE-bench 嘉宾课（后续 [第 42 步](#step-42)） | [全部资料](329z/16.GuestLectureSWEBench/SOURCES.md) · **待讲义/分享材料** | 待讲义；本阶段关注软件任务和执行环境，评分协议在阶段 3 回访，具体章节发布后再定。 |
-| <a id="step-30"></a>30 | Stanford 18 · Coding & Software Agents | [全部资料](329z/18.CodingSoftwareAgents/SOURCES.md) · **待讲义/分享材料** | 待讲义；将正式 Coding / Software Agents 内容与已实现的 coding harness 对照。 |
+| <a id="step-29"></a>29 | Stanford 16 · SWE-bench 嘉宾课（后续 [第 42 步](#step-42)） | [中文录像导读](329z/16.GuestLectureSWEBench/video-guide.zh-CN.md) · [官网录像](https://youtu.be/heiGKFgvJvk) · [全部资料](329z/16.GuestLectureSWEBench/SOURCES.md) | 结合嘉宾录像与论文，理解任务来源、隔离执行和补丁交付。 |
+| <a id="step-30"></a>30 | Stanford 18 · Coding & Software Agents | [中文讲解](329z/18.CodingSoftwareAgents/notes.zh-CN.md) · [主讲义](329z/18.CodingSoftwareAgents/slides/lecture18.pdf) · [全部资料](329z/18.CodingSoftwareAgents/SOURCES.md) | 对照 SWE-agent、Claude Code 与 OpenHands 的运行框架、工作状态与评测协议。 |
 | <a id="step-31"></a>31 | **CMU HW1 · Harness** | [原题](11-768/assignment/assignment-1/ASSIGNMENT.md) · [代码与环境](11-768/assignment/assignment-1/README.md) | 在原题的 coding/chess 环境完成 harness；比较动作、观察、上下文与停止条件，保留迁移前后差异。 |
 | <a id="step-32"></a>32 | **Harvard HW2 · Mads-Loop** | [原题](2680/site/assignments/assignment2.html) · [starter](2680/assignment/assignment-2/SOURCES.md) | 完成原题的 coding loop；固定模型、任务、配置与 trace，作为后续 HW3–5 的连续基线。 |
 | <a id="step-33"></a>33 | CMU 07 · Computer Use Agents | [中文讲解](11-768/7.ComputerUseAgents/lecture-07-computer-use-agents-notes.md) · [主讲义](11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf) · [全部资料](11-768/7.ComputerUseAgents/SOURCES.md) | 将动作/观察扩展到浏览器和桌面，分析界面变化与执行反馈。 |
@@ -113,14 +113,14 @@
 | 步骤 | 具体课次 / 作业 | 直接打开 | 本次学习或实现目标 |
 |---|---|---|---|
 | <a id="step-35"></a>35 | Stanford 11 · What Data Do Agents Need? | [中文讲解](329z/11.WhatDataDoAgentsNeed/notes.zh-CN.md) · [主讲义](329z/11.WhatDataDoAgentsNeed/slides/lecture11.pdf) · [全部资料](329z/11.WhatDataDoAgentsNeed/SOURCES.md) | 区分执行、训练、评测数据，检查来源、拆分、泄漏和合成反馈。 |
-| <a id="step-36"></a>36 | Stanford 12 · Data Selection & Quality | [全部资料](329z/12.DataSelectionQuality/SOURCES.md) · **待讲义/分享材料** | 待讲义；正式数据选择与质量课补到这里，已有数据实践可继续。 |
+| <a id="step-36"></a>36 | Stanford 12 · Data Selection & Quality | [中文讲解](329z/12.DataSelectionQuality/notes.zh-CN.md) · [主讲义](329z/12.DataSelectionQuality/slides/lecture12.pdf) · [全部资料](329z/12.DataSelectionQuality/SOURCES.md) | 验收训练任务、估计难度、筛选轨迹，比较精筛与增加环境覆盖的收益。 |
 | <a id="step-37"></a>37 | Harvard 07 · Agent Evaluation | [中文讲解](2680/7.AgentDesignIV.AgentEvaluation/Agent_Eval_Lecture07_Integrated_Notes.md) · [主讲义](2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf) · [全部资料](2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md) | 定义任务成功、评测单位与协议，检查可靠性指标的含义。 |
 | <a id="step-37a"></a><a id="pending-c22"></a>37a | CMU 22 · How to Trust Your AI Agents（11/19） | [完整中文讲解](11-768/22.GuestLecture20261119/notes.zh-CN.md) · [25 页讲义](11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf) · [全部资料](11-768/22.GuestLecture20261119/SOURCES.md) | 用重复试验、轨迹检查和可核验的证据，决定人应在何时介入以及 Agent 可获何种权限。 |
 | <a id="step-38"></a>38 | **CMU HW2 · Eval** | [原题](11-768/assignment/assignment-2/ASSIGNMENT.md) · [代码与环境](11-768/assignment/assignment-2/README.md) | 完成可视化 Agent 评分与任务/环境要求；用失败案例检验评分器是否测到了原题目标。 |
-| <a id="step-39"></a>39 | Stanford 13 · Evaluation & Benchmark Design | [全部资料](329z/13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) · **待讲义/分享材料** | 待讲义；核对任务采样、benchmark 设计和结果解释。 |
-| <a id="step-40"></a>40 | Stanford 15 · LLM-as-Judge & Evaluation Infrastructure | [全部资料](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) · **待讲义/分享材料** | 待讲义；重点检查 Judge 校准、误差分析和评测基础设施的实际要求。 |
+| <a id="step-39"></a>39 | Stanford 13 · Evaluation & Benchmark Design | [中文讲解](329z/13.EvaluationFundamentalsBenchmarkDesign/notes.zh-CN.md) · [主讲义](329z/13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf) · [全部资料](329z/13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | 用任务定义和评测协议设计基准，检查评分有效性与结果可比性。 |
+| <a id="step-40"></a>40 | Stanford 15 · LLM-as-Judge & Evaluation Infrastructure | [中文讲解](329z/15.LLMAsJudgeEvaluationInfrastructure/notes.zh-CN.md) · [主讲义](329z/15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf) · [全部资料](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | 比较三类评分器，校准 LLM Judge，并报告多次运行的结果与成本。 |
 | <a id="step-41"></a>41 | Stanford 10 · Terminal-Bench 嘉宾课 **（回访）** | [讲解定位](329z/10.GuestLectureTerminalBench/notes.zh-CN.md#6-verifier-的权威来自隔离和有效性不能来自名字) · [主讲义](329z/10.GuestLectureTerminalBench/slides/lecture10.pdf) · [全部资料](329z/10.GuestLectureTerminalBench/SOURCES.md) | **回访 §6–14**：Verifier、作弊测试、重复实验、波动、失败分析和 benchmark 生命周期。 |
-| <a id="step-42"></a>42 | Stanford 16 · SWE-bench 嘉宾课 **（回访）** | [全部资料](329z/16.GuestLectureSWEBench/SOURCES.md) · **待讲义/分享材料** | 待讲义；回访评分器、任务分布、污染和可复现条件，不能因看过任务介绍就算完成。 |
+| <a id="step-42"></a>42 | Stanford 16 · SWE-bench 嘉宾课 **（回访）** | [中文录像导读](329z/16.GuestLectureSWEBench/video-guide.zh-CN.md) · [官网录像](https://youtu.be/heiGKFgvJvk) · [全部资料](329z/16.GuestLectureSWEBench/SOURCES.md) | 结合论文回访评分器、任务分布与可复现条件。 |
 | <a id="step-43"></a>43 | Harvard 19 · 企业 Agent 开发与评测嘉宾课 | [全部资料](2680/19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting/SOURCES.md) · **待讲义/分享材料** | 待嘉宾材料；把企业任务约束与开发、评测闭环接起来。 |
 | <a id="step-44"></a>44 | **Stanford HW2 · Building an Evaluation Task** | [17 页正式原题](329z/assignment/assignment-2/upstream/cs329z_assignment2_evaluation.pdf) · [starter / 版本](329z/assignment/assignment-2/SOURCES.md) | 学习 Harbor、Docker 和三类样例轨迹；构造一个有效任务，验证 oracle 与 verifier，提交五次独立模型尝试、一页报告和三份同伴评审。作业完成后接 [10 分钟闭卷验收](#stanford-quizzes)与 [评测互评](#stanford-peer-reviews)。 |
 
@@ -141,10 +141,10 @@
 | <a id="step-47"></a>47 | CMU 17 · Observability & Monitoring（10/22） | [全部资料](11-768/17.ObservabilityAndMonitoring/SOURCES.md) · **待讲义/分享材料** | 待讲义；将正式可观测性课补到已有 trace、指标与告警设计中。 |
 | <a id="step-48"></a>48 | CMU 13 · Agent Safety | [中文讲解](11-768/13.AgentSafety/lecture-13-agent-safety-study-guide.md) · [主讲义](11-768/13.AgentSafety/lecture-13-agent-safety.pdf) · [全部资料](11-768/13.AgentSafety/SOURCES.md) | 明确威胁模型、沙箱、最小权限、监控和评测的边界。 |
 | <a id="step-49"></a>49 | Harvard 09 · Agent Safety / Self-evolving Harness 讨论（后续 [第 64 步](#step-64)） | [讲解定位](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md#1-先定义系统状态与授权而不是先背攻击名称) · [全部资料](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/SOURCES.md) · **论文讨论，无教师讲义** | **本次读 §0–8、§17、§19–21 的安全部分**；按官方分组阅读安全论文，不等不存在的教师讲义。 |
-| <a id="step-50"></a>50 | Stanford 17 · Agent Safety & Guardrails | [全部资料](329z/17.AgentSafetyGuardrails/SOURCES.md) · **待讲义/分享材料** | 待讲义；核对正式 guardrails 课程，与现有权限和工具边界实验对照。 |
+| <a id="step-50"></a>50 | Stanford 17 · Agent Safety & Guardrails | [中文讲解](329z/17.AgentSafetyGuardrails/notes.zh-CN.md) · [主讲义](329z/17.AgentSafetyGuardrails/slides/lecture17.pdf) · [全部资料](329z/17.AgentSafetyGuardrails/SOURCES.md) | 结合隐私与注入风险，检查授权、沙箱、人工审批和可审计性。 |
 | <a id="step-51"></a>51 | CMU 16 · Agents and the Future of Work（10/27） | [中文讲解](11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md) · [主讲义](11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf) · [全部资料](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | 理解自动化与增强的不同评价；用真实工作任务和人类交付要求定义价值。 |
 | <a id="step-52"></a>52 | CMU 19 · Human-Agent Interaction（11/10） | [89页讲义](11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf) · [全部资料](11-768/19.HumanAgentInteraction/SOURCES.md) · [完整中文讲解](11-768/19.HumanAgentInteraction/notes.zh-CN.md) | 讲义与阅读已归档；按正式内容学习人工接管、反馈与人机协作。 |
-| <a id="step-53"></a>53 | Stanford 19 · Proactive Agents | [全部资料](329z/19.ProactiveAgents/SOURCES.md) · **待讲义/分享材料** | 待讲义；核对主动执行的任务触发、授权、打扰与退出边界。 |
+| <a id="step-53"></a>53 | Stanford 19 · Personal Agents | [全部资料](329z/19.ProactiveAgents/SOURCES.md) · **待讲义** | 先读用户建模的指定阅读和下一步动作预测的延伸阅读，再对照讲义讨论主动触发与用户授权。 |
 
 **本阶段验收：** 在长期项目实际测试工具写入后崩溃、超时/限流、重启恢复、取消、权限拒绝和回滚；说明哪些情况仍需人工处理。
 
@@ -235,8 +235,8 @@
 
 | 步骤 | 具体课次 / 作业 | 直接打开 | 本次学习或实现目标 |
 |---|---|---|---|
-| <a id="step-91"></a>91 | MIT W11 · Environment Evolution 1（11/18；目录10） | [全部资料](MAS.S62/10.EnvironmentEvolution1/SOURCES.md) · **待公开讲义** | 按大纲计划安排；官网HTML旧日期已在来源规则中说明。 |
-| <a id="step-92"></a>92 | MIT W12 · Environment Evolution 2（11/25；目录11） | [全部资料](MAS.S62/11.EnvironmentEvolution2/SOURCES.md) · **待公开讲义** | 按大纲计划安排；目录编号保持稳定。 |
+| <a id="step-91"></a>91 | MIT W11 · Environment Evolution 1（11/18；目录10） | [中文讲解](MAS.S62/10.EnvironmentEvolution1/notes.zh-CN.md) · [嘉宾讲义](MAS.S62/10.EnvironmentEvolution1/slides/env_guest.pdf) · [全部资料](MAS.S62/10.EnvironmentEvolution1/SOURCES.md) | 追踪 AutoEnvScaling 如何构建可运行任务、验收正确性，并筛出有学习信号的环境。 |
+| <a id="step-92"></a>92 | MIT W12 · Environment Evolution 2（11/25；目录11） | [中文阅读导学](MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md) · [全部资料](MAS.S62/11.EnvironmentEvolution2/SOURCES.md) · **待讲义** | 对照七篇指定阅读，比较模拟环境、世界模型与评分信号的演化。 |
 | <a id="step-93"></a>93 | **MIT HW4 · 历史未确认计划** | [状态与来源](MAS.S62/assignment/assignment-4/SOURCES.md) | 当前大纲逐项未列HW4，概述仍称四次；不认定取消，也不据旧计划启动正式作业。 |
 | <a id="step-94"></a>94 | MIT 原W12 Future Topics · 历史入口 | [历史目录](MAS.S62/12.FutureTopics/SOURCES.md) · [当前W14](MAS.S62/14.FutureTopics/SOURCES.md) | 大纲已合并至W14；本行保留旧入口，不重复安排一讲。 |
 | <a id="step-95"></a>95 | MIT W14 · Future Topics（W14） | [全部资料](MAS.S62/14.FutureTopics/SOURCES.md) · **待讲义/分享材料** | 待讲义；学习具身与安全演化等前沿内容，明确迁移边界。 |
@@ -253,7 +253,7 @@
 
 | 项目 / 活动 | 在上面哪一阶段做 | 直接入口与交付 |
 |---|---|---|
-| <a id="project-stanford"></a>Stanford project | 阶段 1 proposal → 阶段 4 midpoint → 阶段 8 final | [项目要求](329z/project/SOURCES.md)：任务/数据/环境、工作原型、评测、报告与演示；官网演示明确为 12/09 15:30–18:30，最终报告日期仍为 Dec 7–11/TBA；均为 Pacific Time。 |
+| <a id="project-stanford"></a>Stanford project | 阶段 1 proposal → 阶段 4 midpoint → 阶段 8 final | [项目要求](329z/project/SOURCES.md)：任务/数据/环境、工作原型、评测、报告与演示；官网演示明确为 12/09 15:30–18:30，最终报告截止为 12/11 23:59；均为 Pacific Time。 |
 | <a id="project-cmu"></a>CMU mini research project | 阶段 3 问题/proposal → 阶段 5 check-in → 阶段 8 report/poster | [项目要求](11-768/project/SOURCES.md)：研究问题、基线、机制实验与反例；11/05 project hours、12/01 和 12/03 poster 均保留。完整项目指南已归档：2–4人，Project Hours 5%、Poster 15%、Report 30%；报告ACL格式正文6–9页。报告12/4 23:59截止，可使用最多3天late days至12/7 23:59；官网未注明时区，Project Hours与Poster不可late days。 |
 | <a id="project-harvard"></a>Harvard project | 阶段 3 proposal → 阶段 6 性能/产品实验 → 阶段 8 final | [正式要求](2680/project/SOURCES.md)：选择 product/research track；按原题完成比较、消融、反例、成本与可复现报告；12/07 poster/demo 保留。 |
 | <a id="project-mit-proposal"></a>MIT W4 · Project Proposal | 阶段 3 结束前 | [W4 活动](MAS.S62/4.ProjectProposalPresentations/SOURCES.md) · [本学期大纲](MAS.S62/site/syllabus/ai4ai-syllabus.pdf)：明确演化对象、研究问题与可信评测，提交相关工作综述和初步基线结果，并做 proposal 展示。 |
@@ -266,7 +266,7 @@
 |---|---|---|
 | Stanford Paper Video | 阶段 3 | [正式 handout](329z/site/assignments/paper_video.pdf)：录制 10–15 分钟视频，包含方法、批判分析和实践增量（运行代码、具体例子或小实验）。按 handout 的选题限制选论文；不能只复述论文。 |
 | <a id="stanford-quizzes"></a>Stanford 2 次 HW-based quiz | [第 20 步 HW1](#step-20)后一次；[第 44 步 HW2](#step-44)正式完成后一次 | [正式要求](329z/site/logistics.html#coursework)：每次 10 分钟，解释本人作业的设计决策与取舍。正式试题未公开时，独立闭卷自测并保存回答，标记为自学验收，不计作学校 quiz 成绩。 |
-| <a id="stanford-peer-reviews"></a>Stanford 同伴评审 | 阶段 3 的论文视频与 HW2 评测；阶段 4 的中期 demo、阶段 8 的最终 demo | [课程概要](329z/site/logistics.html#coursework) 仍统一写每类 2 份；新 [HW2 handout p.15](329z/assignment/assignment-2/upstream/cs329z_assignment2_evaluation.pdf#page=15) 明确要求评审 **3 份任务**，12/02 提交，按该作业具体要求理解。课程 gallery 未取得，替代评审单独标作自学练习。 |
+| <a id="stanford-peer-reviews"></a>Stanford 同伴评审 | 阶段 3 的论文视频与 HW2 评测；阶段 4 的中期 demo、阶段 8 的最终 demo | [课程概要](329z/site/logistics.html#coursework) 仍统一写每类 2 份；新 [HW2 handout p.15](329z/assignment/assignment-2/upstream/cs329z_assignment2_evaluation.pdf#page=15) 要求评审 **3 份任务**，具体截止以[官网课表](329z/COURSE_SCHEDULE.md#官方截止安排)更新的 12/05 23:59（Pacific Time）为准。课程 gallery 未取得，替代评审单独标作自学练习。 |
 | CMU lecture highlights | 每一讲结束 | [官方大纲](syllabus-snapshots/2026-11-01/cmu/syllabus.json)：记录一个有证据的 takeaway、一个仍不明白的问题；正式课程提交规则以官网为准。 |
 | MIT 4 次 reading assignments | 阶段 5 Context 一次、Harness 一次；阶段 7 Model 一次；阶段 8 Task/Environment 一次 | [大纲与计划](MAS.S62/site/syllabus/ai4ai-syllabus.pdf)：每次提交指定论文的主旨总结，并结合本人数据或研究回答 research question probes。配套阅读见对应 lecture 的“全部资料”；四次作业的具体篇目和问题待核实，按主题插入是本路线的个人安排。 |
 | Harvard 讨论与学生分享 | 已插在相关 lecture / HW 后 | 第 9 项讨论与第 21–25 项分享/反馈都在主表中，不能因为没有教师 slides 而跳过。 |
@@ -275,15 +275,15 @@
 
 ## 等内容明确后再定位的课程
 
-下面两次嘉宾交流有正式课表位置。材料公开后依据实际主题和前置插入阶段 2–8；检查点设在阶段 8 收束前，不将待定主题猜成已学内容。
+两次嘉宾交流已有正式课表位置。Andrew Ng 场次可从官网录像入口开始。CMU 场次待公开材料后确定学习步骤。
 
 | 课次 | 直接入口 | 安排 |
 |---|---|---|
 | <a id="pending-c23"></a>CMU 23 · Lessons in Building a Coding Agent（11/24） | [全部资料](11-768/23.GuestLecture20261124/SOURCES.md) · **待讲义/分享材料** | 题目已明确；待公开正文后决定具体学习位置，完成前保持待回访。 |
-| <a id="pending-s14"></a>Stanford 14 · Fireside Chat with Andrew Ng（11/09） | [全部资料](329z/14.FiresideChatWithAndrewNg/SOURCES.md) · **待讲义/分享材料** | 主题/资料核实后决定具体学习位置，完成前保持待回访。 |
+| <a id="pending-s14"></a>Stanford 14 · Fireside Chat with Andrew Ng（11/09） | [中文录像导读](329z/14.FiresideChatWithAndrewNg/video-guide.zh-CN.md) · [官网录像](https://youtu.be/aDHf1r6ZZRA) · [全部资料](329z/14.FiresideChatWithAndrewNg/SOURCES.md) | 从录像了解嘉宾交流内容，公开讲义与逐字稿待补。 |
 | <a id="legacy-h18"></a>Harvard 18 · Others 历史占位 | [保留资料与状态](2680/18.EfficientAgenticSystems.Others/SOURCES.md) | 已不对应当前正式课表的确定主题；资料保留，有明确内容后再归位，不额外虚构一讲。 |
 
-10 条停课记录仍保留在 [完整日历](SYLLABUS-COVERAGE.zh-CN.md)：CMU 4 条、Harvard 3 条、MIT 1 条、Stanford 2 条。停课不产生学习任务。主表覆盖已取得资料或已安排学习步骤的教学/讨论/分享，另表覆盖 2 次待公开材料的嘉宾课、8 条项目日历与历史占位。
+10 条停课记录仍保留在 [完整日历](SYLLABUS-COVERAGE.zh-CN.md)：CMU 4 条、Harvard 3 条、MIT 1 条、Stanford 2 条。停课不产生学习任务。主表覆盖已取得资料或已安排学习步骤的教学/讨论/分享，另表覆盖这 2 次嘉宾课、8 条项目日历与历史占位。
 
 <a id="homework-method"></a>
 
@@ -303,6 +303,6 @@
 - 每讲以 lecture slides 决定主线，readings 补机制与证据，references 补背景与实现；讨论课按正式阅读要求组织。每个“全部资料”入口都保留未取得材料的状态。
 - 一个阶段可以“可执行部分完成，仍有待回访项”。后续讲义未发布时，继续前置已满足的任务；不把占位、阅读过概要或下载文件记成学会。
 - 同 URL 正文修订时保留来源版本，复查受影响的讲解、页码和作业约束；日期变更只调整课表，知识依赖有变化才重排步骤。
-- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[CMU 来源](syllabus-snapshots/2026-11-26/README.md)和[其他课程归档](syllabus-snapshots/2026-11-20/README.md)。
+- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[12/2 核对来源](syllabus-snapshots/2026-12-02/README.md)。
 
 学到 Senior 所需的证据包括：能运行、能解释失败、能做设计取舍、能在变化的任务中检验边界，并让他人理解和复现。课程项目提供练习场，真实运行维护和协作继续检验这些能力。

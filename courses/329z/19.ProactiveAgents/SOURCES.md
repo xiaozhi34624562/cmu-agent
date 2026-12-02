@@ -1,11 +1,11 @@
-# 19. Proactive Agents
+# 19. Personal Agents
 
 - 官网 Week：11；日期：2026-12-02；本地编号按教学课次连续排列。
 - 来源：https://cs329z.stanford.edu/index.html#schedule
 
-## Lecture / code
+## Lecture / code / video
 
-- 官网尚未提供讲义/代码链接；不能推断为已经取得材料。
+- 官网尚未提供讲义链接。
 
 ## Assigned readings
 

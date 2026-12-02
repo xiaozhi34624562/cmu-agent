@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-02",
   "timezone": "Asia/Shanghai",
   "scope": "完整公开日历；phase/local_path/status 为规划与本地核对字段，不是官方学习顺序",
   "phases": {
@@ -47,7 +47,7 @@
       "references": [],
       "local_path": "courses/11-768/1.WhatIsAnAgent",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "1a",
         "date": "Tue, Aug 25",
@@ -218,7 +218,7 @@
       ],
       "local_path": "courses/11-768/2.ToolUse",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "1b",
         "date": "Thu, Aug 27",
@@ -546,7 +546,7 @@
       ],
       "local_path": "courses/11-768/3.LongContext",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "2a",
         "date": "Tue, Sep 1",
@@ -853,7 +853,7 @@
       ],
       "local_path": "courses/11-768/4.SkillsAndMemory",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "2b",
         "date": "Thu, Sep 3",
@@ -1138,7 +1138,7 @@
       ],
       "local_path": "courses/11-768/5.PlanningAndCoordination",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "3a",
         "date": "Tue, Sep 8",
@@ -1486,7 +1486,7 @@
       ],
       "local_path": "courses/11-768/6.CodingAgents",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "3b",
         "date": "Thu, Sep 10",
@@ -1746,7 +1746,7 @@
       ],
       "local_path": "courses/11-768/7.ComputerUseAgents",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "4a",
         "date": "Tue, Sep 15",
@@ -1922,7 +1922,7 @@
       ],
       "local_path": "courses/11-768/8.SupervisedFineTuning",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "4b",
         "date": "Thu, Sep 17",
@@ -2065,7 +2065,7 @@
       ],
       "local_path": "courses/11-768/9.TrainingRLBasics",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "5a",
         "date": "Tue, Sep 22",
@@ -2226,7 +2226,7 @@
       ],
       "local_path": "courses/11-768/10.DeepResearchAgents",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "5b",
         "date": "Thu, Sep 24",
@@ -2466,7 +2466,7 @@
       ],
       "local_path": "courses/11-768/11.AdvancedRLAlgorithms",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "6a",
         "date": "Tue, Sep 29",
@@ -2603,7 +2603,7 @@
       "references": [],
       "local_path": "courses/11-768/12.TrainingRLSystems",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "6b",
         "date": "Thu, Oct 1",
@@ -2764,7 +2764,7 @@
       ],
       "local_path": "courses/11-768/13.AgentSafety",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "7a",
         "date": "Tue, Oct 6",
@@ -3002,7 +3002,7 @@
       ],
       "local_path": "courses/11-768/14.OpenHands",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "7b",
         "date": "Thu, Oct 8",
@@ -3118,7 +3118,7 @@
       "references": [],
       "local_path": null,
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "8a",
         "date": "Tue, Oct 13",
@@ -3140,7 +3140,7 @@
       "references": [],
       "local_path": null,
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "8b",
         "date": "Thu, Oct 15",
@@ -3281,7 +3281,7 @@
       ],
       "local_path": "courses/11-768/15.OrchestrationAndMonitoring",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "9a",
         "date": "Tue, Oct 20",
@@ -3428,7 +3428,7 @@
       "references": [],
       "local_path": "courses/11-768/17.ObservabilityAndMonitoring",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "9b",
         "date": "Thu, Oct 22",
@@ -3611,7 +3611,7 @@
       ],
       "local_path": "courses/11-768/16.AgentsAndTheFutureOfWork",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "10a",
         "date": "Tue, Oct 27",
@@ -3888,7 +3888,7 @@
       ],
       "local_path": "courses/11-768/18.MultiAgentInteraction",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "10b",
         "date": "Thu, Oct 29",
@@ -4015,7 +4015,7 @@
       "references": [],
       "local_path": null,
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "11a",
         "date": "Tue, Nov 3",
@@ -4038,7 +4038,7 @@
       "references": [],
       "local_path": "courses/11-768/project",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "11b",
         "date": "Thu, Nov 5",
@@ -4128,7 +4128,7 @@
       ],
       "local_path": "courses/11-768/19.HumanAgentInteraction",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "12a",
         "date": "Tue, Nov 10",
@@ -4338,7 +4338,7 @@
       ],
       "local_path": "courses/11-768/20.RerankingAndCriticModels",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "12b",
         "date": "Thu, Nov 12",
@@ -4587,7 +4587,7 @@
       ],
       "local_path": "courses/11-768/21.TreeSearch",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "13a",
         "date": "Tue, Nov 17",
@@ -4982,7 +4982,7 @@
       "references": [],
       "local_path": "courses/11-768/23.GuestLecture20261124",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "14a",
         "date": "Tue, Nov 24",
@@ -5008,7 +5008,7 @@
       "references": [],
       "local_path": null,
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "14b",
         "date": "Thu, Nov 26",
@@ -5030,7 +5030,7 @@
       "references": [],
       "local_path": "courses/11-768/project",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "15a",
         "date": "Tue, Dec 1",
@@ -5052,7 +5052,7 @@
       "references": [],
       "local_path": "courses/11-768/project",
       "source": "https://www.cmu-agents.com/#/schedule",
-      "evidence": "cmu/schedule.json",
+      "evidence": "../2026-11-20/cmu/schedule.json",
       "raw": {
         "code": "15b",
         "date": "Thu, Dec 3",
@@ -5078,7 +5078,7 @@
       "readings": [],
       "local_path": "courses/2680/1.CourseOverviewAndLogistics",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "1",
         "2026-09-02",
@@ -5102,7 +5102,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "2",
         "2026-09-07",
@@ -5145,7 +5145,7 @@
       ],
       "local_path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "2",
         "2026-09-09",
@@ -5191,7 +5191,7 @@
       ],
       "local_path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "3",
         "2026-09-14",
@@ -5237,7 +5237,7 @@
       ],
       "local_path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "3",
         "2026-09-16",
@@ -5261,7 +5261,7 @@
       "readings": [],
       "local_path": "courses/2680/21.StudentSharingI",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "4",
         "2026-09-21",
@@ -5307,7 +5307,7 @@
       ],
       "local_path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "4",
         "2026-09-23",
@@ -5349,7 +5349,7 @@
       ],
       "local_path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "5",
         "2026-09-28",
@@ -5382,7 +5382,7 @@
       ],
       "local_path": "courses/2680/7.AgentDesignIV.AgentEvaluation",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "5",
         "2026-09-30",
@@ -5406,7 +5406,7 @@
       "readings": [],
       "local_path": "courses/2680/19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "6",
         "2026-10-05",
@@ -5440,7 +5440,7 @@
       ],
       "local_path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "6",
         "2026-10-07",
@@ -5464,7 +5464,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "7",
         "2026-10-12",
@@ -5494,7 +5494,7 @@
       ],
       "local_path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "7",
         "2026-10-14",
@@ -5540,7 +5540,7 @@
       ],
       "local_path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "8",
         "2026-10-19",
@@ -5578,7 +5578,7 @@
       ],
       "local_path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "8",
         "2026-10-21",
@@ -5607,7 +5607,7 @@
       "readings": [],
       "local_path": "courses/2680/22.Assignment3StudentSharing",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "9",
         "2026-10-26",
@@ -5636,7 +5636,7 @@
       "readings": [],
       "local_path": "courses/2680/23.Assignment3Feedback",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "9",
         "2026-10-28",
@@ -5669,7 +5669,7 @@
       "readings": [],
       "local_path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "10",
         "2026-11-02",
@@ -5711,7 +5711,7 @@
       ],
       "local_path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "10",
         "2026-11-04",
@@ -5735,7 +5735,7 @@
       "readings": [],
       "local_path": "courses/2680/20.GuestLectureWhyInfrastructureSetsThePaceOfAI",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "11",
         "2026-11-09",
@@ -5785,7 +5785,7 @@
       ],
       "local_path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "11",
         "2026-11-11",
@@ -5809,7 +5809,7 @@
       "readings": [],
       "local_path": "courses/2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "12",
         "2026-11-16",
@@ -5838,7 +5838,7 @@
       "readings": [],
       "local_path": "courses/2680/24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "12",
         "2026-11-18",
@@ -5862,7 +5862,7 @@
       "readings": [],
       "local_path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "13",
         "2026-11-23",
@@ -5886,7 +5886,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "13",
         "2026-11-25",
@@ -5907,7 +5907,7 @@
       "readings": [],
       "local_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "14",
         "2026-11-30",
@@ -5931,7 +5931,7 @@
       "readings": [],
       "local_path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "14",
         "2026-12-02",
@@ -5955,7 +5955,7 @@
       "readings": [],
       "local_path": "courses/2680/project",
       "source": "https://cs2680.com/",
-      "evidence": "harvard/index.html",
+      "evidence": "../2026-11-20/harvard/index.html",
       "raw_cells": [
         "14",
         "2026-12-07",
@@ -6325,10 +6325,6 @@
         {
           "label": "Reinforcement Learning via Self-Distillation",
           "url": "https://arxiv.org/abs/2601.20802"
-        },
-        {
-          "label": "Scaling Test-Time Compute Without Verification or RL is Suboptimal",
-          "url": "https://arxiv.org/abs/2502.12118"
         }
       ],
       "local_path": "courses/MAS.S62/7.ModelEvolution1",
@@ -6337,9 +6333,9 @@
       "raw_cells": [
         "10/21",
         "Week 7 Model evolution 1 [slides 1] [slides 2] Reinforcement learning Distillation Test-time training",
-        "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes TTRL: Test-Time Reinforcement Learning Self-Rewarding Language Models s1: Simple Test-Time Scaling Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? Understanding R1-Zero-Like Training: A Critical Perspective RLs Razor: Why Online Reinforcement Learning Forgets Less Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models Reinforcement Learning via Self-Distillation Scaling Test-Time Compute Without Verification or RL is Suboptimal"
+        "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes TTRL: Test-Time Reinforcement Learning Self-Rewarding Language Models s1: Simple Test-Time Scaling Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? Understanding R1-Zero-Like Training: A Critical Perspective RLs Razor: Why Online Reinforcement Learning Forgets Less Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models Reinforcement Learning via Self-Distillation"
       ],
-      "material_status": "主讲与嘉宾归档；旧15页教程随原讲解保留，资料修订影响待复核",
+      "material_status": "主讲与嘉宾讲义、10 篇当前指定阅读及修订后的中文讲解已归档，15 页旧教程保留历史页码",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 7,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
@@ -6397,6 +6393,18 @@
         {
           "label": "Propose, Solve, Verify: Self-Play Through Formal Verification",
           "url": "https://arxiv.org/abs/2512.18160"
+        },
+        {
+          "label": "Language Self-Play For Data-Free Training",
+          "url": "https://arxiv.org/abs/2509.07414"
+        },
+        {
+          "label": "Self-Challenging Language Model Agents",
+          "url": "https://arxiv.org/abs/2506.01716"
+        },
+        {
+          "label": "Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification",
+          "url": "https://arxiv.org/abs/2603.19329"
         }
       ],
       "local_path": "courses/MAS.S62/9.ModelEvolution2",
@@ -6405,9 +6413,9 @@
       "raw_cells": [
         "11/4",
         "Week 9 Model evolution 2 [slides 1] [slides 2] RL in practice Self-play approaches",
-        "Absolute Zero: Reinforced Self-play Reasoning with Zero Data R-Zero: Self-Evolving Reasoning LLM from Zero Data Propose, Solve, Verify: Self-Play Through Formal Verification"
+        "Absolute Zero: Reinforced Self-play Reasoning with Zero Data R-Zero: Self-Evolving Reasoning LLM from Zero Data Propose, Solve, Verify: Self-Play Through Formal Verification Language Self-Play For Data-Free Training Self-Challenging Language Model Agents Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification"
       ],
-      "material_status": "19页RL实践教程及63页LLM Self-Play讲义已归档，完整中文讲解已整合两份材料，审核范围见课程 REVIEW.json",
+      "material_status": "19 页 RL 实践教程、63 页 Self-Play 讲义及 6 篇指定阅读，中文讲解与审核见课次索引",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 9,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
@@ -6424,18 +6432,19 @@
       "readings": [],
       "local_path": null,
       "source": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/edit",
-      "evidence": "mit/syllabus.txt",
+      "evidence": "../2026-11-20/mit/syllabus.txt",
       "raw_cells": [
         "11/11",
         "Week 10 Environment evolution 1 [slides] Synthetic data and tasks Environment generation",
-        ""
+        "Open-Ended Learning Leads to Generally Capable Agents AutoEnvScaling: Automating the Data Flywheel with Terminal Agents Paper2Agent: Reimagining Research Papers as Interactive and Reliable AI Agents SPADE: Self-Play in Adaptive Synthetic Executable Environments SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents"
       ],
       "material_status": "11/11停课：官方大纲与MIT Registrar校历一致",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 10,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
-      "references": []
+      "references": [],
+      "website_schedule_evidence": "mit/schedule.json"
     },
     {
       "course": "MIT MAS.S62",
@@ -6444,27 +6453,50 @@
       "title": "Environment evolution 1",
       "kind": "teaching",
       "phase": "P8",
-      "materials": [],
-      "placeholder_links": [
+      "materials": [
         {
           "label": "[slides]",
-          "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
+          "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/env_guest.pdf"
         }
       ],
-      "readings": [],
+      "placeholder_links": [],
+      "readings": [
+        {
+          "label": "Open-Ended Learning Leads to Generally Capable Agents",
+          "url": "https://arxiv.org/abs/2107.12808"
+        },
+        {
+          "label": "AutoEnvScaling: Automating the Data Flywheel with Terminal Agents",
+          "url": "https://arxiv.org/abs/2610.14163"
+        },
+        {
+          "label": "Paper2Agent: Reimagining Research Papers as Interactive and Reliable AI Agents",
+          "url": "https://arxiv.org/abs/2509.06917"
+        },
+        {
+          "label": "SPADE: Self-Play in Adaptive Synthetic Executable Environments",
+          "url": "https://arxiv.org/abs/2608.19197"
+        },
+        {
+          "label": "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents",
+          "url": "https://arxiv.org/abs/2310.11667"
+        }
+      ],
       "local_path": "courses/MAS.S62/10.EnvironmentEvolution1",
       "source": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/edit",
-      "evidence": "mit/syllabus.txt",
+      "evidence": "../2026-11-20/mit/syllabus.txt",
       "raw_cells": [
         "11/18",
         "Week 11 Environment evolution 2 [slides] World models Evolving evaluation and rewards",
-        ""
+        "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning POET: Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions World Models Training Agents Inside of Scalable World Models Genie: Generative Interactive Environments Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research"
       ],
-      "material_status": "按大纲为11/18；无公开讲义正文",
+      "material_status": "58 页 AutoEnvScaling 嘉宾讲义、5 篇指定阅读及中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 11,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录"
+      "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
+      "website_schedule_evidence": "mit/schedule.json",
+      "material_source_website_week": 10
     },
     {
       "course": "MIT MAS.S62",
@@ -6480,20 +6512,52 @@
           "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
         }
       ],
-      "readings": [],
+      "readings": [
+        {
+          "label": "Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2602.10090"
+        },
+        {
+          "label": "POET: Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions",
+          "url": "https://arxiv.org/abs/1901.01753"
+        },
+        {
+          "label": "World Models",
+          "url": "https://arxiv.org/abs/1803.10122"
+        },
+        {
+          "label": "Training Agents Inside of Scalable World Models",
+          "url": "https://arxiv.org/abs/2509.24527"
+        },
+        {
+          "label": "Genie: Generative Interactive Environments",
+          "url": "https://arxiv.org/abs/2402.15391"
+        },
+        {
+          "label": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+          "url": "https://arxiv.org/abs/2507.17746"
+        },
+        {
+          "label": "DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research",
+          "url": "https://arxiv.org/abs/2511.19399"
+        }
+      ],
       "local_path": "courses/MAS.S62/11.EnvironmentEvolution2",
       "source": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/edit",
-      "evidence": "mit/syllabus.txt",
+      "evidence": "../2026-11-20/mit/syllabus.txt",
       "raw_cells": [
         "11/25",
         "Week 12 Future topics [slides] AI for scientific discovery Multimodal agents",
         ""
       ],
-      "material_status": "按大纲为11/25；无公开讲义正文",
+      "material_status": "7 篇指定阅读及中文阅读导学已归档，官网讲义仍为占位",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 12,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录"
+      "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
+      "website_schedule_evidence": "mit/schedule.json",
+      "material_source_website_week": 11,
+      "study_guide": "courses/MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md"
     },
     {
       "course": "MIT MAS.S62",
@@ -6507,7 +6571,7 @@
       "readings": [],
       "local_path": "courses/MAS.S62/13.ProjectFinalPresentations",
       "source": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/edit",
-      "evidence": "mit/syllabus.txt",
+      "evidence": "../2026-11-20/mit/syllabus.txt",
       "raw_cells": [
         "12/2",
         "Week 13 Project final presentations",
@@ -6536,7 +6600,7 @@
       "readings": [],
       "local_path": "courses/MAS.S62/14.FutureTopics",
       "source": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/edit",
-      "evidence": "mit/syllabus.txt",
+      "evidence": "../2026-11-20/mit/syllabus.txt",
       "raw_cells": [
         "12/9",
         "Week 14 Future topics [slides] Embodied harnesses Safe evolution",
@@ -6547,7 +6611,8 @@
       "week": 14,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
-      "description": "AI for scientific discovery; multimodal agents; embodied harnesses; safe evolution"
+      "description": "AI for scientific discovery; multimodal agents; embodied harnesses; safe evolution",
+      "website_schedule_evidence": "mit/schedule.json"
     },
     {
       "course": "Stanford CS329Z",
@@ -6560,6 +6625,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/DGI4vucR71w"
         }
       ],
       "readings": [
@@ -6581,14 +6650,14 @@
       ],
       "local_path": "courses/329z/1.IntroductionWhatAreAgenticSystems",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "1",
         "Wed Sep 23",
-        "Foundations & Landscape Introduction — What Are Agentic Systems? Course logistics, a brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment. Compound AI systems and workflows vs. agents, plus the key challenges of reliability, training, safety, and evaluation. Slides",
+        "Foundations & Landscape Introduction — What Are Agentic Systems? Course logistics, a brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment. Compound AI systems and workflows vs. agents, plus the key challenges of reliability, training, safety, and evaluation. Slides Video",
         "Readings : Zaharia et al. \"The Shift from Models to Compound AI Systems.\" BAIR Blog (2024). Weng. \"LLM Powered Autonomous Agents.\" Lil'Log (2023). Kapoor et al. \"AI Agents That Matter.\" TMLR (2025)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "71 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6602,6 +6671,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/Vr1NzH8bT44"
         }
       ],
       "readings": [
@@ -6623,14 +6696,14 @@
       ],
       "local_path": "courses/329z/2.LLMsForBuilders",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "2",
         "Mon Sep 28",
-        "LLMs for Builders Language model internals for agent builders: decoding strategies, transformer attention (including linear and hybrid) and context length, the pretraining-to-post-training pipeline, inference and test-time scaling, structured I/O and constrained decoding, and context engineering. Slides",
+        "LLMs for Builders Language model internals for agent builders: decoding strategies, transformer attention (including linear and hybrid) and context length, the pretraining-to-post-training pipeline, inference and test-time scaling, structured I/O and constrained decoding, and context engineering. Slides Video",
         "Readings : Vaswani et al. \"Attention Is All You Need.\" NeurIPS (2017). Katharopoulos et al. \"Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention.\" ICML (2020). Rajasekaran et al. \"Effective Context Engineering for AI Agents.\" Anthropic (2025)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "176 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6644,6 +6717,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/psLc-46GqY0"
         }
       ],
       "readings": [
@@ -6665,14 +6742,14 @@
       ],
       "local_path": "courses/329z/3.RetrievalAugmentedGenerationRAG",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "2",
         "Wed Sep 30",
-        "Building Blocks Retrieval-Augmented Generation (RAG) Why retrieval helps, then the RAG pipeline end to end: indexing (chunking, contextual retrieval, RAPTOR, HNSW), retrievers from BM25 and DPR to hybrid search, reranking, and ColBERT, agentic RAG (Self-RAG, Search-R1), and common failure modes. Plus a course project overview. Slides",
+        "Building Blocks Retrieval-Augmented Generation (RAG) Why retrieval helps, then the RAG pipeline end to end: indexing (chunking, contextual retrieval, RAPTOR, HNSW), retrievers from BM25 and DPR to hybrid search, reranking, and ColBERT, agentic RAG (Self-RAG, Search-R1), and common failure modes. Plus a course project overview. Slides Video",
         "Readings : Lewis et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.\" NeurIPS (2020). Karpukhin et al. \"Dense Passage Retrieval for Open-Domain Question Answering.\" EMNLP (2020). Khattab & Zaharia. \"ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.\" SIGIR (2020)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "63 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6686,6 +6763,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/s0S38lz6O7M"
         }
       ],
       "readings": [
@@ -6707,14 +6788,14 @@
       ],
       "local_path": "courses/329z/4.ToolUseFunctionCalling",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "3",
         "Mon Oct 5",
-        "Tool Use & Function Calling Why LLMs need tools and how they learn to use them: Toolformer, scaling to thousands of APIs with Gorilla and ToolLLM, standard interfaces from REST to function calling to MCP, evaluating tool use with BFCL, ToolBench, and τ-bench, and common failure modes. Slides",
+        "Tool Use & Function Calling Why LLMs need tools and how they learn to use them: Toolformer, scaling to thousands of APIs with Gorilla and ToolLLM, standard interfaces from REST to function calling to MCP, evaluating tool use with BFCL, ToolBench, and τ-bench, and common failure modes. Slides Video",
         "Readings : Schick et al. \"Toolformer: Language Models Can Teach Themselves to Use Tools.\" NeurIPS (2023). Patil et al. \"Gorilla: Large Language Model Connected with Massive APIs.\" NeurIPS (2024). Model Context Protocol Specification, revision 2025-06-18. modelcontextprotocol.io (2025)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "68 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6728,6 +6809,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/q0Q-Hy8TTps"
         },
         {
           "label": "Code",
@@ -6753,14 +6838,14 @@
       ],
       "local_path": "courses/329z/5.FrameworksOrchestration",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "3",
         "Wed Oct 7",
-        "Frameworks & Agent Design Frameworks & Orchestration The data, system, and evals pillars of agent engineering, with live demos of DSPy (signatures, modules, optimizers) and LangGraph (state, nodes, edges). A tour of open-source agent harnesses (mini-SWE-agent, OpenHands, Pi), durable orchestration with Temporal, observability tooling, and best practices. Slides Code",
+        "Frameworks & Agent Design Frameworks & Orchestration The data, system, and evals pillars of agent engineering, with live demos of DSPy (signatures, modules, optimizers) and LangGraph (state, nodes, edges). A tour of open-source agent harnesses (mini-SWE-agent, OpenHands, Pi), durable orchestration with Temporal, observability tooling, and best practices. Slides Video Code",
         "Readings : Khattab et al. \"DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.\" ICLR (2024). LangChain. \"LangGraph Overview.\" LangChain Docs. Arena.ai. \"HarnessTax: How Much Does the Harness Matter for Coding Agents?\" Arena Blog (2026)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "132 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6774,6 +6859,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/JC_pLC5EX_w"
         }
       ],
       "readings": [
@@ -6805,14 +6894,14 @@
       ],
       "local_path": "courses/329z/6.AgentDesignPatternsScaffolds",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "4",
         "Mon Oct 12",
-        "Agent Design Patterns & Scaffolds Workflows vs. agents and the design patterns for each: five composable workflow patterns, reasoning and acting patterns (ReAct, Reflexion, CodeAct, ReWOO), and context-management patterns (event logs, compaction, observation masking, context isolation). Case study of the Pi harness. Slides",
+        "Agent Design Patterns & Scaffolds Workflows vs. agents and the design patterns for each: five composable workflow patterns, reasoning and acting patterns (ReAct, Reflexion, CodeAct, ReWOO), and context-management patterns (event logs, compaction, observation masking, context isolation). Case study of the Pi harness. Slides Video",
         "Readings : Yao et al. \"ReAct: Synergizing Reasoning and Acting in Language Models.\" ICLR (2023). Schluntz & Zhang. \"Building Effective AI Agents.\" Anthropic (2024). LangChain. \"Context Engineering.\" LangChain Blog (2025). Additional readings Shinn et al. \"Reflexion: Language Agents with Verbal Reinforcement Learning.\" NeurIPS (2023). Wang et al. \"Executable Code Actions Elicit Better LLM Agents.\" ICML (2024)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "86 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6826,6 +6915,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/qh5tP6PBZ6U"
         }
       ],
       "readings": [
@@ -6847,14 +6940,14 @@
       ],
       "local_path": "courses/329z/7.AgentMemoryArchitectures",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "4",
         "Wed Oct 14",
-        "Memory & Multi-Agent Systems Agent Memory Architectures Why agents need memory and the four types (working, episodic, semantic, procedural). Four architecture patterns: skill libraries, tiered hierarchies like MemGPT, reflective consolidation, and memory maintenance. Memory benchmarks and open problems in forgetting, privacy, and over-personalization. Slides",
+        "Memory & Multi-Agent Systems Agent Memory Architectures Why agents need memory and the four types (working, episodic, semantic, procedural). Four architecture patterns: skill libraries, tiered hierarchies like MemGPT, reflective consolidation, and memory maintenance. Memory benchmarks and open problems in forgetting, privacy, and over-personalization. Slides Video",
         "Readings : Sumers et al. \"Cognitive Architectures for Language Agents.\" TMLR (2024). Packer et al. \"MemGPT: Towards LLMs as Operating Systems.\" arXiv (2023). Park et al. \"Generative Agents: Interactive Simulacra of Human Behavior.\" UIST (2023)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "103 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6868,6 +6961,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/TlX_ft_PQIM"
         }
       ],
       "readings": [
@@ -6889,14 +6986,14 @@
       ],
       "local_path": "courses/329z/8.MultiAgentSystems",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "5",
         "Mon Oct 19",
-        "Multi-Agent Systems When to use single vs. multi-agent systems and how to build them: orchestration patterns (orchestrator, swarm, hybrid), communication through handoffs, message boards, and the A2A protocol, and coordination infrastructure (task ledgers, shared memory, worktree isolation). Why multi-agent systems fail. Slides",
+        "Multi-Agent Systems When to use single vs. multi-agent systems and how to build them: orchestration patterns (orchestrator, swarm, hybrid), communication through handoffs, message boards, and the A2A protocol, and coordination infrastructure (task ledgers, shared memory, worktree isolation). Why multi-agent systems fail. Slides Video",
         "Readings : Wu et al. \"AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.\" COLM (2024). Cemri et al. \"Why Do Multi-Agent LLM Systems Fail?\" NeurIPS Datasets & Benchmarks (2025). Kim et al. \"Towards a Science of Scaling Agent Systems.\" arXiv (2025)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "92 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6910,6 +7007,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/e_m99aR7_3Q"
         }
       ],
       "readings": [
@@ -6931,14 +7032,14 @@
       ],
       "local_path": "courses/329z/9.Optimization",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "5",
         "Wed Oct 21",
-        "Optimization Optimization When optimization pays off and how to do it: context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT on agent rollouts, RL with PPO and GRPO, on-policy distillation), agents as optimizers (Darwin Gödel Machine, autoresearch), and when to optimize prompts vs. weights. Slides",
+        "Optimization Optimization When optimization pays off and how to do it: context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT on agent rollouts, RL with PPO and GRPO, on-policy distillation), agents as optimizers (Darwin Gödel Machine, autoresearch), and when to optimize prompts vs. weights. Slides Video",
         "Readings : Agrawal et al. \"GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.\" ICLR (2026). Opsahl-Ong et al. \"Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs.\" EMNLP (2024). Shao et al. \"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.\" arXiv (2024)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "125 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6952,6 +7053,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/7GW-9ug2nvw"
         }
       ],
       "readings": [
@@ -6968,14 +7073,14 @@
       ],
       "local_path": "courses/329z/10.GuestLectureTerminalBench",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "6",
         "Mon Oct 26",
-        "📺 Guest Lecture: Terminal-Bench Ryan Marten , Alex Shaw Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench, on benchmarking how well AI agents accomplish real-world tasks in a terminal environment. Slides",
+        "📺 Guest Lecture: Terminal-Bench Ryan Marten , Alex Shaw Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench, on benchmarking how well AI agents accomplish real-world tasks in a terminal environment. Slides Video",
         "Readings : Terminal-Bench project site (leaderboard, tasks, and harness). Merrill et al. \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.\" ICLR (2026)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "64 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6989,6 +7094,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/HbgZFwWj4vY"
         }
       ],
       "readings": [
@@ -7005,14 +7114,14 @@
       ],
       "local_path": "courses/329z/11.WhatDataDoAgentsNeed",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "6",
         "Wed Oct 28",
-        "Data for Agentic Systems What Data Do Agents Need? Traces, demonstrations, and feedback, data for optimization vs. evaluation, data flywheels, synthetic data generation, and collecting data from human-agent interaction. Slides",
+        "Data for Agentic Systems What Data Do Agents Need? Traces, demonstrations, and feedback, data for optimization vs. evaluation, data flywheels, synthetic data generation, and collecting data from human-agent interaction. Slides Video",
         "Readings : Shankar. \"Data Flywheels for LLM Applications.\" (2024). Additional readings Tan et al. \"Large Language Models for Data Annotation and Synthesis: A Survey.\" EMNLP (2024)."
       ],
-      "material_status": "官网有讲义链接；本轮保存大纲，未逐份刷新讲义",
+      "material_status": "75 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7022,7 +7131,16 @@
       "title": "Data Selection & Quality",
       "kind": "teaching",
       "phase": "P3",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/y2cwbmOy12U"
+        }
+      ],
       "readings": [
         {
           "label": "Yang et al. \"SWE-smith: Scaling Data for Software Engineering Agents.\" NeurIPS D&B (2025).",
@@ -7042,14 +7160,14 @@
       ],
       "local_path": "courses/329z/12.DataSelectionQuality",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "7",
         "Mon Nov 2",
-        "Data Selection & Quality Finding maximally informative data, filtering and selection strategies, tiny-but-targeted benchmarks, annotation practices, quality assessment, and building datasets from agent traces.",
+        "Data Selection & Quality Finding maximally informative data, filtering and selection strategies, tiny-but-targeted benchmarks, annotation practices, quality assessment, and building datasets from agent traces. Slides Video",
         "Readings : Yang et al. \"SWE-smith: Scaling Data for Software Engineering Agents.\" NeurIPS D&B (2025). Shankar et al. \"Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences.\" UIST (2024). Additional readings Zhou et al. \"LIMA: Less Is More for Alignment.\" NeurIPS (2023)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "70 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7059,7 +7177,16 @@
       "title": "Evaluation Fundamentals & Benchmark Design",
       "kind": "teaching",
       "phase": "P3",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/_iVIugwpiUI"
+        }
+      ],
       "readings": [
         {
           "label": "Zhu et al. \"Establishing Best Practices for Building Rigorous Agentic Benchmarks.\" (2025).",
@@ -7079,14 +7206,14 @@
       ],
       "local_path": "courses/329z/13.EvaluationFundamentalsBenchmarkDesign",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "7",
         "Wed Nov 4",
-        "Evaluation for Agentic Systems Evaluation Fundamentals & Benchmark Design Why evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), designing each component, properties of good benchmarks, realistic scaffolding, and reliability dimensions.",
+        "Evaluation for Agentic Systems Evaluation Fundamentals & Benchmark Design Why evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), designing each component, properties of good benchmarks, realistic scaffolding, and reliability dimensions. Slides Video",
         "Readings : Zhu et al. \"Establishing Best Practices for Building Rigorous Agentic Benchmarks.\" (2025). Additional readings Press. \"How to Build Good Language Modeling Benchmarks.\" (2024). Polo et al. \"tinyBenchmarks: Evaluating LLMs with Fewer Examples.\" ICML (2024)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "71 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7096,19 +7223,25 @@
       "title": "📺 Fireside Chat with Andrew Ng",
       "kind": "teaching",
       "phase": "PENDING",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/aDHf1r6ZZRA"
+        }
+      ],
       "readings": [],
       "local_path": "courses/329z/14.FiresideChatWithAndrewNg",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "8",
         "Mon Nov 9",
-        "📺 Fireside Chat with Andrew Ng Andrew Ng A fireside chat with Andrew Ng, hosted by Diyi Yang. Professor Ng is the founder of DeepLearning.AI, co-founder of Coursera, founding lead of Google Brain, and a Professor of Computer Science at Stanford.",
+        "📺 Fireside Chat with Andrew Ng Andrew Ng A fireside chat with Andrew Ng, hosted by Diyi Yang. Professor Ng is the founder of DeepLearning.AI, co-founder of Coursera, founding lead of Google Brain, and an Adjunct Professor of Computer Science at Stanford. Video",
         ""
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
-      "learning_status": "unknown_to_be_confirmed_by_learner"
+      "material_status": "官网录像链接和中文录像导读已登记，讲义、录像文件与逐字稿未归档",
+      "learning_status": "unknown_to_be_confirmed_by_learner",
+      "study_guide": "courses/329z/14.FiresideChatWithAndrewNg/video-guide.zh-CN.md"
     },
     {
       "course": "Stanford CS329Z",
@@ -7117,7 +7250,16 @@
       "title": "LLM-as-Judge & Evaluation Infrastructure",
       "kind": "teaching",
       "phase": "P3",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/J61-q-mk9y0"
+        }
+      ],
       "readings": [
         {
           "label": "Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026).",
@@ -7142,14 +7284,14 @@
       ],
       "local_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "8",
         "Wed Nov 11",
-        "LLM-as-Judge & Evaluation Infrastructure The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap.",
+        "LLM-as-Judge & Evaluation Infrastructure The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap. Slides Video",
         "Readings : Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026). Zheng et al. \"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.\" NeurIPS (2023). Ryan et al. \"AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators.\" ICLR (2026). Additional readings Zhu et al. \"AutoLibra: Agent Metric Induction from Open-Ended Human Feedback.\" ICLR (2026)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "88 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7159,7 +7301,12 @@
       "title": "📺 Guest Lecture: SWE-bench",
       "kind": "teaching",
       "phase": "P2/P3",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/heiGKFgvJvk"
+        }
+      ],
       "readings": [
         {
           "label": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).",
@@ -7169,15 +7316,16 @@
       ],
       "local_path": "courses/329z/16.GuestLectureSWEBench",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "9",
         "Mon Nov 16",
-        "📺 Guest Lecture: SWE-bench Carlos Jimenez , Alexander Wettig Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond.",
+        "📺 Guest Lecture: SWE-bench Carlos Jimenez , Alexander Wettig Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond. Video",
         "Readings : Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
-      "learning_status": "unknown_to_be_confirmed_by_learner"
+      "material_status": "官网录像链接和中文录像导读已登记，讲义、录像文件与逐字稿未归档",
+      "learning_status": "unknown_to_be_confirmed_by_learner",
+      "study_guide": "courses/329z/16.GuestLectureSWEBench/video-guide.zh-CN.md"
     },
     {
       "course": "Stanford CS329Z",
@@ -7186,7 +7334,16 @@
       "title": "Agent Safety & Guardrails",
       "kind": "teaching",
       "phase": "P4",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/svGRZtwuUs4"
+        }
+      ],
       "readings": [
         {
           "label": "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).",
@@ -7221,14 +7378,14 @@
       ],
       "local_path": "courses/329z/17.AgentSafetyGuardrails",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "9",
         "Wed Nov 18",
-        "Safety Agent Safety & Guardrails Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns.",
+        "Safety Agent Safety & Guardrails Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns. Slides Video",
         "Readings : Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024). Zhang & Yang. \"Searching for Privacy Risks in LLM Agents via Simulation.\" arXiv (2025). Li. \"Agentic LLMs as Powerful Deanonymizers.\" arXiv (2026). Additional readings Wen et al. \"Contextualized Privacy Defense for LLM Agents.\" arXiv (2026). OpenAI. \"Understanding Prompt Injections: A Frontier Security Challenge.\" (2025). Anthropic. \"Anthropic's Responsible Scaling Policy.\" (2023)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "64 页讲义与中文讲解已归档，官网列有录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7242,7 +7399,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "10",
         "Mon Nov 23",
@@ -7263,7 +7420,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "10",
         "Wed Nov 25",
@@ -7280,7 +7437,12 @@
       "title": "Coding & Software Agents",
       "kind": "teaching",
       "phase": "P2",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
+        }
+      ],
       "readings": [
         {
           "label": "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).",
@@ -7305,21 +7467,21 @@
       ],
       "local_path": "courses/329z/18.CodingSoftwareAgents",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "11",
         "Mon Nov 30",
-        "Coding Agents & Proactive Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents.",
+        "Coding Agents & Personal Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents. Slides",
         "Readings : Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024). Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025). Additional readings Anthropic. \"Claude Code: Best Practices for Agentic Coding.\" (2025). Young. \"Effective Harnesses for Long-Running Agents.\" Anthropic (2025)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "84 页讲义与中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
       "course": "Stanford CS329Z",
       "id": "S-2026-12-02",
       "date": "2026-12-02",
-      "title": "Proactive Agents",
+      "title": "Personal Agents",
       "kind": "teaching",
       "phase": "P4",
       "materials": [],
@@ -7342,14 +7504,14 @@
       ],
       "local_path": "courses/329z/19.ProactiveAgents",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "11",
         "Wed Dec 2",
-        "Proactive Agents From reactive to proactive agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
+        "Personal Agents From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
         "Readings : Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025). Additional readings Shaikh et al. \"Learning Next Action Predictors from Human-Computer Interaction.\" arXiv (2026). Steinberger. \"OpenClaw: Open-source proactive AI agent.\" (2025)."
       ],
-      "material_status": "已有题目/嘉宾安排；尚无讲义链接",
+      "material_status": "官网题目已更新，阅读见来源索引，尚无讲义或录像链接",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7363,7 +7525,7 @@
       "readings": [],
       "local_path": "courses/329z/project",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "../2026-11-04/stanford/index.html",
+      "evidence": "stanford/index.html",
       "raw_cells": [
         "—",
         "Wed Dec 9",
@@ -7375,8 +7537,8 @@
       "description": "3:30–6:30 p.m. Pacific Time; location TBA"
     }
   ],
-  "layout_updated_at": "2026-11-26",
-  "source_snapshot": "courses/syllabus-snapshots/2026-11-20/README.md",
+  "layout_updated_at": "2026-12-02",
+  "source_snapshot": "courses/syllabus-snapshots/2026-12-02/README.md",
   "legacy_items": [
     {
       "local_path": "courses/2680/18.EfficientAgenticSystems.Others",
@@ -7397,10 +7559,10 @@
     "courses/MAS.S62/assignment/assignment-4"
   ],
   "course_checked_at": {
-    "CMU 11-768": "2026-11-26",
-    "Harvard CS2680": "2026-11-20",
-    "MIT MAS.S62": "2026-11-20",
-    "Stanford CS329Z": "2026-11-04"
+    "CMU 11-768": "2026-12-02",
+    "Harvard CS2680": "2026-12-02",
+    "MIT MAS.S62": "2026-12-02",
+    "Stanford CS329Z": "2026-12-02"
   },
   "homework_uncertainties": [
     {

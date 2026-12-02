@@ -3,11 +3,12 @@
 - 官网 Week：3；日期：2026-10-05；本地编号按教学课次连续排列。
 - 来源：https://cs329z.stanford.edu/index.html#schedule
 
-## Lecture / code
+## Lecture / code / video
 
 - [lecture04.pdf](slides/lecture04.pdf) — 68 页；SHA-256：`96ddc3339edb615ff7a8623a88b89db10de1a0acdf0c9a5d3919d9f78a2e4716`
   - Source: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf
   - 官方文件名编号：4；实际 PDF 页序从 1 开始，与 Week / 本地课次分别记录。
+- [官网录像入口](https://youtu.be/s0S38lz6O7M)；外部链接，本地未归档录像或逐字稿。
 
 ## Assigned readings
 

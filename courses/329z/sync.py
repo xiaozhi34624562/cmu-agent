@@ -269,7 +269,7 @@ def parse_schedule(html, previous_lessons=None):
         clean = re.sub(r'[^A-Za-z0-9]+', ' ', title)
         folder = str(number) + '.' + ''.join(w[0].upper() + w[1:] for w in clean.split())
         materials = [dict(label=a.get_text(' ', strip=True), url=normalized(a['href']))
-                     for a in lecture.select('a[href]') if a.get_text(' ', strip=True) in ('Slides', 'Code')]
+                     for a in lecture.select('a[href]') if a.get_text(' ', strip=True) in ('Slides', 'Code', 'Video')]
         readings = []
         for a in reading.select('a[href]'):
             preceding = a.find_previous(string=re.compile('Additional readings'))
@@ -444,10 +444,13 @@ def organize(manifest):
         folder.mkdir(parents=True, exist_ok=True)
         lines = [f"# {lesson['number']}. {lesson['title']}", '',
             f"- 官网 Week：{lesson['week']}；日期：{lesson['date']}；本地编号按教学课次连续排列。",
-            f"- 来源：{BASE}index.html#schedule", '', '## Lecture / code', '']
+            f"- 来源：{BASE}index.html#schedule", '', '## Lecture / code / video', '']
         for material in lesson['materials']:
             if material['label']=='Code':
                 lines.extend([f"- [官方课堂代码]({material['url']})；固定快照见课程代码索引。"])
+                continue
+            if material['label']=='Video':
+                lines.append(f"- [官网录像入口]({material['url']})；外部链接，本地未归档录像或逐字稿。")
                 continue
             item = by_url[material['url']]
             if item['status']=='saved':
@@ -467,8 +470,8 @@ def organize(manifest):
                                                           page=page_no, url=link['uri']))
             else:
                 lines.append(f"- {item['title']}：{item['status']}；{item['url']}")
-        if not lesson['materials']:
-            lines.append('- 官网尚未提供讲义/代码链接；不能推断为已经取得材料。')
+        if not any(material['label']=='Slides' for material in lesson['materials']):
+            lines.append('- 官网尚未提供讲义链接。')
         for role, heading in [('assigned','Assigned readings'),('additional','Additional readings')]:
             lines += ['', '## ' + heading, '']
             for reading in lesson['readings']:
@@ -504,6 +507,8 @@ def organize(manifest):
         lines += ['', '## 中文讲解与补充参考', '']
         note = folder/'notes.zh-CN.md'
         lines.append('- [完整中文讲解](notes.zh-CN.md)' if note.exists() else '- 待取得并核实讲义后编写完整讲解。')
+        if (folder/'video-guide.zh-CN.md').is_file():
+            lines.append('- [中文录像导读](video-guide.zh-CN.md)；依据官方录像简介与章节索引。')
         references = folder/'REFERENCES.json'
         if references.exists():
             for r in json.loads(references.read_text()):
@@ -518,14 +523,20 @@ def organize(manifest):
     (info/'SOURCES.md').write_text('# Stanford CS329Z — Engineering AI Agents\n\n'
         f'- 学期：{SEMESTER}\n- [官网原始页面](../site/index.html)\n'
         '- [课程安排与作业评分](../site/logistics.html)\n- [课程总入口](../README.md)\n'
-        '- 录像需登录 Canvas；仅登记入口，不标记为公开归档。\n')
+        '- 公开录像入口见逐课索引。Canvas 录像需课程权限。\n')
     table = ['| 课次 / Week / 日期 | 官网原题 | 讲义 | 中文讲解 |','|---|---|---|---|']
     for l in manifest['lessons']:
         slides = [by_url[m['url']] for m in l['materials'] if m['label']=='Slides']
         state = ', '.join(f"{r.get('pages','?')} 页" if r['status']=='saved' else r['status'] for r in slides) or '尚未公开'
         note = ROOT/l['folder']/'notes.zh-CN.md'
+        guide = note.with_name('video-guide.zh-CN.md')
+        study = '待讲义公开/核实'
+        if note.is_file():
+            study = f"[完整讲解]({l['folder']}/notes.zh-CN.md)"
+        elif guide.is_file():
+            study = f"[录像导读]({l['folder']}/video-guide.zh-CN.md)"
         table.append(f"| {l['number']} / {l['week']} / {l['date'][5:]} | [{l['title']}]({l['folder']}/SOURCES.md) | {state} | "
-                     +(f"[完整讲解]({l['folder']}/notes.zh-CN.md)" if note.exists() else '待讲义公开/核实')+' |')
+                     +study+' |')
     saved_lectures = sum(r['kind']=='lecture' and r['status']=='saved' for r in manifest['resources'])
     read = [r for r in manifest['resources'] if r['kind']=='reading']
     readme = f'''# Stanford CS329Z：Engineering AI Agents
@@ -570,7 +581,7 @@ Python HTTP 不可用时，可选用 `node courses/329z/download.mjs /tmp/cs329z
     hw2 = ROOT/'assignment/assignment-2/SNAPSHOT.json'
     if hw2.exists():
         snapshot = json.loads(hw2.read_text())
-        homework = ('## 新公开作业\n\n[HW2：Building an Evaluation Task](assignment/assignment-2/SOURCES.md) '
+        homework = ('## 作业 2\n\n[HW2：Building an Evaluation Task](assignment/assignment-2/SOURCES.md) '
                     f"已按固定提交 `{snapshot['commit'][:12]}` 归档 {len(snapshot['files'])} 个原始文件；"
                     '正式题目、截止安排及未运行范围见作业索引。\n\n')
         readme = readme.replace('## 学习和证据边界', homework+'## 学习和证据边界', 1)
@@ -584,8 +595,11 @@ Python HTTP 不可用时，可选用 `node courses/329z/download.mjs /tmp/cs329z
         lines.append(f"| {r['kind']} | {r['title'].replace('|','/')} | {state} | {r['url']} |")
     lines += ['', '## 非教学事件', '']
     lines.extend('- '+e['date_label']+'：'+e['title'] for e in manifest['events'])
+    video_count = sum(material['label']=='Video' for lesson in manifest['lessons']
+                      for material in lesson['materials'])
     lines += ['', '## 其他来源与限制', '', '- [作业来源](assignment/SOURCES.md)；[项目来源](project/SOURCES.md)；[课堂代码](code/SOURCES.md)。',
-              '- Canvas 录像需课程权限；本次未取得录像正文。', '- HW2 以官网当前实际链接为准，不通过猜测 URL 宣称已获取。']
+              f'- 官网列出 {video_count} 个录像链接，见逐课索引和 manifest；本地未归档录像或逐字稿。Canvas 录像需课程权限。',
+              '- HW2 按官网链接归档固定提交，见作业索引。']
     (ROOT/'SOURCES.md').write_text('\n'.join(lines)+'\n')
     write_json(ROOT/'LECTURE_LINKS.json', lecture_links)
     checks = {r['path']:r['sha256'] for r in manifest['resources'] if r['status']=='saved'}

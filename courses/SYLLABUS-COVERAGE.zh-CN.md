@@ -1,8 +1,8 @@
 # 四门课程完整公开课表与目录覆盖
 
-CMU 归档更新至 2026-11-26，Harvard、MIT 沿用 2026-11-20 的归档，Stanford 沿用 2026-11-04 版本。94 条日历记录采用稳定目录，历史占位另列。
+四门课程于 2026-12-02 核对。MIT 与 Stanford 有新增资料，CMU 与 Harvard 未新增公开讲义。94 条日历记录采用稳定目录，历史占位另列。
 
-[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [CMU 来源](syllabus-snapshots/2026-11-26/README.md) · [其他课程归档与冲突处理](syllabus-snapshots/2026-11-20/README.md)
+[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/2 核对来源](syllabus-snapshots/2026-12-02/README.md)
 
 ## CMU 11-768
 
@@ -88,12 +88,12 @@ CMU 归档更新至 2026-11-26，Harvard、MIT 沿用 2026-11-20 的归档，Sta
 | 2026-09-30 | Project proposal presentations | [4.ProjectProposalPresentations](MAS.S62/4.ProjectProposalPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-proposal) | 项目活动；按官方要求另排个人里程碑 |
 | 2026-10-07 | Harness evolution 1 | [5.HarnessEvolution1](MAS.S62/5.HarnessEvolution1/SOURCES.md) | [第 65 步](ROADMAP.zh-CN.md#step-65) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-10-14 | Harness evolution 2 | [6.HarnessEvolution2](MAS.S62/6.HarnessEvolution2/SOURCES.md) | [第 66 步](ROADMAP.zh-CN.md#step-66) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-10-21 | Model evolution 1 | [7.ModelEvolution1](MAS.S62/7.ModelEvolution1/SOURCES.md) | [第 88 步](ROADMAP.zh-CN.md#step-88) | 主讲与嘉宾归档；旧15页教程随原讲解保留，资料修订影响待复核 |
+| 2026-10-21 | Model evolution 1 | [7.ModelEvolution1](MAS.S62/7.ModelEvolution1/SOURCES.md) | [第 88 步](ROADMAP.zh-CN.md#step-88) | 主讲与嘉宾讲义、10 篇当前指定阅读及修订后的中文讲解已归档，15 页旧教程保留历史页码 |
 | 2026-10-28 | Project midterm presentations | [8.ProjectMidtermPresentations](MAS.S62/8.ProjectMidtermPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-midterm) | 项目活动；按官方要求另排个人里程碑 |
-| 2026-11-04 | Model evolution 2 | [9.ModelEvolution2](MAS.S62/9.ModelEvolution2/SOURCES.md) | [第 89 步](ROADMAP.zh-CN.md#step-89) | 19页RL实践教程及63页LLM Self-Play讲义已归档；完整中文讲解已整合两份材料 |
+| 2026-11-04 | Model evolution 2 | [9.ModelEvolution2](MAS.S62/9.ModelEvolution2/SOURCES.md) | [第 89 步](ROADMAP.zh-CN.md#step-89) | 19 页 RL 实践教程、63 页 Self-Play 讲义及 6 篇指定阅读，中文讲解与审核见课次索引 |
 | 2026-11-11 | Veterans Day — no class | 停课 | 停课，无学习任务 | 11/11停课：官方大纲与MIT Registrar校历一致 |
-| 2026-11-18 | Environment evolution 1 | [10.EnvironmentEvolution1](MAS.S62/10.EnvironmentEvolution1/SOURCES.md) | [第 91 步](ROADMAP.zh-CN.md#step-91) | 按大纲为11/18；无公开讲义正文 |
-| 2026-11-25 | Environment evolution 2 | [11.EnvironmentEvolution2](MAS.S62/11.EnvironmentEvolution2/SOURCES.md) | [第 92 步](ROADMAP.zh-CN.md#step-92) | 按大纲为11/25；无公开讲义正文 |
+| 2026-11-18 | Environment evolution 1 | [10.EnvironmentEvolution1](MAS.S62/10.EnvironmentEvolution1/SOURCES.md) | [第 91 步](ROADMAP.zh-CN.md#step-91) | 58 页 AutoEnvScaling 嘉宾讲义、5 篇指定阅读及中文讲解已归档 |
+| 2026-11-25 | Environment evolution 2 | [11.EnvironmentEvolution2](MAS.S62/11.EnvironmentEvolution2/SOURCES.md) | [第 92 步](ROADMAP.zh-CN.md#step-92) | 7 篇指定阅读及中文阅读导学已归档，官网讲义仍为占位 |
 | 2026-12-02 | Project final presentations | [13.ProjectFinalPresentations](MAS.S62/13.ProjectFinalPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-final) | 项目活动；按官方要求另排个人里程碑 |
 | 2026-12-09 | Future topics | [14.FutureTopics](MAS.S62/14.FutureTopics/SOURCES.md) | [第 95 步](ROADMAP.zh-CN.md#step-95) | 大纲合并四类前沿主题；无公开讲义正文 |
 
@@ -103,27 +103,27 @@ CMU 归档更新至 2026-11-26，Harvard、MIT 沿用 2026-11-20 的归档，Sta
 
 | 日期 | 当前题目 | 稳定目录 | 学习步骤 | 状态 |
 |---|---|---|---|---|
-| 2026-09-23 | Introduction — What Are Agentic Systems? | [1.IntroductionWhatAreAgenticSystems](329z/1.IntroductionWhatAreAgenticSystems/SOURCES.md) | [第 01 步](ROADMAP.zh-CN.md#step-01) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-09-28 | LLMs for Builders | [2.LLMsForBuilders](329z/2.LLMsForBuilders/SOURCES.md) | [第 02 步](ROADMAP.zh-CN.md#step-02) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-09-30 | Retrieval-Augmented Generation (RAG) | [3.RetrievalAugmentedGenerationRAG](329z/3.RetrievalAugmentedGenerationRAG/SOURCES.md) | [第 10 步](ROADMAP.zh-CN.md#step-10) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-05 | Tool Use & Function Calling | [4.ToolUseFunctionCalling](329z/4.ToolUseFunctionCalling/SOURCES.md) | [第 11 步](ROADMAP.zh-CN.md#step-11) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-07 | Frameworks & Orchestration | [5.FrameworksOrchestration](329z/5.FrameworksOrchestration/SOURCES.md) | [第 16 步](ROADMAP.zh-CN.md#step-16) / [第 46 步](ROADMAP.zh-CN.md#step-46) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-12 | Agent Design Patterns & Scaffolds | [6.AgentDesignPatternsScaffolds](329z/6.AgentDesignPatternsScaffolds/SOURCES.md) | [第 17 步](ROADMAP.zh-CN.md#step-17) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-14 | Agent Memory Architectures | [7.AgentMemoryArchitectures](329z/7.AgentMemoryArchitectures/SOURCES.md) | [第 18 步](ROADMAP.zh-CN.md#step-18) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-19 | Multi-Agent Systems | [8.MultiAgentSystems](329z/8.MultiAgentSystems/SOURCES.md) | [第 22 步](ROADMAP.zh-CN.md#step-22) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-21 | Optimization | [9.Optimization](329z/9.Optimization/SOURCES.md) | [第 55 步](ROADMAP.zh-CN.md#step-55) / [第 85 步](ROADMAP.zh-CN.md#step-85) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-26 | 📺 Guest Lecture: Terminal-Bench | [10.GuestLectureTerminalBench](329z/10.GuestLectureTerminalBench/SOURCES.md) | [第 28 步](ROADMAP.zh-CN.md#step-28) / [第 41 步](ROADMAP.zh-CN.md#step-41) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-10-28 | What Data Do Agents Need? | [11.WhatDataDoAgentsNeed](329z/11.WhatDataDoAgentsNeed/SOURCES.md) | [第 35 步](ROADMAP.zh-CN.md#step-35) | 官网有讲义链接；本轮保存大纲，未逐份刷新讲义 |
-| 2026-11-02 | Data Selection & Quality | [12.DataSelectionQuality](329z/12.DataSelectionQuality/SOURCES.md) | [第 36 步](ROADMAP.zh-CN.md#step-36) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [13.EvaluationFundamentalsBenchmarkDesign](329z/13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | [第 39 步](ROADMAP.zh-CN.md#step-39) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-11-09 | 📺 Fireside Chat with Andrew Ng | [14.FiresideChatWithAndrewNg](329z/14.FiresideChatWithAndrewNg/SOURCES.md) | [待定位](ROADMAP.zh-CN.md#pending-s14) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | [第 40 步](ROADMAP.zh-CN.md#step-40) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-11-16 | 📺 Guest Lecture: SWE-bench | [16.GuestLectureSWEBench](329z/16.GuestLectureSWEBench/SOURCES.md) | [第 29 步](ROADMAP.zh-CN.md#step-29) / [第 42 步](ROADMAP.zh-CN.md#step-42) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](329z/17.AgentSafetyGuardrails/SOURCES.md) | [第 50 步](ROADMAP.zh-CN.md#step-50) | 已有题目/嘉宾安排；尚无讲义链接 |
+| 2026-09-23 | Introduction — What Are Agentic Systems? | [1.IntroductionWhatAreAgenticSystems](329z/1.IntroductionWhatAreAgenticSystems/SOURCES.md) | [第 01 步](ROADMAP.zh-CN.md#step-01) | 71 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-09-28 | LLMs for Builders | [2.LLMsForBuilders](329z/2.LLMsForBuilders/SOURCES.md) | [第 02 步](ROADMAP.zh-CN.md#step-02) | 176 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-09-30 | Retrieval-Augmented Generation (RAG) | [3.RetrievalAugmentedGenerationRAG](329z/3.RetrievalAugmentedGenerationRAG/SOURCES.md) | [第 10 步](ROADMAP.zh-CN.md#step-10) | 63 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-05 | Tool Use & Function Calling | [4.ToolUseFunctionCalling](329z/4.ToolUseFunctionCalling/SOURCES.md) | [第 11 步](ROADMAP.zh-CN.md#step-11) | 68 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-07 | Frameworks & Orchestration | [5.FrameworksOrchestration](329z/5.FrameworksOrchestration/SOURCES.md) | [第 16 步](ROADMAP.zh-CN.md#step-16) / [第 46 步](ROADMAP.zh-CN.md#step-46) | 132 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-12 | Agent Design Patterns & Scaffolds | [6.AgentDesignPatternsScaffolds](329z/6.AgentDesignPatternsScaffolds/SOURCES.md) | [第 17 步](ROADMAP.zh-CN.md#step-17) | 86 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-14 | Agent Memory Architectures | [7.AgentMemoryArchitectures](329z/7.AgentMemoryArchitectures/SOURCES.md) | [第 18 步](ROADMAP.zh-CN.md#step-18) | 103 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-19 | Multi-Agent Systems | [8.MultiAgentSystems](329z/8.MultiAgentSystems/SOURCES.md) | [第 22 步](ROADMAP.zh-CN.md#step-22) | 92 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-21 | Optimization | [9.Optimization](329z/9.Optimization/SOURCES.md) | [第 55 步](ROADMAP.zh-CN.md#step-55) / [第 85 步](ROADMAP.zh-CN.md#step-85) | 125 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-26 | 📺 Guest Lecture: Terminal-Bench | [10.GuestLectureTerminalBench](329z/10.GuestLectureTerminalBench/SOURCES.md) | [第 28 步](ROADMAP.zh-CN.md#step-28) / [第 41 步](ROADMAP.zh-CN.md#step-41) | 64 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-10-28 | What Data Do Agents Need? | [11.WhatDataDoAgentsNeed](329z/11.WhatDataDoAgentsNeed/SOURCES.md) | [第 35 步](ROADMAP.zh-CN.md#step-35) | 75 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-11-02 | Data Selection & Quality | [12.DataSelectionQuality](329z/12.DataSelectionQuality/SOURCES.md) | [第 36 步](ROADMAP.zh-CN.md#step-36) | 70 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [13.EvaluationFundamentalsBenchmarkDesign](329z/13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | [第 39 步](ROADMAP.zh-CN.md#step-39) | 71 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-11-09 | 📺 Fireside Chat with Andrew Ng | [14.FiresideChatWithAndrewNg](329z/14.FiresideChatWithAndrewNg/SOURCES.md) | [待定位](ROADMAP.zh-CN.md#pending-s14) | 官网录像链接及中文录像导读已登记，讲义、录像文件与逐字稿未归档 |
+| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | [第 40 步](ROADMAP.zh-CN.md#step-40) | 88 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-11-16 | 📺 Guest Lecture: SWE-bench | [16.GuestLectureSWEBench](329z/16.GuestLectureSWEBench/SOURCES.md) | [第 29 步](ROADMAP.zh-CN.md#step-29) / [第 42 步](ROADMAP.zh-CN.md#step-42) | 官网录像链接及中文录像导读已登记，讲义、录像文件与逐字稿未归档 |
+| 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](329z/17.AgentSafetyGuardrails/SOURCES.md) | [第 50 步](ROADMAP.zh-CN.md#step-50) | 64 页讲义与中文讲解已归档，官网列有录像链接 |
 | 2026-11-23 | No Class — Thanksgiving Recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-25 | No Class — Thanksgiving Recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
-| 2026-11-30 | Coding & Software Agents | [18.CodingSoftwareAgents](329z/18.CodingSoftwareAgents/SOURCES.md) | [第 30 步](ROADMAP.zh-CN.md#step-30) | 已有题目/嘉宾安排；尚无讲义链接 |
-| 2026-12-02 | Proactive Agents | [19.ProactiveAgents](329z/19.ProactiveAgents/SOURCES.md) | [第 53 步](ROADMAP.zh-CN.md#step-53) | 已有题目/嘉宾安排；尚无讲义链接 |
+| 2026-11-30 | Coding & Software Agents | [18.CodingSoftwareAgents](329z/18.CodingSoftwareAgents/SOURCES.md) | [第 30 步](ROADMAP.zh-CN.md#step-30) | 84 页讲义与中文讲解已归档 |
+| 2026-12-02 | Personal Agents | [19.ProactiveAgents](329z/19.ProactiveAgents/SOURCES.md) | [第 53 步](ROADMAP.zh-CN.md#step-53) | 官网题目已更新，阅读见来源索引，尚无讲义或录像链接 |
 | 2026-12-09 | Final Project Demo Day | [project](329z/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-stanford) | 项目活动；按官方要求另排个人里程碑 |
 
 ## 历史与待确认入口

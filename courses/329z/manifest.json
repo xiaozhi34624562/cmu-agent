@@ -1,7 +1,7 @@
 {
   "course": "Stanford CS329Z — Engineering AI Agents",
   "semester": "Fall 2026",
-  "snapshot_date": "2026-11-04",
+  "snapshot_date": "2026-12-02",
   "base_url": "https://cs329z.stanford.edu/",
   "lessons": [
     {
@@ -10,11 +10,15 @@
       "date": "2026-09-23",
       "title": "Introduction — What Are Agentic Systems?",
       "folder": "1.IntroductionWhatAreAgenticSystems",
-      "description": "Foundations & Landscape Introduction — What Are Agentic Systems? Course logistics, a brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment. Compound AI systems and workflows vs. agents, plus the key challenges of reliability, training, safety, and evaluation. Slides",
+      "description": "Foundations & Landscape Introduction — What Are Agentic Systems? Course logistics, a brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment. Compound AI systems and workflows vs. agents, plus the key challenges of reliability, training, safety, and evaluation. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/DGI4vucR71w"
         }
       ],
       "readings": [
@@ -41,11 +45,15 @@
       "date": "2026-09-28",
       "title": "LLMs for Builders",
       "folder": "2.LLMsForBuilders",
-      "description": "LLMs for Builders Language model internals for agent builders: decoding strategies, transformer attention (including linear and hybrid) and context length, the pretraining-to-post-training pipeline, inference and test-time scaling, structured I/O and constrained decoding, and context engineering. Slides",
+      "description": "LLMs for Builders Language model internals for agent builders: decoding strategies, transformer attention (including linear and hybrid) and context length, the pretraining-to-post-training pipeline, inference and test-time scaling, structured I/O and constrained decoding, and context engineering. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/Vr1NzH8bT44"
         }
       ],
       "readings": [
@@ -72,11 +80,15 @@
       "date": "2026-09-30",
       "title": "Retrieval-Augmented Generation (RAG)",
       "folder": "3.RetrievalAugmentedGenerationRAG",
-      "description": "Building Blocks Retrieval-Augmented Generation (RAG) Why retrieval helps, then the RAG pipeline end to end: indexing (chunking, contextual retrieval, RAPTOR, HNSW), retrievers from BM25 and DPR to hybrid search, reranking, and ColBERT, agentic RAG (Self-RAG, Search-R1), and common failure modes. Plus a course project overview. Slides",
+      "description": "Building Blocks Retrieval-Augmented Generation (RAG) Why retrieval helps, then the RAG pipeline end to end: indexing (chunking, contextual retrieval, RAPTOR, HNSW), retrievers from BM25 and DPR to hybrid search, reranking, and ColBERT, agentic RAG (Self-RAG, Search-R1), and common failure modes. Plus a course project overview. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/psLc-46GqY0"
         }
       ],
       "readings": [
@@ -103,11 +115,15 @@
       "date": "2026-10-05",
       "title": "Tool Use & Function Calling",
       "folder": "4.ToolUseFunctionCalling",
-      "description": "Tool Use & Function Calling Why LLMs need tools and how they learn to use them: Toolformer, scaling to thousands of APIs with Gorilla and ToolLLM, standard interfaces from REST to function calling to MCP, evaluating tool use with BFCL, ToolBench, and τ-bench, and common failure modes. Slides",
+      "description": "Tool Use & Function Calling Why LLMs need tools and how they learn to use them: Toolformer, scaling to thousands of APIs with Gorilla and ToolLLM, standard interfaces from REST to function calling to MCP, evaluating tool use with BFCL, ToolBench, and τ-bench, and common failure modes. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/s0S38lz6O7M"
         }
       ],
       "readings": [
@@ -134,11 +150,15 @@
       "date": "2026-10-07",
       "title": "Frameworks & Orchestration",
       "folder": "5.FrameworksOrchestration",
-      "description": "Frameworks & Agent Design Frameworks & Orchestration The data, system, and evals pillars of agent engineering, with live demos of DSPy (signatures, modules, optimizers) and LangGraph (state, nodes, edges). A tour of open-source agent harnesses (mini-SWE-agent, OpenHands, Pi), durable orchestration with Temporal, observability tooling, and best practices. Slides Code",
+      "description": "Frameworks & Agent Design Frameworks & Orchestration The data, system, and evals pillars of agent engineering, with live demos of DSPy (signatures, modules, optimizers) and LangGraph (state, nodes, edges). A tour of open-source agent harnesses (mini-SWE-agent, OpenHands, Pi), durable orchestration with Temporal, observability tooling, and best practices. Slides Video Code",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/q0Q-Hy8TTps"
         },
         {
           "label": "Code",
@@ -169,11 +189,15 @@
       "date": "2026-10-12",
       "title": "Agent Design Patterns & Scaffolds",
       "folder": "6.AgentDesignPatternsScaffolds",
-      "description": "Agent Design Patterns & Scaffolds Workflows vs. agents and the design patterns for each: five composable workflow patterns, reasoning and acting patterns (ReAct, Reflexion, CodeAct, ReWOO), and context-management patterns (event logs, compaction, observation masking, context isolation). Case study of the Pi harness. Slides",
+      "description": "Agent Design Patterns & Scaffolds Workflows vs. agents and the design patterns for each: five composable workflow patterns, reasoning and acting patterns (ReAct, Reflexion, CodeAct, ReWOO), and context-management patterns (event logs, compaction, observation masking, context isolation). Case study of the Pi harness. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/JC_pLC5EX_w"
         }
       ],
       "readings": [
@@ -210,11 +234,15 @@
       "date": "2026-10-14",
       "title": "Agent Memory Architectures",
       "folder": "7.AgentMemoryArchitectures",
-      "description": "Memory & Multi-Agent Systems Agent Memory Architectures Why agents need memory and the four types (working, episodic, semantic, procedural). Four architecture patterns: skill libraries, tiered hierarchies like MemGPT, reflective consolidation, and memory maintenance. Memory benchmarks and open problems in forgetting, privacy, and over-personalization. Slides",
+      "description": "Memory & Multi-Agent Systems Agent Memory Architectures Why agents need memory and the four types (working, episodic, semantic, procedural). Four architecture patterns: skill libraries, tiered hierarchies like MemGPT, reflective consolidation, and memory maintenance. Memory benchmarks and open problems in forgetting, privacy, and over-personalization. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/qh5tP6PBZ6U"
         }
       ],
       "readings": [
@@ -241,11 +269,15 @@
       "date": "2026-10-19",
       "title": "Multi-Agent Systems",
       "folder": "8.MultiAgentSystems",
-      "description": "Multi-Agent Systems When to use single vs. multi-agent systems and how to build them: orchestration patterns (orchestrator, swarm, hybrid), communication through handoffs, message boards, and the A2A protocol, and coordination infrastructure (task ledgers, shared memory, worktree isolation). Why multi-agent systems fail. Slides",
+      "description": "Multi-Agent Systems When to use single vs. multi-agent systems and how to build them: orchestration patterns (orchestrator, swarm, hybrid), communication through handoffs, message boards, and the A2A protocol, and coordination infrastructure (task ledgers, shared memory, worktree isolation). Why multi-agent systems fail. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/TlX_ft_PQIM"
         }
       ],
       "readings": [
@@ -272,11 +304,15 @@
       "date": "2026-10-21",
       "title": "Optimization",
       "folder": "9.Optimization",
-      "description": "Optimization Optimization When optimization pays off and how to do it: context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT on agent rollouts, RL with PPO and GRPO, on-policy distillation), agents as optimizers (Darwin Gödel Machine, autoresearch), and when to optimize prompts vs. weights. Slides",
+      "description": "Optimization Optimization When optimization pays off and how to do it: context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT on agent rollouts, RL with PPO and GRPO, on-policy distillation), agents as optimizers (Darwin Gödel Machine, autoresearch), and when to optimize prompts vs. weights. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/e_m99aR7_3Q"
         }
       ],
       "readings": [
@@ -303,11 +339,15 @@
       "date": "2026-10-26",
       "title": "Guest Lecture: Terminal-Bench",
       "folder": "10.GuestLectureTerminalBench",
-      "description": "📺 Guest Lecture: Terminal-Bench Ryan Marten , Alex Shaw Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench, on benchmarking how well AI agents accomplish real-world tasks in a terminal environment. Slides",
+      "description": "📺 Guest Lecture: Terminal-Bench Ryan Marten , Alex Shaw Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench, on benchmarking how well AI agents accomplish real-world tasks in a terminal environment. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/7GW-9ug2nvw"
         }
       ],
       "readings": [
@@ -329,11 +369,15 @@
       "date": "2026-10-28",
       "title": "What Data Do Agents Need?",
       "folder": "11.WhatDataDoAgentsNeed",
-      "description": "Data for Agentic Systems What Data Do Agents Need? Traces, demonstrations, and feedback, data for optimization vs. evaluation, data flywheels, synthetic data generation, and collecting data from human-agent interaction. Slides",
+      "description": "Data for Agentic Systems What Data Do Agents Need? Traces, demonstrations, and feedback, data for optimization vs. evaluation, data flywheels, synthetic data generation, and collecting data from human-agent interaction. Slides Video",
       "materials": [
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/HbgZFwWj4vY"
         }
       ],
       "readings": [
@@ -355,8 +399,17 @@
       "date": "2026-11-02",
       "title": "Data Selection & Quality",
       "folder": "12.DataSelectionQuality",
-      "description": "Data Selection & Quality Finding maximally informative data, filtering and selection strategies, tiny-but-targeted benchmarks, annotation practices, quality assessment, and building datasets from agent traces.",
-      "materials": [],
+      "description": "Data Selection & Quality Finding maximally informative data, filtering and selection strategies, tiny-but-targeted benchmarks, annotation practices, quality assessment, and building datasets from agent traces. Slides Video",
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/y2cwbmOy12U"
+        }
+      ],
       "readings": [
         {
           "label": "Yang et al. \"SWE-smith: Scaling Data for Software Engineering Agents.\" NeurIPS D&B (2025).",
@@ -381,8 +434,17 @@
       "date": "2026-11-04",
       "title": "Evaluation Fundamentals & Benchmark Design",
       "folder": "13.EvaluationFundamentalsBenchmarkDesign",
-      "description": "Evaluation for Agentic Systems Evaluation Fundamentals & Benchmark Design Why evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), designing each component, properties of good benchmarks, realistic scaffolding, and reliability dimensions.",
-      "materials": [],
+      "description": "Evaluation for Agentic Systems Evaluation Fundamentals & Benchmark Design Why evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), designing each component, properties of good benchmarks, realistic scaffolding, and reliability dimensions. Slides Video",
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/_iVIugwpiUI"
+        }
+      ],
       "readings": [
         {
           "label": "Zhu et al. \"Establishing Best Practices for Building Rigorous Agentic Benchmarks.\" (2025).",
@@ -407,8 +469,13 @@
       "date": "2026-11-09",
       "title": "Fireside Chat with Andrew Ng",
       "folder": "14.FiresideChatWithAndrewNg",
-      "description": "📺 Fireside Chat with Andrew Ng Andrew Ng A fireside chat with Andrew Ng, hosted by Diyi Yang. Professor Ng is the founder of DeepLearning.AI, co-founder of Coursera, founding lead of Google Brain, and a Professor of Computer Science at Stanford.",
-      "materials": [],
+      "description": "📺 Fireside Chat with Andrew Ng Andrew Ng A fireside chat with Andrew Ng, hosted by Diyi Yang. Professor Ng is the founder of DeepLearning.AI, co-founder of Coursera, founding lead of Google Brain, and an Adjunct Professor of Computer Science at Stanford. Video",
+      "materials": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/aDHf1r6ZZRA"
+        }
+      ],
       "readings": []
     },
     {
@@ -417,8 +484,17 @@
       "date": "2026-11-11",
       "title": "LLM-as-Judge & Evaluation Infrastructure",
       "folder": "15.LLMAsJudgeEvaluationInfrastructure",
-      "description": "LLM-as-Judge & Evaluation Infrastructure The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap.",
-      "materials": [],
+      "description": "LLM-as-Judge & Evaluation Infrastructure The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap. Slides Video",
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/J61-q-mk9y0"
+        }
+      ],
       "readings": [
         {
           "label": "Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026).",
@@ -448,8 +524,13 @@
       "date": "2026-11-16",
       "title": "Guest Lecture: SWE-bench",
       "folder": "16.GuestLectureSWEBench",
-      "description": "📺 Guest Lecture: SWE-bench Carlos Jimenez , Alexander Wettig Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond.",
-      "materials": [],
+      "description": "📺 Guest Lecture: SWE-bench Carlos Jimenez , Alexander Wettig Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond. Video",
+      "materials": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/heiGKFgvJvk"
+        }
+      ],
       "readings": [
         {
           "label": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).",
@@ -464,8 +545,17 @@
       "date": "2026-11-18",
       "title": "Agent Safety & Guardrails",
       "folder": "17.AgentSafetyGuardrails",
-      "description": "Safety Agent Safety & Guardrails Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns.",
-      "materials": [],
+      "description": "Safety Agent Safety & Guardrails Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns. Slides Video",
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/svGRZtwuUs4"
+        }
+      ],
       "readings": [
         {
           "label": "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).",
@@ -505,8 +595,13 @@
       "date": "2026-11-30",
       "title": "Coding & Software Agents",
       "folder": "18.CodingSoftwareAgents",
-      "description": "Coding Agents & Proactive Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents.",
-      "materials": [],
+      "description": "Coding Agents & Personal Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents. Slides",
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
+        }
+      ],
       "readings": [
         {
           "label": "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).",
@@ -534,9 +629,9 @@
       "number": 19,
       "week": 11,
       "date": "2026-12-02",
-      "title": "Proactive Agents",
+      "title": "Personal Agents",
       "folder": "19.ProactiveAgents",
-      "description": "Proactive Agents From reactive to proactive agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
+      "description": "Personal Agents From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
       "materials": [],
       "readings": [
         {
@@ -586,9 +681,9 @@
       "lessons": [],
       "status": "saved",
       "html_title": "Stanford CS329Z | Engineering AI Agents",
-      "sha256": "5d8755d9a53ba8f9b6a2cbb75a2376d06f574031d3fa70c48708caeeff654bd1",
-      "bytes": 39828,
-      "retrieved_at": "2026-11-04T09:06:46+08:00",
+      "sha256": "c73f85d8eebd31a597ec434f0bedad3b849b4f38969510c3d08a6f409531cef7",
+      "bytes": 42473,
+      "retrieved_at": "2026-12-02T20:25:17+08:00",
       "final_url": "https://cs329z.stanford.edu/index.html",
       "content_type": "text/html; charset=utf-8",
       "transport": "Python requests; complete course-page batch validated",
@@ -598,6 +693,12 @@
           "sha256": "913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a",
           "retrieved_at": "2026-10-31T14:10:24.584537+00:00",
           "replaced_at": "2026-11-04T09:06:47+08:00"
+        },
+        {
+          "path": "versions/5d8755d9a53ba8f9b6a2cbb75a2376d06f574031d3fa70c48708caeeff654bd1/site/index.html",
+          "sha256": "5d8755d9a53ba8f9b6a2cbb75a2376d06f574031d3fa70c48708caeeff654bd1",
+          "retrieved_at": "2026-11-04T09:06:46+08:00",
+          "replaced_at": "2026-12-02T20:25:19+08:00"
         }
       ]
     },
@@ -610,12 +711,20 @@
       "lessons": [],
       "status": "saved",
       "html_title": "Logistics | Stanford CS329Z",
-      "sha256": "33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224",
+      "sha256": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
       "bytes": 11955,
-      "retrieved_at": "2026-11-04T09:06:47+08:00",
+      "retrieved_at": "2026-12-02T20:25:18+08:00",
       "final_url": "https://cs329z.stanford.edu/logistics.html",
       "content_type": "text/html; charset=utf-8",
-      "transport": "Python requests; complete course-page batch validated"
+      "transport": "Python requests; complete course-page batch validated",
+      "history": [
+        {
+          "path": "versions/33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224/site/logistics.html",
+          "sha256": "33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224",
+          "retrieved_at": "2026-11-04T09:06:47+08:00",
+          "replaced_at": "2026-12-02T20:25:19+08:00"
+        }
+      ]
     },
     {
       "title": "Course project.html",
@@ -626,9 +735,9 @@
       "lessons": [],
       "status": "saved",
       "html_title": "Project | Stanford CS329Z",
-      "sha256": "aeaafc242a0cb5fe445f8aefac1c5525316ce62b5b8ea14fa07fdeebcca9ba39",
+      "sha256": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
       "bytes": 13897,
-      "retrieved_at": "2026-11-04T09:06:47+08:00",
+      "retrieved_at": "2026-12-02T20:25:19+08:00",
       "final_url": "https://cs329z.stanford.edu/project.html",
       "content_type": "text/html; charset=utf-8",
       "transport": "Python requests; complete course-page batch validated",
@@ -638,6 +747,12 @@
           "sha256": "2b6d48a1f20829245886ee23cf5d7b2b513423f8c0b7dd27dc9c7617414b06d1",
           "retrieved_at": "2026-10-31T22:57:40.017Z",
           "replaced_at": "2026-11-04T09:06:47+08:00"
+        },
+        {
+          "path": "versions/aeaafc242a0cb5fe445f8aefac1c5525316ce62b5b8ea14fa07fdeebcca9ba39/site/project.html",
+          "sha256": "aeaafc242a0cb5fe445f8aefac1c5525316ce62b5b8ea14fa07fdeebcca9ba39",
+          "retrieved_at": "2026-11-04T09:06:47+08:00",
+          "replaced_at": "2026-12-02T20:25:19+08:00"
         }
       ]
     },
@@ -658,18 +773,33 @@
     },
     {
       "title": "main.css",
-      "url": "https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e",
+      "url": "https://cs329z.stanford.edu/static/css/main.css?v=d82064cb",
       "kind": "asset",
       "path": "site/static/css/main.css",
-      "download_url": "https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e",
+      "download_url": "https://cs329z.stanford.edu/static/css/main.css?v=d82064cb",
       "lessons": [],
       "status": "saved",
-      "sha256": "59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19",
-      "bytes": 10592,
-      "retrieved_at": "2026-10-31T22:57:39.840Z",
-      "final_url": "https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e",
+      "sha256": "6e0a034a3c6b629035f85ed0f77127b8f0da4cd6ca644537d3085e0b693c2533",
+      "bytes": 16099,
+      "history": [
+        {
+          "path": "versions/59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19/site/static/css/main.css",
+          "sha256": "59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19",
+          "replaced_at": "2026-12-02T20:35:10+08:00",
+          "retrieved_at": "2026-10-31T22:57:39.840Z",
+          "source_provenance": {
+            "final_url": "https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e",
+            "content_type": "text/css; charset=utf-8",
+            "transport": "Node fetch; validated by sync.py"
+          },
+          "original_url": "https://cs329z.stanford.edu/static/css/main.css?v=c3e8462e"
+        }
+      ],
+      "retrieved_at": "2026-12-02T20:35:10+08:00",
+      "final_url": "https://cs329z.stanford.edu/static/css/main.css?v=d82064cb",
       "content_type": "text/css; charset=utf-8",
-      "transport": "Node fetch; validated by sync.py"
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "Stanford-NLP-stack.jpg",
@@ -1758,6 +1888,28 @@
       "retrieved_at": "2026-10-31T22:57:54.916Z"
     },
     {
+      "title": "Data Selection & Quality",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "kind": "lecture",
+      "path": "site/slides/lecture12.pdf",
+      "download_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "lessons": [
+        12
+      ],
+      "status": "saved",
+      "original_filename": "lecture12.pdf",
+      "official_filename_number": 12,
+      "pages": 70,
+      "cover": "CS329Z: Engineering AI Agents CS 329Z: Engineering AI Agents Data Selection & Quality Diyi Yang, Michael Ryan, John Yang",
+      "sha256": "53e43ffd6d51e0350910f6c09ba5158ca6898e57f8b857b40d2b8dddeab75ee3",
+      "bytes": 5718520,
+      "retrieved_at": "2026-12-02T20:25:27+08:00",
+      "final_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
+    },
+    {
       "title": "SWE-smith: Scaling Data for Software Engineering Agents",
       "url": "https://arxiv.org/abs/2504.21798",
       "kind": "reading",
@@ -1821,6 +1973,28 @@
       "response_metadata_note": "Response headers and final redirect URL not recovered after transport interruption; download_url records requested source."
     },
     {
+      "title": "Evaluation Fundamentals & Benchmark Design",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "kind": "lecture",
+      "path": "site/slides/lecture13.pdf",
+      "download_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "lessons": [
+        13
+      ],
+      "status": "saved",
+      "original_filename": "lecture13.pdf",
+      "official_filename_number": 13,
+      "pages": 71,
+      "cover": "CS329Z: Engineering AI Agents CS 329Z:Engineering AI Agents Evaluation Fundamentals & Benchmark Design Diyi Yang, Michael Ryan, John Yang",
+      "sha256": "d5c3b6da37e0651c2467d886fae68435d9f59b285e07ac6ae868c43f969fe114",
+      "bytes": 13232118,
+      "retrieved_at": "2026-12-02T20:25:34+08:00",
+      "final_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
+    },
+    {
       "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
       "url": "https://arxiv.org/abs/2507.02825",
       "kind": "reading",
@@ -1880,6 +2054,28 @@
       "transport": "Node fetch; validated by sync.py",
       "content_disposition": "inline; filename=\"2402.14992v2.pdf\"",
       "original_response_filename": "2402.14992v2.pdf"
+    },
+    {
+      "title": "LLM-as-Judge & Evaluation Infrastructure",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "kind": "lecture",
+      "path": "site/slides/lecture15.pdf",
+      "download_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "lessons": [
+        15
+      ],
+      "status": "saved",
+      "original_filename": "lecture15.pdf",
+      "official_filename_number": 15,
+      "pages": 88,
+      "cover": "CS329Z: Engineering AI Agents CS 329Z:Engineering AI Agents LLM-as-Judge & Evaluation Infrastructure Diyi Yang, Michael Ryan, John Yang",
+      "sha256": "545ac41688dbea919ca471c93ba3dbf89ee71f85fcfd19d0a4ad65fc073f950e",
+      "bytes": 14070478,
+      "retrieved_at": "2026-12-02T20:25:40+08:00",
+      "final_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "Demystifying Evals for AI Agents",
@@ -1956,7 +2152,7 @@
       ],
       "status": "unavailable",
       "error": "403 Client Error: Forbidden for url: https://openreview.net/pdf?id=4BjGVZ7Bxn",
-      "checked_at": "2026-11-04T09:06:49+08:00",
+      "checked_at": "2026-12-02T20:25:20+08:00",
       "landing_snapshot": {
         "path": "readings/web/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.html"
       }
@@ -1979,6 +2175,28 @@
       "reused_from": "courses/2680/readings/papers/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf",
       "reused_at": "2026-10-31T22:08:21+08:00",
       "provenance_note": "Existing repository archive; not a new download or latest-version claim"
+    },
+    {
+      "title": "Agent Safety & Guardrails",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "kind": "lecture",
+      "path": "site/slides/lecture17.pdf",
+      "download_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "lessons": [
+        17
+      ],
+      "status": "saved",
+      "original_filename": "lecture17.pdf",
+      "official_filename_number": 17,
+      "pages": 64,
+      "cover": "CS 329Z:Engineering AI Agents Safety and Risks Diyi Yang",
+      "sha256": "ac04e7032abd2ba9b0393eb179e83154545dffaa3106bdd21667f74c1be974ad",
+      "bytes": 6196614,
+      "retrieved_at": "2026-12-02T20:25:29+08:00",
+      "final_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action",
@@ -2077,9 +2295,16 @@
       "lessons": [
         17
       ],
-      "status": "unavailable",
-      "error": "403 Client Error: Forbidden for url: https://openai.com/index/prompt-injections/",
-      "checked_at": "2026-11-04T09:06:49+08:00"
+      "status": "saved",
+      "checked_at": "2026-11-04T09:06:49+08:00",
+      "html_title": "Understanding prompt injections: a frontier security challenge  | OpenAI",
+      "sha256": "15bfe35f0a04444d0ebf7b3491cd6b5408a2cc4f052822e01fc5763814d48ee8",
+      "bytes": 445999,
+      "retrieved_at": "2026-12-02T20:25:29+08:00",
+      "final_url": "https://openai.com/index/prompt-injections/",
+      "content_type": "text/html; charset=utf-8",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "Anthropic's Responsible Scaling Policy",
@@ -2100,6 +2325,28 @@
       "transport": "Node fetch; validated by sync.py",
       "retrieved_at_basis": "Completed body file write timestamp; response metadata lost when original tool timed out",
       "response_metadata_note": "Response headers and final redirect URL not recovered after transport interruption; download_url records requested source."
+    },
+    {
+      "title": "Coding & Software Agents",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "kind": "lecture",
+      "path": "site/slides/lecture18.pdf",
+      "download_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "lessons": [
+        18
+      ],
+      "status": "saved",
+      "original_filename": "lecture18.pdf",
+      "official_filename_number": 18,
+      "pages": 84,
+      "cover": "CS329Z: Engineering AI Agents CS 329Z:Engineering AI Agents Coding & Software Agents Diyi Yang, Michael Ryan, John Yang",
+      "sha256": "a9ab8fb0915bd28afa986714d54eed3801257b92ded755383a4cb01acd235334",
+      "bytes": 13089609,
+      "retrieved_at": "2026-12-02T20:25:46+08:00",
+      "final_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
@@ -2251,16 +2498,16 @@
     {
       "path": "assignment/assignment-1/SNAPSHOT.json",
       "repository": "https://github.com/cs329z/assignment1-harness",
-      "commit": "c6cab03d161e4e8db8a9e2c12caf8e353b079beb",
-      "files": 109,
-      "sha256": "d5206ce6c922ae9c875b449612924bb5b1aafc75bf3d85658463986b3db84505"
+      "commit": "95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+      "files": 110,
+      "sha256": "857789b047a157dbd1341ee81534091e73014d29c4d06dc8bbba9b052b04bbf2"
     },
     {
       "path": "assignment/assignment-2/SNAPSHOT.json",
-      "repository": "https://github.com/cs329z/assignment2-harness",
-      "commit": "be78339f6e74d58cd426f272f61885d619f6edd1",
-      "files": 28,
-      "sha256": "827721ec7287a09fcab08dc5379743364e78965bf669ed0cd6999ea95d2fc1be"
+      "repository": "https://github.com/cs329z/assignment2-evals",
+      "commit": "3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db",
+      "files": 29,
+      "sha256": "7890dac7b37adf7abdc0c3bdc16a03edd5f4af79e19d534f5c7988f7168406f1"
     },
     {
       "path": "code/lecture5-frameworks/SNAPSHOT.json",

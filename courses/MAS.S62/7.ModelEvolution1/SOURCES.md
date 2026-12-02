@@ -2,7 +2,7 @@
 
 - Date: 2026-10-21
 - Source: https://mit-mi.github.io/how2ai-course/fall2026/schedule/
-- 资料归档日期：2026-11-20；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
+- 资料归档日期：2026-12-02；最新日历见[完整课表](../COURSE_SCHEDULE.md)。
 - 目录编号保持稳定；当前官方 Week、日期单独记录，原 PDF 内的 Lecture 编号和文件名保持原样。
 
 ## Topics（归档快照）
@@ -56,14 +56,11 @@
 - R10: [Reinforcement Learning via Self-Distillation](readings/Reinforcement_Learning_via_Self-Distillation.pdf)
   - Source: https://arxiv.org/abs/2601.20802
   - PDF version: 2601.20802v2
-- R11: [Scaling Test-Time Compute Without Verification or RL is Suboptimal](readings/Scaling_Test-Time_Compute_Without_Verification_or_RL_is_Suboptimal.pdf)
-  - Source: https://arxiv.org/abs/2502.12118
-  - PDF version: 2502.12118v2
 
-## 旧讲解绑定版本（保留原引用）
+## 历史资料版本
 
-- [Tutorial — RL and Self-Distillation in Practice](../site/versions/a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38/lec6%20-%20rl%20in%20practice.pdf)：旧版 15 页，SHA256 `a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38`。当前新版归属W9；本周旧讲解未修改，内容/页码复核延期，见 REVIEW.json。
-  - [旧讲解原链接](tutorials/lec6%20-%20rl%20in%20practice.pdf)；保留旧字节，不替换为新版。
+- [Tutorial — RL and Self-Distillation in Practice](../site/versions/a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38/lec6%20-%20rl%20in%20practice.pdf)：旧版 15 页，SHA256 `a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38`。当前新版归属 W9。历史版本与当前归属已经核对，见 REVIEW.json。
+  - [旧版课次副本](tutorials/lec6%20-%20rl%20in%20practice.pdf)，保留历史引用。
 
 ## References and local study guide
 
@@ -100,4 +97,4 @@
   - Source: https://raw.githubusercontent.com/verl-project/verl/ddf7007/verl/trainer/ppo/core_algos.py
 - [verl examples/grpo_trainer/run_qwen3_8b_fsdp.sh @ ddf7007](references/verl-ddf7007/run_qwen3_8b_fsdp.sh)
   - Source: https://raw.githubusercontent.com/verl-project/verl/ddf7007/examples/grpo_trainer/run_qwen3_8b_fsdp.sh
-- [旧版中文讲解（待复核）](notes.zh-CN.md)；本轮只同步资料，旧版来源绑定及延期事项见 [REVIEW.json](../REVIEW.json)。
+- [完整中文课程讲解](notes.zh-CN.md)

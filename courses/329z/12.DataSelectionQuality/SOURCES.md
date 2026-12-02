@@ -3,9 +3,12 @@
 - 官网 Week：7；日期：2026-11-02；本地编号按教学课次连续排列。
 - 来源：https://cs329z.stanford.edu/index.html#schedule
 
-## Lecture / code
+## Lecture / code / video
 
-- 官网尚未提供讲义/代码链接；不能推断为已经取得材料。
+- [lecture12.pdf](slides/lecture12.pdf) — 70 页；SHA-256：`53e43ffd6d51e0350910f6c09ba5158ca6898e57f8b857b40d2b8dddeab75ee3`
+  - Source: https://web.stanford.edu/class/cs329z/slides/lecture12.pdf
+  - 官方文件名编号：12；实际 PDF 页序从 1 开始，与 Week / 本地课次分别记录。
+- [官网录像入口](https://youtu.be/y2cwbmOy12U)；外部链接，本地未归档录像或逐字稿。
 
 ## Assigned readings
 
@@ -28,4 +31,10 @@
 
 ## 中文讲解与补充参考
 
-- 待取得并核实讲义后编写完整讲解。
+- [完整中文讲解](notes.zh-CN.md)
+- [The Verification Horizon: No Silver Bullet for Coding Agent Rewards](references/The_Verification_Horizon_No_Silver_Bullet_for_Coding_Agent_Rewards.pdf) — saved；https://arxiv.org/abs/2606.26300v2
+  - 版本边界：arXiv:2606.26300v2，讲义引用论文，非官网指定阅读。
+- [LIMI: Less is More for Agency](references/LIMI_Less_is_More_for_Agency.pdf) — saved；https://arxiv.org/abs/2509.17567v2
+  - 版本边界：arXiv:2509.17567v2，讲义引用论文，非官网指定阅读。
+- [Orchard: An Open-Source Agentic Modeling Framework](references/Orchard_An_Open-Source_Agentic_Modeling_Framework.pdf) — saved；https://arxiv.org/abs/2605.15040v3
+  - 版本边界：arXiv:2605.15040v3，讲义引用论文，非官网指定阅读。

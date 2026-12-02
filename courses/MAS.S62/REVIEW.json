@@ -1,9 +1,9 @@
 {
   "course": "MAS.S62",
-  "review_date": "2026-11-20",
+  "review_date": "2026-12-02",
   "current_review_standard_version": "2026-11-30",
   "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
-  "scope": "2026-11-20 完成 W9 两份讲义的整合、原文核读和全文复读。W7 原有复核延期仍有效。",
+  "scope": "2026-12-02 完成 W11 嘉宾讲义完整中文讲解、W12 七篇指定阅读导学及 W9 新增指定阅读的局部更新，以对应版本哈希记录复核。",
   "study_guides": [
     {
       "path": "courses/MAS.S62/1.CourseIntroduction/notes.zh-CN.md",
@@ -651,141 +651,156 @@
     {
       "path": "courses/MAS.S62/7.ModelEvolution1/notes.zh-CN.md",
       "week": 7,
-      "status": "review_required",
-      "sha256": "4936cdd32f8eae6e0b8ffd4c899e5d31b07ced55fc39f61f26d969ee70cea95d",
-      "reviewed_at": "2026-10-28",
-      "content_review_sha256": "964c939511acd0c3cb930bf11c4c49d6b71a9ea93e89d47d201e152f2c3f0ff4",
-      "coverage": "三份讲义111页全部覆盖；RL→稳定更新→测试时训练→在策略蒸馏→持续学习→verl实践，11道自测含推导和故障诊断。",
+      "status": "passed",
+      "sha256": "1a8b0f872f855a28208b001909641833bfaceada73abe2a7676ebc3ee55b8262",
+      "content_review_sha256": "1a8b0f872f855a28208b001909641833bfaceada73abe2a7676ebc3ee55b8262",
+      "reviewed_at": "2026-12-02T20:44:30+08:00",
+      "review_standard_version": "2026-11-30",
+      "coverage": "整篇中文讲解（主讲、嘉宾、推导、算例、工程案例、11 道自测）逐段复读。以 W7 两份课程讲义为当前主线，复核历史 15 页教程，明确 W9 修订版的现行归属和页码，保留 W7 旧版示例。第 0.3 节映射当前 10 篇指定阅读，第 4.6、6、7.1 节补充此前未展开的证据；第 7.5、12.1.1、13–16 节和附录复核历史教程引用。核对移出指定清单的 Scaling Test-Time Compute Without Verification or RL is Suboptimal 无正文引用。",
       "sources_read": [
         {
           "path": "courses/MAS.S62/7.ModelEvolution1/slides/lec6 - training.pdf",
-          "pages": "1–45",
-          "scope": "主讲义全文，10页关键图表目视"
+          "pages": "26–35",
+          "scope": "本轮核对 GRPO、DPO、奖励、TTT、OpenClaw-RL 年份标注与发现时训练主题、页码；讲义的全部 45 页内容审核沿用已绑定原件的历史记录。",
+          "sha256": "3bf55f8f20a4e6f0273a4bd69513e1fc0beaf2b63aab09c1762455301194ffd0"
         },
         {
           "path": "courses/MAS.S62/7.ModelEvolution1/slides/model_guest.pdf",
-          "pages": "1–51",
-          "scope": "嘉宾讲义全文，19页关键图表目视"
+          "pages": "38–51",
+          "scope": "本轮核对条件化教师教学图与 ToolAlpaca、新旧能力及序列任务的边界；讲义的全部 51 页内容审核沿用已绑定原件的历史记录。",
+          "sha256": "8fded4301bedef9c5afa43c97d9ae998add9bddcaa3fb3b2081b90886e729ab1"
         },
         {
           "path": "courses/MAS.S62/7.ModelEvolution1/tutorials/lec6 - rl in practice.pdf",
           "pages": "1–15",
-          "scope": "教程全文，3页关键图表目视"
+          "scope": "逐页读取并渲染旧版。比对第 2 页反馈、第 5–7 页流程与批次、第 8–10 页教师和损失、第 11–13 页监控与固定提交、第 14–15 页在线服务框架。正文保留相同版本页码。",
+          "sha256": "a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38",
+          "visually_checked_pdf_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Proximal_Policy_Optimization_Algorithms.pdf",
-          "pages": "2–5",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b"
+          "path": "courses/MAS.S62/9.ModelEvolution2/tutorials/lec6 - rl in practice.pdf",
+          "pages": "1–19",
+          "scope": "与历史版逐页比对可提取文本、检查重新编排和新增图表，用于第 0 章版本关系与跨周链接。新版完整教学由 W9 正文和相应审核覆盖。",
+          "sha256": "746f0bcca12b0ffb04c2f16dc5f6a32b3e358065eb54142c3f5418a225f88080",
+          "visually_checked_pdf_pages": [
+            1,
+            4,
+            6,
+            7,
+            8,
+            9,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf",
-          "pages": "12–14",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b"
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf",
+          "pages": "2–8",
+          "scope": "§2–3、Fig. 2，R1-Zero 的规则奖励与 R1 的冷启动及后续阶段。正文 §4.6。",
+          "sha256": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Direct_Preference_Optimization_Your_Language_Model_is_Secretly_a_Reward_Model.pdf",
-          "pages": "3–5",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Self-Distillation_Enables_Continual_Learning.pdf",
-          "pages": "1,3–11,16–20",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "8e79ea6fc872f599b7076ab6d05a0037ed9e7f2e504c8610aea129546e497e14"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf",
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf",
           "pages": "3–4",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
+          "scope": "GKD 前缀来源、分布损失与采样停止梯度。正文 §9。",
           "sha256": "a81c71fa0cd15506642092790d854347f030c29ee1d6aa643b55aa51348e6869"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/RL_s_Razor_Why_Online_Reinforcement_Learning_Forgets_Less.pdf",
-          "pages": "3–8,23",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "bf3b6ab3b0b5db847aae235cc93a5a9475be2b7aca1e163304822d13d2dd0373"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/The_Surprising_Effectiveness_of_Test-Time_Training_for_Few-Shot_Learning.pdf",
-          "pages": "2–7",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "9da8f434864b90ec18378dfa8c920e1d128e5bb694343f8a5a524302e17a5dad"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/TTRL_Test-Time_Reinforcement_Learning.pdf",
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/TTRL_Test-Time_Reinforcement_Learning.pdf",
           "pages": "1,3–5",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
+          "scope": "多数票伪标签与奖励，首页实验口径边界。正文 §7.4。",
           "sha256": "3828cc886a0133749fe857dc12fff190f76c17dd7421dccfca01c96ec1dd5882"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/OpenClaw-RL_Train_Any_Agent_Simply_by_Talking.pdf",
-          "pages": "1,5–9",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "4d8c1aa05fdb439201b5edfca65208fc610eee3169b0ba0689f4378f2c4fe6ae"
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/Self-Rewarding_Language_Models.pdf",
+          "pages": "1–4",
+          "scope": "种子数据、模型评判、构造偏好对和迭代 DPO。正文 §6。",
+          "sha256": "61bed62389be6445c7a8dc6608641e86a3cc1a4d9b0b19a1f8645fc425997a96"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Learning_to_Discover_at_Test_Time.pdf",
-          "pages": "3–6",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "4656ec28d800002d9a3e3f83a71c7d9032ef5f1873cd953b8808a8391ce06ec7"
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/s1_Simple_Test-Time_Scaling.pdf",
+          "pages": "2–4",
+          "scope": "s1K 训练、推理时控制预算与 Fig. 3 的延长样例。正文 §7.1。",
+          "sha256": "598932c9f96849cd52495d8b3e12ba4d224e41d5588d2278a78f76c744d8a3bc"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf",
-          "pages": "3–5",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/Does_Reinforcement_Learning_Really_Incentivize_Reasoning_Capacity_in_LLMs_Beyond_the_Base_Model.pdf",
+          "pages": "4–7",
+          "scope": "pass@k 的口径、小 k 与大 k 的对照、论文模型和任务范围。正文 §4.6。",
+          "sha256": "76139ea0ba0e9155569c7aa7b8153502f6a5b23fed717af0ca9934ec9d764f9a"
+        },
+        {
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/Understanding_R1-Zero-Like_Training_A_Critical_Perspective.pdf",
+          "pages": "5–8",
+          "scope": "按回答长度和按组标准差改变更新权重。正文 §4.6。",
+          "sha256": "98243d51297f011fb5baad8a70a972d061ffbef618f1d7cfc10deea37c5887d0"
+        },
+        {
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/RL_s_Razor_Why_Online_Reinforcement_Learning_Forgets_Less.pdf",
+          "pages": "4–5,7–8",
+          "scope": "同任务表现下的遗忘曲线、KL 定义、采样分布与负样本。正文 §11。",
+          "sha256": "bf3b6ab3b0b5db847aae235cc93a5a9475be2b7aca1e163304822d13d2dd0373"
+        },
+        {
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf",
+          "pages": "2–3,7",
+          "scope": "参考答案和学生前缀、教师停止梯度及散度选择。正文 §10。",
           "sha256": "e521ed6c2939dc612daec5fe6fb47bef554a291228c02cafae07102b9729bad8"
         },
         {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Reinforcement_Learning_via_Self-Distillation.pdf",
-          "pages": "3–6,10–13",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
+          "path": "courses/MAS.S62/7.ModelEvolution1/readings/Reinforcement_Learning_via_Self-Distillation.pdf",
+          "pages": "4–7",
+          "scope": "稠密反馈、教师稳定化及严格在策略设置。正文 §10。",
           "sha256": "2714e7734c43cf849c2e7c49fc95cf57a6533c0833465a01983b87eb7f72d190"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/Evolving_in_Thought_Space_Training_a_Small_Model_at_Test_Time_Unlocks_Better_Discoveries.pdf",
-          "pages": "1–8",
-          "scope": "机制、公式、实验条件及正文引用的高风险结论；辅助论文按列出页段阅读",
-          "sha256": "351bcdd2c9c5275d007f2d15a4e0fb9d016a03b4e19f66258d1c3a44e6f28997"
         },
         {
           "path": "courses/MAS.S62/7.ModelEvolution1/references/verl-ddf7007/trainer_base.py",
           "lines": "534–620",
-          "scope": "固定verl版本入口、GAE/GRPO、损失归约及裁剪"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/verl-ddf7007/core_algos.py",
-          "lines": "216–334,1140–1284",
-          "scope": "固定verl版本入口、GAE/GRPO、损失归约及裁剪"
-        },
-        {
-          "path": "courses/MAS.S62/7.ModelEvolution1/references/verl-ddf7007/run_qwen3_8b_fsdp.sh",
-          "lines": "全文",
-          "scope": "固定verl版本入口、GAE/GRPO、损失归约及裁剪"
+          "scope": "对照历史教程 p.12 与实际 step()、_step_once() 的调用关系。",
+          "sha256": "293af89dab738cc57a67a8cc730f3337622685e29d96dfdd2e9af1e6fc2144e8"
         }
       ],
       "reread_result": [
-        "最后两处来源修订后重新全文复读，问题链、计算方向及边界一致。",
-        "最终全文第二遍复读，全部中段补读，未发现需继续修改问题。"
+        "阅读全文原稿及修改后的定稿，检查正文的论证顺序、术语、11 道练习与答案，以及课程与工程来源边界。",
+        "逐段回查新旧教程的归属、旧版引用和 10 篇指定阅读的正文落点；修订段落再次回读。45 条本地链接及显式 PDF 页码校验通过。实际复跑标准库示例，其 JSON 输出与已保存的 RESULTS.md 一致。"
       ],
-      "remaining_issues": [
-        "Current W9 RL tutorial expanded from 15 to 19 pages; old W7 guide is unchanged and remains bound to the preserved 15-page edition. Reconcile current course assignment, new content and page references in a later authorized notes update.",
-        "Six W7 assigned reading bodies synchronized; this run did not incorporate or reread them as part of the guide."
-      ],
+      "remaining_issues": [],
       "limitations": [
         "未运行GPU、模型、API或verl训练，标准库例子只验证数学和批次算术。",
         "辅助论文按明确页段阅读，未逐篇声称全文复现。",
-        "SDFT原文伪码和实践描述内部不一致，未取得作者训练运行证据；TTRL首页数值差异保留说明。"
+        "SDFT原文伪码和实践描述内部不一致，未取得作者训练运行证据；TTRL首页数值差异保留说明。",
+        "本轮未对历史审核范围中的全部辅助论文重新逐页审核。主要新增复核范围是教程版本、指定阅读的关联段落及旧版实践引用。"
       ],
-      "editorial_maintenance": {
-        "scope": "审核后的路径或维护链接调整；课程知识正文与来源原件未改动，沿用上述内容审核结论。",
+      "prior_content_review": {
+        "reviewed_at": "2026-10-28",
+        "coverage": "三份讲义111页全部覆盖；RL→稳定更新→测试时训练→在策略蒸馏→持续学习→verl实践，11道自测含推导和故障诊断。",
         "content_review_sha256": "964c939511acd0c3cb930bf11c4c49d6b71a9ea93e89d47d201e152f2c3f0ff4",
-        "current_sha256": "4936cdd32f8eae6e0b8ffd4c899e5d31b07ced55fc39f61f26d969ee70cea95d"
+        "editorial_maintenance": {
+          "scope": "审核后的路径或维护链接调整；课程知识正文与来源原件未改动，沿用上述内容审核结论。",
+          "content_review_sha256": "964c939511acd0c3cb930bf11c4c49d6b71a9ea93e89d47d201e152f2c3f0ff4",
+          "current_sha256": "4936cdd32f8eae6e0b8ffd4c899e5d31b07ced55fc39f61f26d969ee70cea95d"
+        }
       },
-      "prior_content_review_status": "passed",
-      "materials_updated_at": "2026-11-13",
       "source_bindings": [
         {
           "path": "courses/MAS.S62/7.ModelEvolution1/tutorials/lec6 - rl in practice.pdf",
@@ -796,13 +811,14 @@
           "current_source_sha256": "746f0bcca12b0ffb04c2f16dc5f6a32b3e358065eb54142c3f5418a225f88080",
           "current_pages": 19
         }
-      ]
+      ],
+      "materials_updated_at": "2026-12-02"
     },
     {
       "path": "courses/MAS.S62/9.ModelEvolution2/notes.zh-CN.md",
       "week": 9,
       "status": "passed",
-      "sha256": "da6bb3371e0f4d4488372d5f32c33227df831e9e9e436db03afd19d827db16be",
+      "sha256": "e362f06cd9d9ea66d1e6ff7c9680141e419e5ded4afc79bdd77525a21767ce15",
       "content_review_sha256": "da6bb3371e0f4d4488372d5f32c33227df831e9e9e436db03afd19d827db16be",
       "reviewed_at": "2026-11-20T10:13:31+08:00",
       "coverage": "19页 RL 实践教程与63页 LLM Self-Play 双主线。第12节整合 AlphaZero、PSV、协作式出题、生成–验证差距与三篇指定阅读。补充教学生成、验证、状态和可归因的对照设计，贯穿 sum_even，14 道自测含答案。",
@@ -1413,30 +1429,189 @@
           "明确验证差距的观察方向和稳定验证规则条件"
         ]
       },
-      "current_source_coverage": "RL 实践与 LLM Self-Play 两份讲义、三篇指定阅读、相关参考已按下列范围核读。",
+      "current_source_coverage": "两份讲义与六篇当前指定阅读。原整课审核范围见 sources_read；本轮新指定阅读局部复核见 latest_update_review。",
       "previous_content_review": {
         "date": "2026-11-13",
         "sha256": "e2258e19a7dbf88136a548f9cbe60ff3dabf07be2a0f1a36220b42342d65a3cf",
         "scope": "19 页 RL 实践教程与当时已归档阅读。保留原版本哈希。"
+      },
+      "review_standard_version": "2026-11-30",
+      "latest_update_review": {
+        "date": "2026-12-02",
+        "sha256": "e362f06cd9d9ea66d1e6ff7c9680141e419e5ded4afc79bdd77525a21767ce15",
+        "review_standard_version": "2026-11-30",
+        "coverage": "局部复核。核对官网的 3→6 篇指定阅读、导读映射、新 §12.3.4、§12.4 的来源链接与文末阅读地图。未重做未修改章节的整课审核。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/9.ModelEvolution2/readings/Language_Self-Play_For_Data-Free_Training.pdf",
+            "sha256": "16f6fea2b0703bc2ae2510536a13b767aded0b13541066b0a35adb760b9b753f",
+            "pages": "2–6",
+            "scope": "角色、按组采样、LSP-Zero、KL 及 LSP 质量奖励。",
+            "version": "2509.07414v3"
+          },
+          {
+            "path": "courses/MAS.S62/9.ModelEvolution2/readings/Self-Challenging_Language_Model_Agents.pdf",
+            "sha256": "3b8cbcfef6e9dcadc881d42ae0bf681b3ee79be696851ba0326b64345d7511e3",
+            "pages": "2,4–6",
+            "scope": "图 1、§4 的 CaT 组成、反例及自改进/蒸馏设置。",
+            "version": "2506.01716v1"
+          },
+          {
+            "path": "courses/MAS.S62/9.ModelEvolution2/readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf",
+            "sha256": "176ca524237d946844e57ac234424dfa94b8935924b0a2425890e4cc25d4cbfa",
+            "pages": "2–7,23",
+            "scope": "验证与搜索方法、Verina 对照和每题时间限额。",
+            "version": "2603.19329v3"
+          }
+        ],
+        "reread_result": [
+          "逐段回查修改位置，纠正 Language Self-Play 初稿对 Challenger 是否生成参考答复的表述，补齐 KL 和质量奖励的区别。",
+          "终稿复读改写部分与前后小节，核清指定阅读和讲义列出的参考关系，核对三个归档重用副本的哈希及链接。原有 CPU 示例重跑输出与 RESULTS.json 字节一致。"
+        ],
+        "remaining_issues": []
       }
+    },
+    {
+      "path": "courses/MAS.S62/10.EnvironmentEvolution1/notes.zh-CN.md",
+      "week": 11,
+      "status": "passed",
+      "sha256": "d222c30eab92d332fc5c90617dd69929baf32deed420347635ca8644b31d49f3",
+      "content_review_sha256": "d222c30eab92d332fc5c90617dd69929baf32deed420347635ca8644b31d49f3",
+      "reviewed_at": "2026-12-02",
+      "review_standard_version": "2026-11-30",
+      "coverage": "整篇复核。讲义 pp.1–12 对应环境、Harbor 和 Oracle/No-op，pp.13–23、32、39–45 对应从轨迹出题与修复，pp.24–38、54–55 对应三层验证及三组实验，pp.46–58 对应跨域和澄清行为。第 5、8 节展开实施、成本、对照、诊断和六题自测，第 7 节覆盖全部五篇指定阅读。",
+      "sources_read": [
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/slides/env_guest.pdf",
+          "sha256": "6a30a0f3bf5e8d5e8fc4dd9b86e99772d82d63bdb38feba92a47786316c8f0f3",
+          "pages": "1–58",
+          "scope": "全部课件；目视核查 pp.3,6,11–12,16,20,23–24,26–29,32,34,36–38,45,49–50,54–55,57–58。"
+        },
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf",
+          "sha256": "b59b2abdd375e2c4d299b18401e7e832a1331f7c5cf3b4fba535acf812bd8dd5",
+          "pages": "3–11,18–21,28–29,39–42",
+          "scope": "§3–4、附录 C、G–H；目视核查 pp.7–9、40 的比较表、曲线和设置。",
+          "version": "2610.14163v1"
+        },
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/Open-Ended_Learning_Leads_to_Generally_Capable_Agents.pdf",
+          "sha256": "26ec9a3be81af360b268f1a9fb3552b8be6716bebbdb3a09dc83eee0d00e7188",
+          "pages": "1–8",
+          "scope": "XLand 组合空间、任务动态生成与留出测试，p.2 图 2 目视。版本来自与 arXiv v2 PDF 字节比对。",
+          "version": "2107.12808v2"
+        },
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/Paper2Agent_Reimagining_Research_Papers_as_Interactive_and_Reliable_AI_Agents.pdf",
+          "sha256": "40aa69655396d272826cf97400f05722712ab583260fb4a3e57cf495994ab58e",
+          "pages": "2–6",
+          "scope": "图 1 和 §2 的工具封装、验证与来源绑定，p.2 目视。",
+          "version": "2509.06917v2"
+        },
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/SPADE_Self-Play_in_Adaptive_Synthetic_Executable_Environments.pdf",
+          "sha256": "3ff78d2c0af7337372d93477adc5d42b77a0815f67c48f31b159d7b661f32f08",
+          "pages": "3–9",
+          "scope": "§3–4 生成 MDP、共享策略、有提示与无提示回报、混合奖励，p.6 图 3 目视。",
+          "version": "2608.19197v3"
+        },
+        {
+          "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/SOTOPIA_Interactive_Evaluation_for_Social_Intelligence_in_Language_Agents.pdf",
+          "sha256": "669ad8fcd1c32a9f874a7a4942f44c232cde0c82abd8e8bd27c0d178bcdaafff",
+          "pages": "3–7",
+          "scope": "§2–5 的社会场景、角色观察、回合、维度和人工评分对照，p.6 图 2 与表 1 目视。",
+          "version": "2310.11667v2"
+        }
+      ],
+      "reread_result": [
+        "沿 PDF 与原论文回查全文。区分验证通过和校准入池、三个实验的统计口径，查对数字、算式、页序和论文附录。纠正附录定位、SPADE 两项奖励及 SOTOPIA 评价章节。",
+        "定稿按导读、第 1–8 节、订单案例及自测复读。检查角色、任务池、奖励的因果关系和比较分母。CPU 手算复核均值、标准差、表 3 分差及七域准入比例。"
+      ],
+      "remaining_issues": [],
+      "limitations": [
+        "局部论文章节和关键图表按 sources_read 核读。未运行 Harbor、容器工作流、模型、API、GPU 验证或论文对照实验。"
+      ]
     }
   ],
   "materials_sync": {
-    "date": "2026-11-20",
+    "date": "2026-12-02",
     "notes_updated": true,
-    "scope": "Integrated the 63-page LLM Self-Play lecture into Week 9 and verified the revised guide. Existing Week 7 deferral remains.",
-    "notes_sha256_unchanged": false,
-    "historical_notes_sha256_unchanged": true,
+    "scope": "W9 三篇指定阅读复用本地同版 PDF；W11 一份公开讲义及五篇指定阅读，W12 七篇指定阅读均已保存正文。W12 讲义待发布。",
     "content_review_complete": false
   },
-  "deferred_notes": [
+  "deferred_notes": [],
+  "reading_guides": [
     {
-      "week": 7,
-      "path": "7.ModelEvolution1/notes.zh-CN.md",
-      "status": "review_required",
-      "sha256": "4936cdd32f8eae6e0b8ffd4c899e5d31b07ced55fc39f61f26d969ee70cea95d",
-      "reason": "Unchanged guide cites retained 15-page edition; current tutorial moved to W9 and expanded to 19 pages, and assigned readings were synchronized.",
-      "material_sha256": "746f0bcca12b0ffb04c2f16dc5f6a32b3e358065eb54142c3f5418a225f88080"
+      "path": "courses/MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md",
+      "week": 12,
+      "status": "passed",
+      "sha256": "ceb19d3eee363d51c28b9a4a51dd06eedd8572af125d1243757c4ad4daac54d6",
+      "content_review_sha256": "ceb19d3eee363d51c28b9a4a51dd06eedd8572af125d1243757c4ad4daac54d6",
+      "reviewed_at": "2026-12-02",
+      "review_standard_version": "2026-11-30",
+      "coverage": "完整复核中文指定阅读导学。第 1–2 节用 AWM、POET、World Models、Genie、Dreamer 4 比较环境转移机制。第 3 节用 RaR、DR Tulu 比较显式、隐式和动态评分。第 4–5 节补工程对照与自测。",
+      "sources_read": [
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Agent_World_Model_Infinity_Synthetic_Environments_for_Agentic_Reinforcement_Learning.pdf",
+          "sha256": "419b30a8f19edc92cf268d194923cf5f29b755c161e6f22672b5bfa05b5f84d5",
+          "pages": "3–7",
+          "scope": "图 2、状态/工具/验证、奖励与 BFCLv3 表 4。目视 p.3。",
+          "version": "2602.10090v3"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Paired_Open-Ended_Trailblazer_POET_Endlessly_Generating_Increasingly_Complex_and_Diverse_Learning_Environments_and_Their_Solutions.pdf",
+          "sha256": "dd47d961249b0328d8d9e88801cdb7a74da6a8224dc08f0d23da7d6f79fa766c",
+          "pages": "6–9",
+          "scope": "环境变异、筛选和控制器转移，目视 p.8 算法 2。",
+          "version": "1901.01753v3"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/World_Models.pdf",
+          "sha256": "b0c1e30aab53efd28ddf61d661f680150918d4d03b77bae62bc52d62dbd76cce",
+          "pages": "2–4,7–10",
+          "scope": "V/M/C、Doom 梦境和原游戏迁移，目视 p.10 表 2。",
+          "version": "1803.10122v4"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Genie_Generative_Interactive_Environments.pdf",
+          "sha256": "94c63a5ced89355326706c88236591c2972ced12f3dece4f8982f020110c81f3",
+          "pages": "2–6,8–9",
+          "scope": "动作标签缺失、latent action model、tokenizer 和交互动力学，目视 p.4。",
+          "version": "2402.15391v1"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Training_Agents_Inside_of_Scalable_World_Models.pdf",
+          "sha256": "8655cce4bf12ce6210f6694f83c1a723c7acd7579214ca3ebc57c4394d0b1aeb",
+          "pages": "4–6,9–12",
+          "scope": "Dreamer 4 训练阶段和原环境 Minecraft 结果，目视 pp.9、12。",
+          "version": "2509.24527v1"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf",
+          "sha256": "69c8e594cd5e248a0a8fad9af92f62045a74d9c43c29fd470e0f67267088c095",
+          "pages": "2–8",
+          "scope": "逐项与整体评分和对照实验；目视 p.2 图 1。",
+          "version": "2507.17746v2"
+        },
+        {
+          "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+          "sha256": "2b8b2a83424b8f482c9710852a87e207ea99dfe0cb902a1f30cc16cd2af13824",
+          "pages": "1–5,17–18",
+          "scope": "外部检索、活动条目打分与筛选、辅助奖励和成本口径；目视 p.3 图 2，复用仓库同版原文。",
+          "version": "2511.19399v3"
+        }
+      ],
+      "reread_result": [
+        "按七篇原文逐段核对，纠正 POET 主循环的算法编号，检查 Dreamer 4 里程碑取整和 RLER 的持久/活动条目区别。",
+        "按世界状态、评分标准、对照和自测全文复读；核对所有来源边界、PDF 锚点及可逆的工程建议。"
+      ],
+      "remaining_issues": [
+        "官网的 Week 12 主题讲义仍为占位，未来取得讲义后另按讲义主线复核。"
+      ],
+      "limitations": [
+        "对应主题七篇论文均已归档；本导学未运行模型、仿真环境、裁判或论文实验。"
+      ],
+      "material_kind": "assigned_reading_guide"
     }
   ]
 }

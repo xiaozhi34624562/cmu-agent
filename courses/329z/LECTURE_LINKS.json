@@ -1198,5 +1198,677 @@
     "pdf": "11.WhatDataDoAgentsNeed/slides/lecture11.pdf",
     "page": 74,
     "url": "https://arxiv.org/abs/2606.24855"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 7,
+    "url": "https://arxiv.org/abs/2510.02387"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 11,
+    "url": "https://arxiv.org/abs/2606.24855"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 11,
+    "url": "https://arxiv.org/abs/2606.24855"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 15,
+    "url": "https://openai.com/index/introducing-swe-bench-verified/"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 16,
+    "url": "https://openai.com/index/introducing-swe-bench-verified/"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 17,
+    "url": "https://openai.com/index/introducing-swe-bench-verified/"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 18,
+    "url": "https://openai.com/index/introducing-swe-bench-verified/"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 19,
+    "url": "https://arxiv.org/abs/2406.18518"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 20,
+    "url": "https://arxiv.org/abs/2609.22068"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 21,
+    "url": "https://arxiv.org/abs/2609.22068"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 22,
+    "url": "https://arxiv.org/abs/2609.22068"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 23,
+    "url": "https://arxiv.org/abs/2609.22068"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 24,
+    "url": "https://arxiv.org/abs/2609.22068"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 25,
+    "url": "https://arxiv.org/abs/2503.14476"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 26,
+    "url": "https://arxiv.org/abs/2503.14476"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 27,
+    "url": "https://arxiv.org/abs/2503.14476"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 28,
+    "url": "https://arxiv.org/abs/2608.17393"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 29,
+    "url": "https://arxiv.org/abs/2608.17393"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 30,
+    "url": "https://arxiv.org/abs/2608.17393"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 31,
+    "url": "https://arxiv.org/abs/2608.17393"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 32,
+    "url": "https://arxiv.org/abs/2411.02337"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 33,
+    "url": "https://arxiv.org/abs/2411.02337"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 34,
+    "url": "https://arxiv.org/abs/2411.02337"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 37,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 38,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 39,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 40,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 41,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 42,
+    "url": "https://arxiv.org/abs/2608.27449"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 43,
+    "url": "https://arxiv.org/abs/2608.27449"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 44,
+    "url": "https://arxiv.org/abs/2608.27449"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 45,
+    "url": "https://arxiv.org/abs/2402.11651"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 46,
+    "url": "https://arxiv.org/abs/2402.11651"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 47,
+    "url": "https://arxiv.org/abs/2402.11651"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 48,
+    "url": "https://arxiv.org/abs/2504.13145"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 49,
+    "url": "https://arxiv.org/abs/2504.13145"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 50,
+    "url": "https://arxiv.org/abs/2504.13145"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 53,
+    "url": "https://arxiv.org/abs/2509.17567"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 54,
+    "url": "https://arxiv.org/abs/2509.17567"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 55,
+    "url": "https://arxiv.org/abs/2509.17567"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 56,
+    "url": "https://arxiv.org/abs/2509.17567"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 57,
+    "url": "https://arxiv.org/abs/2509.17567"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 58,
+    "url": "https://arxiv.org/abs/2605.15040"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 59,
+    "url": "https://arxiv.org/abs/2605.15040"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 60,
+    "url": "https://arxiv.org/abs/2605.15040"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 61,
+    "url": "https://arxiv.org/abs/2501.01702"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 62,
+    "url": "https://arxiv.org/abs/2501.01702"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 63,
+    "url": "https://arxiv.org/abs/2501.01702"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 64,
+    "url": "https://arxiv.org/abs/2501.01702"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 65,
+    "url": "https://arxiv.org/abs/2504.21798"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 66,
+    "url": "https://arxiv.org/abs/2504.21798"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 67,
+    "url": "https://arxiv.org/abs/2504.21798"
+  },
+  {
+    "lesson": 12,
+    "pdf": "12.DataSelectionQuality/slides/lecture12.pdf",
+    "page": 68,
+    "url": "https://arxiv.org/abs/2606.26300"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 14,
+    "url": "https://arxiv.org/abs/2009.03300"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 15,
+    "url": "https://arxiv.org/abs/2406.01574"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 16,
+    "url": "https://arxiv.org/abs/2311.12022"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 17,
+    "url": "https://arxiv.org/abs/2501.14249"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 19,
+    "url": "https://tatsu-lab.github.io/alpaca_eval/"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 20,
+    "url": "https://arxiv.org/abs/2403.04132"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 22,
+    "url": "https://arxiv.org/abs/2402.04249"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 23,
+    "url": "https://arxiv.org/abs/2407.17436"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 39,
+    "url": "https://arxiv.org/abs/1806.11532"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 40,
+    "url": "https://arxiv.org/abs/2010.03768"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 41,
+    "url": "https://arxiv.org/abs/2207.01206"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 42,
+    "url": "https://arxiv.org/abs/2310.06770"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 43,
+    "url": "https://arxiv.org/abs/2307.13854"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 44,
+    "url": "https://arxiv.org/abs/2406.12045"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 45,
+    "url": "https://arxiv.org/abs/2601.11868"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 46,
+    "url": "https://arxiv.org/abs/2404.07972"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 47,
+    "url": "https://arxiv.org/abs/2511.00839"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 48,
+    "url": "https://arxiv.org/abs/2504.12516"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 49,
+    "url": "https://arxiv.org/abs/2502.15840"
+  },
+  {
+    "lesson": 13,
+    "pdf": "13.EvaluationFundamentalsBenchmarkDesign/slides/lecture13.pdf",
+    "page": 50,
+    "url": "https://arxiv.org/abs/2602.06855"
+  },
+  {
+    "lesson": 15,
+    "pdf": "15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
+    "page": 8,
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  },
+  {
+    "lesson": 15,
+    "pdf": "15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
+    "page": 8,
+    "url": "https://arxiv.org/abs/2503.15223"
+  },
+  {
+    "lesson": 15,
+    "pdf": "15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
+    "page": 85,
+    "url": "https://arxiv.org/abs/2107.03374"
+  },
+  {
+    "lesson": 15,
+    "pdf": "15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
+    "page": 86,
+    "url": "https://arxiv.org/abs/2406.12045"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 5,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 6,
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 18,
+    "url": "https://github.com/SWE-bench/SWE-bench/issues/465"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 18,
+    "url": "https://github.com/SWE-bench/SWE-bench/issues/465"
+  },
+  {
+    "lesson": 17,
+    "pdf": "17.AgentSafetyGuardrails/slides/lecture17.pdf",
+    "page": 18,
+    "url": "https://github.com/SWE-bench/SWE-bench/issues/465"
+  },
+  {
+    "lesson": 18,
+    "pdf": "18.CodingSoftwareAgents/slides/lecture18.pdf",
+    "page": 31,
+    "url": "https://www.github.com/openai/human-eval"
+  },
+  {
+    "lesson": 18,
+    "pdf": "18.CodingSoftwareAgents/slides/lecture18.pdf",
+    "page": 64,
+    "url": "https://llm-stats.com/benchmarks/swe-bench-verified"
   }
 ]

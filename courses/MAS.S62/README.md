@@ -8,7 +8,7 @@
 
 本资料库目录编号保持稳定，当前官方Week和日期单独记录。Lecture 构成中文讲解主线，Readings 补充机制与实验，References 补背景和实现。正文区分原文结论、教学推导与工程建议。
 
-资料同步日期：**2026-11-20**。已归档 12 份课程 PDF；课表有 42 个去重阅读入口，其中 42 个已保存正文。
+资料同步日期：**2026-12-02**。已归档 13 份课程 PDF；课表有 56 个去重阅读入口，其中 56 个已保存正文。
 
 [官网](https://mit-mi.github.io/how2ai-course/fall2026/) · [官方课表](https://mit-mi.github.io/how2ai-course/fall2026/schedule/) · [全部来源](SOURCES.md) · [课程大纲](0.CourseInformation/SOURCES.md) · [作业](assignment/SOURCES.md) · [项目](project/SOURCES.md)
 
@@ -22,12 +22,12 @@
 | 4 / 09-30 | [Project proposal presentations](4.ProjectProposalPresentations/SOURCES.md) | 项目展示周 | 见项目要求 |
 | 5 / 10-07 | [Harness evolution 1](5.HarnessEvolution1/SOURCES.md) | 2 份 PDF | [完整讲解](5.HarnessEvolution1/notes.zh-CN.md) |
 | 6 / 10-14 | [Harness evolution 2](6.HarnessEvolution2/SOURCES.md) | 2 份 PDF | [完整讲解](6.HarnessEvolution2/notes.zh-CN.md) |
-| 7 / 10-21 | [Model evolution 1](7.ModelEvolution1/SOURCES.md) | 2 份 PDF | [旧版讲解（待复核）](7.ModelEvolution1/notes.zh-CN.md) |
+| 7 / 10-21 | [Model evolution 1](7.ModelEvolution1/SOURCES.md) | 2 份 PDF | [完整讲解](7.ModelEvolution1/notes.zh-CN.md) |
 | 8 / 10-28 | [Project midterm presentations](8.ProjectMidtermPresentations/SOURCES.md) | 项目展示周 | 见项目要求 |
 | 9 / 11-04 | [Model evolution 2](9.ModelEvolution2/SOURCES.md) | 2 份 PDF | [完整讲解](9.ModelEvolution2/notes.zh-CN.md) |
 | 10 / 11-11 | Veterans Day — no class | 停课（官方大纲）；网页课表冲突见 SCHEDULE_OVERRIDES.json | 无教学讲解要求 |
-| 11 / 11-18 | [Environment evolution 1](10.EnvironmentEvolution1/SOURCES.md) | 讲义链接尚为占位 | 待对应讲义公开 |
-| 12 / 11-25 | [Environment evolution 2](11.EnvironmentEvolution2/SOURCES.md) | 讲义链接尚为占位 | 待对应讲义公开 |
+| 11 / 11-18 | [Environment evolution 1](10.EnvironmentEvolution1/SOURCES.md) | 1 份 PDF | [完整讲解](10.EnvironmentEvolution1/notes.zh-CN.md) |
+| 12 / 11-25 | [Environment evolution 2](11.EnvironmentEvolution2/SOURCES.md) | 讲义链接尚为占位，已列 7 篇指定阅读 | [指定阅读导学](11.EnvironmentEvolution2/reading-guide.zh-CN.md) |
 | 13 / 12-02 | [Project final presentations](13.ProjectFinalPresentations/SOURCES.md) | 项目展示周 | 见项目要求 |
 | 14 / 12-09 | [Future topics](14.FutureTopics/SOURCES.md) | 讲义链接尚为占位 | 待对应讲义公开 |
 
@@ -45,7 +45,7 @@
 - 每周 slides/、tutorials/、readings/ 是分类学习副本；讲义与教程保留官方原名，论文和阅读网页使用完整标题命名。
 - 论文原文件名、现路径、来源 URL 和未改变的内容校验值见 [文件改名记录](../../tools/MATERIAL_RENAMES.json)；同步与整理共用标题命名规则。
 - 周次不等于 PDF 的 Lecture 编号；例如 Week 5 对应 Lecture 4。
-- `lec6 - rl in practice.pdf` 当前19页版本按网页材料归属放在W9 tutorials/；W7旧讲解及其原链接仍绑定15页历史版本，未修改讲解正文，复核状态见 REVIEW.json。
+- `lec6 - rl in practice.pdf` 的当前 19 页版本归属 W9。W7 目录保留 15 页历史版本，版本关系见 [W7 来源](7.ModelEvolution1/SOURCES.md)。
 - 当前计划按官方Google大纲的明确停课/日期安排维护；原网页课表正文保留，冲突与来源优先规则见 [SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。
 - 中文讲解与新增资料的覆盖状态以 REVIEW.json 为准；显式延期项保留原讲解，不因资料同步或结构校验通过而视为内容审核完成。
 - 官网后续 [slides] 占位不计作讲义；未获取正文的材料保留明确状态。

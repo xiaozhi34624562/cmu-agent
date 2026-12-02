@@ -50,10 +50,14 @@ PDF_TITLES = {
     "lec6 - rl in practice.pdf": "Tutorial — RL and Self-Distillation in Practice",
     "model_guest.pdf": "Guest — Continual Learning via Self-Distillation",
     "lec7 - self play.pdf": "LLM Self-Play (Alex Wilf, 2026-11-04)",
+    "env_guest.pdf": "Guest — AutoEnvScaling: Automating the Data Flywheel with Terminal Agents (Simon Yu)",
 }
 
 
-PAPER_TITLES = {"arxiv:2504.13837": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"}
+PAPER_TITLES = {
+    "arxiv:1901.01753": "Paired Open-Ended Trailblazer (POET): Endlessly Generating Increasingly Complex and Diverse Learning Environments and Their Solutions",
+    "arxiv:2504.13837": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+}
 
 
 def normalized(url):
@@ -153,7 +157,7 @@ def retain_version(item, target):
                  original_path=item["path"])
     if target.name == "lec6 - rl in practice.pdf" and pinned.is_file() and digest(pinned) == old_hash:
         entry.update(weeks=[7], retained_copies=[str(pinned.relative_to(ROOT))],
-                     reason="Existing unchanged W7 guide cites this 15-page edition; current tutorial is W9")
+                     reason="The original W7 guide cited this 15-page edition; the current tutorial belongs to W9")
     else:
         entry.update(weeks=[], retained_copies=[], reason="Superseded official source retained for provenance")
     versions = item.setdefault("versions", [])
@@ -282,7 +286,7 @@ def build_manifest(refresh_materials=()):
     schedule = ROOT / "site/schedule/index.html"
     if resources[1]["status"] != "saved":
         raise RuntimeError("Cannot read current course schedule; existing notes and materials preserved")
-    weeks = parse_schedule(schedule.read_text())
+    weeks = apply_schedule_overrides(parse_schedule(schedule.read_text()))
     seen = {r["url"]: r for r in resources}
 
     def add(item):
@@ -368,10 +372,14 @@ def build_manifest(refresh_materials=()):
                     attachments.append(seen[url])
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(fetch, attachments))
-    current_weeks = apply_schedule_overrides(weeks)
+    for item in previous.get("resources", []):
+        if (item["kind"] in {"reading", "former_reading"} and item["status"] == "saved"
+                and item["url"] not in seen):
+            resources.append(dict(item, kind="former_reading", weeks=[],
+                                  former_weeks=item.get("former_weeks", item["weeks"])))
     historical = [version for item in resources for version in item.get("versions", [])]
     return dict(course="MIT MAS.S62 — How to AI an AI for (Almost) Anything", semester="Fall 2026",
-                snapshot_date=TODAY, base_url=BASE, weeks=current_weeks, resources=resources,
+                snapshot_date=TODAY, base_url=BASE, weeks=weeks, resources=resources,
                 historical_resources=historical,
                 retained_folders={"12.FutureTopics": "Old W12 future topics merged into current W14; directory retained"},
                 schedule_policy="SCHEDULE_OVERRIDES.json")
@@ -484,9 +492,10 @@ def organize(manifest):
             else:
                 lines += [f"- {item['title']} — 未获取正文；[原始入口]({item['url']})", f"  - Status: {item.get('error', 'unavailable')}"]
         if not found:
-            lines.append("- 此次归档未取得本周讲义；项目展示周另见项目要求。")
+            lines.append("- 项目展示要求见[项目来源](../project/SOURCES.md)。" if "presentations" in week["title"]
+                         else "- 已核查的公开课表尚无本周讲义正文。")
         if any(m.get("status") == "placeholder" for m in week["materials"]):
-            lines.append("- 此次归档时 [slides] 指回课表，为占位链接；这不代表最新完整课表的发布状态。")
+            lines.append("- 归档课表的 [slides] 链接指回课表，为占位链接。")
         lines += ["", "## Assigned readings（归档快照）", ""]
         for index, reading in enumerate(week["readings"], 1):
             item = by_url[reading["url"]]
@@ -502,11 +511,12 @@ def organize(manifest):
             lines.append("- 此次归档课表未单列本周阅读。" + ("最新指定阅读见上方更新节；" if week['week'] in updates else "") + "讲义引用及补充材料见下方 References。")
         historical = [r for r in manifest.get("historical_resources", []) if week["week"] in r.get("weeks", [])]
         if historical:
-            lines += ["", "## 旧讲解绑定版本（保留原引用）", ""]
+            lines += ["", "## 历史资料版本", ""]
             for item in historical:
-                lines += [f"- {link(item['title'], ROOT/item['path'], folder)}：旧版 {item.get('pages', '?')} 页，SHA256 `{item['sha256']}`。当前新版归属W9；本周旧讲解未修改，内容/页码复核延期，见 REVIEW.json。"]
+                review_state = "既有讲解仍绑定此版本，复核状态见 REVIEW.json。" if week["week"] in deferred else "历史版本与当前归属已经核对，见 REVIEW.json。"
+                lines += [f"- {link(item['title'], ROOT/item['path'], folder)}：旧版 {item.get('pages', '?')} 页，SHA256 `{item['sha256']}`。当前新版归属 W9。{review_state}"]
                 for relative in item.get("retained_copies", []):
-                    lines.append(f"  - {link('旧讲解原链接', ROOT/relative, folder)}；保留旧字节，不替换为新版。")
+                    lines.append(f"  - {link('旧版课次副本', ROOT/relative, folder)}，保留历史引用。")
         lines += ["", "## References and local study guide", ""]
         if (ROOT/"LECTURE_LINKS.json").exists():
             lines.append("- [讲义内嵌链接及其 PDF 页码](../LECTURE_LINKS.json)；JSON 按 week、pdf、page 记录，视频和通用网站入口仅作来源导航。")
@@ -517,8 +527,11 @@ def organize(manifest):
                 label = link(item["title"], target, folder) if target and target.is_file() and item.get("status", "saved") in {"saved", "downloaded"} else item["title"] + " — 仅保留来源入口/未获取正文"
                 lines += [f"- {label}", f"  - Source: {item['url']}"]
         note = folder / "notes.zh-CN.md"
+        reading_guide = folder / "reading-guide.zh-CN.md"
         if week["week"] in deferred:
             lines.append(f"- {link('旧版中文讲解（待复核）', note, folder)}；本轮只同步资料，旧版来源绑定及延期事项见 [REVIEW.json](../REVIEW.json)。" if note.exists() else "- 中文讲解：按本轮授权范围延期，资料已同步；未编写或审核新讲解，见 [REVIEW.json](../REVIEW.json)。")
+        elif reading_guide.exists() and not note.exists():
+            lines.append(f"- {link('指定阅读中文导学', reading_guide, folder)}；供讲义发布前学习与讨论。")
         else:
             lines.append(f"- {link('完整中文课程讲解', note, folder)}" if note.exists() else "- 中文讲解：等待对应讲义资料齐备后编写。")
         (folder/"SOURCES.md").write_text("\n".join(lines)+"\n")
@@ -607,6 +620,10 @@ def write_indexes(manifest, updates):
         status = f"{count} 份 PDF" if count else "项目展示周" if "presentations" in w["title"] else "讲义链接尚为占位"
         note = folder/"notes.zh-CN.md"
         study = link("完整讲解", note, ROOT) if note.exists() else "见项目要求" if "presentations" in w["title"] else "待对应讲义公开" if not count else "编写中"
+        reading_guide = folder/"reading-guide.zh-CN.md"
+        if reading_guide.exists() and not note.exists():
+            status = f"{status}，已列 {len(w['readings'])} 篇指定阅读"
+            study = link("指定阅读导学", reading_guide, ROOT)
         if w["week"] in deferred:
             study = link("旧版讲解（待复核）", note, ROOT) if note.exists() else "延期未编写；见 REVIEW.json"
         if w['week'] in updates:
@@ -615,7 +632,7 @@ def write_indexes(manifest, updates):
                 study = "待本周讲义核实后编写"
         lines.append(f"| {w['week']} / {w['date'][5:]} | {link(w['title'], folder/'SOURCES.md', ROOT)} | {status} | {study} |")
     lines += ["", "## 学习方法", "", "1. 先阅读本课 notes.zh-CN.md 的导读与材料映射，建立核心问题。", "2. 沿正文学习机制、公式、实现案例和论文证据，按页码回读原讲义。", "3. 用自测及实验设计检查理解；区分来源已经报告的实验与尚未运行的本地实验计划。", "4. 更新系统时同时检查效果、预算、泛化、退化和回滚条件。", "",
-              "## 归档与维护", "", "- site/：本学期页面、讲义、大纲导出、教程与公开作业 notebook；原始下载不翻译。", "- readings/：课程论文及往届公开项目参考的原始归档；下载状态见 manifest.json。", "- 每周 slides/、tutorials/、readings/ 是分类学习副本；讲义与教程保留官方原名，论文和阅读网页使用完整标题命名。", "- 论文原文件名、现路径、来源 URL 和未改变的内容校验值见 [文件改名记录](../../tools/MATERIAL_RENAMES.json)；同步与整理共用标题命名规则。", "- 周次不等于 PDF 的 Lecture 编号；例如 Week 5 对应 Lecture 4。", "- `lec6 - rl in practice.pdf` 当前19页版本按网页材料归属放在W9 tutorials/；W7旧讲解及其原链接仍绑定15页历史版本，未修改讲解正文，复核状态见 REVIEW.json。", "- 当前计划按官方Google大纲的明确停课/日期安排维护；原网页课表正文保留，冲突与来源优先规则见 [SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。", "- 中文讲解与新增资料的覆盖状态以 REVIEW.json 为准；显式延期项保留原讲解，不因资料同步或结构校验通过而视为内容审核完成。", "- 官网后续 [slides] 占位不计作讲义；未获取正文的材料保留明确状态。", "- 项目展示周按课表保留目录，项目参考注明为往届成果。", "",
+              "## 归档与维护", "", "- site/：本学期页面、讲义、大纲导出、教程与公开作业 notebook；原始下载不翻译。", "- readings/：课程论文及往届公开项目参考的原始归档；下载状态见 manifest.json。", "- 每周 slides/、tutorials/、readings/ 是分类学习副本；讲义与教程保留官方原名，论文和阅读网页使用完整标题命名。", "- 论文原文件名、现路径、来源 URL 和未改变的内容校验值见 [文件改名记录](../../tools/MATERIAL_RENAMES.json)；同步与整理共用标题命名规则。", "- 周次不等于 PDF 的 Lecture 编号；例如 Week 5 对应 Lecture 4。", "- `lec6 - rl in practice.pdf` 的当前 19 页版本归属 W9。W7 目录保留 15 页历史版本，版本关系见 [W7 来源](7.ModelEvolution1/SOURCES.md)。", "- 当前计划按官方Google大纲的明确停课/日期安排维护；原网页课表正文保留，冲突与来源优先规则见 [SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。", "- 中文讲解与新增资料的覆盖状态以 REVIEW.json 为准；显式延期项保留原讲解，不因资料同步或结构校验通过而视为内容审核完成。", "- 官网后续 [slides] 占位不计作讲义；未获取正文的材料保留明确状态。", "- 项目展示周按课表保留目录，项目参考注明为往届成果。", "",
               "更新：`python3 courses/MAS.S62/sync.py`；只重建分类与索引：`python3 courses/MAS.S62/sync.py --organize-only`。需要 requests、beautifulsoup4；pymupdf 可补充 PDF 封面和页数。更新脚本保留 notes.zh-CN.md、人工补充 references/ 和学习记录。", "",
               "校验： [CHECKSUMS.sha256](CHECKSUMS.sha256) 覆盖原始归档及逐课补充材料；[manifest.json](manifest.json) 记录 URL、下载地址、状态和版本信息。运行 `python3 courses/MAS.S62/verify.py --require-notes` 执行严格校验；本轮资料同步允许显式延期时增加 `--allow-deferred-notes`，仅放行 REVIEW.json 中绑定材料哈希的显式延期项，其他检查保持严格。", "",
               "[LECTURE_LINKS.json](LECTURE_LINKS.json) 另保存讲义内嵌的原始链接及实际 PDF 页码，便于追溯讲义中的参考、视频与作业入口。"]

@@ -1,5 +1,3 @@
-# Evaluate an Agent
+# Building an Evaluation Task
 
-公开概要包含任务四元组、代码评分器、至少一种 LLM Judge 与误差分析；完整 handout/starter 尚未取得。
-
-[来源与状态](SOURCES.md)
+已归档 17 页官方 handout 与固定提交的 starter。[原题、来源与截止日期](SOURCES.md)

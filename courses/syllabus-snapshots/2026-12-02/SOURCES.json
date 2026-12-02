@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "path": "stanford/index.html",
+      "url": "https://cs329z.stanford.edu/index.html",
+      "final_url": "https://cs329z.stanford.edu/index.html",
+      "retrieved_at": "2026-12-02T20:25:17+08:00",
+      "status": "saved",
+      "sha256": "c73f85d8eebd31a597ec434f0bedad3b849b4f38969510c3d08a6f409531cef7",
+      "bytes": 42473
+    },
+    {
+      "path": "stanford/project.html",
+      "url": "https://cs329z.stanford.edu/project.html",
+      "final_url": "https://cs329z.stanford.edu/project.html",
+      "retrieved_at": "2026-12-02T20:25:19+08:00",
+      "status": "saved",
+      "sha256": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
+      "bytes": 13897
+    },
+    {
+      "path": "stanford/logistics.html",
+      "url": "https://cs329z.stanford.edu/logistics.html",
+      "final_url": "https://cs329z.stanford.edu/logistics.html",
+      "retrieved_at": "2026-12-02T20:25:18+08:00",
+      "status": "saved",
+      "sha256": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
+      "bytes": 11955
+    },
+    {
+      "path": "mit/schedule.html",
+      "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
+      "final_url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
+      "retrieved_at": "2026-12-02",
+      "status": "saved",
+      "sha256": "c615b74d46dd3f4700fcd116e0e34d0cfb442b170cca3be3c2edbec80e68609f",
+      "bytes": 26074
+    },
+    {
+      "path": "../2026-11-20/mit/syllabus.txt",
+      "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=txt",
+      "sha256": "3083c73b3203a5c31d966b2ea221ddc0670d9a6f7b2e20a0285cfe9268eb855e",
+      "checked_at": "2026-12-02",
+      "status": "unchanged",
+      "bytes": 13463
+    },
+    {
+      "path": "../2026-11-20/mit/syllabus.pdf",
+      "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=pdf",
+      "sha256": "47a16850c66b5da58a3af67a60e88bd26c0bcfefbb61a12dc6167ff200ba6414",
+      "checked_at": "2026-12-02",
+      "status": "unchanged",
+      "bytes": 158894
+    }
+  ],
+  "derived": [
+    {
+      "path": "stanford/schedule.json",
+      "derived_from": "stanford/index.html",
+      "method": "提取公开课表单元格与材料链接，附现行稳定目录及归档状态。",
+      "sha256": "2f901d8648980fa0465ebdb388a12bb0568872669967fbf94d6e304d9d41c624"
+    },
+    {
+      "path": "stanford/deadlines.json",
+      "derived_from": "stanford/index.html",
+      "method": "提取官网截止安排表，时间采用 Pacific Time。",
+      "sha256": "335bb8ffa6c7fad99fb81b38efd80d4d623ce5f1b2097795feb9d7cedee0bbad"
+    },
+    {
+      "path": "mit/schedule.json",
+      "derived_from": "mit/schedule.html",
+      "method": "提取网页的原始日期、周次、题目与链接。正式日历以学校大纲为准，见课程 SCHEDULE_OVERRIDES.json。",
+      "sha256": "a9ad528227e055d748878e7efc458355608b176d051deb68ca27ae3e05a559de"
+    }
+  ]
+}

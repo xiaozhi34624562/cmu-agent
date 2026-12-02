@@ -13,5 +13,22 @@
     "pages": 67,
     "pdf_version": "2505.02820v3",
     "cover_date": "2025-10-31"
+  },
+  {
+    "title": "Large Language Models are not Fair Evaluators",
+    "url": "https://aclanthology.org/2024.acl-long.511/",
+    "path": "references/Large_Language_Models_are_not_Fair_Evaluators.pdf",
+    "status": "saved",
+    "sha256": "e8b5a03e77b5661eae920959691613f0ef53e08d8ff0c20301c26b60b7256eae",
+    "version_note": "ACL 2024 proceedings paper"
+  },
+  {
+    "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+    "url": "https://arxiv.org/abs/2401.13919",
+    "path": "references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf",
+    "status": "saved",
+    "sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+    "version_note": "复用仓库归档正文，实验条件以对应章节为准",
+    "reused_from": "courses/11-768/7.ComputerUseAgents/references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf"
   }
 ]

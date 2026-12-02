@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Defeating Prompt Injections by Design",
+    "url": "https://arxiv.org/abs/2503.18813v2",
+    "path": "references/Defeating_Prompt_Injections_by_Design.pdf",
+    "status": "saved",
+    "sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
+    "version_note": "arXiv:2503.18813v2，早期 v1 的结果不同"
+  }
+]

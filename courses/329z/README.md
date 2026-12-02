@@ -4,7 +4,7 @@
 
 Fall 2026。按官网日期展示课程，既有目录编号保持稳定；插入新课采用追加编号。Week、目录编号、PDF Lecture 编号分别保留。官网可能调整课表，原始页面和来源版本均可追溯。
 
-本轮索引日期：2026-11-04。已核实归档 11 份讲义；57 个去重阅读入口中 55 个有有效正文。材料的复用来源和获取限制见 [SOURCES.md](SOURCES.md) 与 [manifest.json](manifest.json)。
+本轮索引日期：2026-12-02。已核实归档 16 份讲义；57 个去重阅读入口中 56 个有有效正文。材料的复用来源和获取限制见 [SOURCES.md](SOURCES.md) 与 [manifest.json](manifest.json)。
 
 [官网](https://cs329z.stanford.edu/) · [课程信息](0.CourseInformation/SOURCES.md) · [作业](assignment/SOURCES.md) · [项目](project/SOURCES.md) · [课堂代码](code/SOURCES.md)
 
@@ -23,18 +23,18 @@ Fall 2026。按官网日期展示课程，既有目录编号保持稳定；插�
 | 9 / 5 / 10-21 | [Optimization](9.Optimization/SOURCES.md) | 125 页 | [完整讲解](9.Optimization/notes.zh-CN.md) |
 | 10 / 6 / 10-26 | [Guest Lecture: Terminal-Bench](10.GuestLectureTerminalBench/SOURCES.md) | 64 页 | [完整讲解](10.GuestLectureTerminalBench/notes.zh-CN.md) |
 | 11 / 6 / 10-28 | [What Data Do Agents Need?](11.WhatDataDoAgentsNeed/SOURCES.md) | 75 页 | [完整讲解](11.WhatDataDoAgentsNeed/notes.zh-CN.md) |
-| 12 / 7 / 11-02 | [Data Selection & Quality](12.DataSelectionQuality/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 13 / 7 / 11-04 | [Evaluation Fundamentals & Benchmark Design](13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 14 / 8 / 11-09 | [Fireside Chat with Andrew Ng](14.FiresideChatWithAndrewNg/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 15 / 8 / 11-11 | [LLM-as-Judge & Evaluation Infrastructure](15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 16 / 9 / 11-16 | [Guest Lecture: SWE-bench](16.GuestLectureSWEBench/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 17 / 9 / 11-18 | [Agent Safety & Guardrails](17.AgentSafetyGuardrails/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 18 / 11 / 11-30 | [Coding & Software Agents](18.CodingSoftwareAgents/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
-| 19 / 11 / 12-02 | [Proactive Agents](19.ProactiveAgents/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
+| 12 / 7 / 11-02 | [Data Selection & Quality](12.DataSelectionQuality/SOURCES.md) | 70 页 | [完整讲解](12.DataSelectionQuality/notes.zh-CN.md) |
+| 13 / 7 / 11-04 | [Evaluation Fundamentals & Benchmark Design](13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | 71 页 | [完整讲解](13.EvaluationFundamentalsBenchmarkDesign/notes.zh-CN.md) |
+| 14 / 8 / 11-09 | [Fireside Chat with Andrew Ng](14.FiresideChatWithAndrewNg/SOURCES.md) | 尚未公开 | [录像导读](14.FiresideChatWithAndrewNg/video-guide.zh-CN.md) |
+| 15 / 8 / 11-11 | [LLM-as-Judge & Evaluation Infrastructure](15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | 88 页 | [完整讲解](15.LLMAsJudgeEvaluationInfrastructure/notes.zh-CN.md) |
+| 16 / 9 / 11-16 | [Guest Lecture: SWE-bench](16.GuestLectureSWEBench/SOURCES.md) | 尚未公开 | [录像导读](16.GuestLectureSWEBench/video-guide.zh-CN.md) |
+| 17 / 9 / 11-18 | [Agent Safety & Guardrails](17.AgentSafetyGuardrails/SOURCES.md) | 64 页 | [完整讲解](17.AgentSafetyGuardrails/notes.zh-CN.md) |
+| 18 / 11 / 11-30 | [Coding & Software Agents](18.CodingSoftwareAgents/SOURCES.md) | 84 页 | [完整讲解](18.CodingSoftwareAgents/notes.zh-CN.md) |
+| 19 / 11 / 12-02 | [Personal Agents](19.ProactiveAgents/SOURCES.md) | 尚未公开 | 待讲义公开/核实 |
 
-## 新公开作业
+## 作业 2
 
-[HW2：Building an Evaluation Task](assignment/assignment-2/SOURCES.md) 已按固定提交 `be78339f6e74` 归档 28 个原始文件；正式题目、截止安排及未运行范围见作业索引。
+[HW2：Building an Evaluation Task](assignment/assignment-2/SOURCES.md) 已按固定提交 `3a649d8da0dc` 归档 29 个原始文件；正式题目、截止安排及未运行范围见作业索引。
 
 ## 学习和证据边界
 

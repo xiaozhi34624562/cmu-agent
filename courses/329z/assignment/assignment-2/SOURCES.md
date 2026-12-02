@@ -1,8 +1,8 @@
 # CS329Z Assignment 2：Building an Evaluation Task
 
-- 状态核对与取得日期：2026-11-04；学习阶段 P3。
-- 官方仓库：[cs329z/assignment2-harness](https://github.com/cs329z/assignment2-harness)。
-- 固定提交：`be78339f6e74d58cd426f272f61885d619f6edd1`；28 个原始文件。
+- 首次取得日期：2026-11-04；快照核对日期：2026-12-02；学习阶段 P3。
+- 官方仓库：[cs329z/assignment2-evals](https://github.com/cs329z/assignment2-evals)，课表中的原仓库链接会重定向到当前名称。
+- 固定提交：`3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db`；29 个原始文件。相对首次归档更新 README 横幅，handout、starter 和测试字节一致。
 - [官方 handout：Version 26.1.0，17 页](upstream/cs329z_assignment2_evaluation.pdf) · [官方 README](upstream/README.md) · [代码和样例](upstream/) · [来源与逐文件校验](SNAPSHOT.json)。
 - 官方 [课表](../../site/index.html) 和 [课程要求](../../site/logistics.html)；截止时间按官网 Pacific Time。
 
@@ -17,7 +17,7 @@
 | Create your own task | 12–14 | 定义任务、环境、oracle、verifier，保存五次独立模型尝试和一页报告 | 70% |
 | Peer review | 15 | 评审三位同学的任务、报告和轨迹，给出证据及改进建议 | 15% |
 
-任务仓库 **2026-11-23** 提交；三份评审合为 `peer_review.pdf`，**2026-12-02** 提交。学校提交平台、课程 gallery 和学生结果不在此归档中。
+任务仓库 **2026-11-23** 提交。三份评审合为 `peer_review.pdf`，按最新官网课表在 **2026-12-05 11:59 p.m.** 截止（Pacific Time）；归档 handout p.2 仍写 12-02。学校提交平台、课程 gallery 和学生结果不在此归档中。
 
 ## 核心任务契约
 
@@ -45,6 +45,6 @@ handout pp.12–14 要求：
 
 ## 当前验证范围
 
-已核对固定提交、28 个原始文件的清单与哈希、17 页 handout、README 和依赖声明。SNAPSHOT.json 保存来源与逐文件 SHA-256，课程 CHECKSUMS 同时覆盖快照。学生待实现内容保留原样。
+已核对固定提交、29 个原始文件的清单与哈希、17 页 handout、README 和依赖声明。SNAPSHOT.json 保存来源与逐文件 SHA-256，课程 CHECKSUMS 同时覆盖快照。学生待实现内容保留原样。
 
 **未运行**依赖安装、Docker、Harbor oracle、真实模型/API、五次尝试、提交检查或学校提交。缺少学生答案和运行产物是官方 starter 的预期状态，不记作归档损坏或作业已完成。

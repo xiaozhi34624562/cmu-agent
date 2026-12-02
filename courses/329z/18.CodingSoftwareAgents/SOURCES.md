@@ -3,9 +3,11 @@
 - 官网 Week：11；日期：2026-11-30；本地编号按教学课次连续排列。
 - 来源：https://cs329z.stanford.edu/index.html#schedule
 
-## Lecture / code
+## Lecture / code / video
 
-- 官网尚未提供讲义/代码链接；不能推断为已经取得材料。
+- [lecture18.pdf](slides/lecture18.pdf) — 84 页；SHA-256：`a9ab8fb0915bd28afa986714d54eed3801257b92ded755383a4cb01acd235334`
+  - Source: https://web.stanford.edu/class/cs329z/slides/lecture18.pdf
+  - 官方文件名编号：18；实际 PDF 页序从 1 开始，与 Week / 本地课次分别记录。
 
 ## Assigned readings
 
@@ -32,4 +34,9 @@
 
 ## 中文讲解与补充参考
 
-- 待取得并核实讲义后编写完整讲解。
+- [完整中文讲解](notes.zh-CN.md)
+- [InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback](references/InterCode_Standardizing_and_Benchmarking_Interactive_Coding_with_Execution_Feedback.pdf) — saved；https://arxiv.org/abs/2306.14898
+  - 版本边界：实验范围以归档论文 §§3–4 为准
+- [Evaluating Large Language Models Trained on Code](references/Evaluating_Large_Language_Models_Trained_on_Code.pdf) — saved；https://arxiv.org/abs/2107.03374
+  - 版本边界：复用仓库归档正文，HumanEval 设置见 §2
+  - 复用已有归档：courses/11-768/6.CodingAgents/references/Evaluating_Large_Language_Models_Trained_on_Code.pdf；不记为本次新下载。
