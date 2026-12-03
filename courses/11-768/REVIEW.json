@@ -1,7 +1,7 @@
 {
   "course": "11-768",
   "review_date": "2026-11-26",
-  "current_review_standard_version": "2026-11-30",
+  "current_review_standard_version": "2026-12-03",
   "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
   "scope": "2026-11-26 完成第 22 课中文讲解、原文核查、两遍终稿复读及独立交叉复核。历史讲解沿用各自实际审核日期与来源范围。",
   "documents": [

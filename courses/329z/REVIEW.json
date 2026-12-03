@@ -1,7 +1,7 @@
 {
   "course": "329z",
   "review_date": "2026-12-02",
-  "current_review_standard_version": "2026-11-30",
+  "current_review_standard_version": "2026-12-03",
   "standard": "以主讲义问题链组织完整中文教学，串联指定阅读与辅助参考；主讲义全文阅读，实际PDF页序，高风险数字/公式/版本复核；最终全文复读，逐篇绑定原文和最终笔记SHA-256。",
   "scope": "当前版本的内容审核状态；保留最近实际阅读范围、复读结论和限制。结构校验不代替语义审核；元数据整理不构成新一轮内容审核。",
   "documents": [
