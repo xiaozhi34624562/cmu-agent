@@ -137,6 +137,10 @@ HotPotQA 的例子尤其有教学价值：单次 RAG 从原问题检索，可能
 
 一个合理分支是：发现歧义进入 `needs_clarification`，字段完整但未确认进入 `awaiting_approval`，确认对应当前版本且无冲突才进入 `create_event`。这里是业务状态图设计，不能期待框架自动猜出来。
 
+![LangGraph 的状态、条件边与 Agent 回环](figures/lecture-05-p058-langgraph-loop.png)
+
+观察模型节点按当前状态决定是否调用工具，以及工具结果怎样回到决策节点。 [讲义实际 PDF 第 58 页](slides/lecture05.pdf#page=58)
+
 ### 7.1 持久化状态和长期记忆不是一件事
 
 把某次任务运行状态写入 checkpoint，可以在同一任务中恢复；把“用户偏好上午开会”记录成长期信息，则需要跨会话选择、更新和访问控制。前者关注执行连续性，后者关注未来任务该加载什么信息。LangGraph 生态支持两类状态，但开发者仍要决定范围和生命周期。[R2；R4，Write context、Select context]
@@ -169,6 +173,10 @@ LLM 调用可能只持续几十秒，人工确认却可能等一天；长任务�
 
 讲义第95—98页把activities、workflows、worker、task queue与服务端执行历史分开。课堂代码相应把LLM提取、emoji选择、日历写入定义成三类activity；`CalendarWorkflow`按顺序调用它们。workflow控制逻辑保持确定性，非确定的模型与外部I/O放到activity里，让已完成的结果可以从服务端历史重放。[L5，pp.95—106；C5，单元59—62]
 
+![Temporal 的工作者、队列和执行历史](figures/lecture-05-p098-temporal-history.png)
+
+区分 worker 执行步骤与服务端保存历史。恢复时先用已记录结果重建业务流程。 [讲义实际 PDF 第 98 页](slides/lecture05.pdf#page=98)
+
 `RetryPolicy`设置初始间隔1秒、最多5次尝试，每个activity有1分钟`start_to_close_timeout`。下一段的`flaky_select_emoji`人为在前两次尝试抛出503，第三次才执行模型选择emoji；server依据重试策略调度，而不是要求LLM重新猜测网络故障应该怎样处理。[C5，单元60、64—65；L5，pp.107—111] 这些是演示配置，不能据此给所有生产API设置同样的重试预算。
 
 定时示例先启动子workflow创建事件，再`workflow.sleep(seconds)`。notebook先等待10秒后取消reminder worker，随后重新启动worker并等待结果；服务端记录的timer与已完成activity结果是恢复依据。[C5，单元67—69；L5，pp.112—117] 这里展示的是“worker停止、Temporal服务仍在”的恢复路径，不是完整服务端及持久存储同时丢失后的容灾证明。
@@ -176,6 +184,10 @@ LLM 调用可能只持续几十秒，人工确认却可能等一天；长任务�
 还要区分**workflow重放不重复执行已记录activity**与**activity对外操作恰好一次**。tinycal服务每次创建事件使用新的随机ID，没有显式幂等键；若写入已成功但activity完成回执丢失，重试仍可能重复创建。课堂“恢复后只有一场会议”的展示不能证明所有故障点都不会重复。[C5，notebook单元59、69；`tinycal/server.py`的`_insert`创建逻辑] 生产需要自己的幂等与外部状态查询，这也是第4课工具执行边界的延伸。
 
 讲义第92—93页引用METR的任务时间视角，并明确前一图是human-time。不能把“人类完成这类任务需要多长时间”的能力标尺直接换算为Agent真实运行时长；调度与预算应以实际trace测得的墙钟、token、工具等待和人工等待为准。
+
+![METR 的人类任务用时标尺](figures/lecture-05-p092-metr-human-time-horizon.png)
+
+横轴是模型发布年份，纵轴以人完成任务的时长分档。图中的成功率使用 50% 的能力阈值。 [讲义实际 PDF 第 92 页](slides/lecture05.pdf#page=92)
 
 ### 8.2 恢复契约要覆盖重试预算、取消和版本升级
 
@@ -201,6 +213,10 @@ harness 管理模型调用、工具、上下文与任务推进。模型提供语
 
 第87—88页进一步以Meta-Harness说明harness本身也可以成为优化对象。这里应和DSPy区分：被搜索的可能是工具、上下文或执行结构，而不只是一个模块的提示。讲义图提供研究方向，不构成本仓库已经运行自动harness搜索的证据。[L5，pp.87—89]
 
+![Meta-Harness 的候选构造和评估](figures/lecture-05-p087-meta-harness-search.png)
+
+沿候选、评估、跟踪和选新候选的方向读图。搜索对象是运行结构及其配置。 [讲义实际 PDF 第 87 页](slides/lecture05.pdf#page=87)
+
 ## 10. HarnessTax 给出的证据：别只盯成功率
 
 HarnessTax 在两个基准上比较七个模型与三种 harness 的 21 个组合，每个基准抽取相同的 30 个任务，每个组合每题运行三次；使用官方评分器，并采用固定日期的直接 API 价格计算 token 成本。[R3，Experiment Setup]
@@ -222,6 +238,12 @@ HarnessTax 在两个基准上比较七个模型与三种 harness 的 21 个组�
 trace 描述一次运行发生了什么；eval 按预先定义的标准判断它好不好。LangGraph 概览把 LangSmith 作为调试、观测与评测的配套能力，但也明确 LangGraph 可以独立使用。[R2，Overview、LangGraph ecosystem]
 
 一个最小可用 trace 应能重建以下事实：收到哪封邮件，使用哪个提示和模型，提取了哪些字段，哪条校验失败，日历查询返回什么，确认对应哪个草稿版本，外部写入是否确证。关键不在选择哪个品牌，而在于稳定的事件 ID、父子关系、数据版本和执行状态。
+
+讲义第 126 页的 Shepherd 图给出了另一种使用轨迹的方法。监督者在运行尚未结束时观察目标 Agent 的分支，在某一步保留旧分支并尝试不同干预，再经验证决定使用哪个结果。设会议草稿在时区判断之后就走错了，如果可以定位到当时读到的原邮件和决定，就能从这一步对照「提出澄清」与「采用默认时区」两条路径，不必等到最后只看一条失败样本。论文的轨迹带类型，并处于支持分叉的运行环境。普通 trace 日志能帮助定位状态，但可分叉还要求外部副作用隔离。日历已实际写入时，应在副本中比较路径或先核实旁路状态，不能靠重新播放抹去写入。[讲义实际 PDF p.126](slides/lecture05.pdf#page=126) · [Shepherd 原文，Figure 1](https://arxiv.org/abs/2605.10913) · 日历场景为工程推导。
+
+![Shepherd 对执行轨迹的观察和分叉](figures/lecture-05-p126-shepherd-branches.png)
+
+看上部监督者在哪一步选择继续或从历史位置尝试另一分支。图下方是论文中分开的实验。 [讲义实际 PDF 第 126 页](slides/lecture05.pdf#page=126)
 
 评测集可以从真实失败中构造：时区跨日、邮件引用旧会议、同一事件多封重复邮件、用户修改参会人、日历 API 超时但写入成功。每个失败至少需要一个可检查的预期终态，避免只有“应该更聪明”这种不可判定要求。
 

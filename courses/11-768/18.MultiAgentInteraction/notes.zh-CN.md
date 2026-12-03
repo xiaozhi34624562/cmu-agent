@@ -104,6 +104,10 @@ R1 的基本过程是：各实例先独立生成答案；再把其他实例的�
 
 讲义 p.9 的宝石例子可以手算：钻石 175，红宝石少 35，所以红宝石 140；绿宝石是红宝石两倍，为 280；合计 $175+140+280=595$。图展示一个最初错误的实例经交换回答后改正。图中展示的这一条轨迹，不代表每次辩论都会改正错误。
 
+![多 Agent 在交换回答后更正宝石数量计算](figures/debate-gem-reasoning.png)
+
+**读图。** 先按题意算红宝石再算绿宝石。读完更正路径后，还应保留这只是一条示例轨迹的限制。 [讲义，实际 PDF 第 9 页](lecture-18-multi-agent-systems.pdf#page=9)
+
 这里与投票的差别是：投票只在候选之间选，辩论会改变候选本身。与“生成—外部验证”也不同：对话中的批评仍是模型输出，未必提供可独立核实的新证据。
 
 读 p.10 的结果表时，应分别比较 single、reflection、majority 与 debate。Arithmetic 和 Grade School Math 列使用百分制，而 Chess 列是 $\Delta PS$ 分数，不能把三列都说成正确率。角色数、轮次和总计算投入也需要一起看；这张表不构成同费用下适用于所有 Agent 环境的结论。
@@ -176,6 +180,10 @@ R2 允许新增、删除、改写或取消节点，并限制图编辑预算。�
 
 ### 5.3 CAID：让异步编码有共同任务与变更记录
 
+![CAID 中任务依赖图、序列化通信和分支协同](figures/caid-manager-dag.png)
+
+**读图。** 左边由 Manager 规划并委派，中央隔离实现与验证，右边汇合变更再审查。下方箭头回传进展及可集成状态。 [论文，实际 PDF 第 1 页](references/Effective_Strategies_for_Asynchronous_Software_Engineering_Agents.pdf#page=1)
+
 讲义 [pp.16–17](lecture-18-multi-agent-systems.pdf#page=16) 提到主管规划 DAG、结构化 JSON 通信、Git 并行与受管理的冲突。对应 [CAID pp.2–3，§2](references/Effective_Strategies_for_Asynchronous_Software_Engineering_Agents.pdf#page=2)。其中，就绪的前提是依赖任务已经完成且成功集成到主分支。工程 Agent 在独立 worktree 中实现并自验，主管尝试合并；产生冲突时，由提交者拉取最新集成状态、解决后重新提交。只收到“做完了”的消息，还不足以释放下游依赖。
 
 由这个交接流程进一步得到的工程建议是：Git 可以记录补丁、隔离分支并帮助合并，但不能发现所有语义冲突。后端把空值视为合法，前端仍拒绝空值，可能完全没有文本 merge conflict。需要共同接口版本、明确拥有者以及真实集成验证。
@@ -187,6 +195,10 @@ R2 允许新增、删除、改写或取消节点，并限制图编辑预算。�
 ### 6.1 一份黑板里有几种不同的事实
 
 讲义 [p.18](lecture-18-multi-agent-systems.pdf#page=18) 的 Blackboard 不只是“大家共用一张表”。主 Agent 将所需信息写到请求板，各文件 Agent 掌握不同数据簇，自行判断能否响应，把发现写到响应板；主 Agent 使用回复继续生成和执行解题程序。也就是说，主 Agent 仍负责整体问题，但不必事先准确知道应该把每个请求指派给谁。见 [Blackboard pp.2–3，Figure 1](references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf#page=2)。
+
+![多 Agent 根据请求板和共享结果协调](figures/blackboard-request-response.png)
+
+**读图。** 把提出需求和写回发现区分开。主 Agent 根据汇总结果继续工作，每个工作者只需要处理与自身相关的上下文。 [论文，实际 PDF 第 2 页](references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf#page=2)
 
 由该架构推导到可靠实现，应至少区分：权威任务状态、候选发现、已接受产物。数据库里有一条记录，不代表对应结论已被验证。下面的表设计是工程扩展，不能反过来当成该论文已经实现的事务协议。
 
@@ -227,6 +239,10 @@ R3 在各任务的对照内使用相同底层模型和工具，按每 Agent 的�
 
 ### 7.2 共享目录里的内容要能改变下一步实验
 
+![独立探索与执行中分享可验证进展的时序](figures/verified-progress-sharing.png)
+
+**读图。** 左边每条路径独立走到终点，右边在执行中可以利用其他路径确认的阶段性结果。 [讲义，实际 PDF 第 25 页](lecture-18-multi-agent-systems.pdf#page=25)
+
 R3 的执行者有私有 scratch 目录与共享产物；通过原子目录创建领取不同探索槽位，用追加日志发布时间、结果、证据、复现说明及反证。主文强调依据更好的测量结果采用同伴方案；附录提示还允许原路径受阻或临近结束时收敛，要求记录采用原因，并在最终结束前保留有意义的变体，防止全体过早收敛。
 
 这里要分清机制和行为要求。[R3 pp.25–26，Appendix A](readings/Scaling_Discovery_through_Test-Time_Communication.pdf#page=25) 明确说明，报告证据、复查候选、保留变体等主要写在通信提示中；harness 并不会自动替 Agent 证明“更好”或完成采纳。scratch 目录是各自约定的工作区域，也不等于操作系统权限隔离。若在工程系统中要求强制拒绝过期或未经验证的结果，需要另外实现版本与验收检查，不能只复用提示词就认为这些约束已经成立。
@@ -234,6 +250,8 @@ R3 的执行者有私有 scratch 目录与共享产物；通过原子目录创�
 教学例子：A 发现某检索参数在固定验证集上提高引用支持率，发布配置、数据版本和逐条结果；B 复现后把它与自己的分块方法组合。这样的消息会改变后续实验。相反，“我觉得这个参数不错”没有给 B 可检查的改进依据。
 
 讲义 [p.25](lecture-18-multi-agent-systems.pdf#page=25) 的图展示通信者在执行中交替吸收进展。收益来自发现被复用，以及失败路径不被重复走；不是因为消息数本身有价值。
+
+**什么时候该改变自己的路线？** 延续检索例，A 在数据版本 7 上发现配置甲优于旧配置，B 正在版本 8 上测试不同的分块。B 可以先保留现有实验，用版本 8 的同一验证集重跑配置甲，再决定是采纳、组合还是继续分开试。若 A 只报告总分，缺少数据和验证器版本，B 可以把它记成待测候选。这样看图中的每段交接，能区分有证据的状态更新和一次单纯的消息传递。
 
 一个正面结果来自 R3 Table 2：25 个公开 ARC-AGI-3 游戏上，Sonnet 4.6 的 team@5 完整解题率为 8.0%，独立 best@5 为 2.2%。作者对每个游戏收集 64 次单 Agent 尝试，团队大小 3、5 各进行 20 次试验；best@k 从有限单 Agent 池不放回计算，不能随意换成独立同分布公式 $1-(1-p)^k$。这些条件支持该游戏设置下的通信收益，不代表真实研究普遍有相同比例的改进。见 [R3 pp.4–5](readings/Scaling_Discovery_through_Test-Time_Communication.pdf#page=4)。
 
@@ -368,6 +386,10 @@ p.30 的对照图说明，仅优化任务成功，与加入上述交互奖励，
 
 ### 10.1 固定模拟器会塑造策略所见的世界
 
+![固定模拟伙伴下训练奖励、留出伙伴奖励与策略熵的曲线](figures/fixed-simulator-collapse.png)
+
+**读图。** 同色的三条曲线共享一个训练设定。训练奖励上升时再看中间的留出曲线和右侧熵，检查策略是否只适应了训练伙伴。 [讲义，实际 PDF 第 31 页](lecture-18-multi-agent-systems.pdf#page=31)
+
 讲义 [p.31](lecture-18-multi-agent-systems.pdf#page=31) 并排画出训练奖励、留出伙伴奖励和策略熵：训练分数上升，并不保证留出表现持续上升。参见 [Simulator Collapse pp.1–3](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=1)。
 
 一个冻结的用户模型可能总是耐心配合、总用相似表达、总在固定问题之后泄露关键要求。训练中的 Agent 可以学会利用这种模式，减少自己的策略多样性，却未学会面对陌生用户。
@@ -394,6 +416,10 @@ p.30 的对照图说明，仅优化任务成功，与加入上述交互奖励，
 该参考在 SAVEVEYRU 中构造信息不对称：现场观察者能看症状并采取行动，远程专家知道症状与处理方式的对应关系。对应关系每轮变化，迫使双方继续交流。通信成本按字符计，模拟时间 **1 秒对应 1 个字符**，因此 150s / 2000s 是该环境的通信预算，不是模型 API 的实际墙钟耗时。postmortem 是轮次之间讨论约定的复盘通道，不计入该轮通信预算，也不能用于当前救援过程中绕过限制。见 [GlossoGen pp.5–6，§3.2–4.1](references/GlossoGen_Emergent_Language_in_Complex_Multi-Agent_LLM_Interactions.pdf#page=5)。
 
 讲义 p.34 展示预算高/低与复盘开/关的四组条件，应固定一个因素再比较另一个。上图纵轴是用 GPT-2 计算的 **perplexity（困惑度）**：越高表示消息在这个英语语言模型下越不常见，并不直接表示更短、语义更正确或效率更高。下图才是任务成功率。作者观察到低预算加复盘时更容易出现偏离英语的约定，而且复盘有助于低预算下的成功；这些结果不能单独识别“语言缩短”对成功率的因果贡献，仍须结合协议、模型能力和语言使用分析。
+
+![涌现语言实验对照四种通信和复盘条件](figures/emergent-communication-tradeoff.png)
+
+**读图。** 上图是语言模型衡量的困惑度，下图才是任务成功率。比较时固定一个条件再看另外一个因素。 [讲义，实际 PDF 第 34 页](lecture-18-multi-agent-systems.pdf#page=34)
 
 教学类比：团队用“口径 v4、A-C03”引用一个既有定义和结论。这种压缩是否可靠，取决于双方是否共享词表、版本和上下文。不能仅凭出现缩写或新符号，声称形成了普遍更高效的语言。
 

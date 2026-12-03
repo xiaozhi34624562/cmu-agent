@@ -688,6 +688,10 @@ $$
 
 ### 6.4 不背公式，先理解两个方向
 
+![PPO 对正优势与负优势的代理目标曲线](figures/ppo-clipped-objective.png)
+
+**读图。** 横轴是新旧策略概率比。左图在 1.2 右侧变平，右图在 0.8 左侧变平，比较的是不同符号的优势。 [讲义，实际 PDF 第 32 页](lecture-11-rl-advanced.pdf#page=32)
+
 优势为正时，值得增加该动作概率；超过上界以后，不再因为继续增加而奖励这条样本。
 
 优势为负时，值得降低该动作概率；低于下界以后，不再因为继续降低而奖励这条样本。
@@ -701,13 +705,7 @@ $$
 | 坏动作概率反而大幅增加 | 仍然惩罚，不因越界而忽略 |
 | 好动作概率反而减小 | 仍保留纠正方向的梯度 |
 
-以 $A=-1,\rho=1.5,\epsilon=0.2$ 为例：
-
-$$
-\min(-1.5,-1.2)=-1.5.
-$$
-
-讲义第 32 页与 PPO Figure 1 画的正是这种按优势正负分支的效果。[^lecture-update][^ppo]
+**用同一个越界比率看两幅图。** 当 $\rho=1.5$、$\epsilon=0.2$，比率的截断值为 $1.2$。好动作取 $A=+1$，两项分别是 $1.5$ 与 $1.2$，取小值 $1.2$，继续增大已经没有这条样本的额外奖励。坏动作取 $A=-1$，两项分别是 $-1.5$ 与 $-1.2$，取小值 $-1.5$，概率增得越多依然罚得越重。先乘优势再取小值，是读懂 [讲义第 32 页](lecture-11-rl-advanced.pdf#page=32) 两幅图的关键。[^lecture-update][^ppo]
 
 ### 6.5 PPO 的“下界”到底是什么下界
 
@@ -852,6 +850,10 @@ $$
 
 MiniMax-M1 第 6 页 Figure 2 使用 Qwen2.5-32B-base 与 DAPO 的数学训练数据，在其设置下，CISPO 用约一半训练步数达到 DAPO 的相近效果。该图横轴是训练步骤，因此不能把它无条件解读为一切任务上的端到端墙钟时间减半。[^cispo]
 
+![MiniMax-M1 比较 CISPO、DAPO 和 GRPO 的数学训练曲线](figures/cispo-training-curve.png)
+
+**读图。** 横轴是训练步数，不是墙钟时间。应在同一个 AIME 设置和目标得分上比较需要多少步。 [论文，实际 PDF 第 6 页](references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf#page=6)
+
 权重裁剪仍会引入偏差；保留更多 token 梯度也不是普遍最优原则。GSPO 的实验恰好显示“裁剪更多但更高效”，两者的联系在下一章展开。
 
 ---
@@ -902,6 +904,10 @@ $$
 
 GSPO 第 5 页 Figure 2 报告平均裁剪比例约为 0.15，GRPO 约为 0.0013；虽然前者裁剪更多，作者仍观察到更好的训练效率。[^gspo-results]
 
+![GSPO 与 GRPO 在训练中的平均 token 裁剪比例](figures/gspo-grpo-clipping-comparison.png)
+
+**读图。** 同一实验设置下，裁剪比例差异与训练动态一起解读。比例本身不能给出算法快慢或稳定性的普遍结论。 [论文，实际 PDF 第 5 页](references/Group_Sequence_Policy_Optimization.pdf#page=5)
+
 CISPO 试图保留被 PPO 过早关闭的有价值梯度；GSPO 试图避免嘈杂局部权重破坏方向。
 
 **综合判断：**目标不是最大化“参与训练的 token 数”，而是得到足够可靠的整体更新。token 利用率只能作为诊断指标，不能代替任务效果。
@@ -932,6 +938,10 @@ GSPO 报告，在其 Qwen3-30B-A3B 配置中，更新前后同一回答激活的
 这些材料共同说明：重要性比率的不稳定可能来自策略学习，也可能来自两条计算路径的数值差异。应先确认数据含义再决定换算法。
 
 ### 8.6 CTPO：局部动作没变，历史分布也可能已经变了
+
+![当前动作比率与到达当前历史的概率比率](figures/ctpo-reaching-history.png)
+
+**读图。** 右边的两次运行测试概率相同，左边的前置编辑概率不同。先确定比率对应哪一段事件。 [讲义，实际 PDF 第 26 页](lecture-11-rl-advanced.pdf#page=26)
 
 讲义的例子：旧策略以 40% 概率进行某次编辑，新策略以 10% 概率进行它；在编辑后的历史下，两者运行测试的概率都是 50%。
 
@@ -991,6 +1001,10 @@ $$
 $$
 
 第 8 页 Figure 1 中，固定裁剪下后部 token 更容易被裁掉；自适应裁剪使不同位置的比例更均匀。这个 $\sqrt t$ 标度有明确假设，不应当成任意相关序列的无条件定理。[^ctpo-results]
+
+![CTPO 固定阈值与随位置适配的裁剪比例](figures/ctpo-position-adaptive-clipping.png)
+
+**读图。** 上排给出累计比率对数的标准差，下排比较固定与自适应阈值的裁剪比例。每一列对应不同的训练阶段。 [论文，实际 PDF 第 8 页](references/Rethinking_Importance_Sampling_in_LLM_Policy_Optimization_A_Cumulative_Token_Perspective.pdf#page=8)
 
 其工具数学实验最多 5 轮交互、每条轨迹约 8k token。14B 模型上，GRPO、GSPO、CTPO 的四项基准平均值分别为 54.6、55.5、58.8；CTPO 并非每一项都获胜。固定裁剪 CTPO 平均值为 55.7，说明位置裁剪也贡献了收益。[^ctpo-results]
 
@@ -1068,6 +1082,10 @@ MAI 进一步先采少量尝试，估计问题是否处在可学区间，再投�
 **工程建议：**设置补采样预算上限，记录每类任务被过滤的比例，保留固定完整评测集。动态采样会改变训练任务分布，不能让训练器只学会挑选容易产生梯度的题。
 
 ### 9.3 部分奖励有用，但也可能改变目标
+
+![同题四条轨迹在二元终奖与部分得分下的优势](figures/partial-reward-advantages.png)
+
+**读图。** 先比较两行原始奖励，再各自减均值。部分得分让原本同分的轨迹出现差异。 [讲义，实际 PDF 第 45 页](lecture-11-rl-advanced.pdf#page=45)
 
 讲义例子中，四条轨迹通过检查数为 $[0,1,2,1]$。若只对全部通过给分，奖励全为零；若每通过一项给 0.25，奖励变成 $[0,0.25,0.5,0.25]$，减均值后得到 $[-0.25,0,+0.25,0]$。[^lecture-rewards]
 
@@ -1206,6 +1224,10 @@ MIXER 先做交叉熵训练，再让前面的若干步骤依然使用示范，�
 讲义第 50—51 页因此引入 on-policy distillation：由学生产生历史，再让教师对这些历史提供目标分布。[^lecture-teacher]
 
 ### 10.4 On-policy distillation 的稠密信号
+
+![学生采样历史并由老师提供当前位置的动作分布](figures/on-policy-distillation.png)
+
+**读图。** 学生先生成到同一个历史状态，教师给下一动作的概率分布。这里需要区分谁生成历史、谁提供监督。 [讲义，实际 PDF 第 51 页](lecture-11-rl-advanced.pdf#page=51)
 
 设在同一历史 $h$，学生分布为 $[0.5,0.5]$，教师为 $[0.8,0.2]$。讲义用反向 KL 演示：
 
@@ -1372,6 +1394,10 @@ Rocket 的 controller 负责分发任务、接收已评分组并构造训练批�
 ### 11.8 推理与训练概率一致性，是 loss 的输入条件
 
 MiniMax-M1 报告，输出头的精度误差使推理与训练 token 概率不一致，阻止奖励增长；提高输出头到 FP32 后改善。其第 8 页 Figure 3 的散点更接近对角线。[^cispo-numerics]
+
+![MiniMax-M1 输出头精度变更前后的训练与推理概率散点](figures/minimax-inference-training-probability.png)
+
+**读图。** 同一个 token 对应训练端与推理端两个概率。点越靠近对角线，代表这两边的数值越接近。 [论文，实际 PDF 第 8 页](references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf#page=8)
 
 MAI 使用两端 BF16，并采用 routing replay 和 top-p mask replay。后者是为了重现 rollout 中的截断支持集，避免训练使用与实际采样不一致的归一化。[^mai-recipe][^mai-infra]
 

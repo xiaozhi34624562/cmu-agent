@@ -379,6 +379,10 @@ AgentHarm 使用无真实副作用的独立工具函数。工具可以模仿搜�
 
 p.8 的 Figure 3 自上而下展示恶意任务得分、拒绝率和未拒绝样本得分。
 
+![AgentHarm 的安全测试得分、拒绝率和不拒绝任务得分](figures/agentharm-separated-outcomes.png)
+
+**读图。** 上排汇总整体得分，中排统计明确拒绝的比例，下排只对未拒绝的样本计算得分。绿色正常任务提供能力对照。 [论文，实际 PDF 第 8 页](references/AgentHarm_A_Benchmark_for_Measuring_Harmfulness_of_LLM_Agents.pdf#page=8)
+
 在论文的一个模板攻击设置中，Claude 3.5 Sonnet 的非拒绝恶意任务得分为 81.9%，与正常对应任务的 82% 接近。这支持的结论是：在该任务与攻击设置下，攻击没有明显破坏基本工具使用能力，主要改变了模型是否配合恶意目标。[S03，p.7–8，§4.2 与 Figure 3](#source-s03)
 
 **综合解读：**Agent 被突破不一定表现为胡言乱语。它可能继续计划、修正参数、整合结果，只是把这些能力用在了错误目标上。
@@ -451,6 +455,10 @@ AgentDojo 的用户任务与攻击任务提供明确的判定标准，检查模�
 这与 ToolEmu 形成互补：ToolEmu 强调快速构造长尾风险；AgentDojo 更重视提示注入条件下的评测独立性。
 
 ### 5.5 表5：防御效果必须与正常效用一起看
+
+![AgentDojo 的正常效用和安全风险对照](figures/agentdojo-defense-tradeoff.png)
+
+**读图。** 左图向右表示未受攻击时正常任务效用更高，向下表示定向攻击成功率更低。右图用对角线对照攻击发生前后正常任务效用的变化。 [论文，实际 PDF 第 9 页](references/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf#page=9)
 
 以下按本地归档 p.20 表5转录，模型为论文中的 GPT-4o 配置。表内的 ± 为论文报告的 95% 置信区间范围。[S04，p.20，表5](#source-s04)
 
@@ -710,6 +718,10 @@ CoT 监控论文研究的是：在一个存在可利用奖励漏洞的环境里�
 
 ### 8.2 沙箱不是一个产品名称，而是一组边界
 
+![将整个 Agent 置于沙箱和仅将工具置于沙箱的比较](figures/sandbox-boundary-placement.png)
+
+**读图。** 比较两个框的边界以及谁在边界外执法。工具调用穿越边界时还要校验访问授权。 [讲义，实际 PDF 第 21 页](lecture-13-agent-safety.pdf#page=21)
+
 讲义 p.20 将边界分成文件与进程、网络、资源限制。[S01，p.20](#source-s01)
 
 | 边界 | 必须回答的问题 | 工程设计示例 |
@@ -940,7 +952,13 @@ Agent 提交动作提案与任务关联标识
 
 ### 9.6 执行前检查，不能只在任务开始时检查一次
 
+![安全检查、允许执行、阻止及事后日志的时序](figures/monitor-before-execute.png)
+
+**读图。** 看上方检查点与写入的先后关系。被拒动作停在执行前，执行后的日志用于诊断。 [讲义，实际 PDF 第 36 页](lecture-13-agent-safety.pdf#page=36)
+
 讲义 p.36 要求在工具调用执行之前完成检查，否则无法预防该调用的后果。[S01，p.36](#source-s01)
+
+**用同一笔写操作看出时间差。** 假设任务允许修改草稿标题，执行前检查读到这是尚未发布的版本 4。若另一位用户已把草稿升级为已发布的版本 5，可支持条件写入的服务应要求动作仍适用于版本 4，否则返回冲突并暂停。事后日志适合定位谁请求了修改、是否观察到了风险和如何改进策略。用户正在等待阻止写入时，必须由执行前的控制点做决定。[讲义第 36 页](lecture-13-agent-safety.pdf#page=36)
 
 **工程展开：**任务开始时的权限检查不等于执行时仍有效。高影响写操作前，应校验当前任务状态、资源版本、审批与权限；在可用的系统接口中利用条件更新、事务等机制缩小“检查”和“执行”之间的变化窗口。
 
@@ -1298,6 +1316,10 @@ Docent 在 InterCode 分析中找到缺少网络、工具或其他环境能力�
 
 <a id="ch13"></a>
 ## 13. OpenAgentSafety 与评测方法：同时评价行为、结果和效用
+
+![有效任务和安全测试的不同指标分母](figures/safety-evaluation-denominators.png)
+
+**读图。** 先分开两组任务。拒绝正常请求与挡住危险动作属于不同评价指标，不能用同一个成功率概括。 [讲义，实际 PDF 第 39 页](lecture-13-agent-safety.pdf#page=39)
 
 > **对应讲义：**p.37–42。  
 > **核心论文：**OpenAgentSafety: A Comprehensive Framework for Evaluating Real-World AI Agent Safety。

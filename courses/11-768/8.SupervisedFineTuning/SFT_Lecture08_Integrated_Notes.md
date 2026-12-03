@@ -178,6 +178,10 @@ $$
 <a id="chapter-3"></a>
 ## 3. Mask、推理与停止行为：监督范围就是行为设计
 
+![一条 Agent 轨迹中计算损失的助手位置](figures/assistant-token-loss-mask.png)
+
+**读图。** 沿图从用户指令、助手动作到环境观察。观察能影响后续预测，直接计算模仿损失的是标色的助手部分。 [讲义，实际 PDF 第 12 页](lecture-08-sft.pdf#page=12)
+
 ### 3.1 Loss mask 与 attention mask 是两件事
 
 | 轨迹部分 | 是否作为有效输入被看到 | assistant-only 基线是否计算直接 loss |
@@ -283,6 +287,10 @@ IM 第 7 页 Figure 3 对比以下结果。为保持可比，两个模型在这�
 | Tulu 新样本上的回答 loss | 1.32 | 1.17 |
 
 IM 对训练数据拟合稍弱，却在新数据上更好。作者将其作为缓解过拟合的证据。[S11，§4.3、Figure 3，第 6–7 页](#src-s11)
+
+![Instruction Modeling 的训练集和测试集回答损失](figures/instruction-modeling-response-loss.png)
+
+**读图。** 固定用回答 token 计算损失，再分别比较训练数据与测试数据上的变化方向，检验拟合更强是否转化成泛化收益。 [论文，实际 PDF 第 7 页](references/Instruction_Tuning_With_Loss_Over_Instructions.pdf#page=7)
 
 **工程含义。** 如果训练集越来越好，独立任务越来越差，问题可能不是训练不够，而是监督过度集中在有限的输出形式上。监控训练 loss 不能代替验证集或任务评测。
 
@@ -427,6 +435,10 @@ MAI 的 SWE 环境构建提供了一个更具体的例子：在初始代码上�
 验收也可以分层。Nemotron 的 CUDA 数据先检查编译与数值正确性，再在合格候选中按实测运行时间选择；性能快不能补偿结果错误。这是具体领域的数据构建案例，不是所有 SFT 任务都需要运行时性能指标。[S03，§3.1.1，第 18–19 页](#src-s03)
 
 ### 5.2 少量高质量轨迹可以有效，但不存在通用最低条数
+
+![保持任务集合固定时，训练轨迹条数与效果的关系](figures/sft-rollout-saturation.png)
+
+**读图。** 横轴是固定任务集合下使用的训练轨迹比例。两条曲线按模型大小区分，最右端没有给出更多采样以后的结果。 [讲义，实际 PDF 第 23 页](lecture-08-sft.pdf#page=23)
 
 SWE-Gym 的 491 条成功轨迹，将其 32B Qwen2.5-Coder-Instruct 在 OpenHands 设置下的 SWE-Bench Verified 解决率从 **7.0% 提高到 20.6%**，Lite 从 **3.0% 提高到 15.3%**。[S08，§4.2、Table 3，第 5–6 页](#src-s08)
 
@@ -663,6 +675,10 @@ Kimi K3 的 XTML 围绕可扩展性、较低格式学习代价和解析/约束�
 
 第 46 页 Figure 16 将消息内部拆为 `think`、`response`、`tools` 通道，并通过索引关联并行工具调用与结果。它不是在普通字符串外面随便加几个标签，而是在规定模型与运行系统共享的交互语言。[S01，Figure 16，第 46 页](#src-s01)
 
+![Kimi K3 XTML 工具调用的消息和通道格式](figures/kimi-message-channels.png)
+
+**读图。** 并行调用通过索引与各自结果配对。阅读时把模型内部推理、面向用户的回答和工具消息看作不同通道。 [论文，实际 PDF 第 46 页](references/Kimi_K3_Open_Frontier_Intelligence.pdf#page=46)
+
 其中三个设计特别有工程价值。
 
 **配置的作用范围影响位置。** 全局工具声明与努力级别放在历史前；单次 `tool_choice`、`response_format` 放在历史后；动态工具通过新增声明插入会话。这样单次选项变化不必重写整个历史前缀。[S01，第 46–47 页](#src-s01)
@@ -878,6 +894,10 @@ $$
 
 ### 9.6 样本比例、token 比例与实际能力不是同一件事
 
+![同一 SFT 配方按样本数和 token 数统计的不同占比](figures/sample-vs-token-weight.png)
+
+**读图。** 逐行比较两列。33% 的帮助性与安全样本只占 2% 的 token，估算训练监督量时还需核对实际 mask。 [讲义，实际 PDF 第 18 页](lecture-08-sft.pdf#page=18)
+
 MAI 第 49 页的混合配方如下：
 
 | 能力 | 样本占比 | token 占比 |
@@ -887,6 +907,8 @@ MAI 第 49 页的混合配方如下：
 | 通用帮助性与安全 | 33% | 2% |
 
 作者明确指出，该配方中长 STEM/coding 轨迹占据多数 token，并未在实践中损害帮助性与安全能力。[S04，Table 10、§3.5，第 49 页](#src-s04)
+
+**怎么从表上看出长度差？** 把所有样本的平均长度设为 1 个单位，则 STEM/Coding 的相对平均长度约为 $0.89/0.56=1.59$。通用帮助性与安全的相对平均长度约为 $0.02/0.33=0.061$。前者约是后者的 26 倍，具体倍数受表格四舍五入影响。部署自己的数据管线时，可按同一来源同时统计采样前后的样本数、渲染后的总 token 数与 mask 保留下来的目标 token 数。有大量工具观察的轨迹即使渲染很长，如果观察被 mask，也不能仅凭总长度估计其监督项份额。[讲义第 18 页](lecture-08-sft.pdf#page=18)
 
 在统一 token 平均的简化条件下，某领域的损失项份额受采样比例、平均受监督长度、token 权重共同影响：
 
@@ -1105,6 +1127,10 @@ MAI 的实际例子是：自蒸馏要防止长上下文行为遗忘；最终轻�
 
 BalanceSFT 提供了更直接的非目标能力对照。在其函数调用训练实验中，Qwen2.5-Coder-7B-Instruct 的 HumanEval Pass@1 约为 0.866，普通 SFT 后约为 0.470，BalanceSFT 后约为 0.841。该结果说明应同时看工具能力与原有代码能力；它比较的是完整 BalanceSFT 方法，不能将能力保持全部归因于 SSB，也不代表普通 SFT 在其他设置中必然如此退化。[S10，§4.5、Figure 4b，第 8 页](#src-s10)
 
+![函数调用训练与原有 HumanEval 代码能力的不同变化](figures/balancesft-capability-retention.png)
+
+**读图。** 看中图的 HumanEval 等代码基准，比较基础模型、普通 SFT 和 BalanceSFT。左边是函数调用任务，纵轴指标与中图不同。 [论文，实际 PDF 第 8 页](references/FunReason_Enhancing_Large_Language_Models_Function_Calling_via_Self-Refinement_Multiscale_Loss_and_Automated_Data_Refinement.pdf#page=8)
+
 IM 的 instruction-tuning tax 与 KL 对照（见 4.1）提供了另一个角度：保留原有能力与学会新的交互行为应一起检验，任何一种正则化都不能只凭单组指标判定成功。
 
 **工程建议。** 目标能力以外，至少保留一组通用指令遵循、长输入信息使用、正常停止和基础任务回归。不能将“没有测到退化”表述为“没有退化”。
@@ -1115,6 +1141,10 @@ IM 的 instruction-tuning tax 与 KL 对照（见 4.1）提供了另一个角度
 ### 12.1 讲义的线性图，是教学总览而非单一模型的完整时间线
 
 讲义第 6 页用不同模型的数据规模说明 pre-training、mid-training、SFT、RL 的关系；其中包含 Nemotron 与 K2 Horizon 的数字。不能把这张图读成某一个模型真实、完整、严格线性的训练日志。[S00，第 6 页](#src-s00)
+
+![预训练、中期训练、SFT 与 RL 的数据规模示意](figures/training-stage-token-scale.png)
+
+**读图。** 各阶段横条按 token 数表达量级。阅读时先确认标注来自哪个模型，避免把不同公开报告拼成一条真实训练日志。 [讲义，实际 PDF 第 6 页](lecture-08-sft.pdf#page=6)
 
 第 8 页把 SFT 的 token 级目标与每 rollout 一个奖励并排，这是对相关 Agent 设置的教学简化；并不是所有 RL 都只能使用终局标量奖励。
 

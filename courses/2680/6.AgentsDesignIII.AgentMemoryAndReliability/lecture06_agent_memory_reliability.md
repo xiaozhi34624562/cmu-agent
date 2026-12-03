@@ -325,6 +325,10 @@ RAG 更像有人把资料找好放在桌面上。MemGPT 更进一步：Agent 可
 
 ### 3.2 按第 3 页架构图理解五类状态
 
+![MemGPT 的上下文、队列管理与外部存储](figures/memgpt-p03-memgpt-memory-hierarchy.png)
+
+**读图。** 先分清顶行的主上下文和输出缓冲区，再顺箭头区分 Queue Manager 写入历史与模型经函数执行器请求存储。 [MemGPT，Figure 3，实际 PDF 第 3 页](readings/MemGPT_Towards_LLMs_as_Operating_Systems.pdf#page=3)
+
 MemGPT 区分当前上下文与外部存储。当前上下文包含三个区域，外部存储包含两个重要部分。[R2，图 3、§2.1–2.3，pp. 2–3](#source-r2)
 
 | 区域 | 主要内容 | 读写责任 |
@@ -443,6 +447,10 @@ B → C
 它也预示了后面 Beyond the Leaderboard 的主题：**子技能分别能做，不代表组合起来就稳定完成。**
 
 ### 3.10 从 MemGPT 回到完整记忆设计
+
+![记忆从写入、组织、检索到失效的操作链](figures/lecture-p06-memory-design-operations.png)
+
+**读图。** 从左侧的问题开始读。接受一条记录之后，还要决定怎样组织、何时读、以后如何更新或删除。 [课程讲义，实际 PDF 第 6 页](6_agent_design_3.pdf#page=6)
 
 MemGPT 补上了主动读写和上下文调度，但早期实现并不等于完整的时间治理、跨用户隔离、衍生记忆删除、证据核验和生产恢复机制。
 
@@ -590,6 +598,10 @@ MemGPT 展示了模型控制型读取与运行时管理的结合：模型决定�
 
 ### 4.8 时间：有效时间与系统获知时间不能混淆
 
+![vLLM 到 SGLang 的生效时间与证据来源](figures/lecture-p14-valid-time-and-provenance.png)
+
+**读图。** 左侧是哪个事实在哪段时间成立，右侧是抽取出来的关系指向哪段原始经历。正文两种时间查询需要两侧同时可用。 [课程讲义，实际 PDF 第 14 页](6_agent_design_3.pdf#page=14)
+
 讲义要求 valid time 和 provenance：哪条事实在哪个时间成立，以及来自哪个 episode。[L06，p. 14](#source-l06)
 
 工程上，还可以增加 recorded time，即系统何时得到这条信息。
@@ -635,6 +647,8 @@ MemGPT 展示了模型控制型读取与运行时管理的结合：模型决定�
 
 同一份原始证据被多次摘要和引用，也不应被误认为多个独立来源。否则，记忆库中的重复记录会制造虚假的证据强度。这是本文对来源治理的工程要求。
 
+用讲义 p.14 的引擎切换检查一次按时间查询。若查询问「目前使用什么」，就先按当前业务日期筛出仍有效的事实，再显示 SGLang 及切换来源 Episode 28。若查询问「四月的性能记录跑在哪个引擎」，旧记录的有效区间和原来源应一并返回，答案应按四月期间的事实写成 vLLM。若检索已经把两条事实都返回，最终却在四月问题里引用六月记录，故障在有效期筛选或下游选择。若四月记录从来没进候选，再排查索引或检索。把两种查询一起用来验证，可同时覆盖讲义 p.18 的陈旧记忆与召回遗漏。[讲义实际 PDF pp.14、18](6_agent_design_3.pdf#page=14)
+
 ### 4.10 遗忘：停止使用与彻底删除是两种操作
 
 讲义列出标记无效、永久删除、TTL 到期、分层淘汰等方式。[L06，p. 13](#source-l06)
@@ -668,6 +682,10 @@ MemGPT 展示了模型控制型读取与运行时管理的结合：模型决定�
 
 <a id="chapter-5"></a>
 ## 5. Memory 也会制造故障：八类失败与持久化污染
+
+![记忆召回、时间、分类与隔离的失败类型](figures/lecture-p18-memory-failure-modes.png)
+
+**读图。** 看 Retrieval miss 和 Staleness 两格。记忆找不到与找到了过期记忆，需要查不同环节。 [课程讲义，实际 PDF 第 18 页](6_agent_design_3.pdf#page=18)
 
 > **核心依据**：[L06，p. 18](#source-l06)。  
 > **连接论文**：AgentDebug 的记忆错误与错误传播、MAST 的交接问题、Beyond the Leaderboard 的安全失败。
@@ -738,6 +756,10 @@ Beyond the Leaderboard 区分能力错误与安全错误：一个调用可以格
 
 ### 6.1 正确理解 $0.95^{50}$
 
+![逐步成功率均为 95% 时全轨迹无错误的概率](figures/lecture-p22-independent-step-reliability.png)
+
+**读图。** 横轴是步骤数，纵轴是全程无错误机会。图采用独立等概率假设，50 步约剩 8%。 [课程讲义，实际 PDF 第 22 页](6_agent_design_3.pdf#page=22)
+
 讲义假设每一步独立地以 95% 概率成功，并且任务要求每一步都成功，则：
 
 $$
@@ -791,6 +813,10 @@ $$
 真实系统中的检测器会误报、恢复会消耗预算，也可能执行错误补偿。因此，恢复策略必须和执行策略一样被评估。
 
 ### 6.3 五层故障：先找责任层，再决定修什么
+
+![任务规格、Harness、模型、工具和环境的五层定位](figures/lecture-p24-fault-layer-map.png)
+
+**读图。** 从最上面问任务规格是否清楚，然后沿执行路径检查每层。证据停在哪个层次，就先验证那层的实际输出。 [课程讲义，实际 PDF 第 24 页](6_agent_design_3.pdf#page=24)
 
 讲义区分 User / task spec、Agent harness、LLM、Tool layer、Environment。[L06，p. 24](#source-l06)
 

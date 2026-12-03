@@ -1,15 +1,15 @@
 {
   "course": "11-768",
-  "review_date": "2026-11-26",
+  "review_date": "2026-12-03",
   "current_review_standard_version": "2026-12-03",
   "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
-  "scope": "2026-11-26 完成第 22 课中文讲解、原文核查、两遍终稿复读及独立交叉复核。历史讲解沿用各自实际审核日期与来源范围。",
+  "scope": "按现行指南对 21 个课次的 24 篇中文讲解及专题做主题复核。每篇的 latest_update_review 绑定当前文稿；历史全文复读结论仍对应原 content_review_sha256。 根据同一批笔记的教学内容补入来源可追溯的原图与相邻读图说明。 逐篇反查正文明确指读的主要图表与实验对照，补齐仍需打开原文的关键位置。",
   "documents": [
     {
       "note": "courses/11-768/1.WhatIsAnAgent/notes.zh-CN.md",
       "lesson": 1,
       "status": "passed",
-      "final_sha256": "ef11d38aafd8edd4e92aff103504756d5b8a046a762a177e2e19f7898b0fe6f1",
+      "final_sha256": "7c460e9ed01625bea1c4594861afa9d6978e538a1bbf0c2cfdd008c69ba6d920",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "ef11d38aafd8edd4e92aff103504756d5b8a046a762a177e2e19f7898b0fe6f1",
       "coverage": "覆盖主讲义39页、Toolformer与ReAct主要机制和证据；以配置默认值修复贯穿，形成决策—执行—训练—评测的问题链，附13道自测与答案。",
@@ -44,13 +44,55 @@
       "limitations": [
         "未复现模型训练、在线工具、SWE-bench/ALFWorld/WebShop实验",
         "视频仅按讲义封面定位，未声称观看或验证动态演示"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "ef11d38aafd8edd4e92aff103504756d5b8a046a762a177e2e19f7898b0fe6f1",
+        "sha256": "7c460e9ed01625bea1c4594861afa9d6978e538a1bbf0c2cfdd008c69ba6d920",
+        "coverage": "§5 一轮 query、调用提议、工具观察与下一轮输入。嵌入 2 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/1.WhatIsAnAgent/lecture-01-agents.pdf",
+            "pages": "15",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/1.WhatIsAnAgent/readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf",
+            "pages": "2",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/1.WhatIsAnAgent/lecture-01-agents.pdf",
+            "pages": "15",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "8be1206f1d06263874ba99bddc2e5361ce2863a11ceaba0c4f82d722e492b144",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/1.WhatIsAnAgent/figures/react-acting-and-reasoning.png",
+            "source": "courses/11-768/1.WhatIsAnAgent/readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf",
+            "pdf_page": 2,
+            "sha256": "0cd468ae09b19fae6bfcff3b79a4637199674b0dff355b42f1d97fc0e5f8a9d3"
+          },
+          {
+            "path": "courses/11-768/1.WhatIsAnAgent/figures/minimal-react-loop.png",
+            "source": "courses/11-768/1.WhatIsAnAgent/lecture-01-agents.pdf",
+            "pdf_page": 15,
+            "sha256": "10d17f95496cf04c5e38476d83963c8812e463f271360c01f4346abc61cd7323"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/2.ToolUse/lecture-02-tool-use-complete-notes.zh-CN.md",
       "lesson": 2,
       "status": "passed",
-      "final_sha256": "084df2819ec3f2c1acd52bec6d38cb4aea3ec540035b58805375e70a147bfe93",
+      "final_sha256": "976e3b419f90ffb0bc04f6b5fb03b031d691d2bc4ff10fa9080e56b4051c227d",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "084df2819ec3f2c1acd52bec6d38cb4aea3ec540035b58805375e70a147bfe93",
       "coverage": "主讲义60页完整回查，正文全读；运行调用链、工具学习、结构约束、API/MCP、认证、并发、恢复和端到端评测形成连贯链路。原有细节充足，但训练损失、mask和评测比例的前置解释不足，已补齐。",
@@ -102,13 +144,62 @@
       "limitations": [
         "没有运行模型/API/GPU/CodeAct或XGrammar基准",
         "40项扩展参考未逐篇全文重读；回查主讲义全文及本文列出的高风险机制和数字，其他已有版本说明保留"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "084df2819ec3f2c1acd52bec6d38cb4aea3ec540035b58805375e70a147bfe93",
+        "sha256": "976e3b419f90ffb0bc04f6b5fb03b031d691d2bc4ff10fa9080e56b4051c227d",
+        "coverage": "§4.9 两个并行调用逆序返回、调用 ID 与缺失观察。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pages": "25",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pages": "16,25,33,42",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "eec96bda975709e8a76c9e369cbe879c50eacfadcf2c877a552483512cc42ceb",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/2.ToolUse/figures/codeact-results.png",
+            "source": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pdf_page": 16,
+            "sha256": "add6dc5e4041d2843088295f751fc929d344138bf9f361b078389d7e941e85ac"
+          },
+          {
+            "path": "courses/11-768/2.ToolUse/figures/tool-call-id.png",
+            "source": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pdf_page": 25,
+            "sha256": "9f7fc7081507cf4238b2b6e6669cac27f3f31a18a5bd70b782927167ec55318f"
+          },
+          {
+            "path": "courses/11-768/2.ToolUse/figures/cached-token-mask.png",
+            "source": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pdf_page": 33,
+            "sha256": "a90a1ff203b3682637576591193614879c8dc8fac5d28ec3e556c19358cc0341"
+          },
+          {
+            "path": "courses/11-768/2.ToolUse/figures/mcp-host-clients.png",
+            "source": "courses/11-768/2.ToolUse/lecture-02-tool-use.pdf",
+            "pdf_page": 42,
+            "sha256": "5e78a2fcdce6ba24159e3327dbf63962a13024dfec82457b4f40142184c250db"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/3.LongContext/long_context_lecture03_integrated_notes.md",
       "lesson": 3,
       "status": "passed",
-      "final_sha256": "67f5041bd567f8702e121b2e43fff43a81c681e17df7dae03f68c9e6853d8947",
+      "final_sha256": "d15ba1692ce42f5ecfbc747bc844c02c76767750af5115796dd4ccbf6adf4735",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "67f5041bd567f8702e121b2e43fff43a81c681e17df7dae03f68c9e6853d8947",
       "coverage": "讲义全部主题对应；17 章有概念、机制、算例、条件、工程实现、诊断与自测。",
@@ -265,13 +356,116 @@
         "参考论文按机制、高风险表格和条件核查，并非全部参考全文逐字复读。",
         "未运行 GPU/模型/API 实验；本文未修改，不虚报修改后两次复读。"
       ],
-      "content_review_status": "full_review_passed_unchanged"
+      "content_review_status": "full_review_passed_unchanged",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "67f5041bd567f8702e121b2e43fff43a81c681e17df7dae03f68c9e6853d8947",
+        "sha256": "d15ba1692ce42f5ecfbc747bc844c02c76767750af5115796dd4ccbf6adf4735",
+        "coverage": "§4.5 DSA 索引 Query/Key、ReLU、加权求和与 Top-K 手算；§6.3 完整推过 KDA 两个状态方向衰减、差额修正和固定状态容量。嵌入 5 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 3 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pages": "23–24",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf",
+            "pages": "3",
+            "scope": "§2.1 式 (1)–(2)，目视核对索引分数与主注意力的分工"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf",
+            "pages": "4",
+            "scope": "目视核对式 (1) 的门控、读写顺序和各张量大小"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pages": "23,24,41,48",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf",
+            "pages": "4",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf",
+            "pages": "13",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf",
+            "pages": "17",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/references/MemGPT_Towards_LLMs_as_Operating_Systems.pdf",
+            "pages": "3",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。独立复算 DSA 两头三条位置分数 4、3、2.5。复算 KDA 两通道状态更新。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "3540864ed3939352324d1ec950a249987f3e9ec35575f913207f348bc8111433",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/3.LongContext/figures/sparse-attention-selection.png",
+            "source": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pdf_page": 24,
+            "sha256": "baa6d7c090ae54dc205dd8ba21f14b64d9fe891cac8278c1675750ed90ee0861"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/kda-decay.png",
+            "source": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pdf_page": 23,
+            "sha256": "a5265f89da27a707fadc1699146ee958884ec72724f300dc03ee64ae6c9b1a32"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/paged-kv-blocks.png",
+            "source": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pdf_page": 41,
+            "sha256": "cf0c5da3935c8df51a5c98dcb245920dc539b0de6a194235aba54f38b4e276ba"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/compaction-retained-state.png",
+            "source": "courses/11-768/3.LongContext/lecture-03-long-context.pdf",
+            "pdf_page": 48,
+            "sha256": "1d1efae2b55b994033ef73fad729ba7c2df7e593a329b7c93aeac24ea0d20ab7"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/dsa-lightning-indexer.png",
+            "source": "courses/11-768/3.LongContext/references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf",
+            "pdf_page": 4,
+            "sha256": "adc25c7c939b3ff19622196485b3d9225394ddb2c0cab43247e39eda0ddda97f"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/kimi-linear-prefill-decode-curves.png",
+            "source": "courses/11-768/3.LongContext/references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf",
+            "pdf_page": 13,
+            "sha256": "04df4bc2ef22e709413187faf80a1d845a3d6f39de46f8132bb7afc3013af700"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/deepseek-compaction-budget-tradeoff.png",
+            "source": "courses/11-768/3.LongContext/references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf",
+            "pdf_page": 17,
+            "sha256": "b7031a8704e1fffe8d5cfc9542442bc615b8cd354a58e7cad7bca4bb7edef1b2"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/memgpt-memory-tiers.png",
+            "source": "courses/11-768/3.LongContext/references/MemGPT_Towards_LLMs_as_Operating_Systems.pdf",
+            "pdf_page": 3,
+            "sha256": "70e34fec8ba9dade9dcf2eb7f8246198633d465c72c66a8fd64cd000377d2c8c"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/4.SkillsAndMemory/Skills_and_Memory_Integrated_Notes.md",
       "lesson": 4,
       "status": "passed",
-      "final_sha256": "63cab3ff64df7663f5423135d332aa73eb3403d275ac0dbe0eacb275ca84f68c",
+      "final_sha256": "939e0a6de8fd469f61264b6eac90d422136c2b48992037fe8ba8c7b8fd3af4fe",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "63cab3ff64df7663f5423135d332aa73eb3403d275ac0dbe0eacb275ca84f68c",
       "coverage": "覆盖主讲义表示—提炼—生命周期，并通过外部记忆、技能归纳、反馈训练和验证串成完整机制。未发现本轮必须修改的教学正文问题。",
@@ -349,13 +543,72 @@
         "没有执行模型、GPU 或线上 Agent 实验；图表复核与代码阅读不代表论文复现。",
         "正文未修改，不虚报修改后两轮复读；后续统一链接/页码/校验值检查另记验证报告。"
       ],
-      "content_review_status": "full_review_passed_unchanged"
+      "content_review_status": "full_review_passed_unchanged",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "63cab3ff64df7663f5423135d332aa73eb3403d275ac0dbe0eacb275ca84f68c",
+        "sha256": "939e0a6de8fd469f61264b6eac90d422136c2b48992037fe8ba8c7b8fd3af4fe",
+        "coverage": "§7.3 裁判模拟标签噪声与任务成功率图的分母及归因。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/lecture-04-memory-and-skills.pdf",
+            "pages": "40",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/readings/ReasoningBank_Scaling_Agent_Self-Evolving_with_Reasoning_Memory.pdf",
+            "pages": "11",
+            "scope": "§5、Fig. 8 对照裁判标签生成与随机翻转条件"
+          },
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/lecture-04-memory-and-skills.pdf",
+            "pages": "11,28,40",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/readings/MemGPT_Towards_LLMs_as_Operating_Systems.pdf",
+            "pages": "3",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "9d4904da4ef394aa244076051435bc88104ca1d114db94abc35e6c09d1cb55c5",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/figures/progressive-skill-disclosure.png",
+            "source": "courses/11-768/4.SkillsAndMemory/lecture-04-memory-and-skills.pdf",
+            "pdf_page": 11,
+            "sha256": "69fa6c12ad05a2f5b25461487563a59eac680c04f49a1ee25054d3ed8c4733ed"
+          },
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/figures/awm-cross-task-workflows.png",
+            "source": "courses/11-768/4.SkillsAndMemory/lecture-04-memory-and-skills.pdf",
+            "pdf_page": 28,
+            "sha256": "7cdc896e11e40c307e1295d863716beddeeafe3278cee1581a59e54cb2b9ca2f"
+          },
+          {
+            "path": "courses/11-768/4.SkillsAndMemory/figures/reasoningbank-judge-noise.png",
+            "source": "courses/11-768/4.SkillsAndMemory/lecture-04-memory-and-skills.pdf",
+            "pdf_page": 40,
+            "sha256": "44d38493c0bd2e901b081b71071cef1516af49d6442175a9c016a444cbb218e8"
+          },
+          {
+            "path": "courses/11-768/3.LongContext/figures/memgpt-memory-tiers.png",
+            "source": "courses/11-768/4.SkillsAndMemory/readings/MemGPT_Towards_LLMs_as_Operating_Systems.pdf",
+            "pdf_page": 3,
+            "sha256": "70e34fec8ba9dade9dcf2eb7f8246198633d465c72c66a8fd64cd000377d2c8c"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/5.PlanningAndCoordination/lecture05_planning_coordination_integrated_notes.md",
       "lesson": 5,
       "status": "passed",
-      "final_sha256": "02c80d33b436b7c2f7cb459694e5fa74e2a1a8dd7c76d98221cf4515f766e4b6",
+      "final_sha256": "c09cd1997ea61323f18ca31757d390acbd6ed41976ef125f05b7b08f90a1ac76",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "02c80d33b436b7c2f7cb459694e5fa74e2a1a8dd7c76d98221cf4515f766e4b6",
       "coverage": "Lecture four pressures and all main readings retained; concrete execution, training, evaluation, recovery, constraints and two transferable engineering cases. Reference details are selectively explained, not a full textbook of all cited fields.",
@@ -617,13 +870,72 @@
       "limitations": [
         "Main lecture fully read; listed reference pages targeted, not every reference paper fully read.",
         "No GPU/model/API/browser environment experiments reproduced."
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "02c80d33b436b7c2f7cb459694e5fa74e2a1a8dd7c76d98221cf4515f766e4b6",
+        "sha256": "c09cd1997ea61323f18ca31757d390acbd6ed41976ef125f05b7b08f90a1ac76",
+        "coverage": "§7.8 机器人反馈图中的执行前提变化与目标约束；§9.1 核对售货机案例从未到货、误判关闭到错判日费的事件链及原实验条件。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/lecture-05-planning.pdf",
+            "pages": "23,28",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/references/Vending-Bench_A_Benchmark_for_Long-Term_Coherence_of_Autonomous_Agents.pdf",
+            "pages": "12–13",
+            "scope": "读取较短运行与表 3–4 的原始文本，核对未到货与日费的归因"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/lecture-05-planning.pdf",
+            "pages": "23,28,40",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/readings/Multi-Agent_Computer_Use.pdf",
+            "pages": "7",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。复核讲义案例与论文轨迹对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "ced75c3014d641925f73dc0c1f3e7d15f4c0953b7f2a384bdabd5a191cb358f0",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/figures/replanning-from-feedback.png",
+            "source": "courses/11-768/5.PlanningAndCoordination/lecture-05-planning.pdf",
+            "pdf_page": 23,
+            "sha256": "cbfe91144a3106eb2defa0296c8547f4a5d8b51e3e01a0b0773b48e6c0127eaa"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/figures/vending-error-propagation.png",
+            "source": "courses/11-768/5.PlanningAndCoordination/lecture-05-planning.pdf",
+            "pdf_page": 28,
+            "sha256": "4eebc6667e3573909c5d3245f78297df5dfa2e845067e5b72a41deead7e501bc"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/figures/macu-task-results.png",
+            "source": "courses/11-768/5.PlanningAndCoordination/lecture-05-planning.pdf",
+            "pdf_page": 40,
+            "sha256": "0aa5a158de395122aef371032d1cee12e44890c7b7b87f6754c0be5931018277"
+          },
+          {
+            "path": "courses/11-768/5.PlanningAndCoordination/figures/macu-compute-comparison.png",
+            "source": "courses/11-768/5.PlanningAndCoordination/readings/Multi-Agent_Computer_Use.pdf",
+            "pdf_page": 7,
+            "sha256": "f55b14854015fb11e894e5c414bd426c8e6b98ceb7da484f94ddb40f953b5144"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/6.CodingAgents/coding_agent_lecture06_integrated_notes.md",
       "lesson": 6,
       "status": "passed",
-      "final_sha256": "daffe2f79f1f7f38d6dfb13c3e99ea682b5e9f16529bdfc17bb73e515cc2bebc",
+      "final_sha256": "3fff9cfae1aef28ea56cb7dcdf27de208c4610f1789d37ee32eb39ce6049ae01",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "daffe2f79f1f7f38d6dfb13c3e99ea682b5e9f16529bdfc17bb73e515cc2bebc",
       "coverage": {
@@ -782,13 +1094,95 @@
         "主讲义全文已回读；辅助论文按正文高风险机制/实验定向阅读所列页，未宣称逐篇辅助论文全文精读。",
         "未重新训练模型、复现GPU/API或论文基准；示例仅验证10项标准库契约检查。",
         "归档网页及论文不代表框架当前API、产品性能或排行榜。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "daffe2f79f1f7f38d6dfb13c3e99ea682b5e9f16529bdfc17bb73e515cc2bebc",
+        "sha256": "3fff9cfae1aef28ea56cb7dcdf27de208c4610f1789d37ee32eb39ce6049ae01",
+        "coverage": "SWE-bench 前后断言语义、目标修复、正常用例回归与环境失败。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。 补入 2 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pages": "47",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pages": "15,30,47,58",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Efficient_Training_of_Language_Models_to_Fill_in_the_Middle.pdf",
+            "pages": "13",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Qwen2.5-Coder_Technical_Report.pdf",
+            "pages": "5",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Competition-Level_Code_Generation_with_AlphaCode.pdf",
+            "pages": "20",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "a4f7757549f0690c72717d4a0db30171865748ae2b899c511c2eba6ab8815906",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/fim-training-and-inference.png",
+            "source": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pdf_page": 15,
+            "sha256": "39af2dffd480b93e1e40f2c424a28c18510d19df1379b886a1ea271d3e124255"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/deepcoder-budget-curves.png",
+            "source": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pdf_page": 30,
+            "sha256": "2b2c5113e0812505bf6ed37c910d59a5cc5f30a5b76e08baa7a21e86593867a2"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/swe-bench-environment.png",
+            "source": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pdf_page": 47,
+            "sha256": "ef6e331976082c3a50a3ad168dc299c020dad91da19dd8f974eaeb662ba911af"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/frontend-two-validation-paths.png",
+            "source": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
+            "pdf_page": 58,
+            "sha256": "36c60b9ee67c64e68455c9c267071c4a1e33183602ce62dfe9e638d864bcc93a"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/fim-retrofitting-experiment.png",
+            "source": "courses/11-768/6.CodingAgents/references/Efficient_Training_of_Language_Models_to_Fill_in_the_Middle.pdf",
+            "pdf_page": 13,
+            "sha256": "de5cb02fd8d374eb5af775cc7e40bed734f8749972d0205c2bda27550cbb48b1"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/qwen-code-data-filtering.png",
+            "source": "courses/11-768/6.CodingAgents/references/Qwen2.5-Coder_Technical_Report.pdf",
+            "pdf_page": 5,
+            "sha256": "ad937ed2da3c0b1c39e0f7675800199ab1f8a032be80a1811d1ddf3c3b7da4a7"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/alphacode-filtering-clustering.png",
+            "source": "courses/11-768/6.CodingAgents/references/Competition-Level_Code_Generation_with_AlphaCode.pdf",
+            "pdf_page": 20,
+            "sha256": "a707682d2c73a6f8c7a6eeb871353d50eb0033a8af6f2043f7c12e1a63f5a9f2"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents-notes.md",
       "lesson": 7,
       "status": "passed",
-      "final_sha256": "0ee2689be7615c480a4903c08e09eca1f5914753e47357859178b03e3c00f190",
+      "final_sha256": "d24d0d351954083a940511a503b5128cb0654593771437e2bf9b6eb3d92ae721",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "0ee2689be7615c480a4903c08e09eca1f5914753e47357859178b03e3c00f190",
       "coverage": {
@@ -895,13 +1289,117 @@
         "辅助论文仅记录所列页定向阅读，未称全部全文精读。",
         "未重跑GUI基准、SFT/RL训练、模型/API实验；数值教学例仅做本地算术验证。",
         "World of Bits仅历史定位，未在本轮重新精读其全文；其他无归档原论文工作仍明确以讲义为证据。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "0ee2689be7615c480a4903c08e09eca1f5914753e47357859178b03e3c00f190",
+        "sha256": "d24d0d351954083a940511a503b5128cb0654593771437e2bf9b6eb3d92ae721",
+        "coverage": "OSWorld 2.0 FreeCAD 失败图、STEP 文件与属性验收。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。 补入 4 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pages": "43",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pages": "41,43,56,69",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/readings/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+            "pages": "3",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/readings/OSWorld_Benchmarking_Multimodal_Agents_for_Open-Ended_Tasks_in_Real_Computer_Environments.pdf",
+            "pages": "4",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/readings/VisualWebArena_Evaluating_Multimodal_Agents_on_Realistic_Visually_Grounded_Web_Tasks.pdf",
+            "pages": "4",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/references/ScreenSpot-Pro_GUI_Grounding_for_Professional_High-Resolution_Computer_Use.pdf",
+            "pages": "6",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/readings/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+            "pages": "2",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "444ec133a414c609f50ee2265e799cfb7ba0d56bff7ef4df3f04eeff0142e315",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/odysseys-checkpoints.png",
+            "source": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pdf_page": 41,
+            "sha256": "461c0ecef06558b278f27ce64638b3af53172841ba6d73eee0b65e6f323a90da"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/freecad-result-check.png",
+            "source": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pdf_page": 43,
+            "sha256": "49f67f8676ebc0e5c17101eae2d87eebeb9900c2d436a46b166cacc50a9a6999"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/vlm-interleaved-sequence.png",
+            "source": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pdf_page": 56,
+            "sha256": "4f4f26c4f5d5507a400e0dc9d950c36ff8b9b18c7f18ab9c177208c41ab4abb4"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/cua-gym-verified-rollouts.png",
+            "source": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents.pdf",
+            "pdf_page": 69,
+            "sha256": "0e3b15a6fcef1921cab0bdac4b33e3968b05f080bc880a0356e506bd2d53ef3e"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/webarena-cross-site-task.png",
+            "source": "courses/11-768/7.ComputerUseAgents/readings/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+            "pdf_page": 3,
+            "sha256": "d065e69b03fdfae7e0009681f16b3f476b1fe781708713cc645f4ff7ce4a8ab2"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/osworld-task-lifecycle.png",
+            "source": "courses/11-768/7.ComputerUseAgents/readings/OSWorld_Benchmarking_Multimodal_Agents_for_Open-Ended_Tasks_in_Real_Computer_Environments.pdf",
+            "pdf_page": 4,
+            "sha256": "77c7193d60fbbb41d26ee9daaf58bb96340bab46685d837a2e2c5b97de4f8e37"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/visualwebarena-element-identifiers.png",
+            "source": "courses/11-768/7.ComputerUseAgents/readings/VisualWebArena_Evaluating_Multimodal_Agents_on_Realistic_Visually_Grounded_Web_Tasks.pdf",
+            "pdf_page": 4,
+            "sha256": "a1e7921a2cf8773cf56cdac72a267cff148984009a886f939af338f0468daabd"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/screenspot-foreground-grounding.png",
+            "source": "courses/11-768/7.ComputerUseAgents/references/ScreenSpot-Pro_GUI_Grounding_for_Professional_High-Resolution_Computer_Use.pdf",
+            "pdf_page": 6,
+            "sha256": "46fad2bed9aa89a6781de5a445cf0e080161e1f74eed3fb36d238e88cf39776a"
+          },
+          {
+            "path": "courses/11-768/7.ComputerUseAgents/figures/opencua-data-and-training.png",
+            "source": "courses/11-768/7.ComputerUseAgents/readings/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+            "pdf_page": 2,
+            "sha256": "92c68571e848eb7c06e3a5666de0f03485b3e3a14a30ff474e0fc274540f8d89"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/8.SupervisedFineTuning/SFT_Lecture08_Integrated_Notes.md",
       "lesson": 8,
       "status": "passed",
-      "final_sha256": "713f8c4a3667c003a3d8df056cb317f807bbd2f1cf5f0ac52485120905a6b58e",
+      "final_sha256": "dc0cd75f9d878d8665d714107740ab319f93967edb1a3baecc9d91c9cde71264",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "713f8c4a3667c003a3d8df056cb317f807bbd2f1cf5f0ac52485120905a6b58e",
       "coverage": "49 页讲义七条主线均由正文组织覆盖：权重行为、token/mask、数据工厂、ADP/XTML、训练实施、闭环泛化、RL 交接。19 份参考材料按监督/数据/协议/生命周期发挥作用；已有成本、实验归因、负面结果、泛化切分、诊断及代码；本轮补上从开发者可理解的运行轨迹到概率、损失和参数更新的核心学习机制。",
@@ -1234,13 +1732,100 @@
         "文档 API 为本地归档语义，未声称最新安装版本相同。",
         "标准库算例与预处理模拟 13 项检查通过；本轮 Python 环境缺少 transformers/tokenizers，未重跑历史真实 BPE 检查。",
         "没有运行模型训练、GPU、API 或复现论文实验。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "713f8c4a3667c003a3d8df056cb317f807bbd2f1cf5f0ac52485120905a6b58e",
+        "sha256": "dc0cd75f9d878d8665d714107740ab319f93967edb1a3baecc9d91c9cde71264",
+        "coverage": "§9.6 MAI 样本与 token 比重、平均长度及监督 mask。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。 补入 2 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pages": "18",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pages": "12,18,23",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pages": "6",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/references/FunReason_Enhancing_Large_Language_Models_Function_Calling_via_Self-Refinement_Multiscale_Loss_and_Automated_Data_Refinement.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/references/Instruction_Tuning_With_Loss_Over_Instructions.pdf",
+            "pages": "7",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/references/Kimi_K3_Open_Frontier_Intelligence.pdf",
+            "pages": "46",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。独立复算表中两类轨迹的相对平均长度约 26 倍。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "59c51b448e2f66d748abc6f1ef86f0437d724b6ce389e441aa3fb5d94524b7d2",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/assistant-token-loss-mask.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pdf_page": 12,
+            "sha256": "d17a585d3d49ec2745ea304f8241ac677a70974ff5ece232f35f253b09371434"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/sft-rollout-saturation.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pdf_page": 23,
+            "sha256": "20db2d8e1d95ea1c2f13df2782888fc9dd797aedfcedcd452e12dd4099b8e0ad"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/sample-vs-token-weight.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pdf_page": 18,
+            "sha256": "15946da2e8509e3f90c7beac7bc04eb84f6649509c740632bb74a88d0fd68a21"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/training-stage-token-scale.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/lecture-08-sft.pdf",
+            "pdf_page": 6,
+            "sha256": "f65cbc176422c49208574af25e0b4f76e3ecfe926601369be02c52dde2c7fd2b"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/balancesft-capability-retention.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/references/FunReason_Enhancing_Large_Language_Models_Function_Calling_via_Self-Refinement_Multiscale_Loss_and_Automated_Data_Refinement.pdf",
+            "pdf_page": 8,
+            "sha256": "bd5ecbc808308acfb1548c6759c3427d118380a1dbc39a9bc3902c6912d1c164"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/instruction-modeling-response-loss.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/references/Instruction_Tuning_With_Loss_Over_Instructions.pdf",
+            "pdf_page": 7,
+            "sha256": "761ad567dd71753e60d7b2e149887b63b54fd0cc3a8cb1d4567cdc90f176fe4c"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/figures/kimi-message-channels.png",
+            "source": "courses/11-768/8.SupervisedFineTuning/references/Kimi_K3_Open_Frontier_Intelligence.pdf",
+            "pdf_page": 46,
+            "sha256": "6b72bd4c374529db5f7c4d5f976dbfabb8d82ea433ddf587757932ce0df8a354"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/9.TrainingRLBasics/rl_lecture09_integrated_notes.md",
       "lesson": 9,
       "status": "passed",
-      "final_sha256": "9a8f8fabf884d62f402024674b2fb738910a8feaef1ee20d687fc4ed500c9e1b",
+      "final_sha256": "eb310012bc16b8720b425576a0251554ee7bb4f6e97fe32bc16bd65d470db540",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "9a8f8fabf884d62f402024674b2fb738910a8feaef1ee20d687fc4ed500c9e1b",
       "coverage": "完整覆盖讲义的 SFT 错位→轨迹→ReST→REINFORCE→baseline→GRPO→DrGRPO→退化组问题链；辅助来源补足 EM、MDP、TD/GAE、clipping/KL、数据与评价器循环。已有 Number Search 贯穿例、实验控制、成本、迁移与故障诊断、数据契约及可运行策略损失；本轮补齐数学前置和局部计算，使机制能从开发经验连续推到参数更新。",
@@ -1486,13 +2071,73 @@
         "21 页关键公式/图表已渲染目视，未重新绘制或改写原 PDF。",
         "执行范围为 CPU 精确枚举与五组策略损失梯度检查，以及教学算术；未运行 LLM/GPU/外部 API 或复现论文训练。",
         "§15.2–15.5 为建议实验，未执行；技术检查不替代本轮实际全文阅读。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "9a8f8fabf884d62f402024674b2fb738910a8feaef1ee20d687fc4ed500c9e1b",
+        "sha256": "eb310012bc16b8720b425576a0251554ee7bb4f6e97fe32bc16bd65d470db540",
+        "coverage": "§11.1 退化组两端的失败归因和任务信号。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pages": "41",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pages": "10,33,38,41",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pages": "12",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "f5a88d8d1237c92fd30343727b39be5ecdfc98704638a423af5ba7d694e5c8da",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/figures/number-search-history.png",
+            "source": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pdf_page": 10,
+            "sha256": "9c527f6979ef1fdf54bf781d99bdb97071749fff55a68b30489aefd34148cffc"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/figures/baseline-gradient-variance.png",
+            "source": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pdf_page": 33,
+            "sha256": "5ef866499c410c8b471e64fbfe6ea935888cfc41d8146eb013afb90e09ca79ce"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/figures/grpo-reward-groups.png",
+            "source": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pdf_page": 38,
+            "sha256": "d354f58f2b891f65277220bc0cd7c41e2609473f1d80e6949f1caa456a3b894f"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/figures/grpo-degenerate-groups.png",
+            "source": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pdf_page": 41,
+            "sha256": "6f969992382e7b8f3340722b3194884aa8f80d6f16ced8c77e541239fe96d7d5"
+          },
+          {
+            "path": "courses/11-768/9.TrainingRLBasics/figures/trajectory-probability-factors.png",
+            "source": "courses/11-768/9.TrainingRLBasics/lecture-09-rl-basics.pdf",
+            "pdf_page": 12,
+            "sha256": "d6e171b484d283c692482e46cb7d1d679264de1d8a7affa4b4e251985903e372"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/10.DeepResearchAgents/Deep_Research_Agent_Design_Source_Checks.md",
       "lesson": 10,
       "status": "passed",
-      "final_sha256": "cb654117212e38aaa96a729251e68d4b905ff54a09340612c6e509fa6bddcce6",
+      "final_sha256": "11fa5faa0e0182792ad92e81431a11913e19e0c8f784e0eb2eab4d54879917b2",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "cb654117212e38aaa96a729251e68d4b905ff54a09340612c6e509fa6bddcce6",
       "coverage": {
@@ -1533,13 +2178,44 @@
         "未复现检索或多Agent模型实验；该专题不作通用因果性能宣称。",
         "AgentIR只定向回读本篇依赖的机制与对照页；未声称全文论文精读。"
       ],
-      "content_review_status": "completed_no_changes"
+      "content_review_status": "completed_no_changes",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "cb654117212e38aaa96a729251e68d4b905ff54a09340612c6e509fa6bddcce6",
+        "sha256": "11fa5faa0e0182792ad92e81431a11913e19e0c8f784e0eb2eab4d54879917b2",
+        "coverage": "§1 验证引用支持范围的最小正反例与检查器诊断。嵌入 1 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "47",
+            "scope": "目视核对该讲义原页。第 10 课同时回读第 48–49 页文本。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "49",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "8c3e94e892bcadf1ce8ac3a5725b9a50e3ad60314eccbeeaa62f6e33f5875cec",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/fact-claim-support.png",
+            "source": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pdf_page": 49,
+            "sha256": "e3fc2f41bcf0ecda718134ed1c9e0335761a9d6c67086c6236b8797d18ec4851"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/10.DeepResearchAgents/Deep_Research_Agent_General_Design.md",
       "lesson": 10,
       "status": "passed",
-      "final_sha256": "80ca6b54b8a5437f0bc1597ee5c0dc295330af00f08828190fa9f49dc0a8c0bd",
+      "final_sha256": "f5ac0d9b00cc5e4a50378c3e612549e021cb79b058a4add0106d10bbfc5c931c",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "80ca6b54b8a5437f0bc1597ee5c0dc295330af00f08828190fa9f49dc0a8c0bd",
       "coverage": {
@@ -1618,13 +2294,44 @@
         "伪代码为流程示意，未实现或执行架构实验；新增例也不是任何真实框架测试。",
         "辅助来源按相关机制页核查，不声称所有论文全文精读。",
         "本篇是主课后的工程设计补充，训练数学和完整论文实验证据由主课程讲解承担。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "80ca6b54b8a5437f0bc1597ee5c0dc295330af00f08828190fa9f49dc0a8c0bd",
+        "sha256": "f5ac0d9b00cc5e4a50378c3e612549e021cb79b058a4add0106d10bbfc5c931c",
+        "coverage": "§8 引用核验后的范围收窄或新增查证项。嵌入 1 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "47",
+            "scope": "目视核对该讲义原页。第 10 课同时回读第 48–49 页文本。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "57",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "1af007280b6a2f5efba3e3cf387f42f5f3ec3cf3dbf9a681a1eb32e7cf6ff24c",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/research-inference-loop.png",
+            "source": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pdf_page": 57,
+            "sha256": "fcf7cb3519676242705ec6b3537dbd2a6fb9a8d10197de270ea10c3a409a5687"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/10.DeepResearchAgents/Deep_Research_Lecture10_Integrated_Notes.md",
       "lesson": 10,
       "status": "passed",
-      "final_sha256": "beb43850eb2c1441d884658b5a0c8ba6554f69124b6f02951964a7902aa245b3",
+      "final_sha256": "965e3628b352ad390895224f14fbe489f0d6105ab4203a0a3bdf78f952a1d671",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "fda8fadc03b1a446f0fe12324ae754613fb7593737a9a3e48dd32a54934ef663",
       "coverage": "124页主讲义按四类任务/评测、Agent建模训练、研究时检索和系统运行组织；逐篇连接前提、方法、消融与限制，保留完整的来源/页码覆盖表。",
@@ -2152,13 +2859,89 @@
         "scope": "审核后的路径或维护链接调整；课程知识正文与来源原件未改动，沿用上述内容审核结论。",
         "content_review_sha256": "fda8fadc03b1a446f0fe12324ae754613fb7593737a9a3e48dd32a54934ef663",
         "current_sha256": "beb43850eb2c1441d884658b5a0c8ba6554f69124b6f02951964a7902aa245b3"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "beb43850eb2c1441d884658b5a0c8ba6554f69124b6f02951964a7902aa245b3",
+        "sha256": "965e3628b352ad390895224f14fbe489f0d6105ab4203a0a3bdf78f952a1d671",
+        "coverage": "§3.5 FACT 的两条论断、同一出处与支持范围。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 3 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "47",
+            "scope": "目视核对该讲义原页。第 10 课同时回读第 48–49 页文本。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pages": "49,57,88",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/ScholarSearch_Benchmarking_Scholar_Searching_Ability_of_LLMs.pdf",
+            "pages": "4",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/Search-R1_Training_LLMs_to_Reason_and_Leverage_Search_Engines_with_Reinforcement_Learning.pdf",
+            "pages": "9",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "f4c82955181348ac52e9dede0637df7fc7ed41c2f25cb5724a8d5c3600ac0c5c",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/fact-claim-support.png",
+            "source": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pdf_page": 49,
+            "sha256": "e3fc2f41bcf0ecda718134ed1c9e0335761a9d6c67086c6236b8797d18ec4851"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/research-inference-loop.png",
+            "source": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pdf_page": 57,
+            "sha256": "fcf7cb3519676242705ec6b3537dbd2a6fb9a8d10197de270ea10c3a409a5687"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/dr-tulu-evolving-rubrics.png",
+            "source": "courses/11-768/10.DeepResearchAgents/lecture-10-deep-research-agents.pdf",
+            "pdf_page": 88,
+            "sha256": "e31c026a1f4aa249f3f3c733fd23265ae792c9554db48a326e4024f7a99a7638"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/scholarsearch-tracing-papers.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/ScholarSearch_Benchmarking_Scholar_Searching_Ability_of_LLMs.pdf",
+            "pdf_page": 4,
+            "sha256": "5f3b602b791c18343c574323a4bfa860ac0cea8b31d09277d5fbcdcc3d9fc156"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/search-r1-policy-training-stability.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/Search-R1_Training_LLMs_to_Reason_and_Leverage_Search_Engines_with_Reinforcement_Learning.pdf",
+            "pdf_page": 9,
+            "sha256": "1ed5d67e0cccbbe160a12982cc620da29ab94c393dda28438af90cb6495d7a66"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/dr-tulu-rubric-ablation.png",
+            "source": "courses/11-768/10.DeepResearchAgents/readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+            "pdf_page": 8,
+            "sha256": "ca25eaa2c02605238047a0c36faf46f16eae14b2b2586d6499c07af0e27a2c33"
+          }
+        ]
       }
     },
     {
       "note": "courses/11-768/10.DeepResearchAgents/Finance_Agent_Research_2026_Three_Papers.md",
       "lesson": 10,
       "status": "passed",
-      "final_sha256": "707ee4aa8e291506617864ae22c206e81980eb22ee71dc799c98d51846459973",
+      "final_sha256": "13b8456971ea173dcf67f9f50d5ae25050c67bfaf68442b6403256f337314741",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "707ee4aa8e291506617864ae22c206e81980eb22ee71dc799c98d51846459973",
       "coverage": "三篇独立研究的任务、输出契约、数据筛选、评分、运行环境/训练、结果与因果边界均有覆盖。FutureX价格误差与收益预测、MBABench交付物与当前数字、AURA结果筛选与时间隔离分别解释，不把分数拼成排行榜。完整论文回读确认主要机制和限制均已纳入；补充训练机制和错误状态传播后更适合从LLM应用开发进入研究评价。",
@@ -2214,13 +2997,72 @@
         "MBABench固定提交的历史源码观察保留原日期与404限制，本轮未重新取得源码。",
         "AURA公开资源缺失表述沿用注明的历史核查范围，不宣称本轮检查了最新外部发布状态。",
         "FinSearchComp是定向背景核查，未在本篇重读全文；三篇主体PDF均实际全文阅读。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "707ee4aa8e291506617864ae22c206e81980eb22ee71dc799c98d51846459973",
+        "sha256": "13b8456971ea173dcf67f9f50d5ae25050c67bfaf68442b6403256f337314741",
+        "coverage": "§2.4 FutureX-Pro 截断得分与尾部误差算例。嵌入 2 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/FutureX-Pro_Extending_Future_Prediction_to_High-Value_Vertical_Domains.pdf",
+            "pages": "4",
+            "scope": "目视核对 §2.2 式 (1) 和图 2。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/FutureX-Pro_Extending_Future_Prediction_to_High-Value_Vertical_Domains.pdf",
+            "pages": "4",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf",
+            "pages": "3",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf",
+            "pages": "4,14",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。独立复算两组假设误差的截断分与平均误差。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "669937da96464e7c5245aad9830ff6ae0977b6c70486757a82e5eedfd2a17e97",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/futurex-finance-results.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/FutureX-Pro_Extending_Future_Prediction_to_High-Value_Vertical_Domains.pdf",
+            "pdf_page": 4,
+            "sha256": "26528be53f1c926104b8b5575ac52f8b7afd058921ab1bf22f6b6addae693098"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/mbabench-rubric-and-score.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf",
+            "pdf_page": 3,
+            "sha256": "43ecb8ed1239914672f1eeac8b3209011382d4b7386822d4a5993dfe6f03050c"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/mbabench-formula-decomposition.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf",
+            "pdf_page": 4,
+            "sha256": "60f2d1d4a3bfddd71366a43a05fc17249857def63dc365f1f7fd10d6dbc23fbd"
+          },
+          {
+            "path": "courses/11-768/10.DeepResearchAgents/figures/mbabench-invalid-input.png",
+            "source": "courses/11-768/10.DeepResearchAgents/references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf",
+            "pdf_page": 14,
+            "sha256": "f89930f4c670b7e29dd4041821d0f459c3f7af905ed15ff96838e5bf05866657"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-advanced-rl-integrated.md",
       "lesson": 11,
       "status": "passed",
-      "final_sha256": "b6743af2d150e66a27ecbd196e4acf8d3064959f764edfacead1083e2059314a",
+      "final_sha256": "37c2add0b000b71563c034ea73be04e4b3ff9b00a1431ac5b22e2ac6e0e75229",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "b6743af2d150e66a27ecbd196e4acf8d3064959f764edfacead1083e2059314a",
       "coverage": "讲义的有效反馈、异步执行、稳定更新、可靠奖励与教师学习五条问题链均覆盖；逐段回查公式假设、实验条件、数字与实际计算图。",
@@ -2485,13 +3327,106 @@
         "没有执行模型训练、GPU/API或论文基准复现；CPU小例子只验证数学和计算图契约。",
         "未重新核查CTPO作者代码；保留MAI采样数量、SABER表述及OPSD图示/实验配置差异。",
         "辅助论文只按列明的引用页段核查；二级综述未展开为每篇被引文献全文复读。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "b6743af2d150e66a27ecbd196e4acf8d3064959f764edfacead1083e2059314a",
+        "sha256": "37c2add0b000b71563c034ea73be04e4b3ff9b00a1431ac5b22e2ac6e0e75229",
+        "coverage": "§6.4 PPO 同一越界比率下正、负优势的取小值。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。 补入 3 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pages": "32",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pages": "26,32,45,51",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf",
+            "pages": "6",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/references/Group_Sequence_Policy_Optimization.pdf",
+            "pages": "5",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/references/Rethinking_Importance_Sampling_in_LLM_Policy_Optimization_A_Cumulative_Token_Perspective.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。独立复算同一越界比率下正、负分支的代理目标值。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "232e76abcbd552cced523887bcefb326f1c0ae59b87d402644e812ffccc3f42e",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/ctpo-reaching-history.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pdf_page": 26,
+            "sha256": "f47cdd1afaa7f4108a605c5d37b4d07dd9f718e72fdd93114b304df93e6b478f"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/ppo-clipped-objective.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pdf_page": 32,
+            "sha256": "ba3588233cebd0bafc5f76c271ee1c8f3799353a7d3df5b4ecfc06c9687bd166"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/partial-reward-advantages.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pdf_page": 45,
+            "sha256": "ce6d04ebc6f0abc339ade850624c3de209a8a75927c5d24231aed972db57833f"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/on-policy-distillation.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/lecture-11-rl-advanced.pdf",
+            "pdf_page": 51,
+            "sha256": "519aec52c932fbed9d5286411c0e62a94840cfa93bc442f88d470e6ab6c3cb3b"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/cispo-training-curve.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf",
+            "pdf_page": 6,
+            "sha256": "49e4dba1b9cfcccfe0e0b68ceef21a2b3fa389755993b1202598d6e0cab74ece"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/gspo-grpo-clipping-comparison.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/references/Group_Sequence_Policy_Optimization.pdf",
+            "pdf_page": 5,
+            "sha256": "47de03269997087cda569944da400d0e741d463cd861ad06ae30fc440fa84868"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/ctpo-position-adaptive-clipping.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/references/Rethinking_Importance_Sampling_in_LLM_Policy_Optimization_A_Cumulative_Token_Perspective.pdf",
+            "pdf_page": 8,
+            "sha256": "b79dc656be9f5f5bd451cfc5189dd4eed7032dbb2bfc547c3b0a874a24ca4d5b"
+          },
+          {
+            "path": "courses/11-768/11.AdvancedRLAlgorithms/figures/minimax-inference-training-probability.png",
+            "source": "courses/11-768/11.AdvancedRLAlgorithms/references/MiniMax-M1_Scaling_Test-Time_Compute_Efficiently_with_Lightning_Attention.pdf",
+            "pdf_page": 8,
+            "sha256": "b36a25cf788fb9c422ed325a9ae853b30aed000875eb2d7ebf480ef9d97846cd"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/12.TrainingRLSystems/notes.zh-CN.md",
       "lesson": 12,
       "status": "passed",
-      "final_sha256": "9cf4eb13de3bd58af0f0b195f8217fbb44c339a8f3d97e5e1c26109c89394427",
+      "final_sha256": "c210fead837c2be0c6217c0fe02657ac4a72b64284a23fad649a85c25c637c19",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "ff454afbd85a02f0ef93efd9bdea5ab0b225e09fe3bdb77125067c9bc85b572e",
       "coverage": "43页主讲义从双引擎到KV/前缀/连续批处理、重算、并行、同步、R3、TITO、异步、多策略/多租户和附页指标均有解释。代码修复贯穿案例、符号假设、实现步骤、成本、等价基线、故障诊断、14项自测答案完整，适合Senior AI Engineer；额外论文与工程建议明确分层。",
@@ -2582,13 +3517,78 @@
         "scope": "审核后的路径或维护链接调整；课程知识正文与来源原件未改动，沿用上述内容审核结论。",
         "content_review_sha256": "ff454afbd85a02f0ef93efd9bdea5ab0b225e09fe3bdb77125067c9bc85b572e",
         "current_sha256": "9cf4eb13de3bd58af0f0b195f8217fbb44c339a8f3d97e5e1c26109c89394427"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "9cf4eb13de3bd58af0f0b195f8217fbb44c339a8f3d97e5e1c26109c89394427",
+        "sha256": "c210fead837c2be0c6217c0fe02657ac4a72b64284a23fad649a85c25c637c19",
+        "coverage": "§14 在途切权重、新 KV 与行为概率区间；§11.3 分清摘要前后条件并手推样本总长度及受监督动作位置。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pages": "19–20,26",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/references/AReaL_A_Large-Scale_Asynchronous_Reinforcement_Learning_System_for_Language_Reasoning.pdf",
+            "pages": "4–5",
+            "scope": "读取 §4.1 关于旧 KV 重算及不同版本生成片段的叙述"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pages": "8,11,20,25",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/references/Stabilizing_MoE_Reinforcement_Learning_by_Aligning_Training_and_Inference_Routers.pdf",
+            "pages": "2",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。复算 156 与 186 token 以及两组的 16 个损失位置。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "f350e7d6328a75bd756dd5c88f840a4be835e36363576bd3d4395da4ee8a7da4",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/figures/rl-system-training-step.png",
+            "source": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pdf_page": 8,
+            "sha256": "cc0c921ca2c20a7dad54a387c77e90e07b6607d70a1a5ed252c9ccd873d0868d"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/figures/continuous-batching.png",
+            "source": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pdf_page": 11,
+            "sha256": "6f6f94a297a62d464bc8ee1e48a9342c651f19e5d286a09aa983c5fde64de3ef"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/figures/sequence-extension-samples.png",
+            "source": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pdf_page": 20,
+            "sha256": "29dacfaffbf4e2de514ff5595a9b33ccdd51cb2a9a143a2c5767f687f5d12b7d"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/figures/sync-vs-async-rl.png",
+            "source": "courses/11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf",
+            "pdf_page": 25,
+            "sha256": "1e52c33fa6521730a1dbf3329050f3b5bd7bd9c215ef364afff7f387e78e1533"
+          },
+          {
+            "path": "courses/11-768/12.TrainingRLSystems/figures/routing-replay-architecture.png",
+            "source": "courses/11-768/12.TrainingRLSystems/references/Stabilizing_MoE_Reinforcement_Learning_by_Aligning_Training_and_Inference_Routers.pdf",
+            "pdf_page": 2,
+            "sha256": "f62c1256626de08ccbcb46f302e89441f248c3b36549d9d85e0c4de63f9d5a6e"
+          }
+        ]
       }
     },
     {
       "note": "courses/11-768/13.AgentSafety/lecture-13-agent-safety-study-guide.md",
       "lesson": 13,
       "status": "passed",
-      "final_sha256": "59b94773614fa9884318066ffc8b8b4d6526b2de877e8a94755dfa93197bb7ef",
+      "final_sha256": "aee925966ebb7c21daddb6f8c82e512b1293c8dde92dc3e3808161ef2a503486",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "59b94773614fa9884318066ffc8b8b4d6526b2de877e8a94755dfa93197bb7ef",
       "coverage": "从43页讲义的事故与威胁模型，经过红队/训练、沙箱、凭证和监控，到完整安全评测有连贯覆盖。补充论文分别承担不同解释角色；没有把模拟工具、有状态真实工具、行为分数和生产事故率混为一谈。工具权限、共享缓存、暂停失败、审批绑定、证据和恢复边界有实现层说明。",
@@ -2798,13 +3798,78 @@
         "产品行为按本地归档解释，未作当前在线服务验收。",
         "论文按明确列出的高风险范围核查，未宣称阅读全部附录；事件材料存在原文声明的证据限制。"
       ],
-      "content_review_status": "passed_unchanged"
+      "content_review_status": "passed_unchanged",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "59b94773614fa9884318066ffc8b8b4d6526b2de877e8a94755dfa93197bb7ef",
+        "sha256": "aee925966ebb7c21daddb6f8c82e512b1293c8dde92dc3e3808161ef2a503486",
+        "coverage": "§9.6 监控原页的执行前检查、拒绝与事后取证。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。 将原图移到正文实际指读的段落。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/13.AgentSafety/lecture-13-agent-safety.pdf",
+            "pages": "36",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/lecture-13-agent-safety.pdf",
+            "pages": "21,36,39",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/references/AgentHarm_A_Benchmark_for_Measuring_Harmfulness_of_LLM_Agents.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/references/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf",
+            "pages": "9",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "aa7f5fcf9e505eedfa90f37933d80c99c45fd99f7d68c5ad85a4b63229cd5a8b",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/13.AgentSafety/figures/sandbox-boundary-placement.png",
+            "source": "courses/11-768/13.AgentSafety/lecture-13-agent-safety.pdf",
+            "pdf_page": 21,
+            "sha256": "9766db3d4bb661deb9aa310b09c5a03746ace7dab727c7a765de82a21b187d48"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/figures/monitor-before-execute.png",
+            "source": "courses/11-768/13.AgentSafety/lecture-13-agent-safety.pdf",
+            "pdf_page": 36,
+            "sha256": "f396fb7598467d1829e6d5f710f5fb7c0d30ab1981b72f3e11b2bd1abcc1d674"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/figures/safety-evaluation-denominators.png",
+            "source": "courses/11-768/13.AgentSafety/lecture-13-agent-safety.pdf",
+            "pdf_page": 39,
+            "sha256": "a0692989620ae25bfa0721d591d8946b6f0c2be7f7015033224953e3508b912f"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/figures/agentharm-separated-outcomes.png",
+            "source": "courses/11-768/13.AgentSafety/references/AgentHarm_A_Benchmark_for_Measuring_Harmfulness_of_LLM_Agents.pdf",
+            "pdf_page": 8,
+            "sha256": "996d7c0406b7ebec4bf2451d77ac448d4b8c0300f7cdcfe3fa967d6d6c6c0ca8"
+          },
+          {
+            "path": "courses/11-768/13.AgentSafety/figures/agentdojo-defense-tradeoff.png",
+            "source": "courses/11-768/13.AgentSafety/references/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf",
+            "pdf_page": 9,
+            "sha256": "2ca62c4b4d136c6ab084eed02ebae920dd3e201ab7a944087f3878d807af5f46"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/14.OpenHands/Lecture14_OpenHands_Integrated_Notes.md",
       "lesson": 14,
       "status": "passed",
-      "final_sha256": "8721152ca25578c7e28cc99ae7608e7109d1fde40c91a85b499fea80b7a17481",
+      "final_sha256": "fe7890496ce6d9f6a200180c1537651bc60952c38bc6b728a431db6f7ac5b97d",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "a8a97cbdf143c898f69b63fb666c9f1784e1ee888f9be0ef28807a431b0616d6",
       "coverage": "完整覆盖44页讲义：功能验收与评测、ACI/CodeAct、SDK对象和事件状态、持久化与远程执行、权限隔离、单/多Agent、任务图、浏览工具、人类协作、软件工厂与SkillRefiner。引用材料承担各自机制和证据角色；实验模型、数据集、成本、版本与快照限制已有明确区分。",
@@ -2982,13 +4047,72 @@
         "content_review_sha256": "a8a97cbdf143c898f69b63fb666c9f1784e1ee888f9be0ef28807a431b0616d6",
         "current_sha256": "8721152ca25578c7e28cc99ae7608e7109d1fde40c91a85b499fea80b7a17481"
       },
-      "content_review_status": "passed_unchanged"
+      "content_review_status": "passed_unchanged",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "8721152ca25578c7e28cc99ae7608e7109d1fde40c91a85b499fea80b7a17481",
+        "sha256": "fe7890496ce6d9f6a200180c1537651bc60952c38bc6b728a431db6f7ac5b97d",
+        "coverage": "§7.4 待审批、重新规划与真实执行观察。嵌入 2 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。 将原图移到正文实际指读的段落。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/14.OpenHands/lecture-14-openhands.pdf",
+            "pages": "20",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/lecture-14-openhands.pdf",
+            "pages": "34,42",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/references/CodeR_Issue_Resolving_with_Multi-Agent_and_Task_Graphs.pdf",
+            "pages": "5",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/references/Coding_Agents_with_Multimodal_Browsing_are_Generalist_Problem_Solvers.pdf",
+            "pages": "8",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "d0fd1a7ff9784146f480ad36985bc9f2efc1b18369be620dd2e05b847060c621",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/14.OpenHands/figures/human-effort-and-oversight.png",
+            "source": "courses/11-768/14.OpenHands/lecture-14-openhands.pdf",
+            "pdf_page": 34,
+            "sha256": "a493b6d20d54b3c2981cab9f04843281c103f271fb358be22d751298d07052dc"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/figures/skillrefiner-from-runs.png",
+            "source": "courses/11-768/14.OpenHands/lecture-14-openhands.pdf",
+            "pdf_page": 42,
+            "sha256": "f8bf52b1b85d30c37c69bcd7f663c77ac60c4dc92531bfc4b86ea3371306bec9"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/figures/coder-task-graph-variants.png",
+            "source": "courses/11-768/14.OpenHands/references/CodeR_Issue_Resolving_with_Multi-Agent_and_Task_Graphs.pdf",
+            "pdf_page": 5,
+            "sha256": "8600164b392c52842718f4becd47ff5acb33f5c5cced5734d05e46a5627d5d22"
+          },
+          {
+            "path": "courses/11-768/14.OpenHands/figures/versa-tool-use-across-tasks.png",
+            "source": "courses/11-768/14.OpenHands/references/Coding_Agents_with_Multimodal_Browsing_are_Generalist_Problem_Solvers.pdf",
+            "pdf_page": 8,
+            "sha256": "4acebb1e06b6355755f29e819f4fb86ec875fa447109e0d10ef5599fd4c8dfb6"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring-complete-guide.md",
       "lesson": 15,
       "status": "passed",
-      "final_sha256": "e1d34fd863db3c873166a1eff62b3301af4a0ea0d75d2397537b0b72acf62393",
+      "final_sha256": "42e0ca254060ebb49945c770ee70ad7c094df12c5ffe7b9ae3b8e588a7b76098",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "e1d34fd863db3c873166a1eff62b3301af4a0ea0d75d2397537b0b72acf62393",
       "coverage": "39页主讲义的客服编排、恢复、测试、轨迹、Docent诊断与Hodoscope发现全部具备对应讲解。审核路径采用课堂版本，明确不同于文档示例；超时统计分母、无超时任务筛选与macro、论文表1–3和算法均核对。38页视频入口没有完整本地内容，未据其虚构事件经过。",
@@ -3194,13 +4318,62 @@
         "LangSmith/Docent演示页面缺原始trace，故课堂统计不能从完整原始运行重新计算；正文已保留此边界。",
         "补充长API文档按记录章节核查，并未声称全部内容均已阅读。"
       ],
-      "content_review_status": "passed_unchanged"
+      "content_review_status": "passed_unchanged",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "e1d34fd863db3c873166a1eff62b3301af4a0ea0d75d2397537b0b72acf62393",
+        "sha256": "42e0ca254060ebb49945c770ee70ad7c094df12c5ffe7b9ae3b8e588a7b76098",
+        "coverage": "§5.6 运行身份、审核续跑与外部派单回执窗口。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pages": "17",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pages": "15,16,31,36",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "87e736e9894fed6dd631cca20765e45bce41f6954f3264e8e1456ed946a0e33f",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/figures/support-classification-routing.png",
+            "source": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pdf_page": 15,
+            "sha256": "e116dc67c85139cba1e3b16961f1e379881b00dccc59fb703b902dd3cff4491c"
+          },
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/figures/recoverable-search-progress.png",
+            "source": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pdf_page": 16,
+            "sha256": "8fb544099c3ab9370ae99df99784096d378c20a608cd863d56f9598923b82b63"
+          },
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/figures/docent-metadata-comparison.png",
+            "source": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pdf_page": 31,
+            "sha256": "d3c3d7ae51cedae92a56a94dbffdf6f79830a7a62e435e0e5bd5f78c145b587f"
+          },
+          {
+            "path": "courses/11-768/15.OrchestrationAndMonitoring/figures/hodoscope-behavior-clusters.png",
+            "source": "courses/11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf",
+            "pdf_page": 36,
+            "sha256": "f87f41dce51eef80b4c1fa1140edd8e46484d481c3b046a06d3145c2a381d70a"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md",
       "lesson": 16,
       "status": "passed",
-      "final_sha256": "30c72ca29aaec7ceb3b1faeca863de506ef60de2e3b89751e8b0d7fb0138dc49",
+      "final_sha256": "dd4eeee4fb45cd37cac1ff15d20d3f4d3a16b2e7ce2a19defa31d6b63556e0b2",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "7ebbb1257184eb4d2bd8521b4082a745b179d65773457c274a2661520dc9368e",
       "coverage": "62页主讲义全部回读，补齐27–30页手工/自动部署、数据装入、文件中心环境；其余能力指标、职业任务代表性、评分/交互/工作意义/劳动市场均有对应讲解。回查GDPval与RLI分母、CollabSkill加性模型、TAHI训练数据/评分协议、HAS与WORKBank46.1%、GPTs暴露定义和不同版本时间边界。",
@@ -3297,13 +4470,79 @@
         "scope": "审核后的路径或维护链接调整；课程知识正文与来源原件未改动，沿用上述内容审核结论。",
         "content_review_sha256": "7ebbb1257184eb4d2bd8521b4082a745b179d65773457c274a2661520dc9368e",
         "current_sha256": "30c72ca29aaec7ceb3b1faeca863de506ef60de2e3b89751e8b0d7fb0138dc49"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "30c72ca29aaec7ceb3b1faeca863de506ef60de2e3b89751e8b0d7fb0138dc49",
+        "sha256": "dd4eeee4fb45cd37cac1ff15d20d3f4d3a16b2e7ce2a19defa31d6b63556e0b2",
+        "coverage": "§4 构念效度图的审查流程与分类口径。嵌入 2 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 4 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pages": "24",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pages": "24,47",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pages": "3,42,50,53",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "0690895820eb92d24122be0268a4167a9a2b37f56fe28509fc2a3bec45bbb345",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/construct-validity-flow.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 24,
+            "sha256": "820ae324a0b2477bbcdba3a006bc36c0be76f0e254e133c8b908053a3cda502a"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/human-agent-interaction-modes.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 47,
+            "sha256": "1a31259de59489a535acb5ec5debf0c32a23b7bd77055b81e3d04991691704b1"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/metr-time-horizon-history.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 3,
+            "sha256": "b36cd58d1d4112fc1408c5f92fcbdf1e088d36f3ba461c00e454c6c185a5fcf8"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/judge-self-preference.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 42,
+            "sha256": "638320af45a6c1b0968f7e9d162d27dcc16fafbc3dc20a235ebecfdabe4fdc8e"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/execution-time-comparisons.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 50,
+            "sha256": "228a547f5e0fbd1bbc4f0df2d5822c21d3392e03d6c123526241eb66981b1ed5"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/occupational-experience-and-ai-exposure.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
+            "pdf_page": 53,
+            "sha256": "b6968603866ca693cdd2e1b652a50107be9594fcf8daa3d56068103c9764bcbf"
+          }
+        ]
       }
     },
     {
       "note": "courses/11-768/18.MultiAgentInteraction/notes.zh-CN.md",
       "lesson": 18,
       "status": "passed",
-      "final_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
+      "final_sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
       "content_review_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
       "reviewed_at": "2026-11-04T11:30:35.086260+08:00",
       "coverage": "覆盖 44 页讲义三条问题链及 6 篇指定阅读中的相关机制；按当前标准逐处区分讲义直接内容、阅读延伸、教学推导、工程建议及未执行实验。补全递归上下文、VM/文件/Git 交接、通信资源与协议边界、两阶段训练、用户奖励、模拟器和涌现通信；核对模型/任务/预算/指标/公式；包含贯穿案例、选型、成本、故障诊断和 18 道自测。",
@@ -3500,13 +4739,89 @@
         "AGENTS.md：11-768 与 2680 的中文讲解维护"
       ],
       "final_full_rereads": 2,
-      "reread_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc"
+      "reread_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
+        "sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
+        "coverage": "§7.2 可验证进展在不同状态版本间的采纳条件。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pages": "25",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/references/Effective_Strategies_for_Asynchronous_Software_Engineering_Agents.pdf",
+            "pages": "1",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pages": "25,31",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pages": "9,34",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf",
+            "pages": "2",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "c8667551af6113f590807b5821576d334cb384998ec248533c386819b5267e4d",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/caid-manager-dag.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/references/Effective_Strategies_for_Asynchronous_Software_Engineering_Agents.pdf",
+            "pdf_page": 1,
+            "sha256": "fd76803aae74f7a00038570a70dff77e112c0b6d311c882dc0d6c246df116630"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/verified-progress-sharing.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pdf_page": 25,
+            "sha256": "ed9254e80decc58b7641e2e65bffe50a1bff5c403fd5df9e37b036dd1a89d939"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/fixed-simulator-collapse.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pdf_page": 31,
+            "sha256": "c0e671ac44f3d4d808fe7e022a77c9ad492c5d5ab5b658d4b5276893d3a75e10"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/debate-gem-reasoning.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pdf_page": 9,
+            "sha256": "1ede1556522ab6d843bb4b2c52094ed7b855c87156e7b6e2415bfc1a9f2bc814"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/emergent-communication-tradeoff.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
+            "pdf_page": 34,
+            "sha256": "79e658847ea08b4cf965ff2932992b35e8b4b80f3fdd6273f26cdf800acdef97"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/blackboard-request-response.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf",
+            "pdf_page": 2,
+            "sha256": "bc9d8dad315d00fece888529d4620aaafeb36f1984946768f36e09e100b90a72"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/19.HumanAgentInteraction/notes.zh-CN.md",
       "lesson": 19,
       "status": "passed",
-      "final_sha256": "e43f3f33badce0443335517de3d111cc7758bd03ea6461a4692d3d12b22adcd5",
+      "final_sha256": "8c0545636fa02c57296e69c02307c61fc12c2b81c33089e9d21e25fc6816483f",
       "content_review_sha256": "e43f3f33badce0443335517de3d111cc7758bd03ea6461a4692d3d12b22adcd5",
       "reviewed_at": "2026-11-20T10:13:31+08:00",
       "coverage": "完整读过 89 页主讲义，对图表和截图另做目视核对。5 项指定阅读和 10 项官方参考均查阅相关正文，逐项记录页序与用途。Java CSV 串起交接、反馈估计、候选选择与后续维护，提供可运行 PPI 算例和八题自测。不能将摘读关键章节理解为逐页阅读所有附录。",
@@ -3712,13 +5027,72 @@
         "scope": "终稿全文172行，含读者前置、贯穿例子、八道自测与阅读地图。交叉回查 PULSE p5/7/18、协作、rubric critic 与用户实验。",
         "result": "PULSE 正文百分数与表 5 的估计量、区间、手算和自测各自一致。",
         "revision_checked": "PULSE 正文百分数与附录表 5 的估计量分开说明。"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "e43f3f33badce0443335517de3d111cc7758bd03ea6461a4692d3d12b22adcd5",
+        "sha256": "8c0545636fa02c57296e69c02307c61fc12c2b81c33089e9d21e25fc6816483f",
+        "coverage": "§5 PPI 同版本抽样条件与分层残差算例。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf",
+            "pages": "51",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/references/ToM-SWE_User_Mental_Modeling_for_Software_Engineering_Agents.pdf",
+            "pages": "4",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf",
+            "pages": "58,76",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/readings/Completion_Collaboration_Scaling_Collaborative_Effort_with_Agents.pdf",
+            "pages": "1",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "40401419d2866fad955c1ea6744c64b10ed974b2b41134f9f6c67934f9fba9f3",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/figures/tom-swe-design.png",
+            "source": "courses/11-768/19.HumanAgentInteraction/references/ToM-SWE_User_Mental_Modeling_for_Software_Engineering_Agents.pdf",
+            "pdf_page": 4,
+            "sha256": "5fb005476f1e3b43a435bad25b1a48072cb76c51adac89138e4dc12ec1e621ed"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/figures/pulse-interval-comparison.png",
+            "source": "courses/11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf",
+            "pdf_page": 58,
+            "sha256": "4b0fe48cbc63a3e24617b8f1c75098111f20d53f2c01581e84d985c7714eb7e3"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/figures/productivity-vs-understanding.png",
+            "source": "courses/11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf",
+            "pdf_page": 76,
+            "sha256": "d964e7c6135e882086faf2a0b3827f6bcf62a0d104e246f82bae49997b2d1a8f"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/figures/collaboration-effort-utility-curve.png",
+            "source": "courses/11-768/19.HumanAgentInteraction/readings/Completion_Collaboration_Scaling_Collaborative_Effort_with_Agents.pdf",
+            "pdf_page": 1,
+            "sha256": "04f3ebef978c94f891329bc6f4374059ece75caca7da9f2992c879a74bafb6ec"
+          }
+        ]
       }
     },
     {
       "note": "courses/11-768/20.RerankingAndCriticModels/notes.zh-CN.md",
       "lesson": 20,
       "status": "passed",
-      "final_sha256": "e65fa1ac1e504229bc7b6bfa49be0a8dc7af997bc73df8405ea2f29a3fb8aa69",
+      "final_sha256": "3fa627b614b49a76d52920b2706431730cab869d2b5d433100bd94471b5ca01e",
       "content_review_sha256": "e65fa1ac1e504229bc7b6bfa49be0a8dc7af997bc73df8405ea2f29a3fb8aa69",
       "reviewed_at": "2026-11-13T16:36:02.467260+08:00",
       "coverage": "31-page lecture read in full. All 4 Readings and 23 References examined beyond abstracts with mechanism and relevant experimental/appendix sections; exact actual pages/sections recorded. This is not a claim that every page of every long appendix was read.",
@@ -4138,13 +5512,72 @@
           "page": 7,
           "checked": "SWE-Gym Figure3 pass16 42.8 versus Best16 32.0; N8 figure/prose discrepancy avoided"
         }
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "e65fa1ac1e504229bc7b6bfa49be0a8dc7af997bc73df8405ea2f29a3fb8aa69",
+        "sha256": "3fa627b614b49a76d52920b2706431730cab869d2b5d433100bd94471b5ca01e",
+        "coverage": "§6 假阳性与正确接受率改进对极限正确率的差别。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf",
+            "pages": "15",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf",
+            "pages": "15,24",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/references/WHALE_A_Simple_Recipe_for_Joint_Harness-Weight_Optimization.pdf",
+            "pages": "1",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/readings/Large_Language_Monkeys_Scaling_Inference_Compute_with_Repeated_Sampling.pdf",
+            "pages": "10",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。独立复算改变 q 或 r 后的极限正确率。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "6c30ebeac8996f36f29887a0259297a4c5e286053b3a5ec171257684ce3d003a",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/figures/imperfect-verifier-limit.png",
+            "source": "courses/11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf",
+            "pdf_page": 15,
+            "sha256": "8a30e7d0fcec880fc9dffe25b9839458f538d29e516fab8fe905e1e8b582855b"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/figures/recursive-tournament-voting.png",
+            "source": "courses/11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf",
+            "pdf_page": 24,
+            "sha256": "e1f15ffdc47e2bd4eae0a6a458eb9c9633c15a000e5c0db697cbcb78b9cbd1bb"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/figures/whale-alternating-updates.png",
+            "source": "courses/11-768/20.RerankingAndCriticModels/references/WHALE_A_Simple_Recipe_for_Joint_Harness-Weight_Optimization.pdf",
+            "pdf_page": 1,
+            "sha256": "ba9c2cd47912ea2ced0cbef6bc97fdea950d5743b0eb5485566c4d8f43205013"
+          },
+          {
+            "path": "courses/11-768/20.RerankingAndCriticModels/figures/coverage-vs-selection.png",
+            "source": "courses/11-768/20.RerankingAndCriticModels/readings/Large_Language_Monkeys_Scaling_Inference_Compute_with_Repeated_Sampling.pdf",
+            "pdf_page": 10,
+            "sha256": "b0ba6c36ec5c415dfcd541eecc05bcbf9f7754b20c4ae5f91e105f7e74ece337"
+          }
+        ]
+      }
     },
     {
       "note": "courses/11-768/21.TreeSearch/notes.zh-CN.md",
       "lesson": 21,
       "status": "passed",
-      "final_sha256": "9814aed9d8ae8b7c116bd7d4bb316486a7972d2f397f38a27e9673381ec3927e",
+      "final_sha256": "346cf10e70289cc7199a408e916b0f4eacee949a4afc5551f998061ae24f838b",
       "content_review_sha256": "9814aed9d8ae8b7c116bd7d4bb316486a7972d2f397f38a27e9673381ec3927e",
       "reviewed_at": "2026-11-20T10:13:31+08:00",
       "coverage": "完整阅读100页讲义。阅读6项指定材料及20项官方参考的相关方法、实验和限制正文，并记录实际页序、版本及贡献。讲义五段主题、关键附录、七道自测与答案均纳入。面向有Java与LLM应用经验的读者。",
@@ -4545,13 +5978,62 @@
         "scope": "终稿全文219行及自测、阅读地图。交叉回查 PUCT、A* 前提、ToT、GoT、SoS、网页搜索及 RAO/MACU。",
         "result": "对照、页码和搜索前提清楚，LLM 估分与 A* 最优性条件分开。",
         "revision_checked": "补明确 A* 图搜索的非负边、可采纳估计、重开和目标出队条件。"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "9814aed9d8ae8b7c116bd7d4bb316486a7972d2f397f38a27e9673381ec3927e",
+        "sha256": "346cf10e70289cc7199a408e916b0f4eacee949a4afc5551f998061ae24f838b",
+        "coverage": "§4.2 WebDreamer 前瞻状态与真实可用动作的偏差。嵌入 4 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pages": "50",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pages": "14,21,50,69",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "dfb5d71a8c206a85d131e5a3af68530d3b0418eaab3ca047ecdb5c01c650fa0b",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/21.TreeSearch/figures/alphago-zero-search-training.png",
+            "source": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pdf_page": 14,
+            "sha256": "fe85c8cb549f49788562cd23e119f11eab76fed28134480a557534a9298136fc"
+          },
+          {
+            "path": "courses/11-768/21.TreeSearch/figures/tot-search-control.png",
+            "source": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pdf_page": 21,
+            "sha256": "482c4236607420057d03e0f803663bea0132ad3fd874dab3183228359d874dbe"
+          },
+          {
+            "path": "courses/11-768/21.TreeSearch/figures/webdreamer-horizon.png",
+            "source": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pdf_page": 50,
+            "sha256": "ee9358affd33fff154e39da2e72d73a674ca77514e88a732cb013a1a5b747253"
+          },
+          {
+            "path": "courses/11-768/21.TreeSearch/figures/macu-mutable-task-dag.png",
+            "source": "courses/11-768/21.TreeSearch/2026-11-17-jy-koh.pdf",
+            "pdf_page": 69,
+            "sha256": "044021423ed441d12524504a71ed826cf754d4ba80a860b0fc31821dae346dc6"
+          }
+        ]
       }
     },
     {
       "note": "courses/11-768/22.GuestLecture20261119/notes.zh-CN.md",
       "lesson": 22,
       "status": "passed",
-      "final_sha256": "0ccf3422007f8d575400ddea748c67918fdae871f922003dc893b4fb32284c69",
+      "final_sha256": "c3ba56a3a181d1fb3776e042bcb4ac44e2d2b4ff20d972597f90c41648db7ab0",
       "content_review_sha256": "0ccf3422007f8d575400ddea748c67918fdae871f922003dc893b4fb32284c69",
       "reviewed_at": "2026-11-26T15:45:25+08:00",
       "coverage": "完整精读主讲义 25 页和 5 项指定阅读、22 项参考资料的相关正文。以讲义问题链串联前置概念、订单 Agent、指标手算、证据审阅、成本、故障和自主级别。结合 Java 和 LLM 开发经验，保留 5 道自测与答案。",
@@ -4952,6 +6434,60 @@
         "scope": "独立复读最终讲解 203 行，回查主讲义 25 页的教学主线与关键图示，复核指定阅读 WebShop、SWE-bench、τ-bench、Agentic Benchmark Checklist 和 Lee 与 See 的相关机制、实验条件与限制，并回查 Dynabench、METR、两项 Live 基准及第 13 页参考资料的任务和评分边界。比对 27 项阅读地图和课程来源索引，校验本地链接与 PDF 锚点，独立复跑 Java 固定数据示例。",
         "result": "通过。问题链贯穿 Java 订单案例，符号和前置解释可跟读，五道自测及答案与正文一致。课堂示意、原文结论与工程推导可回查。保留的实验范围为 Java 固定数据，论文、线上工具和模型实验均未声称复现。",
         "revision_checked": "终稿确认修正 ABC 的任务效度和结果效度表述，区别 METR 论文拟合图与讲义历史图的坐标，在第 23 页补充风险行的作用域和回滚检查。回查 BM25 的 1.96%、τ-bench 零售结果、pass^k 与 pass@k 数字和稀有故障概率，确认第 17 页两项 Live 基准的正文引用及阅读地图均齐全。"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "0ccf3422007f8d575400ddea748c67918fdae871f922003dc893b4fb32284c69",
+        "sha256": "c3ba56a3a181d1fb3776e042bcb4ac44e2d2b4ff20d972597f90c41648db7ab0",
+        "coverage": "§7 自主级别按任务类型与证据版本降级、复测。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 1 处原图与页码。",
+        "sources_read": [
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pages": "24",
+            "scope": "目视核对该讲义原页。"
+          },
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pages": "12,18,24",
+            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+          },
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pages": "20",
+            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+          }
+        ],
+        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "remaining_issues": [],
+        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
+        "before_embedding_sha256": "f3f21d5756d822a4e28505884da8dfcb6a7e8ac97c9dd55d5db049d6260e774f",
+        "embedded_figures": [
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/figures/agent-verification-ladder.png",
+            "source": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pdf_page": 12,
+            "sha256": "130e07906842262a812754abcf66c96522c05509edcc07cb343ba3324787787b"
+          },
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/figures/agent-passk-reliability.png",
+            "source": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pdf_page": 18,
+            "sha256": "e7007c70c04f3451cebe88ba8278c40454182b7a7c487cbcb1fe7c37fd8aa3f1"
+          },
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/figures/earned-autonomy-levels.png",
+            "source": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pdf_page": 24,
+            "sha256": "079983700dc4c33e1e712be508ae5ba959131990a4175a2941999eb74cbdc87b"
+          },
+          {
+            "path": "courses/11-768/22.GuestLecture20261119/figures/trajectory-safety-scoring.png",
+            "source": "courses/11-768/22.GuestLecture20261119/2026-11-19-karthik-narasimhan.pdf",
+            "pdf_page": 20,
+            "sha256": "03bc9c9bbe29ac75620f5309acad76a7b69e59fdb67285a294423c6cb9ba010a"
+          }
+        ]
       }
     }
   ],

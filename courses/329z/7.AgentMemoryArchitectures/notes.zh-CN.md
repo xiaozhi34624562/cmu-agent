@@ -80,6 +80,10 @@ $q_t$ 是当前请求，$h_t$ 是任务历史，$M_t$ 是持久记忆，$c_t$ �
 
 讲义 pp.15–21 借 CoALA 组织概念，原文图 4 则进一步区分内部动作与外部动作：检索把长期记忆读入工作区，推理在工作区内产生新信息，learning 把信息写入长期记忆，grounding 执行环境动作。这里的 learning 不专指梯度训练；写入一条可复用经验也属于该框架的学习动作。[CoALA，§4、图 4–5，PDF pp.8–11](readings/Cognitive_Architectures_for_Language_Agents.pdf#page=8)；[L7，pp.15–21](slides/lecture07.pdf#page=15)
 
+![CoALA 的记忆与动作职责](figures/lecture-07-p016-coala-memory.png)
+
+从工作记忆看向长期存储与外部环境。内部检索和外部动作分别改变不同状态。 [讲义实际 PDF 第 16 页](slides/lecture07.pdf#page=16)
+
 还要修正一个常见缩写：讲义把 working memory 概括为当前 context window；CoALA 原文定义更广，它是跨模型调用保留的活动状态数据结构，每次只选其中一部分构造输入。程序中的任务变量、待执行调用和活动目标可以属于工作状态，即使未全部放入本轮 prompt。[CoALA，§4.1，PDF p.9](readings/Cognitive_Architectures_for_Language_Agents.pdf#page=9)
 
 参数记忆与上下文记忆则是另一条分类轴。模型权重可以承载通用语义和操作倾向；外部检索可以把事实、轨迹或 Skill 放入上下文。同一种“程序知识”可能以两种形式存在，因此不能把“有 Skill 文件”和“模型已经训练掌握 Skill”画等号。讲义 p.21 的 episodic 参数项标为不适用，应按其工程分类理解，不能扩展成“模型训练绝不会记住个别事件”的绝对命题。
@@ -137,6 +141,10 @@ MemGPT 的操作系统比喻解决的是“主上下文有限，外部存储可�
 
 其 main context 分为只读 system instructions、可读写 working context，以及 FIFO 消息队列。外部有 recall storage，保留消息历史；archival storage，保存可检索的任意文本。Queue manager 管理历史和容量；function executor 解释并执行模型提出的记忆函数调用。模型可以查询外部资料、修改工作记忆，再继续推理。[MemGPT，§2.1–2.3，图 3，PDF pp.2–3](readings/MemGPT_Towards_LLMs_as_Operating_Systems.pdf#page=3)
 
+![Tiered Memory 与 MemGPT 的状态迁移](figures/lecture-07-p044-memgpt-memory.png)
+
+区分模型当前能读到的内存与外部存储，再看读写如何经控制器发生。 [讲义实际 PDF 第 44 页](slides/lecture07.pdf#page=44)
+
 处理一条新消息，可以按运行顺序理解：
 
 1. Queue manager 将输入加入队列，并记录到 recall storage。
@@ -168,6 +176,10 @@ MemGPT 的操作系统比喻解决的是“主上下文有限，外部存储可�
 若每天都保存一份研究晨报，半年后已有上百份相似文本。用户问“这家公司投资逻辑如何变化”，单纯按语义相似度返回最新五份报告，未必能解释关键转折。系统需要在保留事件证据的同时，建立跨事件的主题、关系与趋势摘要。
 
 反思性整理可以分三层：原始观测，例如公告内容；解释，例如这次调整与去年扩产预期相反；高层假设，例如管理层连续调整可能说明需求假设变化。层级越高，越需要来源与不确定性标记，不能让模型生成的推断和公司披露混为一谈。
+
+![Generative Agents 的观察、记忆、反思和计划](figures/lecture-07-p054-generative-agents-memory.png)
+
+沿从观察到记忆、再从检索到计划的箭头理解经验如何进入实际决策。 [讲义实际 PDF 第 54 页](slides/lecture07.pdf#page=54)
 
 **工程建议**：把“反思结果”写入候选区，并附支持事件 ID、适用期间、反例和后续验证条件。高层结论在检索时与来源一起返回。用户询问原因时，应能从摘要下钻到原始公告；来源被撤回时，也应知道哪些摘要需要失效。
 
@@ -278,6 +290,20 @@ MemGPT 的 DMR 任务基于 Multi-Session Chat。其构造了需要回忆历史�
 | MemoryArena，pp.87–92 | 多类可验证环境，逐步积累子任务约束 | 记忆参与真实任务执行的整体效果 | 失败可能来自规划、工具和执行，不能全部算作记忆失效 |
 
 在 p.73 的表里，召回指标与回答 F1 分列，正好解释了本文开头的“检索命中”和“正确使用”两步。p.91 又明确提醒复杂任务的失败无法完全归因于记忆。反过来，某类 memory controller 在该任务较弱，也不足以证明所有自动记忆管理都无价值；应固定任务 Agent、记忆接口、模型与预算做消融。[L7，pp.73、85、91](slides/lecture07.pdf#page=73)
+
+![LoCoMo 的检索与回答分别计分](figures/lecture-07-p073-locomo-recall-vs-answer.png)
+
+分别查看检索召回和最终回答质量。一条路径已经找到了旧记忆，仍可能没有在答案里正确使用它。 [讲义实际 PDF 第 73 页](slides/lecture07.pdf#page=73)
+
+![MemoryArena 复杂任务的整体结果](figures/lecture-07-p091-memoryarena-results.png)
+
+图中的方法比较包含实际任务执行。规划、工具和状态理解也会进入分数，不能把差异直接归到记忆模块。 [讲义实际 PDF 第 91 页](slides/lecture07.pdf#page=91)
+
+读 p.85 要同时看横轴回答延迟与纵轴准确率，并在同一个任务规模下比较。两条曲线若更快的一条在某个预算下已经够准，可以选快的一条。若有垂直差距，还要看用了什么模型。该页把文件系统的 GPT-5.4-mini 结果与使用 Qwen3.5 9B 的检索方案并列，模型差异本身会影响证据选择及回答。对企业研究助手，复跑时先固定历史、问题、阅读预算和底座，只换文件导航与检索接口，再分别记录证据命中、答案正确和端到端延迟。这样才能判断应该改找证据的方式，还是改善拿到证据之后的判断。[讲义实际 PDF p.85](slides/lecture07.pdf#page=85) · 工程对照设计。
+
+![LongMemEval-v2 的准确率与延迟](figures/lecture-07-p085-memory-latency-accuracy.png)
+
+每张图横轴是延迟，纵轴是准确率。比较前留意环境规模和不同方法使用的模型。 [讲义实际 PDF 第 85 页](slides/lecture07.pdf#page=85)
 
 这些表格与结论在这里按讲义讲解，未把相关基准的全部原论文都当作本轮已精读复现。要选企业上线门槛，仍应加入自己的修订、历史查询、删除与跨权限任务。
 

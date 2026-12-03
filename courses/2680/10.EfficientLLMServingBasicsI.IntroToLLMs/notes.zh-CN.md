@@ -28,6 +28,10 @@ Agent 一轮工作可能调用几十次模型；模型服务不是一块只有�
 
 ## 1. 一个请求的时间线：先区分等待、计算与呈现
 
+![从分词到流式发送的请求时间线](figures/lecture-p04-llm-request-lifecycle.png)
+
+**读图。** 从左往右读。Prefill 处理已有输入，decode 反复生成下一项，整个请求的延迟还要算进入计算前的排队。 [课程讲义，实际 PDF 第 4 页](9_llm_serving_basics_1.pdf#page=4)
+
 L p.4 把请求拆成 tokenize、schedule、prefill、decode、detokenize、stream 六阶段。L p.8 又把 sampling 单独画出来，导致展示编号与总览不完全一致；它们是同一条链的不同粒度。采样发生在模型给出 logits 之后，detokenize 是把 token ID 还原为文本，stream 是把可显示文本发给客户端。
 
 假设用户让一个检索 Agent 总结 20 页研报。模型输入并不只有用户那一句话，还包括系统说明、工具定义、检索段落、历史对话、格式要求和已有中间结果。分词后长为 n；服务端把请求排入队列；轮到它后，prefill 同时处理提示词中的位置，建立每层的 K/V；最后位置的输出分布给出第一个生成 token。后续每一步只为新位置执行一次模型前向，同时读取此前的位置状态。停止符、输出上限、用户取消、连接策略等决定何时结束。
@@ -125,6 +129,10 @@ $\theta$ 是模型全部可学习参数，$\log$ 取自然对数。给正确 tok
 
 ### 4.1 残差为什么像一条持续更新的工作区
 
+![RMSNorm、注意力和 MLP 依次更新残差](figures/lecture-p14-transformer-block-residual.png)
+
+**读图。** 公式从两个相加项读起。每个子层先用 RMSNorm 读工作区，再把自己的结果加回同一条残差流。 [课程讲义，实际 PDF 第 14 页](9_llm_serving_basics_1.pdf#page=14)
+
 L p.14 的 pre-norm block 可写成：
 
 $$
@@ -160,6 +168,10 @@ $\sigma(z)=1/(1+e^{-z})$ 是 sigmoid，$\odot$ 表示相同位置的元素相乘
 [SwiGLU 论文](readings/GLU_Variants_Improve_Transformer.pdf) PDF pp.2–3 在 T5 风格 encoder-decoder、C4 span-filling 预训练与下游微调中比较门控变体。为保持参数与算量相等，把门控版 dff 从 3072 改成 2048。若自己只加第三个矩阵而保持 dff 不变，就同时加了容量与计算，不能用这个对照证明收益来自激活函数。论文 held-out log-perplexity 与下游指标是质量证据，不是 Llama 服务速度的直接测量。
 
 ## 5. 注意力逐步推导：先看一个 head，再看多头
+
+![Q 和 K 的点积经 softmax 后加权 V](figures/lecture-p17-qk-scores-softmax-values.png)
+
+**读图。** 跟踪图中高亮的一行 query。对各历史位置打分，加入遮罩并归一化，然后每个权重乘对应 value。 [课程讲义，实际 PDF 第 17 页](9_llm_serving_basics_1.pdf#page=17)
 
 对一层输入 $X\in\mathbb R^{n\times d}$，单头有：
 
@@ -216,11 +228,17 @@ $$
 
 ### 6.1 MHA、GQA、MQA 分别共享什么
 
+![三种注意力的 query 和 K/V 头对应关系](figures/lecture-p21-mha-gqa-mqa-head-sharing.png)
+
+**读图。** 三列保持 8 个 query 头不变，比较下面的 K/V 头数和缓存比例。正文的两条 query 算例沿中间的共享 K/V 分支。 [课程讲义，实际 PDF 第 21 页](9_llm_serving_basics_1.pdf#page=21)
+
 MHA 的每个 query head 有独立的 K/V head；MQA 的所有 query heads 共享一个 K/V head；GQA 在中间，每一组 query heads 共用一份 K/V。注意共享的是 K/V 投影和存储，query 仍然不同，因此各 query head 的注意力分数一般不同。
 
 L p.21 的玩具图从 8 query / 8 KV 变成 8 / 2 和 8 / 1，缓存分别为原来的 1、1/4、1/8。Llama 3 70B 是 64 query / 8 KV，因此相对于同宽 MHA，缓存缩小 8 倍。它没有让 query heads 也减少到 8，更没有把所有注意力 FLOPs 都减少 8 倍。
 
 训练时学到的共享结构不能通过服务端少存几份 cache 免费获得。把一个 MHA 模型临时平均 K/V head，会改变模型函数。GQA 的质量与训练过程需要具体实验评估；本课用 Llama 配置做成本计算，不单独证明 GQA 的能力取舍。
+
+把 p.21 的两条 query 线放大来看。教学例里，同组两个 query 分别是 2 和 −2，二者都能看到同一份一维 K/V 中的两个位置。两个位置的 K 是 1、0，V 是 3、9。第一个 query 的点积分数是 [2, 0]，给第一个位置更大的 softmax 权重，结果约为 3.72。第二个 query 的分数是 [−2, 0]，给第二个位置更大的权重，结果约为 8.28。缓存只存这两个位置各一份 K/V，两条 query 各自打分和汇总。这个例子把「共享存储」和「每个 query 的计算」落到了同一组输入上。[讲义实际 PDF pp.19–21](9_llm_serving_basics_1.pdf#page=21)
 
 ### 6.2 确切复算 Llama 3 70B 的状态
 
@@ -269,6 +287,10 @@ L p.18 计算 8192²×64×80×2 bytes≈690 GB，精确十进制约 687.2 GB。�
 
 ## 8. 从算量变成时间：下界能回答什么
 
+![同一模型中的权重、算量和 KV 资源账](figures/lecture-p24-weights-flops-kv-resource-model.png)
+
+**读图。** 先看表的硬件和输入长度，再比较单请求与 64 请求。权重是共享驻留项，请求越多时，KV 容量和计算工作才随请求累加。 [课程讲义，实际 PDF 第 24 页](9_llm_serving_basics_1.pdf#page=24)
+
 L p.24 以两张 H200、BF16 dense 峰值合计 1,978 TFLOP/s、9.6 TB/s、容量 282 GB 估算。将 N=70.6B、n=80,000 代入上一节式子，prefill 理想计算下界约 9.95 s。它假设两卡完美分工、始终达到峰值、没有通信、调度、采样或非矩阵操作损耗。这不是用户实际会看到的 TTFT。
 
 64 个 80K 请求的算量在同一硬件上约放大 64 倍，理想总处理时间约 637 s；但它们所需 KV 已超出两卡容量，不能把这个表格当作一个现实中可直接运行的 batch。若把请求分批执行，总耗时与每请求等待又会由调度决定。
@@ -292,6 +314,10 @@ W 为本步实际需要从相应存储层读入的权重字节，P 是相应精�
 本课下界主要有两个用途：先排除不可能的容量承诺，再发现明显低于理论资源利用率的工作区间。实测接近下界，可能需要改变模型、精度或资源；远高于下界，则继续查小 kernel、通信、访存、host gap、队列和错误的计时边界。
 
 ## 9. MoE：少算若干专家，不等于只存激活参数
+
+![稠密 FFN 与路由到少量专家的 MoE](figures/lecture-p25-moe-router-experts.png)
+
+**读图。** 右侧只点亮两个专家，最后按路由权重合并。其余专家此时没计算，参数仍需放在服务可以访问的位置。 [课程讲义，实际 PDF 第 25 页](9_llm_serving_basics_1.pdf#page=25)
 
 L p.25 把 dense FFN 换成 router 与专家集合。对位置向量 x，router 算 logits，只保留 top-k 专家并形成权重：
 
@@ -333,7 +359,15 @@ L p.28 的 Gemma 3 是五个局部层配一个全局层的示意。在各层 KV 
 
 ### 10.2 MLA：缓存压缩潜变量，不是删去历史 token
 
+![MLA 将历史 token 缓存为压缩状态](figures/lecture-p29-mla-compressed-token-state.png)
+
+**读图。** 比较下面 MHA 保存的 K/V 与 MLA 每个 token 保存的 c。读到正文的折叠计算时，再看右侧把上投影并入其他权重的提示。 [课程讲义，实际 PDF 第 29 页](9_llm_serving_basics_1.pdf#page=29)
+
 L p.29 的图从隐藏向量压成 c，再还原 K/V。DeepSeek-V3 §2.1.1、Figure 2 给出更准确的结构：缓存联合 KV latent，同时保留 decoupled RoPE key 等位置相关部分。不能说“所有模型只缓存一个 c，绝无额外状态”。
+
+![DeepSeek-V3 总体结构图中的 MLA 部分](figures/mla-p07-deepseek-v3-mla-key-and-latent.png)
+
+**读图。** 看下方紫灰色 MLA 区域标为缓存的联合潜变量和位置 key。对应正文所说，相对简化课件图还保留了位置相关部分。 [DeepSeek-V3 Technical Report，Figure 2，实际 PDF 第 7 页](readings/DeepSeek-V3_Technical_Report.pdf#page=7)
 
 忽略位置分支，令压缩状态 $c\in\mathbb R^r$、单个 key 向量 $K=W_{uk}c\in\mathbb R^{d_k}$，故 $W_{uk}$ 形状为 $d_k\times r$。由 $q^\top K=q^\top W_{uk}c=(W_{uk}^\top q)^\top c$，可以把 key 上投影吸收到 query 侧；value 上投影也可移到加权求和之后。由此 decode 不必为每个历史 token 显式重建并保存完整所有 head K/V。讲义的“重建细节”应理解为数学上可恢复相关表示，优化实现会通过矩阵吸收避免大规模物化。
 
@@ -360,6 +394,10 @@ L p.31 的简写为 $h_t=\bar A_t h_{t-1}+\bar B_t x_t$：$h$ 是历史状态，
 固定状态并不意味着无限长文无损记忆。对于“找到第 3 页一串随机合同编号”的精确检索，显式保留 token 与固定容量压缩的能力边界不同。适合流式处理与大上下文的架构，需要在目标任务上检查选择性回忆、复制、顺序变化与长度外推，而不是只比较显存曲线。
 
 ### 10.5 Sparse attention：少读并不自动少存
+
+![稀疏注意力对历史位置评分后选择 top-k](figures/lecture-p32-dsa-index-top-k.png)
+
+**读图。** 先沿下面的 Score、Select、Attend 三步，再看柱状图中选中的四个位置。图用 4/16 演示选择，实际配置另注明 2,048。 [课程讲义，实际 PDF 第 32 页](9_llm_serving_basics_1.pdf#page=32)
 
 L p.32 的 DeepSeek-V3.2 稀疏案例先用 indexer 打分，选择 top-k 历史位置，再做主 attention。主注意力只读所选项，但为了将来选择任意位置，历史状态通常仍保留。Indexer 也有打分、top-k、读索引和存储成本，所以“每 token 总成本严格封顶 2048”并不成立；封顶的是图中主 attention 的选中历史数量。
 

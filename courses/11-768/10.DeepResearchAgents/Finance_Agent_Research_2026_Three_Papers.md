@@ -120,11 +120,15 @@ $$
 
 1. **价格级别接近不等于预测了可交易的变化。** 假设当前价为 100，下一日真实价格为 101，仅预测“仍为 100”也会得约 0.802。这是本报告的虚构计算示例；它说明 last-price 的朴素基线可能在低波动短期样本上取得较高成绩。
 2. **没有 last-price / 随机游走 / 常规时间序列基线，无法确认模型相对于“价格不变”的增量预测能力。** v1 金融部分只展示 8 个 LLM 配置，不含这些基线。[§2.3、Fig.2，pp.4–5](https://arxiv.org/pdf/2601.12259v1)。
-3. **误差被截断后的平均分不能反推出平均相对误差。** 超过 5% 的不同程度错误都得零分，尾部损失被压平。这是评分式直接推导。
+3. **误差被截断后的平均分不能反推出平均相对误差。** 教学用的两组相对误差分别为 `[1%, 6%]` 与 `[1%, 20%]`，按式 (1) 均得到 `[0.8, 0]`，平均分都为 0.4。两组平均误差分别是 3.5% 和 10.5%。图 2 比的是各模型截断后的均分。要判断尾部偏差，还需要逐题误差或误差分位数。[本地论文第 4 页，式 (1)、图 2](references/FutureX-Pro_Extending_Future_Prediction_to_High-Value_Vertical_Domains.pdf#page=4)
 4. 如果 Type 3 的真实变化是零或很接近零，分母 $|y|$ 会未定义或非常敏感；v1 金融章节没有说明这种情况如何处理。负值虽然以绝对值归一化，但指标口径仍需明确。[Eq.(1)](https://arxiv.org/html/2601.12259v1#S2.SS2)。
 5. 本文没有交易回测、手续费、滑点、风险调整收益或资金容量结果，因此不能从评分得出真实交易收益。这是根据报告实验范围作出的边界判断。
 
 ### 2.5 金融结果：完整范围和数值精度
+
+![FutureX-Pro 金融任务图 2 的两个任务系列](figures/futurex-finance-results.png)
+
+**读图。** 图例只含 Type 1 与 Type 2。纵轴是截断后误差分的均值，以百分制表示。 [论文，实际 PDF 第 4 页](references/FutureX-Pro_Extending_Future_Prediction_to_High-Value_Vertical_Domains.pdf#page=4)
 
 金融 Fig.2 展示 8 个配置：GPT-5-high、Grok-4、DeepSeek-V3.2、Hunyuan、Grok-4-fast、Kimi-K2、Gemini-2.5-pro、Qwen3-Max。评测期为 Oct.24–Nov.28，结合发表日期按 2025 年理解。结果只有图，没有给出所有柱子的精确数值表。**以下只收正文明确的精确数字，其他配置不从柱形图估算。**[Fig.2、§2.3，p.4–5](https://arxiv.org/pdf/2601.12259v1)。
 
@@ -286,7 +290,15 @@ FutureX-Pro 并非只研究股票。Retail 使用 Temu 的 240 个商品，交�
 
 **原图公式勘误。**v5 PDF p.4 Fig.3 的教学意图是把巨型公式拆成可审阅中间量，但图上单元格引用本身有偏移与自引用：债务实际在 B2、EBITDA 在 B3，图却写 `B1/B2`；Penalty Applied 行还出现引用自身的 `IF(B14, B6, 0)`，最后总额引用 B15 自身。不能把图中字符串直接当可执行模板。按左侧实际行号，本文修正教学式为：B9=`B2/B3`；B10=`IF(B9>4,2%,IF(B9>3,1%,0%))`；B11=`B4+B10`；B13=`B5<B6`；B14=`IF(B13,B7,0)`；B15=`B2*B11+B14`。该输入给出杠杆约4.545、利率7%、罚金50,000、总费用750,000。拆分提高可审阅性，仍须实际检查依赖和重算。此处纠正来源图的引用错误，不改原始PDF，也不把该错误推广到作者真实评测数据。[本地图3](references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf)，PDF p.4。
 
+![MBABench 图 3 将难读的公式拆分成可审计的中间字段](figures/mbabench-formula-decomposition.png)
+
+**读图。** 先看拆分的意图，再对照行号核对引用。该图中的引用错误已在正文逐项说明，不宜直接复制公式。 [论文，实际 PDF 第 4 页](references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf#page=4)
+
 **错误处理还需要传播，不能只隐藏错误。**附录 A.2 的图 8（PDF p.14）将缺失/为零的 EBITDA 所造成的除法错误改成 `"Check Inputs"`，但下游仍展示 2% 加点、7% 利率和 750,000 总费用。这不能作为可靠错误处理的完整范例：缺失分母时，杠杆及由它决定的加点尚不可计算，正常数值输出会掩盖这一点。对程序开发者，可以把它理解为不能把异常转换成字符串后，当成正常数值继续传入调用链。更合理的教学设计是把“有效数值”与“输入待修复”分开，并让依赖该输入的输出保持待计算；独立于该输入的结果可以保留。验收时至少覆盖有效、零、缺失、文本四类输入，检查下游状态，而不只是检查屏幕上是否消失了 `#DIV/0!`。这是依据图中依赖关系作出的教学纠正，本次未执行该图的 Excel 工作簿。
+
+![MBABench 图 8 中 EBITDA 为零时的两种公式写法](figures/mbabench-invalid-input.png)
+
+**读图。** 对照分母为零这一行与下方仍输出的费用，理解提示输入异常之后为什么还要停止依赖该值的计算。 [论文，实际 PDF 第 14 页](references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf#page=14)
 
 ### 3.4 裁判是否可靠？
 
@@ -307,6 +319,10 @@ API harness 最多 **15 轮**，经 MCP 暴露 **19 个工具**，覆盖文件�
 每题处理上限 **120 分钟**；文件最大 **25 MB**，有一项 Data-King 因文件限制排除。pipeline 错误可重试至多 10 次，Agent 错误可重试至多 3 次，作者报告产物收集成功率超过 99%。这个成功率说明成功收集了输出，不意味着 99% 专业任务完成；重试也意味着不能把分数直接当作单次调用可靠性。[附录 D.3–D.4，PDF 第 37–38 页](https://arxiv.org/pdf/2605.22664v5#page=37)
 
 ### 3.6 主要结果及正确解释
+
+![MBABench 图 2 的评价维度和综合分](figures/mbabench-rubric-and-score.png)
+
+**读图。** 左侧先读评分维度，右侧才比较综合分。误差棒是论文图注定义的标准误。 [论文，实际 PDF 第 3 页](references/MBABench_Evaluating_LLM_Agents_on_End-to-End_Spreadsheet_Tasks_in_Finance.pdf#page=3)
 
 以下数字来自 v5 图 2，是**论文当时的配置快照**，不是现在可用产品的独立排行榜。[图 2，PDF 第 3 页](https://arxiv.org/pdf/2605.22664v5#page=3)
 

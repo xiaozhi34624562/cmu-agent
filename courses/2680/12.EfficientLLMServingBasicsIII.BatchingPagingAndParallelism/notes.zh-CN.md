@@ -63,6 +63,10 @@ Prefill 一次处理许多 token，矩阵乘法较大，较容易利用 GPU 的�
 
 ## 2. 先确定用户在等什么，再讨论吞吐量
 
+![TTFT、TBT、TPOT 与端到端时间在同一时间轴](figures/lecture-p09-request-latency-timeline.png)
+
+**读图。** 沿时间线先找首 token，再数剩下的间隔。TPOT 平均的是这些间隔，而 TBT 保留每次停顿。 [课程讲义，实际 PDF 第 9 页](11_llm_serving_basics_3.pdf#page=9)
+
 **讲义主线：第 9–14 页；评测补充见 [On Evaluating Performance of LLM Inference Systems 第 2–9 页][evaluation]。**
 
 设请求到达时刻是 $t_0$，第 $i$ 个输出 token 到达客户端的时刻是 $t_i$，总共输出 $n$ 个 token。统一时间单位后：
@@ -79,11 +83,41 @@ TTFT 是用户看到第一个 token 前的等待，含排队及服务路径开�
 
 看一个教学时间线：TTFT 为 200 ms，随后五个间隔为 20、20、200、20、20 ms。TPOT 是 56 ms，E2E 是 480 ms。另一条时间线五个间隔都是 56 ms，TPOT 和 E2E 完全一样，用户看到的卡顿却不同。**平均生成速度不能说明最差的一次停顿。** 附带 CPU 算例会计算这两个序列，而不调用模型。
 
+![平均间隔接近但一条流出现长停顿](figures/lecture-p12-equal-tpot-different-stalls.png)
+
+**读图。** 对照上下两排 token 到达。总生成时间类似，下面一排中间约停了 4.5 秒，最大间隔将它单独显现。 [课程讲义，实际 PDF 第 12 页](11_llm_serving_basics_3.pdf#page=12)
+
 吞吐也至少有三个口径：每秒完成多少请求、每秒产生多少输出 token、每秒处理多少输入加输出 token。A、B、C 的工作量不同，三者不能互相替代。客户端每个请求的 token/s 也不能直接等同 GPU 总 token/s：单个用户可能变慢，但更多用户同时工作后，总吞吐上升。
 
 当服务约定 TTFT 和生成间隔的上限时，可以定义 goodput，例如“每秒完成且满足本实验全部延迟条件的请求数”。这一定义必须同时给出 SLO（service-level objective，即服务预先设定的延迟等目标）、达标分位数和计数方式。P99 是第 99 百分位：约 99% 的测量不超过该值；对逐 token 间隔还是对每请求平均值取 P99，含义也不同。DistServe 用其 TTFT/TPOT 达标条件优化 goodput；Sarathi-Serve 强调尾部 TBT。两张都写“吞吐提高”的图，可能并非优化同一个目标。
 
-评测论文检查 12 个系统的公开材料，提醒我们特别防范以下情况：短测试只观察到队列尚未积累的阶段；只报均值把尾部隐藏；不同系统使用不同注意力核却把收益都算给调度；用 E2E 除输出长度后把长时间 TTFT 稀释。它的推测解码案例还说明，一次验证批量吐出多个 token 会让大量 TBT 接近 0，中位数很好看，失败验证后的长停顿仍然存在。这是特定实验的现象，不是推测解码必然更差。
+讲义第 10 页把交互速度和系统容量画在一张图里。横轴是单个用户每秒收到多少 token，纵轴是整张 GPU 所有用户加起来每秒收到多少 token。沿示意曲线从右往左走，batch 变大时单人读流变慢，更多用户一起推进使 GPU 的总输出变高。上线前先定单用户延迟约束，再看同一负载下有多少请求能按时完成。[讲义实际 PDF p.10][slides]
+
+![GPU 总吞吐和单用户输出速度的关系](figures/lecture-p10-gpu-vs-user-throughput.png)
+
+**读图。** 右侧单用户快，中间到左上是并发增多后的系统总吞吐。两轴统计对象不同。 [课程讲义，实际 PDF 第 10 页](11_llm_serving_basics_3.pdf#page=10)
+
+同一个配置也会随**测量窗口**改变。第 11 页把 500 个请求一次送入。开头可能正在编译 kernel、加载模型或建立缓存，中间 batch 较满且吞吐进入平台，末尾已没有新请求而批次逐渐缩小。图中的约 5K token/s 是中间平台的示意。若想估稳定容量，应固定到达过程、观察队列是否增长，并用稳定区间报吞吐。若想估真实用户首次访问或突发高峰，则应另报冷启动或突发阶段的延迟。用一个整段平均值无法回答这两类问题。[讲义实际 PDF p.11][slides]
+
+![一次短压测的预热、平台和退批阶段](figures/lecture-p11-warmup-steady-state-drain.png)
+
+**读图。** 左段有冷启动等开销，右段队列逐渐用尽，稳定平台约 5K token/s。使用哪一段取决于你要评估哪种负载。 [课程讲义，实际 PDF 第 11 页](11_llm_serving_basics_3.pdf#page=11)
+
+测量前还要问哪些工作量彼此可比。第 13 页画了四处差别。人工随机 token 可能改变草稿的接纳率，长度长尾可能阻塞一个批次，请求突发会抬高 TTFT 尾部，共用前缀又会减少 prefill。若测试在线摘要助手，可以按真实到达时刻重放，保留长度桶、能影响草稿接纳的输入特征及前缀共享关系。第 14 页的示意图把默认基线设为 1.0 倍，调优后基线为 1.6 倍，新方法为 1.8 倍。在给两边同样资源并调好后，差距是 $1.8/1.6=1.125$，即 12.5% 的吞吐提升。要判断收益来自调度算法还是更快的内核，还需在同一实现内逐项切换。[讲义实际 PDF pp.13–14][slides]
+
+![压测工作负载中容易被改变的四个维度](figures/lecture-p13-realistic-workload-dimensions.png)
+
+**读图。** 按四象限读内容、长度、到达分布和前缀命中。数值示意帮你识别机制，正文用真实轨迹表说明这类差异会出现在生产工作中。 [课程讲义，实际 PDF 第 13 页](11_llm_serving_basics_3.pdf#page=13)
+
+![公平对照中的硬件、调优和消融](figures/lecture-p14-fair-performance-baselines.png)
+
+**读图。** 先在左侧查 GPU 数，再读中间默认与调优基线。调优后仍需按右侧思路做消融，拆开算法和实现的贡献。 [课程讲义，实际 PDF 第 14 页](11_llm_serving_basics_3.pdf#page=14)
+
+指定阅读检查了 12 个系统的公开材料，区分实现公平、基线调优、真实负载和用户指标等评估问题。 Table 1 中，Azure 的代码流量输入与输出长度中位数分别为 1,928 和 8 token，会话流量则分别为 928 和 41 token。只保留两类流量的平均长度，会丢掉这些对 prefill/decode 配比有直接影响的差别。论文的推测解码例还能解释一种看似矛盾的结果。一轮提交多个 token 时，组内许多 TBT 接近 0，组与组之间却可能有长停顿。单看中位数就会漏掉这部分体验。用 E2E 除以输出 token 数也会把首 token 等待摊进均值。因此应同时看逐 token 间隔、整请求延迟和运行设置。[On Evaluating Performance of LLM Inference Systems，实际 PDF pp.3–8][evaluation]
+
+![生产服务轨迹的 prefill、decode 长度分布](figures/eval-p04-inference-production-traces-table.png)
+
+**读图。** Table 1 的前两行可对照代码与会话任务。两组的输入长度中位数、输出长度中位数和尾部取值不同。 [On Evaluating Performance of LLM Inference Systems，Table 1，实际 PDF 第 4 页](readings/On_Evaluating_Performance_of_LLM_Inference_Systems.pdf#page=4)
 
 **工程建议。** 对 A、B、C 这类服务先画四条分布：排队时间、TTFT、逐 token TBT、E2E；同时记录已完成/未完成请求、到达率、输出长度和 KV 占用。在稳态与突发负载下分别看分位数。只有明确“B 的 prefill 插入时，A/C 的 TBT 尖峰上升”，我们才有证据进入下一节的调度问题。
 
@@ -98,6 +132,10 @@ Continuous batching 把调度点放在每次模型迭代之间：移除完成请
 先把 prefill 暂时排除，假设每轮耗时相同、最多两个请求同时 decode，三个教学任务分别还需 4、1、2 轮。静态批次先跑 `[A,B]` 四轮，再跑 `[C]` 两轮，共 6 轮。连续批处理第一轮跑 `[A,B]`，第二轮就用 C 替换 B，最终共 4 轮。这个例子验证空槽复用，不声称真实 GPU 延迟一定减少三分之一，因为真实 batch 大小、上下文长度和 prefill 都会改变每轮耗时。
 
 ### 3.1 长短输入不一样，怎样放进同一个矩阵
+
+![不同请求共用线性层并保留各自 KV](figures/lecture-p19-selective-batched-attention.png)
+
+**读图。** 左侧把 token 行拼在一起做线性计算，中间注意力仍分别读取 A、B、C 的缓存，右侧再恢复批量计算。 [课程讲义，实际 PDF 第 19 页](11_llm_serving_basics_3.pdf#page=19)
 
 你可能想到先把输入 padding 到一样长。但 A 只有 128 个输入，B 有 2,048 个，补齐会引入大量无用位置。Orca 的 selective batching 区分两类运算：前馈、线性投影等逐位置运算可以把不同请求的有效 token 沿 token 维拼接；注意力必须保留各请求自己的序列边界、因果关系和 KV。
 
@@ -127,6 +165,10 @@ Sarathi-Serve 的调度顺序是正在 decode 的请求、未完成的 prefill�
 
 ### 4.2 为什么 chunk 不能无限小
 
+![分块 prefill 逐次重读前面的缓存](figures/lecture-p24-chunked-prefill-rereads.png)
+
+**读图。** 每行代表一次迭代。新 chunk 只占绿色一格，前面的蓝格会被再次访问。块过小时，内存读和调度成本可能吞掉收益。 [课程讲义，实际 PDF 第 24 页](11_llm_serving_basics_3.pdf#page=24)
+
 一个长度 100 的输入分成四段，每段 25。按“每段需要读到哪些旧 KV”的逻辑计数，后面三段分别涉及 25、50、75 个旧位置，合计 150 个旧位置访问机会。一次处理完整输入时，这个“跨 chunk 重读旧前缀”的项不存在。但这不是实际 HBM 字节测量：真实注意力核有 tiling 和缓存，输入自身的注意力运算也仍然存在。
 
 除此之外，小矩阵可能不能充分利用 GPU，调度和 kernel 启动频率变高；较大 chunk 则有利于 prefill 效率，但拉长 decode 迭代。选择 chunk/token budget，就是在 TTFT、TBT 与总吞吐之间找符合服务目标的点，而不是寻找一个全球通用常数。
@@ -136,6 +178,10 @@ Sarathi-Serve 的调度顺序是正在 decode 的请求、未完成的 prefill�
 该论文的整体评测区分 Mistral-7B、Yi-34B、Llama2-70B、Falcon-180B 及不同 A100/A40 配置，输入还包含 ShareGPT 和更长的 arXiv 摘要负载，使用 P99 TBT 目标及排队约束。比较时要保留这些条件，不能把某一模型的宽松 SLO 下吞吐当作另一模型的交互体验。[第 10–13 页][sarathi]
 
 ## 5. 既然两阶段互相干扰，为什么不直接拆开
+
+![Prefill 池返回首 token 后把 KV 交给 Decode 池](figures/lecture-p25-prefill-decode-handoff.png)
+
+**读图。** 沿请求箭头定位首 token 在哪产生、KV 在哪搬、第二个 token 在哪等。交接成本可能集中反映在第一次输出间隔上。 [课程讲义，实际 PDF 第 25 页](11_llm_serving_basics_3.pdf#page=25)
 
 **讲义主线：第 25–27 页；机制与实验分别来自 [DistServe][distserve]、[Splitwise][splitwise]。**
 
@@ -150,6 +196,12 @@ PD disaggregation 将 prefill 和 decode 放在不同的执行资源上。B 的�
 前面的 B 有 256 MiB KV。若链路有效带宽为 25 GB/s，纯搬运下界约为 $268,435,456/(25\times10^9)=10.7$ ms。若规格写的是 **25 Gbit/s**，理想字节带宽只有 3.125 GB/s，相同数据至少约 85.9 ms。这里还没算争用、协议和其他开销。GB、GiB、bit、byte 混用，足以让架构判断相差数倍。
 
 PD 是否划算，可以先写成一个待测比较：减少的排队/干扰时间，是否超过新增转移、资源等待与重复部署成本。长输入让 prefill 隔离更有价值，也让 KV 更大；所以“输入长就一定适合跨机器 PD”仍缺一个带宽条件。若已经返回首 token，转移阻塞往往落在第一、第二个 token 的间隔上，单看 TPOT 可能把这一尖峰稀释。
+
+讲义 p.27 把长输入的 KV 传输画成逐层流水。只要第 $i$ 层的 K/V 已产生，就能在 prefill 计算下一层时传送它。解码池要等首轮 decode 需要的 K/V 就绪。按图的 20 GB 近似，50 GB/s 链路的串行传输约 400 ms。若观察到有 320 ms 被 prefill 覆盖，仍有约 80 ms 暴露在请求路径上。即使它相对 11.5 秒 prefill 很短，用户的首 token 到第二个 token 若只允许 60 ms，这个尾巴就足以超出目标。整段服务能否受益还要把第一段输出发生的时间、网络争用和解码队列放进同一条时间线。320 ms 与目标值为教学假设。[讲义实际 PDF pp.25、27](11_llm_serving_basics_3.pdf#page=27)
+
+![长上下文 KV 转移的链路带宽和时间](figures/lecture-p27-kv-handoff-link-budgets.png)
+
+**读图。** 左侧从 head、层数和输入长度算数据量，右侧同样搬 20 GB 比较不同链路。逐层传输与计算重叠只覆盖其中一段。 [课程讲义，实际 PDF 第 27 页](11_llm_serving_basics_3.pdf#page=27)
 
 ### 5.2 DistServe：按 goodput 分配两阶段资源
 
@@ -217,6 +269,10 @@ $n_{input},n_{output}$ 是已计入的输入和输出 token 数；$w_p,w_q$ 是�
 
 ## 7. 空闲显存很多，为什么还可能放不进下一个请求
 
+![连续 KV 分配中的预留与两类碎片](figures/lecture-p33-contiguous-kv-reservation-fragmentation.png)
+
+**读图。** 按颜色区分已经使用、预留和未填满区域。时间上为空的预留空间与地址上分散的空洞有不同原因。 [课程讲义，实际 PDF 第 33 页](11_llm_serving_basics_3.pdf#page=33)
+
 **讲义主线：第 32–35 页；机制来自 [PagedAttention 第 4–9 页][paged]。**
 
 先区别三种浪费。为“可能达到的最大长度”提前保留空间，是未来预留；为某个实际长度分配的块尾部没用满，是内部碎片；很多空闲空间散在不同位置，不能满足一大段连续分配，是外部碎片。它们都可能降低有效并发，但修复方式不同。
@@ -228,6 +284,10 @@ PagedAttention 把请求的 KV 按固定 token 数分块：逻辑上仍是一条
 每个未共享序列在尾块最多浪费 3 个 token 槽位，实际系统还存在池、元数据、对齐等开销。块变小能减少尾部浪费，却增加查表、块元数据和 kernel 地址计算；块变大则相反。原文某个默认 block size 是当时实现的选择，不是所有模型都应使用的参数。
 
 ### 7.1 分页改变地址，不改变注意力数学
+
+![KV 的逻辑块、块表和物理块之间的映射](figures/lecture-p35-paged-kv-logical-physical.png)
+
+**读图。** 从左侧第一个逻辑块，经块表右边的物理编号，去右侧找到实际位置。不同请求可复用物理块并维护引用。 [课程讲义，实际 PDF 第 35 页](11_llm_serving_basics_3.pdf#page=35)
 
 一个 query 仍要对所有允许访问的 key 计算分数，并做**全局**归一化。不能每块单独 softmax，再把各块结果取平均，否则可能让分数低的一块获得过多权重。
 
@@ -263,6 +323,10 @@ C 的 1,024 token 公共前缀若命中，可以减少重复 prefill；但 decod
 
 ### 8.1 命中的条件是计算历史一致
 
+![按前缀历史计算链式块哈希](figures/lecture-p38-prefix-block-hashing.png)
+
+**读图。** 顺着 h0、h1、h2 看。后一个哈希带上前一个块的身份，遇到首个未命中的完整块才开始补算。 [课程讲义，实际 PDF 第 38 页](11_llm_serving_basics_3.pdf#page=38)
+
 因果注意力的某个位置依赖前面的全部必要上下文。两个请求中间都出现同一段文本，并不足以复用其 KV；前缀 token、模型权重、位置编码规则和其他会影响状态的配置要兼容。工程实现还应把适配器、相关多模态输入身份以及需要隔离的缓存域纳入身份判断。后者是正确性/隔离方面的工程建议，不是讲义给出的完整缓存键规范。
 
 讲义第 38 页用链式块哈希表达依赖：
@@ -274,6 +338,10 @@ $$
 $B_i$ 是当前块的 token 内容，$h_{i-1}$ 代表全部前序块。只对 $B_i$ 自身哈希会错误共享“同样句子但前文不同”的 KV。哈希只是快速索引；碰撞处理和完整身份核验仍取决于实现。
 
 ### 8.2 Radix tree 为什么比一张“完整 prompt → KV”表灵活
+
+![RadixAttention 复用最长已缓存前缀](figures/lecture-p39-radix-prefix-trie.png)
+
+**读图。** 从根沿请求逐段匹配，公共前缀在分支点之前共享。右侧叙述没被活跃请求引用的尾部如何淘汰。 [课程讲义，实际 PDF 第 39 页](11_llm_serving_basics_3.pdf#page=39)
 
 C 和 C′ 可能共享 1,024 token，但 C′ 后面再分出不同后缀。Radix tree 把公共前缀压成共享路径，分歧处创建分支。查询时沿 token 前缀匹配，找到最长已缓存部分，再只 prefill 尚未命中的后缀。SGLang 原论文的 tree 元数据在 CPU，KV 在 GPU；压缩边可以包含多个 token，不能把树的一条边简单理解为一个固定大小 GPU 物理块。
 
@@ -356,6 +424,10 @@ $$
 
 ### 10.3 Tensor parallelism：同一个矩阵乘法拆给几张卡
 
+![按列切第一层、按行切下一层并归并局部和](figures/lecture-p49-tensor-parallel-layer.png)
+
+**读图。** 上路是前馈网络，下路是注意力。各卡保留对应的一份中间特征，等第二个线性投影后再归约。 [课程讲义，实际 PDF 第 49 页](11_llm_serving_basics_3.pdf#page=49)
+
 设 $X$ 的形状为 $N\times h$，$W_1$ 为 $h\times f$，$N$ 是本轮有效 token 数，$h$ 是隐藏维度，$f$ 是前馈中间维度。我们把 $W_1$ 按输出列拆成 $[W_1^{(0)},W_1^{(1)}]$，两张 GPU 各算一半中间特征：
 
 $$
@@ -395,6 +467,10 @@ MoE 层有多个前馈专家，router 为每个 token 选择 top-$k$ 个。EP �
 EP 的收益是让稀疏计算对应的专家权重分布到更多卡，代价是 token 搬运和负载不均。它可以与 attention 的 DP/TP 组合。长上下文、少 KV 头时，attention DP 加 EP 有机会避免高 TP 下 KV 复制；短请求下 all-to-all 启动和路由开销可能抵消收益。[讲义第 51、55 页][slides] 这是结构上的条件分析，未在本文运行 MoE 模型验证。
 
 ### 10.6 Context parallelism：把一个长序列的状态分开
+
+![四卡分片和环式传递 KV](figures/lecture-p52-context-parallel-ring.png)
+
+**读图。** 每张卡先处理自己持有的查询，再接收其他位置的 KV。图标出简单 prefill 方案的适用范围，后文介绍可在 decode 使用的扩展。 [课程讲义，实际 PDF 第 52 页](11_llm_serving_basics_3.pdf#page=52)
 
 C 的 1,088 token 还不很长；现在保持“同一请求、不同位置”的含义，把它扩展为 128K 输入。让四张卡各保存部分 token 的 KV，就能分担长上下文容量。Prefill 的每个 query 仍需要访问其允许的历史 key，不能把四段分别做独立注意力后直接拼接。
 
@@ -471,7 +547,7 @@ python3 courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelis
 ## 13. 自测：能解释原因，才算掌握方法
 
 1. **B 只有 8 个输出，为什么仍可能让 A 卡住？** B 有 2,048 个输入，长 prefill 可占据一次较长迭代。输出短不等于当前计算少；应区分输入阶段的干扰与后续 decode。
-2. **TPOT 从 60 ms 降到 50 ms，能否断言体验更好？** 不能。还要看 TTFT、逐 token TBT 分布和发送缓冲；少数长停顿可能被平均掩盖。
+2. **TPOT 从 60 ms 降到 50 ms，但请求由均匀发送变成一次发完，能否断言体验更好？** 先统一到达方式、输入输出长度和前缀复用，再比较 TTFT、逐 token TBT 分布和发送缓冲。一次发完会混入预热和退批阶段，单看平均 TPOT 无法解释变化来自哪里。
 3. **Continuous batching 为什么不等于“所有请求都按时得到一个 token”？** 它提供迭代级成员变化，不保证准入、公平、每轮耗时或足够 KV。未完成 prefill 的请求也不能每轮产出一个正确输出。
 4. **Chunk 从 512 减成 32，为什么未必更好？** 较短迭代可能改善 decode 间隔，但小矩阵效率、反复读旧 KV、调度和启动开销会恶化 prefill/吞吐；需要按 SLO 选预算。
 5. **PagedAttention 能减少注意力需要看的历史 token 吗？** 对本课全注意力模型不能。它改变存储/寻址和共享，不改变语义；减少历史依赖是另一种模型或算法改变。

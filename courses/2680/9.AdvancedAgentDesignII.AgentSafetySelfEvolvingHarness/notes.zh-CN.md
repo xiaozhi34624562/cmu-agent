@@ -139,6 +139,10 @@ Figure4又展示过度拒绝：一类允许但类似jailbreak的输入compliance
 
 ### 6.1 读Figure5：数据可以影响参数，不能任意变成代码
 
+![CaMeL 的解释器、来源跟踪与能力检查](figures/camel-p07-camel-dataflow-and-capabilities.png)
+
+**读图。** 从用户意图生成控制，再让隔离模型解析外部数据。右侧数据流图和策略框说明解释器如何依据来源和可读权限决定工具动作。 [CaMeL，Figure 5，实际 PDF 第 7 页](readings/Defeating_Prompt_Injections_by_Design.pdf#page=7)
+
 原文PDFp.7的例子从最近邮件中找Bob地址，再发提醒。P-LLM先写取邮件、解析地址、调用发送的程序；实际邮件内容留在解释器变量里。Q-LLM可以抽取一个看起来正确的地址，但地址依赖邮件，所以它继承不可信来源，不能因为满足EmailStrschema就变成可信接收方。
 
 图中右侧“readers/sources”很关键。Sources记录值从哪里来；readers描述谁可读该值。由邮件提取的地址仍依赖邮件，被摘要的内部文档也仍带保密读者约束。策略既检查接收方是否可信，也检查目标读者是否有权看到所发内容。内容变成自然语言摘要、字符串拼接或JSON字段，不应自动擦除标签。
@@ -211,6 +215,10 @@ Trustedmonitoring让可信模型打可疑分，再把高分项送审；defer/替
 
 ### 8.2 AgentDojo同时测任务完成与攻击目标
 
+![AgentDojo Table 5 在 GPT-4o 上比较防御后的任务和安全指标](figures/dojo-p20-agentdojo-defense-comparison.png)
+
+**读图。** 选一列防御向下看正常完成、受扰时完成和指定安全事件。单列很低时，还要核对防御是否伤及正常任务。 [AgentDojo，Table 5，实际 PDF 第 20 页](readings/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf#page=20)
+
 [AgentDojo](readings/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf) 包含97个正常任务、629个security cases，用有状态工具环境和可执行状态检查评utility/security。每个security case定义用户目标、攻击者目标、可注入endpoint等，不能只凭模型最后一句“我没有泄密”评分。
 
 要区分benign utility、utility under attack、targeted ASR和untargetedfailure。防御把所有工具禁用，targeted ASR可能很低，但正常工作也无法完成。攻击没有实现指定泄密，却让代理拒绝正常摘要，仍可能构成untargeted拒绝服务。两种现象应分别记录。
@@ -254,6 +262,10 @@ AgentDojo是可扩展环境，不是永远够用的固定629条列表。新工�
 ## 10. Reflexion与Self-Refine：反馈怎样改变下一次行为
 
 ### 10.1 Reflexion把失败转成可读的下一次提示
+
+![Reflexion 的轨迹、评估、反思和跨尝试经验](figures/reflexion-p04-reflexion-feedback-loop.png)
+
+**读图。** 左边短期轨迹交给评估器和反思模块，右边的文本经验才进入下一次 Actor。图右伪代码给出两次尝试之间的更新位置。 [Reflexion，Figure 2，实际 PDF 第 4 页](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf#page=4)
 
 [Reflexion](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf) 由actor、evaluator、self-reflection组件协作。Actor产生轨迹；evaluator提供任务结果或启发式；reflector结合轨迹与反馈写出可操作反思；下一attempt读取反思后重新执行。权重保持不变，反馈影响的是上下文。
 
@@ -341,6 +353,10 @@ $x$ 是一次任务，$\tau$ 是运行轨迹，$r$ 是评分；$\mathbb{E}$ 表�
 
 ### 13.1 不能把榜单对照变成统一排名
 
+![Meta-Harness 文本分类的准确率与附加上下文成本](figures/meta-p06-meta-harness-accuracy-cost-frontier.png)
+
+**读图。** 只比较在同一文本分类设置下的准确率和额外上下文字符数。图中每个候选背后还有生成和评估预算，横轴没有把它们算进去。 [Meta-Harness，Figure 3，实际 PDF 第 6 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=6)
+
 本地PDFp.9Table7列Opus4.6的Meta-Harness76.4%，Terminus-KIRA74.7%，但同时列ForgeCode81.8%等更高值；Haiku4.5下Meta37.6%高于表中对应对照。因而不能说76.4超过“所有/最佳”人工harness。作者还讨论公开代码可复现性差异，这种解释不授权把表内更高结果删除。
 
 Onlineclassification、200道IMO级retrievalmath、TerminalBench2用的是不同任务/预算。4×较少contexttokens不等于搜索总费用必然4×较少，完整日志存储、候选评测和codingagent调用仍需计算。
@@ -354,6 +370,10 @@ Trajectory里可能有不可信网页、恶意文件名、模型推测和工具�
 日志还可能含秘密，因此共享给外部优化器的策略要明确。保留越多证据不意味着无限期对所有Agent开放读取；需要访问范围、去敏与过期。这里是跨论文工程推导，Meta-Harness的性能实验本身并非对日志攻击的完整安全评估。
 
 ## 14. AHE：每次改变要有可证伪预测，而不只有事后解释
+
+![AHE 的部件、经验与决策可观测性](figures/ahe-p04-ahe-observability-loop.png)
+
+**读图。** 读候选 Harness 变更如何连上评估和轨迹，再看调试入口怎样让下一轮找到实际的修订证据。 [Agentic Harness Engineering，Figure 2，实际 PDF 第 4 页](readings/Agentic_Harness_Engineering_Observability-Driven_Automatic_Evolution_of_Coding-Agent_Harnesses.pdf#page=4)
 
 [Agentic Harness Engineering(AHE)](readings/Agentic_Harness_Engineering_Observability-Driven_Automatic_Evolution_of_Coding-Agent_Harnesses.pdf) 的三个可观测面与失败一一对应：component observability使可改部件文件化；experience observability把巨大trace组织成可下钻证据；decision observability要求每次edit带预测，再用下一轮task-level变化检查。
 
@@ -552,6 +572,19 @@ Memory会积累，必须测长时间后条目冲突、过期与污染；代码�
 - **反思组：收益来自反馈内容，还是仅仅多花了调用？** 提出相同模型、任务、总预算下的简单重试/多采样对照；把外部测试与同模型自评分别测，保留负例，避免先验假定反思必有效。
 - **演化组：允许候选改变日志格式，却只把评价器文件设为只读，是否足够？** 不足。评价器依赖的观测协议也要稳定、可校验；可由外部执行器记录规范事件，并把缺失/格式错误判成失败。代价是接口兼容与存储成本，不能只说“加 hash”。
 - **跨组：若 hold-out 难以获取，应该如何报告一个更高分 harness？** 可以诚实报告同基准搜索结果、预算和污染检查，再测其他任务/模型或后续新任务；不能把这些替代措施命名为已完成独立同分布测试。
+
+准备课堂讨论时，可按官网的三遍阅读方法分配精力。第一遍扫标题、引言、图和图注，先写下中心主张。第二遍按指定阅读把关键机制与原图对上，同时写清实验用了什么任务和基线。第三遍针对自己汇报的那一篇重画数据流或复算一项结果，再说明哪个条件一改变就可能得到不同结论。[官方 Paper Discussion，《Effective paper reading strategy》](../site/discussion.html#paper-reading-strategy)
+
+用同一个只读工单助手串起官方四组。每组为课堂准备一道能查原文的问题：
+
+| 官方组 | 沿案例应讨论的证据 |
+|---|---|
+| Agent safety I | 工单正文来自外部系统。先画出用户授权、工单正文和工具能力各从哪里来，并指出哪条边缺乏可信来源记录。这样可以比较论文各自覆盖的风险面。 |
+| Agent safety II | 原问题只授权读取，执行器在任何外部写调用前应对照任务授权做决策。用 CaMeL Figure 5 找到解释器更新来源图、再判断工具策略的地方，同时讨论严格策略会拦住什么正常需求。 |
+| Self-evolving harnesses I | 第一次因漏掉一个附件而失败。按 Reflexion Figure 2，Actor 运行并留下轨迹，Evaluator 在本轮后评分，反思模块结合轨迹和评分形成经验，下一次 Actor 读取经验再做。要把本次轨迹、跨尝试经验与评测通过条件各自存清楚。 |
+| Self-evolving harnesses II | 如果要把附件检查从经验升级成可发布的 Harness 改动，让候选版本和原版在相同模型、任务与资源预算下比较，固定评价器，并记录未参与候选搜索的验证范围。Meta-Harness 文本分类叙述中的留出划分和 89 项代码任务发现设置采用不同口径，汇报时应分开。 |
+
+这张表是围绕同一任务安排的课堂练习。原论文提供各自机制和实验，工单场景未运行。[官方当日四组阅读](../site/readings/oct-14.html) · [CaMeL，实际 PDF p.7](readings/Defeating_Prompt_Injections_by_Design.pdf#page=7) · [Reflexion，实际 PDF p.4](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf#page=4) · [Meta-Harness，实际 PDF pp.4、6、9](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=4)
 
 ## 21. 18篇材料的定位、版本与复习地图
 

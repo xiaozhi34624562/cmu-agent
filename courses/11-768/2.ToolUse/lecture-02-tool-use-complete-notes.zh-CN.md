@@ -421,6 +421,10 @@ Python 也会错，因为解释器只执行程序，不知道用户本来想做�
 
 ## 3.6 第二个实验：允许控制流和数据流发挥作用
 
+![CodeAct 结果中的成功率与平均交互轮数](figures/codeact-results.png)
+
+**读图。** 左右分开看。左侧量成功，右侧量完成所需的交互轮数。图中只列八个模型，全体十七个的计数在脚注。 [讲义，实际 PDF 第 16 页](lecture-02-tool-use.pdf#page=16)
+
 M³ToolEval 包含 82 个手工构造的任务，覆盖网页、金融、行程、科学与信息处理。任务需要多工具、多轮组合，采用简单的零样例提示，最多十轮交互，最终答案使用精确匹配；平均轮数统计所有评测样本。[P02，§2.3，p.4](#source-p02)
 
 同一个模型在表 3 中的结果是：
@@ -721,6 +725,10 @@ Mistral Small 4 模型卡的服务示例还显式设置工具调用解析器；�
 
 ## 4.9 调用 ID、助手消息和工具结果必须形成可追踪关系
 
+![工具请求 id 与返回消息 tool_call_id 一一对应](figures/tool-call-id.png)
+
+**读图。** 沿中间箭头匹配 `call_123`。并发时可以逆序返回，回填仍依据 ID。 [讲义，实际 PDF 第 25 页](lecture-02-tool-use.pdf#page=25)
+
 Chat Completions 的函数工具调用中，`function.arguments` 是 JSON 字符串，调用包含 ID；工具结果使用 `tool_call_id` 对应前面的调用。[R01](#source-r01)
 
 例如，以下是教学请求对象：
@@ -755,6 +763,8 @@ Chat Completions 的函数工具调用中，`function.arguments` 是 JSON 字符
 这个天气值是讲义中的示例，不是现实天气查询。[L02，p.25](#source-l02)
 
 完整历史要保留“用户问题—助手调用—工具结果—后续回答”的关系。多个调用同时存在时，不能仅凭到达顺序猜它们属于谁。
+
+**教学算例。** 把讲义中的天气调用扩成两个并发请求。助手先列 `call_1` 查询 Pittsburgh、`call_2` 查询 Seattle。若 Seattle 先返回，控制器仍然按 `call_2` 把结果归入 Seattle，Pittsburgh 的槽位继续等待。若最后只拿到 Seattle，就保留 Pittsburgh 的超时或缺失状态。这样排查“城市 A 引用了城市 B 的温度”时，可沿调用 ID 比较原请求参数和工具结果，定位是先派发错了城市，还是回填时串了结果。[讲义第 25 页](lecture-02-tool-use.pdf#page=25)
 
 讲义第 22 页示例把 ID 的附加放在 API 层，第 23 页又展示了包含 ID 的模型原生格式。工程上不应把“所有协议的 ID 都必定由同一层产生”当作事实；应保证结果始终能对应正确调用。
 
@@ -1273,6 +1283,10 @@ XGrammar 的主要思路不是给模型换一组权重，而是拆分“可以�
 
 ## 5.10 优化一：按局部语法位置缓存大多数候选的判断
 
+![缓存 token mask 的四步流程](figures/cached-token-mask.png)
+
+**读图。** 从左上开始。先把已输出的字节推进解析状态，再查缓存，只为依赖当前上下文的候选补做判断。 [讲义，实际 PDF 第 33 页](lecture-02-tool-use.pdf#page=33)
+
 论文把候选分成两类：[P04，§3.1，p.4](#source-p04)
 
 **上下文无关候选**：仅凭当前局部规则位置就能判断。**上下文相关候选**：需要结束当前规则、回到父规则并查看更深的栈，才能判断剩余内容。
@@ -1507,6 +1521,10 @@ curl -sS -G https://weather.example/weather \
 > 对应讲义第 41–46 页。主要参考：[R20–R26](#references)。本章先解释讲义结构，再明确所给 2026-07-28 协议参考的版本差异。
 
 ## 7.1 Host、Client、Server：模型不是 MCP Client
+
+![MCP Host 的客户端分别连接本地和远程服务](figures/mcp-host-clients.png)
+
+**读图。** 左边是 Host 一侧管理的多个 Client，右边是独立服务。分别看一条本地 stdio 连接和一条远程 HTTP 连接。 [讲义，实际 PDF 第 42 页](lecture-02-tool-use.pdf#page=42)
 
 第 42 页展示一个 AI 应用作为 Host，内部的 Client 分别连接本地或远程 Server。[L02，p.42](#source-l02)
 

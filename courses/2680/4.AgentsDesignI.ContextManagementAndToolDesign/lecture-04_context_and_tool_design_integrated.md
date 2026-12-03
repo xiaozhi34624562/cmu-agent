@@ -108,6 +108,10 @@ Lecture 04 第 3 页列出 Agent loop、Tool designs、Context management，并�
 <a id="chapter-01"></a>
 ## 1. Agent Loop 与 ReAct：把历史整理成下一步可用的状态
 
+![Coding Agent 的模型循环、工具与约束、状态](figures/lecture-p07-coding-agent-components.png)
+
+**读图。** 沿从动作选择到工具执行，再到跨步状态的顺序读三行。这里给出后文为何要同时设计工具和上下文的结构。 [课程讲义，实际 PDF 第 7 页](4_agent_design_1.pdf#page=7)
+
 ### 1.1 最小循环与 Harness 的责任
 
 讲义第 5 页的最小循环包括：调用模型、保存模型响应、执行请求的工具、附加工具返回值、继续调用，直到模型给出最终答案或达到步数上限。第 6 页把工程师的职责标在这个循环上：编写工具定义、组装上下文、校验请求与权限、执行工具，以及必要时处理结果和管理上下文。〔[L04，PDF pp. 5–6](#ref-l04)〕
@@ -145,6 +149,10 @@ $$
 ### 1.3 原论文实例：Apple Remote 与 Front Row
 
 ReAct 第 2 页 Figure 1 给出一个多跳问题：Apple Remote 最初控制的程序，还可以通过什么设备控制？有效轨迹先查 Apple Remote，得到中间实体 Front Row；搜索 Front Row 没有直接命中时，根据候选项改查软件条目；最后找到键盘功能键这一答案。〔[R01，Figure 1，PDF p. 2](#ref-r01)〕
+
+![四种提示方法解答同一多跳问题的例子](figures/react-p02-react-reason-and-act-examples.png)
+
+**读图。** 对照左边欠缺的一步和右下角 ReAct 的观察。检查进入下一个搜索的实体是否真的来自上一步结果。 [ReAct，Figure 1，实际 PDF 第 2 页](readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf#page=2)
 
 这个例子不是“多搜索三次”那么简单。它包含实体发现、消歧、失败解释和答案提取。第二次查询在第一次观察之前尚不能准确确定，第三次查询又依赖第二次工具的失败反馈。
 
@@ -211,6 +219,10 @@ ReAct 主要讨论推理与行动的组织。Toolformer 则研究如何通过少
 
 Toolformer 从普通语言建模文本出发，先生成潜在调用位置与候选 API 调用，执行这些调用，然后检查返回值是否降低后续 Token 的预测损失。只有带来足够帮助的调用进入增强数据集，供模型训练。这里“微调”指用这些文本继续更新模型参数；仅把工具说明放进某次请求的上下文，不等于做了微调。〔[R14，Figure 2、§2，PDF pp. 2–3](#ref-r14)〕
 
+![Toolformer 提议工具调用、执行、筛选并回填训练数据](figures/toolformer-p02-toolformer-training-filter.png)
+
+**读图。** 工具返回后还没结束。第三个方框按训练文本的后续预测损失做筛选，只有有帮助的调用留下。 [Toolformer，Figure 2，实际 PDF 第 2 页](readings/Toolformer_Language_Models_Can_Teach_Themselves_to_Use_Tools.pdf#page=2)
+
 原论文的 Pittsburgh 示例很直观。后文要写 Steel City，查询“Pittsburgh 的别名”可以帮助预测；查询“Pittsburgh 在哪个国家”也能获得真实信息，但对接下来的文本帮助较小。
 
 **正确的信息，不自动等于当前任务需要的信息。**这与工具返回值应当高信息量、低冗余的工程原则相接。
@@ -271,6 +283,10 @@ $+$ 与 $-$ 只是两组条件的名字，不表示损失为正或负。$\tau_f$
 ## 3. 检索与读取：把问题变成可定位的证据
 
 ### 3.1 五种定位方式：先看线索是什么，再决定用什么工具
+
+![代码检索四种方式的适用条件与代价](figures/lecture-p15-repository-search-comparison.png)
+
+**读图。** 逐列看它们靠哪种信号定位、何时有效、维护成本是什么。名字已知时先走字面搜索，重构后的间接引用要考虑语言服务。 [课程讲义，实际 PDF 第 15 页](4_agent_design_1.pdf#page=15)
 
 讲义第 10–15 页逐页比较 glob／grep、语义检索、外部信号与语言服务器，并在第 11 页额外给出 repo map 这一结构化入口。〔[L04，PDF pp. 10–15](#ref-l04)〕
 
@@ -459,6 +475,10 @@ Sourcegraph 用 Instructions、Retrieval、Memory、Tools 组织 Context Enginee
 
 <a id="chapter-04"></a>
 ## 4. 编辑工具：让修改正确落地，而不只是让模型写出代码
+
+![四种编辑方式在 token 成本和落点稳健性上的示意](figures/lecture-p21-edit-method-tradeoffs.png)
+
+**读图。** 横轴衡量修改能否落在预期位置，纵轴是 token 成本。不同方式后面的短标签标出了相应限制。 [课程讲义，实际 PDF 第 21 页](4_agent_design_1.pdf#page=21)
 
 ### 4.1 四种格式的取舍
 
@@ -1030,6 +1050,10 @@ R07、R08 会用注意力与长序列成本解释为何上下文需要管理。�
 <a id="chapter-09"></a>
 ## 9. Lost in the Middle：证据在窗口里，仍然不一定被正确使用
 
+![长度与材料位置对回答准确率的两组图](figures/lecture-p43-context-length-and-position.png)
+
+**读图。** 左图在各长度比较简单查找和有干扰项的情况，右图固定文档组看答案放在不同位置。分别追溯来源和实验设置。 [课程讲义，实际 PDF 第 43 页](4_agent_design_1.pdf#page=43)
+
 ### 9.1 先区分两类失败
 
 RAG 回答错误，可能是根本没有检索到证据，也可能是证据已经进入窗口，但模型没用对。R10 通过受控实验重点研究第二种问题。〔[R10，§2，PDF pp. 3–5](#ref-r10)〕
@@ -1072,6 +1096,10 @@ RAG 回答错误，可能是根本没有检索到证据，也可能是证据已�
 
 第 10 页 Figure 11 比较返回文档数量与检索召回、模型表现。作者发现，阅读模型的表现比检索召回更早趋于饱和；从 20 增加到 50 份文档，在其被测模型上带来的增益有限，却增加输入长度。〔[R10，§5、Figure 11，PDF pp. 9–10](#ref-r10)〕
 
+![检索文档数量、召回率与问答表现](figures/lost-p10-retrieval-recall-answer-saturation.png)
+
+**读图。** 横轴增加的是送入的文档数。对照检索召回曲线与模型表现曲线，找出召回仍涨但答题增益变小的一段。 [Lost in the Middle，Figure 11，实际 PDF 第 10 页](readings/Lost_in_the_Middle_How_Language_Models_Use_Long_Contexts.pdf#page=10)
+
 这与 Sourcegraph 的上下文管线互相补充：先广泛获得候选以保证覆盖，再合并、重排、去重并控制进入模型的内容。〔[R08，Context Assembly／Token Budget Management](#ref-r08)〕
 
 **工程推导：**评测应分别回答“证据是否被找到了”与“模型是否使用正确证据”。如果证据已在候选里，继续扩大 Top-K 可能不是最有效的修复；需要检查排序、冗余、结构和证据表达。
@@ -1092,6 +1120,10 @@ RAG 回答错误，可能是根本没有检索到证据，也可能是证据已�
 R09 的核心实验是在 Dynamics 365 Finance and Operations 中进行酒店费用明细拆分。Agent 需要创建明细、映射类别、填写金额，并使未分配金额为零；工具返回大量表单状态、字段信息和导航内容。〔[R09，§3.1–3.2，PDF pp. 3–4](#ref-r09)〕
 
 论文第 6 页 Figure 1 的示例总额为 333.05 美元，其中 Hotel Tax 出现两次，金额分别为 6.82 与 10.23 美元。类别名称重复不代表是同一条记录；录入了一个税费条目，也不代表所有税费已处理。〔[R09，Figure 1，PDF p. 6](#ref-r09)〕
+
+![Context Pruning 论文的酒店费用录入任务](figures/prune-p06-expense-task-context-pruning.png)
+
+**读图。** 先看左图两笔同名 Hotel Tax 的金额，再看图注列出的状态核对方法。是否还有未处理项，需要区分每条明细。 [Less Context, Better Agents，Figure 1，实际 PDF 第 6 页](readings/Less_Context_Better_Agents_Efficient_Context_Engineering_for_Long-Horizon_Tool-Using_LLM_Agents.pdf#page=6)
 
 **先分清业务目标与评分覆盖。**论文附录 C 的自动评分通过独立回读系统检查金额与条目数；其中 Completely Itemized 的判定是 `remaining_amount == 0.00`。这个指标验证金额已分配完，不单独证明每条类别映射、原始票据对应关系都正确。因此下文“完全完成率”应理解为该金额指标的达标率；用于真实业务验收时，还需另查逐项对应与类别正确性。〔[R09，Appendix C，PDF p. 11](#ref-r09)〕
 
@@ -1283,6 +1315,10 @@ R11 的研究集中在所选开源模型与长程搜索任务，作者明确表�
 <a id="chapter-12"></a>
 ## 12. 四种上下文管理操作：先知道失败在哪里，再选择处理方式
 
+![准入、外置、转换和压缩的处理顺序](figures/lecture-p45-context-window-operations.png)
+
+**读图。** 看箭头从预防性操作走向可能不可逆的操作。先减少不必要输入，再考虑从已有历史里选择性移除或压缩。 [课程讲义，实际 PDF 第 45 页](4_agent_design_1.pdf#page=45)
+
 ### 12.1 讲义的四分法
 
 讲义依次提出 Admission、Offloading、Transformation、Compaction，并用“从预防、可恢复到有损处理”的方向组织它们。〔[L04，PDF pp. 45–49](#ref-l04)〕
@@ -1328,6 +1364,10 @@ R07 同时承认运行时探索会增加延迟，因此可以预加载少量稳�
 
 ### 12.4 Transformation：分清可被替代的状态与不能删除的证据
 
+![从 96,000 减到 24,000 token 的课堂示意](figures/lecture-p48-context-history-transformation.png)
+
+**读图。** 右侧两条带状图标出被移除的旧快照和保留的系统前缀。空出来的空间表示从活跃上下文移走的内容。 [课程讲义，实际 PDF 第 48 页](4_agent_design_1.pdf#page=48)
+
 讲义列出保留对象最新状态、清理旧工具结果与滑动窗口。R09 的实验解释了为什么旧表单快照可能主动误导。〔[L04，PDF p. 48](#ref-l04)；[R09，§6.2](#ref-r09)〕
 
 但以下三类信息不能按同一标准处理：
@@ -1339,6 +1379,8 @@ R07 同时承认运行时探索会增加延迟，因此可以预加载少量稳�
 **任务约束与经验：**不改变公开 API、已经排除的假设、下一步待验证事项。即使很早出现，也可能持续有效。
 
 Weng 对记忆检索讨论相关性、新近程度与重要性。它补充了固定近期窗口的边界：新近程度只是信息价值的一个信号。〔[R05，Generative Agents 的 Memory／Retrieval](#ref-r05)〕
+
+讲义 p.48 的右图先有 96,000 token，删除失效的快照和一部分旧观察后剩 24,000 token，空出 75% 的原用量。它画的是保留、丢弃与腾出窗口，省下的空间来自移除记录。拿同一个修改任务看，工作区从 v17 变为 v18 时，当前代码的活跃快照可以只放 v18，同时留下失败测试的名称、执行版本 v17 和原日志入口，验收时仍可比较前后两版。若任务恰好是解释两版行为差异，v17 原文也应继续可取。这个版本例子解释图中的选择规则，图中 token 数为课堂示意。[讲义实际 PDF pp.44、48](4_agent_design_1.pdf#page=48)
 
 ### 12.5 不要把裁剪单位简单定义为“最近几条消息”
 

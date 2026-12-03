@@ -1,15 +1,15 @@
 {
   "course": "2680",
-  "review_date": "2026-11-20",
+  "review_date": "2026-12-03",
   "current_review_standard_version": "2026-12-03",
-  "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
-  "scope": "2026-11-20 完成稳定目录 13 的推测解码中文讲解、原文核读和全文复读。其余讲解的原审核日期及实际来源范围保留。",
+  "standard": "按《中文课程讲解怎么写》从课程原材料核对难点、图表、机制、证据与技术边界，记录逐篇实际审核范围及最终文件校验值。",
+  "scope": "2026-12-03 对 14 个已有正式讲解的课次（15 份讲解）进行来源对照及局部内容修订与复核。最终文件的局部更新范围见每篇 latest_update_review，原整课审核日期、来源、复读事实及 content_review_sha256 仍对应各自历史内容版本。 同日为 15 份讲解就近嵌入并复核归档原图，相关页码和范围见每篇 latest_update_review.embedded_figures。",
   "documents": [
     {
       "note": "courses/2680/1.CourseOverviewAndLogistics/notes.zh-CN.md",
       "lesson": 1,
       "status": "passed",
-      "final_sha256": "899f863d320e4b28e397cdfa0654eb179f479505b9d8c88a64e255df459844ea",
+      "final_sha256": "b01e8bcfbb15b732ea2aedd31d0148ccf1e129b7f20ee80797abe44928572ab5",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "899f863d320e4b28e397cdfa0654eb179f479505b9d8c88a64e255df459844ea",
       "coverage": {
@@ -67,13 +67,68 @@
         "未运行LLM、GPU、生产故障注入或真实Agent实验；仅重新运行正文离线数值检查。",
         "本轮审核针对已归档课程版本，未把历史政策/CLI当作实时产品指引。",
         "未声称补充资料每篇全文或原论文实验已复现；上面sources_read列出实际读取范围。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "899f863d320e4b28e397cdfa0654eb179f479505b9d8c88a64e255df459844ea",
+        "sha256": "b01e8bcfbb15b732ea2aedd31d0148ccf1e129b7f20ee80797abe44928572ab5",
+        "coverage": "§2.1 对齐作业 5 历史状态和现有正式归档；§16.2 用并发修复任务走通嵌套轨迹和关键路径。 同一终稿在相关段落内嵌 3 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/1.CourseOverviewAndLogistics/SOURCES.md",
+            "sha256": "c7ed2620a1cf504d41258f4fd73c88701f327a256db4a2a05da7b1c7cb30d8be",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/1.CourseOverviewAndLogistics/1_intro.pdf",
+            "sha256": "0183cf9edfce3247501a5aeba176e9b17ab470613195d8e1cc61f35f6e820094",
+            "scope": "实际 PDF pp.11–13、39、43。核对课程计划、关键路径与嵌套轨迹。",
+            "visually_checked_pdf_pages": [
+              39,
+              43
+            ]
+          },
+          {
+            "path": "courses/2680/assignment/assignment-5/SOURCES.md",
+            "sha256": "110ff0b4aadde7fb8dcf0bec3b82c83b211d74d0b8a1eb1512f42638b5f561e5",
+            "scope": "核对正式说明、起始代码、原始压缩包和讲义的入口与存在状态。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "算术重算通过。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "e3582dd33b02980e3c607b7f07435eac01a65787447d690b97d5f200939ef16e",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/1.CourseOverviewAndLogistics/1_intro.pdf",
+              "sha256": "0183cf9edfce3247501a5aeba176e9b17ab470613195d8e1cc61f35f6e820094",
+              "visually_checked_pdf_pages": [
+                39,
+                40,
+                43
+              ]
+            }
+          ],
+          "figure_count": 3,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/coding_agent_integrated_guide.md",
       "lesson": 2,
       "status": "passed",
-      "final_sha256": "073d667b9e332bf7e56a419954cb12bde850c30786d6f251467d0b5de1f06de4",
+      "final_sha256": "f5b9b06128d9fe5b39c6f936dbfb4ab3a990ba844c789fd32602cf5222393693",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "073d667b9e332bf7e56a419954cb12bde850c30786d6f251467d0b5de1f06de4",
       "coverage": {
@@ -169,13 +224,68 @@
         "未复跑S8/S9模型实验或真实Claude Code/MCP集成；配置结论限定归档快照。",
         "S9原文本身存在部分描述/统计不一致，正文已注明不同失败中位数并避免合并；没有将论文全部推断作为已证实因果。",
         "未观看指定视频；文中明确不从视频标题补写内容。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "073d667b9e332bf7e56a419954cb12bde850c30786d6f251467d0b5de1f06de4",
+        "sha256": "f5b9b06128d9fe5b39c6f936dbfb4ab3a990ba844c789fd32602cf5222393693",
+        "coverage": "§10.3 用只读日志请求贯通原始意图、处理器修改、最终参数检查和可追溯结果。 同一终稿在相关段落内嵌 3 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/SOURCES.md",
+            "sha256": "54a4fc3b11550bd4f7bce2c27c6285ada0e16e733964d803b606f14e9ae8fbea",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/2_agent_use_1.pdf",
+            "sha256": "348a480ba58823f695abff7aa65c54f7fabee114866fca938b29ea42b3702dcf",
+            "scope": "实际 PDF pp.9–11、36–38、45–48。核对执行前权限位置、MCP 调用路径与 Host/Client/Server。",
+            "visually_checked_pdf_pages": [
+              11,
+              37
+            ]
+          },
+          {
+            "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/readings/Hooks_reference.html",
+            "sha256": "b8b0f560049124e18a6d5bd2a1dff6e0eae1573ac2efa2004a204dbab9c09449",
+            "scope": "选读 PreToolUse decision control 中的决策与参数修改。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "未执行产品 Hook。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "370573b2f2eaf5f82d9749384a93fdc74782e7cdf9c8dd676cae8e0d5ab77b17",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/2_agent_use_1.pdf",
+              "sha256": "348a480ba58823f695abff7aa65c54f7fabee114866fca938b29ea42b3702dcf",
+              "visually_checked_pdf_pages": [
+                6,
+                24,
+                38
+              ]
+            }
+          ],
+          "figure_count": 3,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/lecture_02_agent_use_integrated_notes.md",
       "lesson": 2,
       "status": "passed",
-      "final_sha256": "5a918dcea8b43d1f8646e1d21e1d79ad4cfa1e96fed1c2bb4a206d270ec0af81",
+      "final_sha256": "ad75cfcb00771db9eb77a15559a74a293498cf647d9f84b9a72f144c8d226666",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "5a918dcea8b43d1f8646e1d21e1d79ad4cfa1e96fed1c2bb4a206d270ec0af81",
       "coverage": {
@@ -271,13 +381,65 @@
         "未复跑S8/S9模型实验或真实Claude Code/MCP集成；配置结论限定归档快照。",
         "S9原文本身存在部分描述/统计不一致，正文已注明不同失败中位数并避免合并；没有将论文全部推断作为已证实因果。",
         "未观看指定视频；文中明确不从视频标题补写内容。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "5a918dcea8b43d1f8646e1d21e1d79ad4cfa1e96fed1c2bb4a206d270ec0af81",
+        "sha256": "ad75cfcb00771db9eb77a15559a74a293498cf647d9f84b9a72f144c8d226666",
+        "coverage": "§7.1 把课件 MCP 的六步接成只读 Issue 查询，定位超时对下游结论的影响。 同一终稿在相关段落内嵌 5 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/SOURCES.md",
+            "sha256": "54a4fc3b11550bd4f7bce2c27c6285ada0e16e733964d803b606f14e9ae8fbea",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/2_agent_use_1.pdf",
+            "sha256": "348a480ba58823f695abff7aa65c54f7fabee114866fca938b29ea42b3702dcf",
+            "scope": "实际 PDF pp.9–11、36–38、45–48。核对执行前权限位置、MCP 调用路径与 Host/Client/Server。",
+            "visually_checked_pdf_pages": [
+              11,
+              37
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "未连接 MCP 服务。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "cfe580380f78f2e37022558a007a09185d80cfb478a64b33aae84c32b19673d4",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks/2_agent_use_1.pdf",
+              "sha256": "348a480ba58823f695abff7aa65c54f7fabee114866fca938b29ea42b3702dcf",
+              "visually_checked_pdf_pages": [
+                7,
+                10,
+                31,
+                37,
+                38
+              ]
+            }
+          ],
+          "figure_count": 5,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/Lecture03_MultiAgent_完整学习讲义.md",
       "lesson": 3,
       "status": "passed",
-      "final_sha256": "0f40b4cd0327ca5491cb9e8efc703735857f9adf09aa2482138535cdb237d960",
+      "final_sha256": "8bed5fedbb7fa6ca7bc046ba52c76200e0116c1ed9ae357844da98e3ca231cac",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "0f40b4cd0327ca5491cb9e8efc703735857f9adf09aa2482138535cdb237d960",
       "coverage": {
@@ -368,13 +530,71 @@
         "未取得Software2.0/3.0外链和视频全文；相关概念以已全读讲义为依据。",
         "产品机制依归档版本，不宣称当前安装版已验证。",
         "曾有一次841–1260输出完全被截断，未计为阅读；已分段841–1050/1051–1260补读。早期被修改的稿件复读未计入最终两轮。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "0f40b4cd0327ca5491cb9e8efc703735857f9adf09aa2482138535cdb237d960",
+        "sha256": "8bed5fedbb7fa6ca7bc046ba52c76200e0116c1ed9ae357844da98e3ca231cac",
+        "coverage": "§8.7 把归档工作流按调用顺序重放接到迁移实例，区分复用枚举结果、重跑与最终验收。 同一终稿在相关段落内嵌 6 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/SOURCES.md",
+            "sha256": "7f03d7f464ff4ce246d645537427c7eec83a9e558feea3800567984960d3b299",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/3_agent_use_2.pdf",
+            "sha256": "a0e010e9787730a5120f83b2e3d405eec940ff5468392d23b762ff2cd86e35ee",
+            "scope": "实际 PDF pp.29、34、43。核对工作区、子代理调用、动态工作流调度。",
+            "visually_checked_pdf_pages": [
+              34,
+              43
+            ]
+          },
+          {
+            "path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/readings/Orchestrate_subagents_at_scale_with_dynamic_workflows.html",
+            "sha256": "6dab85faf8aeed2d421b10627b1a5e80acb91db41ef4ed51969a92c09ac42e24",
+            "scope": "选读 Which agents run again、Resume after you leave the session 和 When an agent stalls and restarts。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "未运行外部产品工作流。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "49ba14fd802a5623fdeff9fc4b599c92d4b0acf727f9f879de8dd1cadfaaaa75",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/3_agent_use_2.pdf",
+              "sha256": "a0e010e9787730a5120f83b2e3d405eec940ff5468392d23b762ff2cd86e35ee",
+              "visually_checked_pdf_pages": [
+                8,
+                17,
+                29,
+                34,
+                39,
+                66
+              ]
+            }
+          ],
+          "figure_count": 6,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/lecture-04_context_and_tool_design_integrated.md",
       "lesson": 4,
       "status": "passed",
-      "final_sha256": "a007f58371d0270667e7e9f375fa4e631cfa14ccaefaa757d4d8b3ccf523a554",
+      "final_sha256": "c1f41359f0d59aabd4d28b4f190a830572bc6778616a0a2afa7f7860c2666f29",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "a007f58371d0270667e7e9f375fa4e631cfa14ccaefaa757d4d8b3ccf523a554",
       "coverage": {
@@ -547,13 +767,94 @@
         "主讲义p52外部研究仍仅按讲义转引，未读该独立论文；Sourcegraph外链基准未复现。",
         "无GPU/模型/API/ERP业务实验执行；第14章为伪代码，第15章为教学设计；新增数值例经逐项手算复核，不声明真实效果。",
         "本轮未新增或改写任何原始资料；未运行整理同步或修改课程根审核文件。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "a007f58371d0270667e7e9f375fa4e631cfa14ccaefaa757d4d8b3ccf523a554",
+        "sha256": "c1f41359f0d59aabd4d28b4f190a830572bc6778616a0a2afa7f7860c2666f29",
+        "coverage": "§12.4 补 p.48 的窗口前后示意，以及当前快照和历史测试证据的保留条件。 同一终稿在相关段落内嵌 10 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/SOURCES.md",
+            "sha256": "cbee8d9241f48410f74a952e342cfb97acf01826eeea7dfe3b6513678b7cc382",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/4_agent_design_1.pdf",
+            "sha256": "aee815f49719d38c9cee4c284a161c63081082ec20859daa9af7b6720f473304",
+            "scope": "实际 PDF pp.44–49。核对活跃窗口、历史快照裁剪与摘要的不同作用。",
+            "visually_checked_pdf_pages": [
+              44,
+              48
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "课堂数字重算通过；未做性能实验。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "48958a03710dbbfa8f2e1a19fe019a85fa0db065f00961c4f7167e34605aa13f",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/4_agent_design_1.pdf",
+              "sha256": "aee815f49719d38c9cee4c284a161c63081082ec20859daa9af7b6720f473304",
+              "visually_checked_pdf_pages": [
+                7,
+                15,
+                21,
+                43,
+                45,
+                48
+              ]
+            },
+            {
+              "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf",
+              "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+              "visually_checked_pdf_pages": [
+                2
+              ]
+            },
+            {
+              "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/readings/Toolformer_Language_Models_Can_Teach_Themselves_to_Use_Tools.pdf",
+              "sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+              "visually_checked_pdf_pages": [
+                2
+              ]
+            },
+            {
+              "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/readings/Lost_in_the_Middle_How_Language_Models_Use_Long_Contexts.pdf",
+              "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+              "visually_checked_pdf_pages": [
+                10
+              ]
+            },
+            {
+              "path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign/readings/Less_Context_Better_Agents_Efficient_Context_Engineering_for_Long-Horizon_Tool-Using_LLM_Agents.pdf",
+              "sha256": "31aa21cfc78d1528d07752527b6039720bc8b31eb82906a6c55a40e41fe98a5d",
+              "visually_checked_pdf_pages": [
+                6
+              ]
+            }
+          ],
+          "figure_count": 10,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/lecture-05_multi-agent-coordination_完整学习笔记.md",
       "lesson": 5,
       "status": "passed",
-      "final_sha256": "d7357c95d3d11abe5baace48929115c950d10f1acebafaad25c52f8075bb2c09",
+      "final_sha256": "d10290f057f04669c3a527b567f868407beb5f910c0b6782f81f5727be5279d9",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "d7357c95d3d11abe5baace48929115c950d10f1acebafaad25c52f8075bb2c09",
       "coverage": {
@@ -646,13 +947,73 @@
         "历史AutoGen/API/A2A按归档材料解释，未核验当前SDK或协议实现。",
         "无GPU/模型/API或论文实验复现；新增概率/指标数值为手算教学例，非真实效果。",
         "未改原始资料、未运行整理同步、未修改课程根审核记录。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "d7357c95d3d11abe5baace48929115c950d10f1acebafaad25c52f8075bb2c09",
+        "sha256": "d10290f057f04669c3a527b567f868407beb5f910c0b6782f81f5727be5279d9",
+        "coverage": "§12.3 把 A2A 有状态工作从提交、等输入、恢复到结果验收串起来。 同一终稿在相关段落内嵌 7 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/SOURCES.md",
+            "sha256": "dcee22a2678eae9256e40ee8dfa84a4906fdd8ce0bcdf43aee81d8c436bfae5e",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/5_agent_design_2.pdf",
+            "sha256": "4dbc20e3cdfcc7a22879672c2300058c8c41b7364a4fbe5d3378f7861501c9bd",
+            "scope": "实际 PDF pp.7、39–41。核对三张图、工作对象和等待输入后的恢复。",
+            "visually_checked_pdf_pages": [
+              7,
+              40
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "未调用真实 A2A 服务。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "e46516884734fca986eeab0f495c09cb9aadd77ec07a83f78ffde357c7b5a4ea",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/5_agent_design_2.pdf",
+              "sha256": "4dbc20e3cdfcc7a22879672c2300058c8c41b7364a4fbe5d3378f7861501c9bd",
+              "visually_checked_pdf_pages": [
+                7,
+                17,
+                22,
+                24,
+                33,
+                40
+              ]
+            },
+            {
+              "path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/readings/MetaGPT_Meta_Programming_for_a_Multi-Agent_Collaborative_Framework.pdf",
+              "sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+              "visually_checked_pdf_pages": [
+                4
+              ]
+            }
+          ],
+          "figure_count": 7,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability/lecture06_agent_memory_reliability.md",
       "lesson": 6,
       "status": "passed",
-      "final_sha256": "aa705282548f99d66a93db6adaec56db903a233cb6e478d0bde33d34465c2692",
+      "final_sha256": "2e6b43aed702a0173145a85425c7b514d21a5fb84ac15bca25ce4a2f49c5cb33",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "aa705282548f99d66a93db6adaec56db903a233cb6e478d0bde33d34465c2692",
       "coverage": {
@@ -755,13 +1116,72 @@
         "Beyond the Leaderboard来源URL及线上版本未独立核验，以本地16页PDF为依据，正文明确限制。",
         "没有GPU/模型/API/论文实验复现；伪代码与JSON是教学结构，新增数值是手算示例，非部署效果。",
         "原始资料未改；未运行整理同步或修改课程根审核记录。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "aa705282548f99d66a93db6adaec56db903a233cb6e478d0bde33d34465c2692",
+        "sha256": "2e6b43aed702a0173145a85425c7b514d21a5fb84ac15bca25ce4a2f49c5cb33",
+        "coverage": "§4.9 用同一个引擎迁移的当前/历史查询区分有效期和召回故障。 同一终稿在相关段落内嵌 6 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability/SOURCES.md",
+            "sha256": "e7fd0b060445b3fec6537563bc58a2fc833c1cccd5f3365e8c0ead15d424d61c",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability/6_agent_design_3.pdf",
+            "sha256": "7ed1b959e40acc5a90e67057e521e0d3a47ad25829be10e4939908fabbac4728",
+            "scope": "实际 PDF pp.13–15、18。核对有效时间、来源、权限和故障类型。",
+            "visually_checked_pdf_pages": [
+              14,
+              18
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "未对真实系统做故障注入。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "319ffe81003cf744bd2a982dfccac052d6dd0e598ea618522c592e574e3d455a",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability/6_agent_design_3.pdf",
+              "sha256": "7ed1b959e40acc5a90e67057e521e0d3a47ad25829be10e4939908fabbac4728",
+              "visually_checked_pdf_pages": [
+                6,
+                14,
+                18,
+                22,
+                24
+              ]
+            },
+            {
+              "path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability/readings/MemGPT_Towards_LLMs_as_Operating_Systems.pdf",
+              "sha256": "9f674bcff69c86f11c813dcfad613d8841f5f8ed17979e3c4df06a91df7762e0",
+              "visually_checked_pdf_pages": [
+                3
+              ]
+            }
+          ],
+          "figure_count": 6,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/7.AgentDesignIV.AgentEvaluation/Agent_Eval_Lecture07_Integrated_Notes.md",
       "lesson": 7,
       "status": "passed",
-      "final_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
+      "final_sha256": "24f2bee8bc6da07b5fbd758117905b257e6d305614aaf1ca2baecdd1df2faf60",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
       "coverage": {
@@ -933,13 +1353,85 @@
         "Dapper/Firecracker仅归档摘要页；OpenAI审计在线查阅，无新增本地原文。",
         "只实际运行确定性指标教学代码；未复现模型/GPU/API/各benchmark实验。",
         "原始资料及课程根记录未改；未运行整理同步。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
+        "sha256": "24f2bee8bc6da07b5fbd758117905b257e6d305614aaf1ca2baecdd1df2faf60",
+        "coverage": "§9.1 写出从澄清到纠正、约束保留及外部状态的多轮评分例。 同一终稿在相关段落内嵌 7 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md",
+            "sha256": "04db5c02704e5371abd5c0ccaf4822a1ccb9c4b70944958933910bfcd7055dc0",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "sha256": "87f1c93e4711985ff4624de14b297beb118ed9f429523b455a3d1acb8fe515b8",
+            "scope": "实际 PDF pp.19、27–30。核对终态评分、用户澄清、修改与跨轮保留。",
+            "visually_checked_pdf_pages": [
+              19,
+              27,
+              30
+            ]
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/tau-bench_A_Benchmark_for_Tool-Agent-User_Interaction_in_Real-World_Domains.pdf",
+            "sha256": "0ce66a1763d698c61bb311c3c874bf593d1e9a5bfff11bb35f6f72b981f6da56",
+            "scope": "实际 PDF p.9，模拟用户的能力与任务标注限制。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "教学评分例未运行模拟用户、模型或外部服务。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "c7e7259d3e828c7d156b079a014648388392781408be9dd1d60d93957e121569",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+              "sha256": "87f1c93e4711985ff4624de14b297beb118ed9f429523b455a3d1acb8fe515b8",
+              "visually_checked_pdf_pages": [
+                11,
+                19,
+                23,
+                25,
+                30
+              ]
+            },
+            {
+              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf",
+              "sha256": "6bee07172c55c1146fdc8a14e0a4839854f7b4be36616729fda3ee6d519a698b",
+              "visually_checked_pdf_pages": [
+                3
+              ]
+            },
+            {
+              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/AI_Agents_That_Matter.pdf",
+              "sha256": "1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+              "visually_checked_pdf_pages": [
+                4
+              ]
+            }
+          ],
+          "figure_count": 7,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md",
       "lesson": 8,
       "status": "passed",
-      "final_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
+      "final_sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
       "coverage": {
@@ -1033,13 +1525,66 @@
         "产品/API/Harness仅按归档版本解释，未进行当前源码或硬件厂商规格审计。",
         "未复现GPU、模型、Router、Assignment或业务实验；只实际运行确定性成本代码。",
         "原始资料未改，无新增原文下载，未运行sync/organize或修改课程根记录。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
+        "sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
+        "coverage": "§3.3 补 p.13 的累计分布轴和分位解释，接到 p.15 的计费拆解。 同一终稿在相关段落内嵌 5 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md",
+            "sha256": "d1c2c1f7214a80341886bcd05341186b57ecceb4d5ce845f83c6a14f76178b91",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "sha256": "0ca8e326cd72fe52e9d676e19c30837bf718e63867f6f1ce7b3f7c3749db8e0e",
+            "scope": "实际 PDF pp.13–15、29。目视样本分布坐标、曲线图例、缓存构成和关键路径。",
+            "visually_checked_pdf_pages": [
+              13,
+              15,
+              29
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "核查归档课件图和图例；未独立重算原始学生日志。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "f30e90d01da5ee4c3264e9baba48c716181a8698830843c277cea1f768625426",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+              "sha256": "0ca8e326cd72fe52e9d676e19c30837bf718e63867f6f1ce7b3f7c3749db8e0e",
+              "visually_checked_pdf_pages": [
+                7,
+                13,
+                15,
+                29,
+                40
+              ]
+            }
+          ],
+          "figure_count": 5,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md",
       "lesson": 9,
       "status": "passed",
-      "final_sha256": "8060719a2eb1d8d7aa31726b25afba82d0c151be37fc9167aeb0555efdafc8d1",
+      "final_sha256": "a6c072bdc022aefbac67698ea91d12ec54c1485fda91d98a170755a2f4ba7102",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "8060719a2eb1d8d7aa31726b25afba82d0c151be37fc9167aeb0555efdafc8d1",
       "coverage": "本课没有教师讲义，按官方四组18篇导读与讨论规范审查。原稿安全入口→信任/能力→协议评价→反馈/记忆/程序演化→安全发布主线完整；18篇各有机制与证据定位，保留攻击访问假设、分母和版本。新增讨论练习使读者能提出反例与替代设计，且不把论文误标为lecture。",
@@ -1257,13 +1802,111 @@
         "18篇按所列机制/评价范围回查，未声称全部长附录逐页读完。",
         "只审查本地归档版本，不把历史实验数字描述为当前产品能力；本课无教师讲义。",
         "REFERENCES.json不存在；没有新增或改写原始材料。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "8060719a2eb1d8d7aa31726b25afba82d0c151be37fc9167aeb0555efdafc8d1",
+        "sha256": "a6c072bdc022aefbac67698ea91d12ec54c1485fda91d98a170755a2f4ba7102",
+        "coverage": "§20.1 对照官方三遍阅读法及四个讨论组，沿只读工单例展开风险边界、执行保护、反思轨迹和候选评估。 同一终稿在相关段落内嵌 5 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/SOURCES.md",
+            "sha256": "d7c02599d3e6f5bbff25140271eb0054fc757291a960d3aa8c1f32262754f949",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/site/readings/oct-14.html",
+            "sha256": "cf6a77486217c8d50592149121b34e9d4042a48ef0834fa06439d6cf84001818",
+            "scope": "核对四个官方材料分组。官网导读用于分组，论文主张回到归档原文。"
+          },
+          {
+            "path": "courses/2680/site/discussion.html",
+            "sha256": "b7294fa3e2b9fbf4181c333e0298b64970b56e30fff03c368612a40e77ef4b74",
+            "scope": "核对讨论准备、陈述四段和三遍阅读方法。"
+          },
+          {
+            "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Defeating_Prompt_Injections_by_Design.pdf",
+            "sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
+            "scope": "实际 PDF pp.6–7，CaMeL 组件与 Figure 5。",
+            "visually_checked_pdf_pages": [
+              7
+            ]
+          },
+          {
+            "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf",
+            "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+            "scope": "实际 PDF p.4，Figure 2、算法 1、Actor/Evaluator/Self-reflection。",
+            "visually_checked_pdf_pages": [
+              4
+            ]
+          },
+          {
+            "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf",
+            "sha256": "7d9b90f53a9f4801a090f1a4acb843340cde81e4f865f97d53fff2a6a570eb73",
+            "scope": "实际 PDF pp.4–6、9，提议与搜索设置、文本分类留出与 89 项发现设置。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "选读列出的原论文页，未执行模型、攻击或演化实验。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "5f7435f720af69de84a25c01ec509522c490515a9844f1a6caa79356e7296611",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Defeating_Prompt_Injections_by_Design.pdf",
+              "sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
+              "visually_checked_pdf_pages": [
+                7
+              ]
+            },
+            {
+              "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents.pdf",
+              "sha256": "349884fffbf43282591c5accffd57bb651632f38e412fe303114941bdd111b05",
+              "visually_checked_pdf_pages": [
+                20
+              ]
+            },
+            {
+              "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf",
+              "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+              "visually_checked_pdf_pages": [
+                4
+              ]
+            },
+            {
+              "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Agentic_Harness_Engineering_Observability-Driven_Automatic_Evolution_of_Coding-Agent_Harnesses.pdf",
+              "sha256": "299f2633b4c13db7bed52434b4db7c48ea621993581014d30e7bcd036d3464df",
+              "visually_checked_pdf_pages": [
+                4
+              ]
+            },
+            {
+              "path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf",
+              "sha256": "7d9b90f53a9f4801a090f1a4acb843340cde81e4f865f97d53fff2a6a570eb73",
+              "visually_checked_pdf_pages": [
+                6
+              ]
+            }
+          ],
+          "figure_count": 5,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs/notes.zh-CN.md",
       "lesson": 10,
       "status": "passed",
-      "final_sha256": "ccae61aa430d46101675b44d4c145f6f97411a02d4cd78d5b16a7dc6a0ae7c67",
+      "final_sha256": "e83c47756c13559d4df020f54acd3bc67fda45129815b993be3c3850dc3ee899",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "ccae61aa430d46101675b44d4c145f6f97411a02d4cd78d5b16a7dc6a0ae7c67",
       "coverage": [
@@ -1451,13 +2094,75 @@
         "未运行GPU、真实模型、服务压测或论文训练实验；CPU检查只覆盖算术和一头注意力缓存。",
         "高级架构部分若无对应本地原论文，仅按主讲义解释机制，未新增外推性能或宣称复现。",
         "阅读论文仅声称所列页与图，未声称全部附录、全部模型比较均精读；官网AI导读不作论文证据。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "ccae61aa430d46101675b44d4c145f6f97411a02d4cd78d5b16a7dc6a0ae7c67",
+        "sha256": "e83c47756c13559d4df020f54acd3bc67fda45129815b993be3c3850dc3ee899",
+        "coverage": "§6.1 用一组共享 K/V 的两个 query 算出不同行为，解释 GQA 的存储与计算边界。 同一终稿在相关段落内嵌 9 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs/SOURCES.md",
+            "sha256": "f3565f03f4180291b3e5999a10d0fff8aaa4c0b4e8f3acce30b2f3743c86c071",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs/9_llm_serving_basics_1.pdf",
+            "sha256": "1cfe4fd6a413cdd168d711b413beff19e4967fe0ec0cb89b0cbe3c2c7fb5872a",
+            "scope": "实际 PDF pp.19–21、29。核对多头与 GQA 的共享方式、可选 MLA 示意。",
+            "visually_checked_pdf_pages": [
+              21,
+              29
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "两次 softmax 加权例以本地算术核对；未运行模型。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "b278f019b7b1ee0dede3fdc7a1c11a5977c8eab8dcc8583d48f9abd72373bd35",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs/9_llm_serving_basics_1.pdf",
+              "sha256": "1cfe4fd6a413cdd168d711b413beff19e4967fe0ec0cb89b0cbe3c2c7fb5872a",
+              "visually_checked_pdf_pages": [
+                4,
+                14,
+                17,
+                21,
+                24,
+                25,
+                29,
+                32
+              ]
+            },
+            {
+              "path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs/readings/DeepSeek-V3_Technical_Report.pdf",
+              "sha256": "812a3fd645c80725354de9d831a6785503007a60681461407f64e97305fa9330",
+              "visually_checked_pdf_pages": [
+                7
+              ]
+            }
+          ],
+          "figure_count": 9,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/notes.zh-CN.md",
       "lesson": 11,
       "status": "passed",
-      "final_sha256": "a4c936d78c356e9f24b080cc9a4d7c6cb77d41960de6be014a2df23bb331aea4",
+      "final_sha256": "097da7880e642906a25aeae7c96ecc53b0e9f98cbf46facdd7d53f2100f944fb",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "a4c936d78c356e9f24b080cc9a4d7c6cb77d41960de6be014a2df23bb331aea4",
       "coverage": [
@@ -1840,13 +2545,90 @@
         "FA4原文件B100/B200及日期内部冲突仍作为来源限制保留；未改原始PDF。",
         "四篇独立核查由主代理完成并归档，本文如实标记读者身份；没有代替最终正文两轮实读。",
         "未新增/改写原始资料或运行sync；README在本课不存在，已用SOURCES与REFERENCES作入口。"
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "a4c936d78c356e9f24b080cc9a4d7c6cb77d41960de6be014a2df23bb331aea4",
+        "sha256": "097da7880e642906a25aeae7c96ecc53b0e9f98cbf46facdd7d53f2100f944fb",
+        "coverage": "§5 从 H200 图上的 batch 1 与 32 反推强度和屋顶；§7 按 p.21 表补 BF16 拐点变化反例与旁注倍率差异；§8.1 补独立读取与地址依赖；§16 自测第 3 题随之改写。 同一终稿在相关段落内嵌 11 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/SOURCES.md",
+            "sha256": "1259a51b220fa98daafed5286615e1634ac337b6dd3f22794deeecb5e1907ebe",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/10_llm_serving_basics_2a.pdf",
+            "sha256": "b7351ed4f055e0196ebf06cf348e5042b83392f45dd30cbca379ad28be72b63b",
+            "scope": "实际 PDF pp.15、20–21、28–29。目视核对坐标、折点、表内数据及讲义旁注。",
+            "visually_checked_pdf_pages": [
+              15,
+              20,
+              21,
+              29
+            ]
+          },
+          {
+            "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/references/Roofline_An_Insightful_Visual_Performance_Model_for_Floating-Point_Programs_and_Multicore_Architectures.pdf",
+            "sha256": "c92f852eed1070b140302114339271dc1a4d6d665814ac9000be6ce06a7d6bcb",
+            "scope": "实际 PDF pp.3–4。核对主存流量定义、拐点与理论上界。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "重跑原 CPU 教学例并复核新增的图表算术；未测实际硬件。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "85423440c5ce73de8a9012f784e347709079b418dd1d472b5ab9fab2fdaa8720",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/10_llm_serving_basics_2a.pdf",
+              "sha256": "b7351ed4f055e0196ebf06cf348e5042b83392f45dd30cbca379ad28be72b63b",
+              "visually_checked_pdf_pages": [
+                9,
+                11,
+                18,
+                20,
+                21,
+                28,
+                29,
+                32,
+                34
+              ]
+            },
+            {
+              "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/readings/FlashAttention_Fast_and_Memory-Efficient_Exact_Attention_with_IO-Awareness.pdf",
+              "sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "visually_checked_pdf_pages": [
+                2
+              ]
+            },
+            {
+              "path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/readings/FlashInfer_Efficient_and_Customizable_Attention_Engine_for_LLM_Inference_Serving.pdf",
+              "sha256": "6995874b7a43b0693ba0da805c4d99327a4cb4013edbea3e36f4c42949e63303",
+              "visually_checked_pdf_pages": [
+                2
+              ]
+            }
+          ],
+          "figure_count": 11,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     },
     {
       "note": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/notes.zh-CN.md",
       "lesson": 12,
       "status": "passed",
-      "final_sha256": "a947ffe7e3e305aff3a40608aed6da966762682924708f06e7434ec95504b11c",
+      "final_sha256": "8ae718ee7e61b4d2780dcf215aeebb0427b75403e442625cb5cad572e4ffe831",
       "content_review_sha256": "a947ffe7e3e305aff3a40608aed6da966762682924708f06e7434ec95504b11c",
       "reviewed_at": "2026-11-13T16:36:02.467260+08:00",
       "coverage": "59/59 physical pages mapped",
@@ -2161,13 +2943,97 @@
         ],
         "run_at": "2026-11-13T08:27:32.341840+00:00",
         "scope": "CPU arithmetic, algebra and ownership examples only"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "a947ffe7e3e305aff3a40608aed6da966762682924708f06e7434ec95504b11c",
+        "sha256": "8ae718ee7e61b4d2780dcf215aeebb0427b75403e442625cb5cad572e4ffe831",
+        "coverage": "§2 依据 pp.10–14 的图说明用户与 GPU 吞吐、预热和退批、四种负载错配及调优基线；§5.1 解释 KV 分层传输尾部；§13 自测第 2 题加入不同到达模式。 同一终稿在相关段落内嵌 17 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md",
+            "sha256": "8108715bc9cf12c0c836d1109b370605e95e150b67720d769e988fa2256cb193",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/11_llm_serving_basics_3.pdf",
+            "sha256": "d4aa80613188b43b6b40ee72db625bfdc6e9dd1f3c2336fa413a14e1751a7e41",
+            "scope": "实际 PDF pp.9–14、25–27、38。目视核对吞吐曲线、测量窗口、负载和基线图、分层转移与缓存示意。",
+            "visually_checked_pdf_pages": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              25,
+              27,
+              38
+            ]
+          },
+          {
+            "path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/readings/On_Evaluating_Performance_of_LLM_Inference_Systems.pdf",
+            "sha256": "e1747d82adfcd451efec667f3c6121042d848864c55ee8d64216c421d7bd7631",
+            "scope": "实际 PDF pp.3–8。核对评估反例与 p.4 Tables 1–2 的生产轨迹统计、12 个系统和评测标准。",
+            "visually_checked_pdf_pages": [
+              4
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "重跑原 CPU 教学检查，结果与历史归档一致；复算基线和传输数字，未运行引擎、链路或真实负载。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "7f79da4d07ad4e2354370fc49bea3d75d5f0547a4f02957d8b6521fc91e00056",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/11_llm_serving_basics_3.pdf",
+              "sha256": "d4aa80613188b43b6b40ee72db625bfdc6e9dd1f3c2336fa413a14e1751a7e41",
+              "visually_checked_pdf_pages": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                19,
+                24,
+                25,
+                27,
+                33,
+                35,
+                38,
+                39,
+                49,
+                52
+              ]
+            },
+            {
+              "path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/readings/On_Evaluating_Performance_of_LLM_Inference_Systems.pdf",
+              "sha256": "e1747d82adfcd451efec667f3c6121042d848864c55ee8d64216c421d7bd7631",
+              "visually_checked_pdf_pages": [
+                4
+              ]
+            }
+          ],
+          "figure_count": 17,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
       }
     },
     {
       "note": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md",
       "lesson": 13,
       "status": "passed",
-      "final_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
+      "final_sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83",
       "content_review_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
       "reviewed_at": "2026-11-20T10:13:31+08:00",
       "coverage": "78/78 physical slide pages mapped; nine teaching sections, six self-tests, one Java/LLM ticket JSON scenario, 46 assigned readings inventoried and linked to roles, nine supplementary primary-source entries.",
@@ -2906,13 +3772,90 @@
         "scope": "完整286行交叉复读，按连贯范围覆盖基础、概率、推理链、实验、自测和阅读地图。全文复读后最后两处锚点和计数措辞按最终哈希再次核对。",
         "result": "校对精确采样、KV 状态、MagicDec Table 2、EAGLE-4 第 9 页和 vLLM RFC 的同步/异步案例，未发现剩余阻断项。",
         "revision_checked": "回查 MagicDec Table 2 并区分 SnapKV 峰值和 StreamingLLM。取得 EAGLE-4 正式 PDF 和 vLLM RFC 正文，明确并发与指标边界。"
+      },
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
+        "sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83",
+        "coverage": "§2.1 将工单接纳和补差例移到公式前，比较按剩余分布补采与误用目标分布的输出；§6 补两个请求共享核验预算；§9 自测第 1 题改成两类都需要补概率。 同一终稿在相关段落内嵌 13 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md",
+            "sha256": "2a9c9f1e61bac684afa9cd60a8988c97121e34a406b1ecc34b5073dcdad71dc9",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "sha256": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
+            "scope": "实际 PDF pp.8–14、63、66–70。核对传统拒绝采样图、接纳/补差概率堆叠图、单步 KV 及在线核验预算。",
+            "visually_checked_pdf_pages": [
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              63,
+              67,
+              70
+            ]
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf",
+            "sha256": "14cd5f20c6afea8f4dc285ded2167986d23e3aa8a0403d22bc54c216a69af336",
+            "scope": "实际 PDF p.2，核对使用历史接纳反馈、估计整批良好吞吐的主旨。"
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf",
+            "sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
+            "scope": "实际 PDF pp.3、11。核对 Algorithm 1、附录 A.1 的精确性及 A.2 与传统拒绝采样的区别。"
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "原 CPU 教学例与归档输出一致；复算新例的核验期望及自测条件概率，未运行调度器或模型。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "0309436d6bf06e22d14224a0364ebad7f07cdd239bd305942e09b9d4ac7dcd39",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+              "sha256": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
+              "visually_checked_pdf_pages": [
+                6,
+                11,
+                12,
+                14,
+                31,
+                38,
+                50,
+                54,
+                63,
+                64,
+                67,
+                70,
+                73
+              ]
+            }
+          ],
+          "figure_count": 13,
+          "remaining_issues": [],
+          "reread_result": [
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
       }
     },
     {
       "note": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/notes.zh-CN.md",
       "lesson": 26,
       "status": "passed",
-      "final_sha256": "87d96d3845ccacb482db6ef8c48a25ec43705c050d4348ee5aa088fe821fe1bb",
+      "final_sha256": "7945eabd97c26ce8a48a6a41859cc9b584bd5ffbaf3b0b6d334649c1204014ee",
       "content_review_sha256": "87d96d3845ccacb482db6ef8c48a25ec43705c050d4348ee5aa088fe821fe1bb",
       "reviewed_at": "2026-11-13T16:36:02.467260+08:00",
       "coverage": "58-page assignment feedback and 44-page GPU continuation both covered; LLM/Java developer prerequisites, one operator case, 20 sections, mechanisms, cost models, diagnostics and ten self-tests with answers.",
@@ -3338,7 +4281,83 @@
           "url": "https://openxla.org/xla/architecture",
           "status": "unavailable"
         }
-      ]
+      ],
+      "latest_update_review": {
+        "date": "2026-12-03",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "87d96d3845ccacb482db6ef8c48a25ec43705c050d4348ee5aa088fe821fe1bb",
+        "sha256": "7945eabd97c26ce8a48a6a41859cc9b584bd5ffbaf3b0b6d334649c1204014ee",
+        "coverage": "§5 读图时区分失败类型与发现者的统计分母；§14 补 8K 序列实际分数阵列的空间量级及分块原因。 同一终稿在相关段落内嵌 12 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "sources_read": [
+          {
+            "path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/SOURCES.md",
+            "sha256": "c195ad43805ed6e7482a277ab6662c196bc23e5773d6acc4a3fc5e48388dcf13",
+            "scope": "核对本次使用的主材料与阅读入口。"
+          },
+          {
+            "path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/feedback_assignment.pdf",
+            "sha256": "8dd91d586685210214cb24305e11eee7a52c06035522c1fc8b43f8f2e3648b88",
+            "scope": "实际 PDF pp.25、37–38。核对失败统计分母和受控对照、并行干扰例。",
+            "visually_checked_pdf_pages": [
+              25,
+              37,
+              38
+            ]
+          },
+          {
+            "path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/10_llm_serving_basics_2b.pdf",
+            "sha256": "716ce76802eea4be08bd20e95aad55d6a39e636c8d3ed2411da807cbf90b9bc8",
+            "scope": "实际 PDF pp.20、27。核对时间线定位及注意力中间矩阵示意。",
+            "visually_checked_pdf_pages": [
+              20,
+              27
+            ]
+          }
+        ],
+        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "remaining_issues": [],
+        "limitations": [
+          "本地复核算例；未查未公开的课堂原始数据，未运行 GPU。",
+          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+        ],
+        "before_embedding_sha256": "6eb4951067393b0be8e34c19fef757c4edbc19b7276c9e92576292137cd8a17e",
+        "embedded_figures": {
+          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
+          "sources_read": [
+            {
+              "path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/feedback_assignment.pdf",
+              "sha256": "8dd91d586685210214cb24305e11eee7a52c06035522c1fc8b43f8f2e3648b88",
+              "visually_checked_pdf_pages": [
+                18,
+                25,
+                37,
+                38
+              ]
+            },
+            {
+              "path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/10_llm_serving_basics_2b.pdf",
+              "sha256": "716ce76802eea4be08bd20e95aad55d6a39e636c8d3ed2411da807cbf90b9bc8",
+              "visually_checked_pdf_pages": [
+                5,
+                8,
+                17,
+                20,
+                27,
+                30,
+                32,
+                34
+              ]
+            }
+          ],
+          "figure_count": 12,
+          "remaining_issues": [],
+          "reread_result": [
+            "GPU 讲义 p.17 原图明确把乘式标作 Achieved per GPU。改清解释，保留吞吐来源和峰值分母限制。",
+            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
+          ],
+          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        }
+      }
     }
   ],
   "original_sources": {

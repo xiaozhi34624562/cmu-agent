@@ -323,6 +323,10 @@ WebArena 提供812个任务，核心网站来自四类常见领域，并配有�
 
 论文第3页的 Figure 2 展示了一条跨站任务：寻找匹兹堡艺术博物馆，在地图上整理路线，再把结果写入 GitLab 仓库。
 
+![WebArena 跨地图与 GitLab 的完整任务流程](figures/webarena-cross-site-task.png)
+
+**读图。** 完成条件沿三个站点或应用展开。地图定位只提供中间证据，最终还要核对 GitLab 中要求交付的产物。 [论文，实际 PDF 第 3 页](readings/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf#page=3)
+
 不同 Agent 可以先查不同博物馆、采用不同导航路径，只要最终结果符合要求，就不应因为没有模仿同一条示范而被判错。这正是 functional correctness 的意义。
 
 ### 4.4 WebArena 的验证并非全部是完全确定的程序检查
@@ -389,15 +393,29 @@ OSWorld 不只增加了软件数量，还增加了窗口、文件、剪贴板、
 
 例如，记账任务不应该只看最后一张表格截图，而应读取保存后的工作簿，检查金额、标签、余额，以及原有区域是否保持不变。[OSWorld，Figure 2、Table 1，PDF 第4–5页；L07，PDF 第36页](#s-os)
 
+![OSWorld 从环境初始化到状态核验的生命周期](figures/osworld-task-lifecycle.png)
+
+**读图。** 左侧说明任务和环境如何准备。执行结束后，评测器根据规则检查文件或应用真正留下的结果。 [论文，实际 PDF 第 4 页](readings/OSWorld_Benchmarking_Multimodal_Agents_for_Open-Ended_Tasks_in_Real_Computer_Environments.pdf#page=4)
+
 **工程建议**：评测的可复现单位不是一个 Prompt，而是任务、初始环境、执行接口、验证器及其版本组成的整体。
 
 ### 4.10 长任务：部分完成度与完整完成率必须同时报告
+
+![行程研究任务的八个 rubric 检查点与完全成功判断](figures/odysseys-checkpoints.png)
+
+**读图。** 先找未达标的 R6。七项通过对应 0.875 的部分分，整项仍未达到全部要求。 [讲义，实际 PDF 第 41 页](lecture-07-computer-use-agents.pdf#page=41)
 
 Lecture-07 第41页给出一个行程规划示例：8项条件完成7项，平均完成度是0.875，但“全部完成”仍为0。[L07，PDF 第40–41页](#s-l07)
 
 部分分数能区分“完全没做”和“只差一项”，适合分析学习进展；完整完成率反映能否按完整要求交付。两者回答不同问题，不能择其好看的一项报告。
 
 讲义还介绍了 Online-Mind2Web、WindowsAgentArena、Odysseys、OSWorld 2.0，以及移动端相关评测。本文没有获得这些工作的全部对应原论文，因此只保留它们在课程中的定位：在线环境漂移、Windows 环境规模化、长链路约束与更复杂的个人工作状态，不从讲义条目扩写完整技术方案。[L07，PDF 第18–19、32、37、40–45页及附录](#s-l07)
+
+**直接看一个长任务失败。** [讲义实际第 43 页](lecture-07-computer-use-agents.pdf#page=43) 左边是 FreeCAD 支架的参考工程图，右边是 Agent 导出的三维模型。文件能导出，截图轮廓也像支架，但任务要求与参考图一致。**教学推导。** 先验 STEP 是否能打开，再在模型上按图纸定义测量关键几何，例如孔的中心距。如果某项偏离给定公差，记录具体测量值并回看哪一步设置了参数，流程就能回到出错的草图或约束。验证文件创建、验证对象属性、找出导致偏差的操作各有各的证据。这是从讲义案例推导出的验收设计。
+
+![FreeCAD 参考工程图和导出的 STEP 模型对照](figures/freecad-result-check.png)
+
+**读图。** 左边给尺寸，右边给交付模型。两者并排有助于判断应该验哪些几何属性。 [讲义，实际 PDF 第 43 页](lecture-07-computer-use-agents.pdf#page=43)
 
 ### 4.10.1 讲义附录补充的移动端、企业与个人环境
 
@@ -491,6 +509,10 @@ VisualWebArena 的910个任务全部要求视觉理解，其中25.2%还包含用
 
 VisualWebArena 用 JavaScript 给可交互元素添加边框与唯一编号，模型选择编号，执行层将编号映射到目标。它的 Figure 2 展示了这种视觉—动作绑定。[VisualWebArena，§3.1–3.2、Figure 2，PDF 第3–4页](#s-vwa)
 
+![VisualWebArena 的元素编号与网页动作绑定](figures/visualwebarena-element-identifiers.png)
+
+**读图。** 观察截图里的编号和记录动作之间的对应关系。它让执行端能定位目标，页面变化后还要根据新观察重新确定编号。 [论文，实际 PDF 第 4 页](readings/VisualWebArena_Evaluating_Multimodal_Agents_on_Realistic_Visually_Grounded_Web_Tasks.pdf#page=4)
+
 ```text
 截图：目标商品旁边标记为 31
 模型：click [31]
@@ -547,6 +569,10 @@ ScreenSeekeR 的思路是利用 GUI 的层次结构：窗口、面板、菜单�
 
 论文第6页 Figure 4 中，简单定位与 ReGround 被后台的 VS Code 窗口误导；ScreenSeekeR 则先找到前景文件管理器，再搜索顶部操作栏。[ScreenSpot-Pro，Figure 4、§5.3，PDF 第6、8页](#s-ssp)
 
+![ScreenSpot-Pro 前景界面的定位与误定位](figures/screenspot-foreground-grounding.png)
+
+**读图。** 同一张截图中，背景编辑器与前景窗口都可见。先锁定与任务相符的前景窗口，再定位里面的工具栏，比较这样做前后的落点。 [论文，实际 PDF 第 6 页](references/ScreenSpot-Pro_GUI_Grounding_for_Professional_High-Resolution_Computer_Use.pdf#page=6)
+
 **教学解释**：放大错误位置，只会更清楚地看到错误对象。区域选择与区域内精度是不同瓶颈。
 
 ### 5.10 消融实验：先做简单改进，再判断复杂度是否值得
@@ -581,6 +607,10 @@ MINDACT 在结构化页面中选择候选元素；ScreenSeekeR 在图像中选�
 
 ### 6.1 讲义的统一模型图，解决了什么抽象问题
 
+![VLM 输入中交错排列的任务、截图和动作 token](figures/vlm-interleaved-sequence.png)
+
+**读图。** 沿时间从左到右读。过去的截图与已执行动作构成历史，当前截图之后才是模型要产生的新动作。 [讲义，实际 PDF 第 56 页](lecture-07-computer-use-agents.pdf#page=56)
+
 Lecture-07 第47–56页逐步构造目标、截图与动作交错的历史，再将其表示为文本 Token 和视觉表示输入因果 Transformer，由模型生成下一步动作。视觉编码器与投影层将截图转成模型能够处理的表示；具体 Token 数和编码实现随系统变化。[L07，PDF 第47–56页](#s-l07)
 
 这张图帮助我们理解策略接口，但并没有自动回答：历史应该保留多少、截图怎样对齐、错误轨迹怎样使用、动作输出应当多细、训练时需要哪些数据。
@@ -596,6 +626,10 @@ OpenCUA 的价值，正在于把这些细节拆开做实验。
 ### 6.2 OpenCUA 不只是一个模型，而是一套数据与训练方法
 
 OpenCUA 包含人类操作采集工具、AgentNet 数据、轨迹处理与反思合成流程，以及训练后的模型。采集信息包括视频、鼠标键盘事件和可访问性树；执行策略则采用以截图为核心的视觉观察。[OpenCUA，Figure 2、§2，PDF 第2–4页](#s-oc)
+
+![OpenCUA 从轨迹采集到智能体训练的数据流程](figures/opencua-data-and-training.png)
+
+**读图。** 沿采集、轨迹加工和训练看每个环节的输入产物，区分记录到的人类操作和随后合成的训练目标。 [论文，实际 PDF 第 2 页](readings/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf#page=2)
 
 阅读数字时还要区分公开数据规模与各模型实际使用的训练轨迹数量。论文给出的公开 AgentNet 任务数为22,625，但不同模型的训练轨迹池并不都等于这个数。[OpenCUA，Table 2及脚注，PDF 第5页](#s-oc)
 
@@ -931,6 +965,10 @@ OpenCUA研究“什么历史表示有利于决策”；CUA-Gym进一步研究“
 **上下文管理不是仅在部署时做一次摘要，它也会影响训练信号。**
 
 ### 8.9 模型收益与分领域退化要一起看
+
+![CUA-Gym 训练规模与 OSWorld 指标对照](figures/cua-gym-verified-rollouts.png)
+
+**读图。** 先辨认左侧改变的是训练材料规模，右侧讲义单独汇总主结果。读两部分时保留各自的实验条件。 [讲义，实际 PDF 第 69 页](lecture-07-computer-use-agents.pdf#page=69)
 
 | 基座与训练后模型 | OSWorld-Verified | WebArena |
 |---|---:|---:|

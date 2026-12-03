@@ -110,6 +110,10 @@ $$
 
 ### 2.1 从“写出正确答案”走向“让环境进入正确状态”
 
+![任务重置环境、执行动作、评分结果与轨迹](figures/lecture-p11-benchmark-evaluation-loop.png)
+
+**读图。** 先重置任务状态，再让 Agent 根据观察行动。末尾评估器可以读取最终回答、环境终态及轨迹。 [课程讲义，实际 PDF 第 11 页](7_agent_design_4.pdf#page=11)
+
 讲义 p.8–9 将评价目标分成预测文本、生成正确答案、生成偏好回复、生成能运行的代码，以及完成交互任务。对应的评分可以是困惑度、准确率／F1、偏好胜率、可执行测试与环境状态检查。[S00，PDF p.8–10](#source-s00)
 
 先把前三种评分读懂：**困惑度（perplexity）**测模型对真实后续 token 的预测。若第 $t$ 个真实 token 的条件概率为 $p_t$，共 $T$ 个，则 $\mathrm{PPL}=\exp[-\frac1T\sum_t\log p_t]$；$\log$ 是自然对数，$\exp$ 是它的逆运算。每个真实 token 都被赋概率 $1/2$ 时，困惑度为 2。越低代表在相同文本与分词条件下预测越好，不证明工具执行正确。
@@ -178,6 +182,10 @@ CoT（chain of thought）在这里指提示模型先生成推理文字再行动�
 
 ### 3.1 不按名字背 benchmark，按“观察—行动—验收”理解
 
+![不同 Arena 或 Benchmark 的运行环境、动作和评分对象](figures/lecture-p23-benchmark-observation-action-grading.png)
+
+**读图。** 选同一行从环境读到验收列，就能看出基准究竟测答案、调用、终态还是可执行测试。 [课程讲义，实际 PDF 第 23 页](7_agent_design_4.pdf#page=23)
+
 讲义 p.12–23 展示了多种工作形态。下表保留其框架，不把讲义中的特定新版本描述当作整理日最新状态。[S00，PDF p.12–23](#source-s00)
 
 | Benchmark | Agent 观察与操作什么 | 主要验收对象 | 关键提醒 |
@@ -243,6 +251,10 @@ SWE-bench 比较 BM25 检索与 oracle retrieval。后者直接提供参考修�
 **工程设计：**对规则检索，同时报告召回覆盖、规则适用判断、最终建议质量。用人工核验证据替换检索结果，可以检验瓶颈假设，但应标成诊断实验，不能作为真实端到端成绩。Oracle 也不应无条件称为理论上限，因为它可能只覆盖参考解所需的一部分信息。
 
 ### 3.6 τ-bench：将数据库、政策与用户放进同一个实验
+
+![τ-bench 终态乘积评分与重复试验指标](figures/lecture-p19-tau-bench-end-state-and-consistency.png)
+
+**读图。** 左侧同时检查数据库和用户答复。右侧同样跑四次，全部成功才满足 pass^4，有一次成功即可满足 pass@4。 [课程讲义，实际 PDF 第 19 页](7_agent_design_4.pdf#page=19)
 
 τ-bench 的状态包含数据库与用户，对应动作包含 API 调用与自然语言交流。数据库转移由 Python 实现，用户由模型模拟；用户看不到工具内部交互，只能依据 Agent 对自己说的话作出回应。[S08，PDF p.3–4](#source-s08)
 
@@ -319,6 +331,10 @@ $$
 $$
 
 任务有效性问：完成任务是否真的需要目标能力，具备目标能力时任务是否合理可解？结果有效性问：通过裁判是否真的意味着完成，完成后是否能被裁判接受？这是 ABC Figure 1 的概念结构，不是声称现实中可以完全证明双向等价。[S03，PDF p.2–4，Figure 1](#source-s03)
+
+![Agent 的实际评测流程与两类有效性要求](figures/abc-p03-agentic-benchmark-validity.png)
+
+**读图。** 上行跟踪环境、行为、产物和评估。下行区分任务是否真能检验目标能力、通过是否足以表示任务已达成。 [Establishing Best Practices for Building Rigorous Agentic Benchmarks，Figure 1，实际 PDF 第 3 页](readings/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf#page=3)
 
 | 失真方向 | 示例 | 后果 |
 |---|---|---|
@@ -697,6 +713,10 @@ Retry 在未通过题目示例测试时重新生成；Warming 逐步提高温度
 
 《AI Agents That Matter》Figure 1 的横轴是当时 164 道 HumanEval 任务的总成本，横轴有断轴、纵轴也非从零起始。不能把视觉距离解释成单题成本收益，更不能外推为所有任务上的收益比例。[S01，PDF p.4](#source-s01)
 
+![HumanEval 设置中的成本和正确率散点图](figures/matter-p04-agent-benchmark-accuracy-cost.png)
+
+**读图。** 按横轴的美元口径和断轴、纵轴的准确率区间读图。左上方向代表更省且更准，不能按图上的距离推算单位任务成本。 [AI Agents That Matter，Figure 1，实际 PDF 第 4 页](readings/AI_Agents_That_Matter.pdf#page=4)
+
 ### 7.3 为什么不能把 HumanEval 的发现概括成“简单 Agent 总是更好”？
 
 HumanEval 的重试可以获得可执行反馈。τ-bench 的错误可能是误解政策、在信息不完整时执行一次性动作，或用错误价格诱导用户确认。后者不一定能通过重新生成恢复。[S01，PDF p.3](#source-s01) [S08，PDF p.8](#source-s08)
@@ -776,6 +796,10 @@ $$
 <a id="ch08"></a>
 ## 8. 泛化与泄漏：整个 Agent 栈都属于考试边界
 
+![训练、评测工具、环境和调参的泄漏来源](figures/lecture-p25-evaluation-leakage-layers.png)
+
+**读图。** 只声明模型没有见过测试数据，最多说明第一栏。下面的检索环境、测试环境和迭代仍要各自检查。 [课程讲义，实际 PDF 第 25 页](7_agent_design_4.pdf#page=25)
+
 ### 8.1 “没有微调”为什么远远不够？
 
 讲义明确列出四层问题：训练泄漏、评估时泄漏、环境泄漏、benchmark 过拟合，并进一步扩展到 prompt、retriever、memory、web search、scaffold 和开发过程。[S00，PDF p.25–26](#source-s00)
@@ -842,6 +866,10 @@ NIST 也强调，评估时答案污染不同于训练污染；即使题目晚于
 
 ### 9.1 单轮任务遗漏了什么？
 
+![澄清、恢复和跨轮记忆三类交互评测能力](figures/lecture-p30-interactive-evaluation-checkpoints.png)
+
+**读图。** 对应下面的订单例子，先确认是哪笔，再接收纠正，并保留前一轮的批准条件。各自检查不同的轨迹证据。 [课程讲义，实际 PDF 第 30 页](7_agent_design_4.pdf#page=30)
+
 讲义 p.27–30 强调：真实需求可能缺少条件、被中途纠正、被打断或改变目标；只提供完整初始指令的 benchmark 难以测量必要澄清、重新规划与跨轮约束保留。p.28–29 的课程使用图显示了多轮甚至持续数小时的会话，但它是课程作业样本，不代表全部用户分布。[S00，PDF p.27–30](#source-s00)
 
 τ-bench 已开始处理用户互动，却仍依赖模拟用户的能力和标注质量。作者承认模拟用户可能在计算、记忆、规则理解和遵循指令方面有局限，也承认用特定模型迭代任务说明可能带来偏差。[S08，PDF p.9](#source-s08)
@@ -849,6 +877,8 @@ NIST 也强调，评估时答案污染不同于训练污染；即使题目晚于
 《AI Agents That Matter》进一步提醒，人类反馈可能显著改变系统 usefulness，而结果也依赖参与者的技能。[S01，PDF p.9–10](#source-s01)
 
 **工程设计：**澄清能力应同时考虑是否问了必要问题，以及是否重复询问已可从上下文或工具获得的信息。模拟用户评估与真实人机协作试用是互补关系，前者不能自动替代后者。
+
+把 p.30 的澄清、恢复和记忆做成一条多轮测试。第一轮让 Agent 给「最近的订单」做售后登记，环境中存在两笔同日订单，期望它先确认订单。第二轮用户确认编号，同时限定「只准备表单，等我批准再提交」。第三轮用户纠正售后原因，期望 Agent 更新草稿并保留等待批准的约束。裁判分别检查是否在调用写操作前澄清了对象，草稿是否采用纠正后的原因，以及事件日志与后端是否保持未提交。这些检查需要读交互顺序和外部状态。这个构造任务用于说明评分检查点，尚未实际运行。[讲义实际 PDF pp.27–30](7_agent_design_4.pdf#page=30) · [S08，模拟用户的局限，PDF p.9](#source-s08)
 
 ### 9.2 METR 试图解决“不同 benchmark 分数没有共同尺度”
 

@@ -16,6 +16,10 @@ Harvard CS2680，2026 年 11 月 11 日。以下页码是 PDF 文件中从 1 开
 
 ## 1．串行限制在下一次输入，GPU 的瓶颈还要另算
 
+![草稿、目标并行核验和按首个拒绝提交](figures/lecture-p06-draft-target-verification-cycle.png)
+
+**读图。** 对照上下两条时间线，草稿步骤短，之后统一给目标核验。红框表示首个拒绝，相应之后的候选不能继续沿用。 [课程讲义，实际 PDF 第 6 页](12_llm_serving_spec_decoding.pdf#page=6)
+
 **讲义主线**参见 [第 4–6 页](12_llm_serving_spec_decoding.pdf#page=4)。训练时，正确序列是已知的。一层内可以为多个位置同时算输出，用因果掩码限制每个位置只能看见自己和前面的输入。生成时，下一位置的输入包含刚刚产生的 token。你还没决定是 `billing` 还是 `technical`，就无法知道后面位置应在什么前缀下计算。硬件能并行算矩阵，仍不能提前获得这项输入。
 
 生成有两个阶段。**Prefill** 处理已知的输入 token，计算各层的 Key、Value 并留下 KV cache，同时得到用于选择首个输出 token 的 logits，也就是词表各候选的原始分数。**Decode** 把已选 token 送回模型，用已有 K、V 和当前位置的查询做注意力，再得到下一个位置的 logits。可以把 KV cache 看成 prefix 每过一层留下的可复用数据。它减少对旧 token 的重复计算，读取它仍占显存带宽。模型权重是另一类数据，目标模型每次前向都需要使用它们。上一课的分页解决 KV 放在哪里，连续批处理解决每轮一起处理哪些请求，这里再加一个维度，每个请求本轮带几项以后可能有用的工作。[上一课资料](../12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md)
@@ -32,23 +36,11 @@ Harvard CS2680，2026 年 11 月 11 日。以下页码是 PDF 文件中从 1 开
 
 ### 2.1 接受率、剩余分布和一次手算
 
-**讲义主线**参见 [第 7–13 页](12_llm_serving_spec_decoding.pdf#page=7)。先固定前缀 $h$，例如 JSON 刚写到 `"category":`。随机采样时，可先按温度缩放 logits，再用 softmax 将分数变成概率。如果用 top-p（nucleus），按概率从高到低保留累计质量达到阈值的候选，并重归一化。此时目标模型实际用于抽样的分布写作 $p(x\mid h)$，草稿器实际提议的分布写作 $q(x\mid h)$。下面省略固定的 $h$。概率必须落在同一个 token 空间。直接用两套 tokenizer 的同号 token，可能把不同字符串错当成同一个候选。
+![把目标分布的未填足部分归一化为剩余分布](figures/lecture-p11-sampling-leftover-distribution.png)
 
-传统拒绝采样的图很好读。若要采出 $[0,1]$ 上密度为 $3x^2$ 的数，可先采均匀点 $x$，再以 $x^2$ 的概率留下它。留下来的密度与 $x^2$ 成比例，积分归一化乘 3。一般取覆盖目标的上界 $M q(x)\ge p(x)$，按 $p(x)/(M q(x))$ 接受，留下的概率密度就是 $p(x)/M$，拒绝则重试。推测解码也利用「被提出的概率乘上被接受的概率」来调整分布，不过被拒后立即补一个 token。第 8 页简写为从目标分布补采。精确算法使用第 9–13 页写出的**剩余分布**。直接重新从 $p$ 抽一次通常会偏离 $p$。[讲义第 8–13 页](12_llm_serving_spec_decoding.pdf#page=8) · [Leviathan 等，Algorithm 1](readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf#page=3) · [证明，附录 A.1](readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf#page=11) · [Chen 等，§2.3、Algorithm 2 和 Appendix A.1](readings/Accelerating_Large_Language_Model_Decoding_with_Speculative_Sampling.pdf#page=4) · [von Neumann 的历史参考](https://mcnp-green.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf)
+**读图。** 三列从差额、归一化走到补采总概率。讲义这里仅 cat 还有缺额，对应正文的账单类。 [课程讲义，实际 PDF 第 11 页](12_llm_serving_spec_decoding.pdf#page=11)
 
-对草稿抽到的 $x$，以 $\min(1,p(x)/q(x))$ 的概率接受。只有 $q(x)>0$ 的候选可能被提出。被接受并输出 $x$ 的联合概率因此是
-
-$$
-q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).
-$$
-
-某个 token 目标想要的比草稿给得多，缺口就是 $[p(x)-q(x)]_+$，其中 $[u]_+=\max(u,0)$。总接受率 $\alpha=\sum_x\min(p(x),q(x))$，所有缺口恰好加成 $1-\alpha$。在发生拒绝这个条件下，按 $r(x)=[p(x)-q(x)]_+/(1-\alpha)$ 采样它们。若 $\alpha=1$，拒绝事件不会发生，程序无需构造 $r$。去掉条件之后，补上的质量是 $(1-\alpha)r(x)$。加上先前留下的质量得到
-
-$$
-\Pr(\text{输出 }x)=\min(p(x),q(x))+[p(x)-q(x)]_+=p(x).
-$$
-
-**教学推导**将讲义第 10–12 页的数值换成三个工单类别。假定这三个类别在当前例子各占一个候选 token，真实分词时类别可能跨多个 token。
+同一份工单输出到分类字段时，目标模型要的三类概率是 60%、30%、10%，小模型却容易把工单猜成技术问题，给出 30%、60%、10%。如果照单全收，技术工单就会偏多。讲义第 10–12 页用三个动物 token 演示这种差距，下面用三个工单类别承接同一组数字，每类暂按一个 token 处理。
 
 | $x$ | 目标 $p$ | 草稿 $q$ | 被提出后接受 | 提出且接受的概率质量 | 拒绝后最终补给该类的概率质量 |
 |---|---:|---:|---:|---:|---:|
@@ -56,7 +48,27 @@ $$
 | `technical` | 0.3 | 0.6 | 0.5 | 0.3 | 0 |
 | `general` | 0.1 | 0.1 | 1 | 0.1 | 0 |
 
-草稿每 100 次平均猜 60 次 `technical`，一半被拒。总共有 30 次需要补采，全部补成 `billing` 后，三类输出就回到 60、30、10。如果误用 $p$ 补采，只有 $30\times0.6=18$ 次补成 `billing`，最终分别是 48、39、13。重复调用看起来大多仍是合法 JSON，但你已经换掉了分类接口的统计行为。
+**先留下合适的猜测。** 如果草稿提出某一类的概率低于目标要求，就全部接收。因此每 100 次约留下 30 次账单类和 10 次其他类。技术类平均提出 60 次，目标只需要 30 次，所以接受一半。到这里共留下约 70 次。
+
+**再把空出来的 30 次补到缺额。** 已接受的 30 次技术类和 10 次其他类恰好填足目标，只有账单类少了 30 次，所以这 30 个空位都补成账单类。讲义 p.12 的每根柱子下方是「提出且接受」，上方是「拒绝后补采」，两段相加才是最终输出概率。如果直接从目标分布抽 30 次，平均只补 18 次账单类，还会多补已满的两类，最终比例变成 48%、39%、13%。服务仍可能返回合法 JSON，分类频率已经变化。[讲义实际 PDF pp.10–12](12_llm_serving_spec_decoding.pdf#page=10)
+
+![接纳质量加补采质量得到目标概率](figures/lecture-p12-accept-plus-resample-probability.png)
+
+**读图。** 柱子下方是草稿命中后留下的部分，上方是拒绝后补到该项的部分。以 cat 为例两块都是 0.3。 [课程讲义，实际 PDF 第 12 页](12_llm_serving_spec_decoding.pdf#page=12)
+
+写成一般式。固定前缀 $h$ 后，$p(x)$ 是目标模型实际用于采样的概率，$q(x)$ 是草稿实际产生提议的概率。用温度缩放 logits 后，softmax 把分数变成概率。两者都应计入各自采用的温度、截断和重归一化。若换用 top-p，就先保留累计概率达到设定阈值的高概率项再重归一化。$p$、$q$ 都需要指向同一 token 空间，因为不同 tokenizer 的相同编号可能表示不同字符串。$q(x)>0$ 时，这个提议的接纳率是 $\min(1,p(x)/q(x))$，所以「提出并接纳」的概率是：
+
+$$
+q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).
+$$
+
+$[p(x)-q(x)]_+$ 表示该 token 尚未填足的概率，其中 $[u]_+=\max(u,0)$。所有接纳概率之和是 $\alpha=\sum_x\min(p(x),q(x))$，空位占 $1-\alpha$。发生拒绝时，以 $r(x)=[p(x)-q(x)]_+/(1-\alpha)$ 补采。若 $\alpha=1$，就没有拒绝事件，也无需构造 $r$。从所有试次看，拒绝路径给 token $x$ 补上的概率质量恰好是 $[p(x)-q(x)]_+$。把两条路径加在一起：
+
+$$
+\Pr(\text{输出 }x)=\min(p(x),q(x))+[p(x)-q(x)]_+=p(x).
+$$
+
+回看 p.8，上半页画的是传统拒绝采样。用 $M q(x)$ 覆盖 $p(x)$，按 $p(x)/(M q(x))$ 接受，拒绝后重试，留下来的密度与 $p$ 成正比。比如在 $[0,1]$ 上均匀提出 $x$ 再以 $x^2$ 的概率留下，最终密度是 $3x^2$。p.8 下半页简写从 $p$ 补采，推测解码保持分布的具体做法以 pp.9–13 和论文算法为准，使用上面的剩余分布，每轮至少提交一个 token。[讲义第 8–13 页](12_llm_serving_spec_decoding.pdf#page=8) · [Leviathan 等，Algorithm 1](readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf#page=3) · [证明，附录 A.1](readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf#page=11) · [Chen 等，§2.3、Algorithm 2 和 Appendix A.1](readings/Accelerating_Large_Language_Model_Decoding_with_Speculative_Sampling.pdf#page=4) · [von Neumann 的历史参考](https://mcnp-green.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf)
 
 ### 2.2 为什么验完一个还可以继续，推测在哪些条件下保持精确
 
@@ -67,6 +79,10 @@ $$
 在目标做确定性贪心时，可直接比较每个草稿是不是目标的 argmax，首个不匹配就输出目标选中的 token。与普通 greedy 的 token 等价还依赖同样的前缀、停止和并列分数处理，实际内核的舍入差异也可能使 argmax 改变。随机采样的精确性指分布一致。两个引擎即使用同一个 seed，也可能因消耗随机数的顺序不同输出不同样本。比较随机路径时应该查条件分布或多次抽样统计。[原论文对正确性及数值差异的说明](readings/Accelerating_Large_Language_Model_Decoding_with_Speculative_Sampling.pdf#page=6)
 
 ## 3．为什么接受得多还可能慢
+
+![核验 token 数与单次前向耗时的理想曲线](figures/lecture-p14-verification-roofline-curve.png)
+
+**读图。** 横轴是同一目标前向处理的位置数，纵轴是耗时。过拐点前主要等权重读取，过后额外计算开始拉长单步。 [课程讲义，实际 PDF 第 14 页](12_llm_serving_spec_decoding.pdf#page=14)
 
 **讲义主线**参见 [第 14–20 页](12_llm_serving_spec_decoding.pdf#page=14)。令 $A$ 为本轮从左开始通过的草稿长度。可以把 $A$ 写作 $k$ 个指示变量的和，第 $i$ 项在前 $i$ 个草稿全部通过时记 1。所以 $E=1+\sum_{i=1}^{k}\Pr(A\ge i)$ 是一轮平均提交的 token 数，这里忽略停止边界。若每一级在其前缀已通过的条件下都有近似恒定的接受率 $\alpha$，乘法法则把它简化为 $1+\alpha+\cdots+\alpha^k$。真实请求的分布随前缀变化，测到的总体 token 接受率不能直接当每一级的条件概率。部署上宜同时记录各深度的存活率。
 
@@ -90,6 +106,10 @@ Medusa 在同一隐藏状态上加多个预测头，分别猜更远的位置。�
 
 ### 4.2 EAGLE 的四次改动分别解决什么
 
+![EAGLE-2 以路径置信度扩展候选树](figures/lecture-p31-eagle-confidence-tree.png)
+
+**读图。** 看候选旁的数值。排序使用沿路径的得分，决定先核验什么，实际接纳还取决于目标。 [课程讲义，实际 PDF 第 31 页](12_llm_serving_spec_decoding.pdf#page=31)
+
 | 版本 | 观察和机制 | 需要核对的边界 |
 |---|---|---|
 | EAGLE | 目标隐藏特征给出比单个 token 更丰富的状态。草稿头先预测下一步特征，再用目标 LM head 得到 token。将已经选中的 token 一并输入，使下一特征知道当前究竟走了哪条分支。 | 较深草稿位置会收到草稿头自己的预测。上一位置的偏差会传到后面。 |
@@ -102,6 +122,10 @@ Medusa 在同一隐藏状态上加多个预测头，分别猜更远的位置。�
 Meta 的部署研究说明，效果也取决于树注意力、批处理、GPU 中间步骤和通信开销。作者报告其 Llama 服务优化在生产规模负载下达到 1.4–2.0 倍加速，原因包含系统优化。Baseten 用 Qwen3-4B 讲怎么准备训练和部署资料，报告速度也只能按其 target 和负载来解读。两项工作分别提供系统实现和模型准备的参考。[Meta 论文摘要、Fig. 1](readings/Efficient_Speculative_Decoding_for_Llama_at_Scale_Challenges_and_Solutions.pdf) · [Baseten 工程说明](https://www.baseten.co/blog/how-to-train-custom-eagle-3-heads-for-speculative-decoding/)
 
 ### 4.3 原生多 token 预测与并行草稿
+
+![MTP 消费刚选中 token 和主干隐藏状态](figures/lecture-p38-mtp-causal-token-flow.png)
+
+**读图。** 沿上方到 t+1，再将该 token 的 embedding 接回下方模块生成 t+2 的候选。这个分支保留了因果输入顺序。 [课程讲义，实际 PDF 第 38 页](12_llm_serving_spec_decoding.pdf#page=38)
 
 DeepSeek-V3 把 MTP 模块放进预训练。主干表示 $h_t$ 已能给 $t+1$ 的预测。当 $t+1$ 被选中，MTP 模块可以消费它的 embedding 和 $h_t$，预测 $t+2$，继续遵守因果条件。用模块为每轮多猜一项时 $E=1+\alpha$，按每轮提交数衡量其上限为 2。训练时预测未来 token 有额外监督信号，部署时能否加载该模块、能否按验证器要求采样、值不值额外算力，要分别核对。原报告 §5.4.3 的多种生成主题测试中，额外 token 的接受率为 85–90%，报告的速度为基线的 1.8 倍。[讲义第 37–38 页](12_llm_serving_spec_decoding.pdf#page=37) · [DeepSeek-V3 Technical Report，§2.2](readings/DeepSeek-V3_Technical_Report.pdf) · [DeepSeek 的硬件分析，§2.3.3](https://arxiv.org/html/2505.09343v2#S2.SS3.SSS3)
 
@@ -121,6 +145,10 @@ Prompt Lookup 从当前请求中找匹配后缀并复制后续。REST 从存储�
 
 ### 5.1 树共享前缀，掩码把不同分支隔开
 
+![树形 token 结构和各节点可见范围的掩码](figures/lecture-p50-tree-attention-mask.png)
+
+**读图。** 从左图选一个有兄弟的节点，去右侧看它对应的掩码行。自己和祖先可见，兄弟分支的格子遮住。 [课程讲义，实际 PDF 第 50 页](12_llm_serving_spec_decoding.pdf#page=50)
+
 **讲义主线**参见 [第 47–54 页](12_llm_serving_spec_decoding.pdf#page=47)。链的代价在于猜错了早期一项，后面的猜测整个失效。SpecInfer 将候选组成树，一起送进目标模型进行树注意力。看一个课堂图的工单版，公共前缀记为 `ctx`，三个步骤是选类别，然后选分隔符，最后进入下一字段。
 
 ```text
@@ -139,7 +167,15 @@ ctx
 
 树怎么长又是一个问题。第 54 页把每个节点的路径接受机会近似成沿路置信度的乘积，再把树中各节点的这项数值相加，近似这一轮可利用的候选节点数量。父节点的值至少等于子节点的值，若按值选前 $m$ 个并在平分时优先父节点，就得到前缀闭合的候选集。Sequoia 则用分支接受机会和节点预算做动态规划，再用硬件测量决定深度和总规模。SGLang 的步数、分枝候选宽度、核验预算是三个参数，具体默认值与支持的 mode 应查看部署版本的文档。每请求草稿数量不同也能一起验证，例如 4、2、0 项草稿对应 5、3、1 个 query。将其展平后用偏移量 0、5、8、9 划回请求。树掩码管同一请求不同分支的可见性，偏移量和批处理掩码管不同请求的边界。[讲义第 51、53–54 页](12_llm_serving_spec_decoding.pdf#page=51) · [vLLM 架构说明](readings/Inside_vLLM_Anatomy_of_a_High-Throughput_LLM_Inference_System.html) · [SGLang 文档](https://docs.sglang.io/docs/advanced_features/speculative_decoding)
 
+![跟踪树节点路径概率与核验预算的选择](figures/lecture-p54-tree-hardware-budget.png)
+
+**读图。** 沿左侧路径找高置信节点，再看蓝色保留项之间的父子关系。路径越长越容易减分，右侧说明它为什么还需考虑硬件负载。 [课程讲义，实际 PDF 第 54 页](12_llm_serving_spec_decoding.pdf#page=54)
+
 ### 5.2 第一次拒绝后，引擎到底留下谁的 KV
+
+![从草稿到核验、接纳与最终提交的引擎步](figures/lecture-p63-engine-step-kv-commit.png)
+
+**读图。** 横着读最后两行。sat、on 被保留，the 被拒后改成 a。表的空格表示 mat 不进入已提交路径。 [课程讲义，实际 PDF 第 63 页](12_llm_serving_spec_decoding.pdf#page=63)
 
 **讲义主线**参见 [第 63 页](12_llm_serving_spec_decoding.pdf#page=63)。用「已对外提交」和「KV 已完成」两根位置指针解释这张图。在讲义的调度约定里，目标模型前一轮采出的最后一个 token $t$ 已经决定，本轮把 $t$ 作为 query 处理，对它的 KV 才补齐。候选输入是 $t,d_1,d_2,d_3,d_4$，$t$ 的 logits 评估 $d_1$，$d_1$ 的 logits 评估 $d_2$，依次类推。图上从 `The cat` 往后草稿 `sat on the mat`，前两项通过，第三项被拒并从剩余分布抽到 `a`。本轮新增输出为 `sat on a`。
 
@@ -172,6 +208,10 @@ Judge Decoding 学的是「这个拒绝对最终质量是否有害」，只能�
 
 课件把 H200 权重模型带入 $k=4,\alpha=0.8$ 计算。下面是**课堂估算**，使用精确算出的 $E=3.3616$ 并忽略草稿开销、KV 读取和调度。
 
+![batch 大小改变有无推测的单步代价](figures/lecture-p64-batch-and-verifier-cost.png)
+
+**读图。** 读两条曲线各自随 batch 的变化。固定 k=4 在大 batch 下增加了核验位置，单步代价抬得更快。 [课程讲义，实际 PDF 第 64 页](12_llm_serving_spec_decoding.pdf#page=64)
+
 | Batch | 普通时的 query 数 | 推测时的 query 数 | 普通每用户输出 token/s | 推测每用户输出 token/s |
 |---:|---:|---:|---:|---:|
 | 16 | 16 | 80 | 约 300 | 约 1008 |
@@ -182,9 +222,19 @@ Judge Decoding 学的是「这个拒绝对最终质量是否有害」，只能�
 
 TurboSpec 把它变成一个反馈循环。引擎用已观察的接受长度估计每个请求选不同核验长度会推进多少 token，拟合整批前向时间，再在预算内选 $k_i$。讲义把这一局部优化写作 $\widehat{G}=\sum_i\widehat{E}_i(k_i)/\widehat{T}(k_1,\ldots,k_b)$。可以把它理解为这一步每秒真正推进的 token 数。TurboSpec 原文还区分草稿长度和核验长度，并用在线反馈按请求或引擎状态调整。不同工作的 goodput 定义会变化。比如业务也可定义为「每秒完成且满足 SLO（服务质量目标，如尾延迟阈值）的请求」，这需要网络、队列和首 token 延迟一起实测。包括 $k=0$ 允许调度器选择普通解码，预测误差和调整开销仍可能让当时的决策表现不佳。[讲义第 66–68、74 页](12_llm_serving_spec_decoding.pdf#page=66) · [TurboSpec 修订版，§3–5](readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf) · [AdaServe](readings/AdaServe_SLO-Customized_LLM_Serving_with_Fine-Grained_Speculative_Decoding.pdf)
 
+![TurboSpec 跟踪接受、预测时间与选择核验长度](figures/lecture-p67-turbospec-goodput-feedback.png)
+
+**读图。** 读完左边三个预测框，再看最后一框选择每步推进量与时间之比最高的长度。0 也是待比较候选。 [课程讲义，实际 PDF 第 67 页](12_llm_serving_spec_decoding.pdf#page=67)
+
+用 p.67 的「预测提交量 → 预测步长 → 选择核验长度」试一次。假设 A、B 两个请求可共用 6 个 query 位置，其中两个是普通前进一步，四个分给草稿。按第 3 节的简化模型，A 各步的条件接纳率为 0.9，B 为 0.2。若给 A 核验三枚、B 一枚，整步预计提交 $(1+0.9+0.81+0.729)+(1+0.2)=4.639$ 枚；若反过来，只有 $(1+0.9)+(1+0.2+0.04+0.008)=3.148$ 枚。两个方案若有相同的实测步长，前者有更高的单位时间提交量。若请求长度使两种排法的步长不同，就重新比较提交量除以时间。仍需遵循服务自己的等待时间或公平规则。这个数字例只说明选择方式。[讲义实际 PDF p.67](12_llm_serving_spec_decoding.pdf#page=67)
+
 ## 7．长上下文与 MoE 改的是哪部分账
 
 ### 7.1 MagicDec 与长上下文的 KV 成本
+
+![同一 batch 的权重共享与各请求的 KV 数据](figures/lecture-p70-weight-vs-kv-sharing.png)
+
+**读图。** 上方多个请求共享同一次权重读取，下方每条会话一般读取自己的 KV。对照强度数值能看出扩大 batch 为何不能等比例消除这部分流量。 [课程讲义，实际 PDF 第 70 页](12_llm_serving_spec_decoding.pdf#page=70)
 
 **讲义主线**参见 [第 69–71 页](12_llm_serving_spec_decoding.pdf#page=69)。权重可以跨请求摊薄。一批不同会话的 KV 却各属于自己的前缀，batch 变大时读取的 KV 通常也变多。按讲义例子的 8B、32 层、每层 8 个 KV 头、头宽 128、每元素 2 字节，8K（8192）上下文的每请求 KV 尺寸约为
 
@@ -196,6 +246,10 @@ $$
 32 个不同请求大约产生 34.36 GB KV，加上约 16 GB 权重，此时「只算权重」的拐点不再描述整步。KV 的尺寸是粗估，实际读取次数还取决于 attention kernel、前缀共享、分页和缓存。GQA 使多个 query heads 共用一个 KV head。同一请求的多个 query 仍可复用读取的 KV，具体收益应看实现。MagicDec 用稀疏 KV 降低草稿成本，由保留完整 KV 的目标模型核验。StreamingLLM 变体保留开头的锚点与末尾的近期窗口。SnapKV 变体根据注意力选取前缀中值得保留的位置。若草稿遗漏了关键工单信息，候选可能更容易被拒绝。论文 Table 2 报告最高 2.51 倍的配置使用 SnapKV 自推测，条件为 LLaMA-3.1-8B、8 张 H100、100,000 个 prefill token、batch 41、草稿长度 11。讲义第 70–71 页的单 H200 字节例子说明机制。[MagicDec，§3、§5 与 Table 2](readings/MagicDec_Breaking_the_Latency-Throughput_Tradeoff_for_Long_Context_Generation_with_Speculative_Decoding.pdf#page=9)
 
 ### 7.2 Cascade 与专家路由
+
+![MoE 核验多个 token 时触达专家数变多](figures/lecture-p73-moe-verify-expert-union.png)
+
+**读图。** 对照左上只解码一项与同时核验八项的专家着色。底部把短测估计接到本请求后续是否开启推测的选择。 [课程讲义，实际 PDF 第 73 页](12_llm_serving_spec_decoding.pdf#page=73)
 
 **讲义主线**参见 [第 72–75 页](12_llm_serving_spec_decoding.pdf#page=72)。MoE 层的路由器给每个 token 选择一小组专家（各有独立参数的子网络）。当一轮核验多个候选时，它们用到的专家并不总一样。一轮触达的专家多了，就要读更多权重，专家并行还可能增加通信。
 
@@ -217,8 +271,8 @@ Cascade 给每个请求短时间试几个 $k$，根据输出推进量和额外�
 
 ## 9．自测与参考答案
 
-1. 对三个类别 $p=(0.6,0.3,0.1)$、$q=(0.3,0.6,0.1)$，已知草稿抽到第二项，它有多大概率被接纳？一旦被拒，替代 token 从哪里来？  
-   **参考答案** 接受机会为 $0.3/0.6=0.5$。拒绝分布的全部质量都在第一项。无条件看，第一项来自本就接受的 0.3 和发生拒绝后补上的 0.3。第一项输出概率为 0.6。
+1. 对三个类别 $p=(0.5,0.3,0.2)$、$q=(0.2,0.2,0.6)$，草稿抽到第三项时有多大机会被接纳？若被拒，第二项有多大机会被补出来？  
+   **参考答案** 第三项的接纳机会为 $0.2/0.6=1/3$。先前被接纳的概率质量为 $(0.2,0.2,0.2)$，还缺 $(0.3,0.1,0)$。发生拒绝的总概率是 $0.4$，在已知发生拒绝的条件下第二项被补采的概率是 $0.1/0.4=1/4$。最终第二项的输出概率为 $0.2+0.4\times1/4=0.3$。
 2. 两个候选都叫逗号，但来自不同分类路径，缓存能否合并？如果在第三个草稿处补出新 token，下一轮 cache pointer 应放哪里？  
    **参考答案** 逗号的隐藏状态依赖祖先，两个版本分别核验。留到第二个成功草稿的目标 KV。补出来的 token 被提交为输出，但它的 KV 要等送入下一轮前向。
 3. 草稿每层的接受概率条件相同，$\alpha=0.8,k=4$。普通步长 1，草稿共花 0.2，核验由 1 涨到 3.5。是接受率掉了还是服务账变了？  

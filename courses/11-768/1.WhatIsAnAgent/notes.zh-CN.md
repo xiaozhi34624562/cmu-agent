@@ -165,6 +165,10 @@ ReAct 的核心不是必须输出 `Thought:` 这个字符串，而是把可更�
 
 ### 4.2 论文图 1 真正展示的两种失败
 
+![ReAct 图 1 对照单独推理、单独行动和交替执行](figures/react-acting-and-reasoning.png)
+
+**读图。** 横向比较各轨迹在同一问题上的处理。看哪一步开始取得新的环境观察，以及观察怎样改变后续的搜索。 [论文，实际 PDF 第 2 页](readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf#page=2)
+
 ReAct 的 HotpotQA 示例里，模型需要从 Apple Remote 找到 Front Row，再确定另一种控制设备。无工具推理可能生成貌似连贯但不符合来源的答案；Act-only 可以找到网页却没有把已取到的信息正确整合。ReAct 在搜索 `Front Row` 失败后根据相似实体改搜 `Front Row (software)`，再完成回答。[R，图 1，PDF p.2]
 
 ALFWorld 示例中，Act-only 反复从没有胡椒瓶的位置拿胡椒瓶；ReAct 先定位对象，再跟踪取物与放置子目标。这里图示的价值是**读取反馈并改变行为**，不是说明只要增加一段思考文本就一定成功。
@@ -185,7 +189,13 @@ ALFWorld 示例中，Act-only 反复从没有胡椒瓶的位置拿胡椒瓶；Re
 
 讲义 p.15 展示 Mini-SWE-Agent 的 `run → step → query → execute_actions`。这是一个有意简化的分解：模型调用负责提议，执行层负责动作和观察，消息历史连接各轮。[L1，p.15]
 
+**沿一轮执行走一遍。** 在配置修复的例子里，第一轮 `query` 把“运行默认重试次数测试”的动作请求追加到消息。随后 `execute_actions` 才运行测试，把退出码和失败断言追加为观察。第二轮 `query` 因此能看到「期望 3，实际为 None」，才有依据去检查默认值分支。排查时可顺着这两个消息找断点：只有助手请求，表示执行结果还没有进入可见历史；已经有工具观察，就检查它对应哪个测试及哪版代码。这个例子沿用了 [讲义第 15 页](lecture-01-agents.pdf#page=15) 的调用顺序。
+
 ### 5.1 最小循环的隐藏前提
+
+![Mini-SWE-Agent 的 run、step、query 和 execute_actions](figures/minimal-react-loop.png)
+
+**读图。** 先追 `step` 的调用顺序。模型给的是行动请求，执行器负责产生下一次模型能看到的观察。 [讲义，实际 PDF 第 15 页](lecture-01-agents.pdf#page=15)
 
 表面上只有 `while True: step()`，但一个完整系统仍需回答：
 

@@ -44,6 +44,10 @@ L p.8 的 64-core CPU 与 H200 数字也不能当作精确同精度跑分：CPU 
 
 ### 1.1 延迟隐藏不等于降低延迟
 
+![交错 warp 执行掩盖内存等待](figures/lecture-p09-warp-latency-hiding.png)
+
+**读图。** 上面每行都是一个 warp，白段仍在等数据。最下面的计算单元在同一时刻可执行其他已准备好的 warp。 [课程讲义，实际 PDF 第 9 页](10_llm_serving_basics_2a.pdf#page=9)
+
 假设一次 HBM 访问要约 250 ns。增加 warp 能让 GPU 在这 250 ns 内服务其他工作，但并不把该数据的返回时间改成 25 ns。单个长依赖链仍可能慢，整体吞吐却会高。反过来，减少串行依赖可能显著改善一个 kernel，即使其总 FLOPs 和总字节完全不变。
 
 因此排障要分别问：某条请求为什么慢，是执行链长还是竞争与排队？整个 GPU 为什么不忙，是工作太少、依赖太强还是指令发不出？整台服务为什么吞吐不高，是 GPU、CPU、通信还是请求量限制？“利用率”一词如果没有指标定义，几乎无法回答这些问题。
@@ -73,6 +77,10 @@ L p.12 的“满占用约每线程 240 bytes”是资源预算的量级直觉，
 这些约束是正确性条件。一个偶尔快但存在 race 的 kernel 不算优化成功；随机输入误差检查无法证明没有同步问题，实际 GPU 实现还应使用相应 memory/race 检测工具与不同边界形状。
 
 ## 3. SIMT、分支与 Tensor Cores：算术不是同一类资源
+
+![同一 warp 中分支路径经过不同的 active mask](figures/lecture-p11-simt-branch-divergence.png)
+
+**读图。** 按行查看活跃 lane。两条路径依次运行，每一步只让走对应分支的线程参与。 [课程讲义，实际 PDF 第 11 页](10_llm_serving_basics_2a.pdf#page=11)
 
 L pp.10–11 的 SIMT 意味着一个 warp 共同执行指令，各 lane 持有自己的标量状态。若同一 warp 的 8 个 lane 走 f、24 个 lane 走 g，硬件通常分时执行两条路径，用 active mask 关闭不属于当前路径的 lane。总成本更接近两条路径工作之和，而非按 8/32 与 24/32 完全免费并行。
 
@@ -112,13 +120,19 @@ $$
 
 ## 5. Roofline：算术强度的分母必须说清
 
-定义 HBM 算术强度 $I=F/Q$，单位 FLOP/byte：每搬运 1 byte，完成多少次浮点运算。吞吐是 $P=F/T$，上一节的两个时间下界分别意味着 $P\le P_{\mathrm{peak}}$ 和 $P\le F/(Q/\mathrm{BW})=\mathrm{BW}I$；两者都必须满足，所以可达到的算术吞吐上界为：
+![H200 Roofline 上 batch 1、batch 32 与计算屋顶](figures/lecture-p20-h200-roofline.png)
+
+**读图。** 横轴和纵轴都按对数量级增长。沿斜线定位不同的 GEMV 批量，到 206 FLOP/B 附近才遇到计算屋顶。 [课程讲义，实际 PDF 第 20 页](10_llm_serving_basics_2a.pdf#page=20)
+
+先看 H200 上一次 batch 1 的线性层。上节算出它读 16 GB、做约 16 GFLOPs，也就是每从 HBM 搬 1 byte，约做 1 次浮点运算。这就是以 HBM 为边界的**算术强度**。在 p.20 的图上找到横轴 1 FLOP/B，再向上到斜线，纵轴约为 4.8 TFLOP/s。换成 32 个 token 共用一次权重读取的假想 batch，忽略其他流量时，横轴约变为 32 FLOP/B。沿同一斜线走到约 154 TFLOP/s。两次都还没到 989 TFLOP/s 的水平屋顶。图上的点帮助估上界，真实执行时间仍要看实际搬了多少字节和并发能否吃满带宽。[讲义实际 PDF pp.15、20](10_llm_serving_basics_2a.pdf#page=20)
+
+一般写成 $I=F/Q$，$F$ 是浮点运算数，$Q$ 是跨该内存边界搬运的字节。实际吞吐为 $P=F/T$。计算再快也受算力峰值限制，读写再快也至少要 $Q/\mathrm{BW}_{\mathrm{HBM}}$ 的时间，于是这两个条件要同时满足：
 
 $$
-P_{\mathrm{attainable}}\le\min(P_{\mathrm{peak}},\mathrm{BW}_{\mathrm{HBM}}I).
+P\le\min(P_{\mathrm{peak}},\mathrm{BW}_{\mathrm{HBM}}I).
 $$
 
-横轴为 I，纵轴为 FLOP/s。在 log-log 图上，带宽线斜率为 1，计算上限是一条水平线，交点 ridge 为 I*=Ppeak/BW。H200 BF16 代入为 989/4.8≈206.04 FLOP/B。左边增加复用可提高上界，右边继续减少 HBM 流量未必改善时间。
+斜线和水平线上限相交的横坐标叫拐点（ridge point）。两者相等时 $I^*=P_{\mathrm{peak}}/\mathrm{BW}_{\mathrm{HBM}}$，所以 H200 BF16 为 $989/4.8\approx206$ FLOP/B。在 p.20 的双对数刻度上，强度增大十倍，斜线上的上限也增大十倍。越过拐点后，上限由水平线给出。
 
 [Roofline 原始技术报告](references/Roofline_An_Insightful_Visual_Performance_Model_for_Floating-Point_Programs_and_Multicore_Architectures.pdf) 特意将 operational intensity 定义为缓存过滤后主存的流量；它区别于处理器和 cache 之间的流量。现代 GPU 文献常宽泛使用 arithmetic intensity，因此每次必须写明分母是 HBM、L2 还是 shared memory 字节。一个数据块从 HBM 进 L2 一次，被很多 SM 重读，HBM 强度高，不代表 L2 强度也高。
 
@@ -157,6 +171,10 @@ BF16 b=2，因此单 query 的 attention 和大 GEMV 都约 1 FLOP/B。此时即
 
 ### 6.1 复算 L p.18 的长上下文例子
 
+![不同上下文长度下每步读取的权重与 KV](figures/lecture-p18-decode-context-traffic.png)
+
+**读图。** 灰色权重部分保持不变，红色 KV 随上下文拉长。图的前提是 Llama 3 8B、batch 16 和 BF16。 [课程讲义，实际 PDF 第 18 页](10_llm_serving_basics_2a.pdf#page=18)
+
 Llama 3 8B 的 L=32、Hkv=8、dk=128、BF16，则 CKV=2×32×8×128×2=131072 bytes/token，即 128 KiB。B=16，n=32768 时，KV 约 68.72 GB；加讲义权重 16.1 GB，本步约读 84.82 GB。除以 4.8 TB/s 得 17.67 ms，和讲义 17.7 ms 一致。
 
 这里 32K 按 32768 处理；若使用 32000 就会得到不同结果。1K 同理采用 1024，读流量约 18.25 GB、约 3.8 ms。这个模型忽略已在 cache 的部分、组内复用的具体实现、输出写入、通信和 host 开销，也没有声称所有流量都真正达到峰值。
@@ -171,15 +189,23 @@ Llama 3 8B 的 L=32、Hkv=8、dk=128、BF16，则 CKV=2×32×8×128×2=131072 by
 
 ## 7. Roofline 的三个常见误读与修正
 
+![不同硬件和精度组合的拐点表](figures/lecture-p21-precision-ridge-table.png)
+
+**读图。** 先沿 H200 一行比较 BF16 和 FP8，再沿 BF16 列比较设备。Rubin 行标为 preliminary，表格与旁注的带宽倍率差异见正文。 [课程讲义，实际 PDF 第 21 页](10_llm_serving_basics_2a.pdf#page=21)
+
 **误读一：memory-bound 就是 HBM 满了。** 算术强度低只说明资源上界倾向带宽；实际还可能受内存延迟、缺少独立访存、地址计算、L2、同步或短 kernel 约束。先看实际 DRAM bytes/s、ready warps、load stalls 与时间线，再决定怎样优化。
 
 **误读二：FLOPs 占比就是时间占比。** Tensor Cores 做矩阵很快，softmax 指数、归约与同步的 FLOPs 少，可能仍耗大量周期。针对错的运算单元计算 MFU，会掩盖问题。
 
 **误读三：kernel 更快同倍数等于服务更快。** 若 attention 仅占端到端 30%，将它加速 2 倍，Amdahl 上界为 $1/(0.7+0.3/2)\approx1.176$，而不是 2 倍。把原总耗时设为 100ms：70ms 不变，30ms attention 变成 15ms，最后是 85ms，故加速比为 $100/85$。若优化影响 scheduler、显存余量与 batch，还会有系统级二阶效应，需要重新测量。
 
-L p.21 的未来硬件表包含 preliminary 项。本文保留其“算力、HBM 与其他单元不同比例增长”的设计结论，不把 Rubin、不同厂商或不同 SKU 的讲义数字当作当前采购规格或实测。硬件演进趋势也不保证每两代 I* 都单调右移；必须按具体 precision、dense/sparse 和带宽重算。
+p.21 的表还给出一个容易错过的反例。只看 BF16 列，H200 的拐点为 206 FLOP/B，B200 为 281，Rubin 的初步值却为 182。一个固定为 190 FLOP/B 的 BF16 kernel，在 H200 的估算落在拐点左侧，在 Rubin 的那组初步参数下落在右侧。反过来看同一台 H200，表中 BF16 到 FP8 的拐点由 206 升到 412。换硬件或精度时，应按实际采用的 dense 或 sparse 峰值重算屋顶，同时核算 kernel 搬运的字节量。表中 A100 2.04 TB/s 与 Rubin 22 TB/s 相除约为 10.8，旁注用「约 9 倍」概括，本文按具体表项和标注解释。Rubin 参数写为 preliminary，本例只解释图表读法。[讲义实际 PDF p.21](10_llm_serving_basics_2a.pdf#page=21)
 
 ## 8. 内存层级与 Little 定律：让管道有足够在途字节
+
+![寄存器、共享内存与 HBM 的容量、延迟和带宽](figures/lecture-p28-gpu-memory-hierarchy.png)
+
+**读图。** 从每 SM 私有的寄存器向下，到全卡共享的 L2 和显存。看最后一列时注意每 SM 与整卡的统计尺度。 [课程讲义，实际 PDF 第 28 页](10_llm_serving_basics_2a.pdf#page=28)
 
 L p.28 从寄存器、shared/L1、L2、HBM 到 host/peer 列出容量、延迟与带宽。离执行单元越近的存储通常更快、更小，但用途与管理方式不同。寄存器保存每线程 live values；shared memory 是 block 可编程的协作存储；L1/L2 是硬件缓存；HBM 保存权重与大状态。Shared/L1 共享物理池不意味着两者可同时独立占满标称容量。
 
@@ -187,11 +213,17 @@ L p.28 从寄存器、shared/L1、L2、HBM 到 host/peer 列出容量、延迟�
 
 ### 8.1 用水管模型推导 in-flight 需求
 
+![同样延迟下的 HBM 在途字节与吞吐](figures/lecture-p29-hbm-bytes-in-flight.png)
+
+**读图。** 上下一样是 250 ns，差别是同时等待的字节数。对照右边 2.2 和 4.8 TB/s，再读正文中有无地址依赖的例子。 [课程讲义，实际 PDF 第 29 页](10_llm_serving_basics_2a.pdf#page=29)
+
 稳态下 Little 定律给出平均在途数据 $Q_{\mathrm{flight}}=\mathrm{BW}\times\mathrm{latency}$。H200 若想在约250ns的读延迟下持续达到4.8TB/s，需要全芯片约1.2MB在途，平均每132个SM约9091 bytes，即约9KB。这不是每SM额外分配9KB缓存的意思，而是尚未完成的有效内存请求所代表的数据量。
 
 L p.29 的示例 `32 warps×32 threads×4B` 是4096B=4KiB。用它除250ns并乘132个SM，得到约2.16TB/s，解释图中约2.2TB/s。单位与并发是关键：增加“线程数”如果没有带来更多独立未完成 load，也不一定增加有效在途字节。
 
 可以让每线程发16-byte vector load，或多条独立load，或用TMA搬大tile，提高每条指令对应的在途工作。但这受对齐、寄存器、队列、地址与依赖限制；不对齐的向量load可能拆分，更多并发也可能使cache污染或resource pressure上升。Little定律给必要量级，不保证这些字节一定均匀分布、没有冲突。
+
+同样每个线程要读两次，发出第二次读取的条件会影响图中的在途量。若两个地址彼此独立，而且每个 warp 能持续保有两个请求，在图的简化条件下每个 SM 约有 8 KiB 在途，对应全芯片约 4.33 TB/s 的估算。若第二个地址要从第一次结果计算，两个请求只能先后到达，同样的有效 load 数仍只支持约 4 KiB 同时在途。此时应先看依赖和内存等待，再判断提高有效并发有没有空间。数值按课堂固定延迟和均匀负载推算。[讲义实际 PDF pp.20、29](10_llm_serving_basics_2a.pdf#page=29)
 
 ### 8.2 Coalescing、bank conflict 与异步复制分别修什么
 
@@ -205,11 +237,19 @@ Ampere 的cp.async支持global→shared异步复制，避免先把中间数据�
 
 ### 8.3 TMA multicast 和 Blackwell TMEM
 
+![TMA 整块传输和多 SM 同时获得数据](figures/lecture-p32-tma-multicast.png)
+
+**读图。** 左侧是一条指令发起整块搬运，右侧是一个集群内多个 SM 获得同一份 tile。图的共享范围由集群边界决定。 [课程讲义，实际 PDF 第 32 页](10_llm_serving_basics_2a.pdf#page=32)
+
 L p.32 的cluster multicast可将同一数据服务到cluster内多个block的shared memory，减少某些重复L2访问。Cluster共调度与可移植大小等条件来自硬件/编程模型，不是任意8个SM在任何时刻都能自动共享一次读。缓存、同步和block布局需要一起设计。
 
 L p.33 展示Blackwell将矩阵累积结果移到tensor memory，并提供跨两个SM协作的MMA。TMEM缓解寄存器压力，较大协作tile能摊薄某些数据访问；它不是把所有寄存器替换掉，也不是透明扩充HBM。端到端收益来自新的数据通路与pipeline设计，不能把Hopper kernel编译到新卡就假设自动使用所有能力。
 
 ## 9. FlashAttention：保持数学 attention，改变 IO 顺序
+
+![原 FlashAttention 论文的存储层级、分块路径与时间对照](figures/flash-p02-flashattention-original-io-design.png)
+
+**读图。** 先顺中间分块路径看哪些中间结果留在 SRAM，再看右图不同算子在端到端 attention 中花的时间。结论限于图注的设置。 [FlashAttention，Figure 1，实际 PDF 第 2 页](readings/FlashAttention_Fast_and_Memory-Efficient_Exact_Attention_with_IO-Awareness.pdf#page=2)
 
 回顾上一课，一种标准实现先物化 $S=QK^\top/\sqrt{d_k}+M$，再逐行算 $P=\operatorname{softmax}(S)$，最后输出 $PV$。这里 $d_k$ 是每个 key 的维度，$M$ 在允许访问的位置为 0、禁止位置为 $-\infty$；因果 mask 允许当前位置及之前的输入。若整段序列有 $n$ 个 query/key，这种实现会反复写读 $n\times n$ 中间矩阵。FlashAttention把Q/K/V分块，在片上处理一块score后立刻更新归一化统计与输出，不把完整S/P写到HBM。它是精确attention的IO优化，除浮点顺序外不引入稀疏/低秩近似；其dense算术量仍随n²增长。
 
@@ -265,6 +305,10 @@ FP8路径另用block quantization与incoherent processing减少outlier问题；�
 
 [FlashInfer](readings/FlashInfer_Efficient_and_Customizable_Attention_Engine_for_LLM_Inference_Serving.pdf) Figure 1与§3用统一block-sparse视角表达不同KV布局，JIT（运行时按所需形状即时编译）生成不同attention变体，并把动态长度信息交给load-balanced runtime。它把“做什么attention”“KV怎么存”“这些tile怎样分工作”明确分开。部分计划可放CPU侧，执行形状配合CUDA Graph，让动态工作不必每次重建整个launch路径。
 
+![FlashInfer 的统一 KV 布局和动态编译执行路径](figures/flashinfer-p02-flashinfer-kv-layout-compiler-runtime.png)
+
+**读图。** 左图的页表、Radix 树和稀疏 mask 都进入分块表示。右图把变体交给编译器，把请求/缓存布局交给动态运行时。 [FlashInfer，Figure 1，实际 PDF 第 2 页](readings/FlashInfer_Efficient_and_Customizable_Attention_Engine_for_LLM_Inference_Serving.pdf#page=2)
+
 这不等于所有layout没有成本差异。页表读取、短页尾、split-KV合并、共享前缀复用和workspace都有开销；调度plan也要计时。对head dim、query group与序列分布的kernel选择是性能的一部分。
 
 ### 10.2 如何正确引用FlashInfer实验
@@ -274,6 +318,10 @@ FP8路径另用block quantization与incoherent processing减少outlier问题；�
 例如更换attention后端同时改变可持续请求率，ITL与TTFT的解释需要同时看负载与约束。长上下文、parallel generation等实验又是另外的设置，不能把28–30%和13–17%当作可以叠乘到同一个请求上的独立收益。
 
 ## 11. 多GPU：互连不是另一块等速HBM
+
+![节点内 NVLink、节点间 RDMA 与 HBM 带宽](figures/lecture-p34-interconnect-scale-up-out.png)
+
+**读图。** 先区分单机和机架拓扑，再看底部带宽条。跨卡和跨节点传输不能套用 HBM 的峰值。 [课程讲义，实际 PDF 第 34 页](10_llm_serving_basics_2a.pdf#page=34)
 
 L p.34 区分scale-up的NVLink/NVSwitch与scale-out的网络。讲义H200例中HBM4.8TB/s、NVLink总900GB/s、400Gb/s网卡约50GB/s是不同链路、不同口径的数量级。数据跨卡时不能继续按HBM带宽估算。Gb/s与GB/s差8倍；双向总带宽不等于单向有效payload。
 
@@ -405,8 +453,8 @@ python3 examples/roofline_online_softmax.py
    不能。它让其他工作利用等待时间，改善吞吐，单条访问延迟仍存在。
 2. **高occupancy是不是越高越快？**  
    不是。它只是常驻warp比例，ready工作、复用、spill和功能单元可能更关键。
-3. **H200 BF16 ridge为什么约206，而batch1 GEMV利用峰值不到1%？**  
-   989TFLOP/s÷4.8TB/s≈206FLOP/B；GEMV约1FLOP/B，只能在满带宽时达到约4.8TFLOP/s，即0.485%。
+3. **H200 BF16 的拐点为什么约为 206？固定 190 FLOP/B 的 kernel 在 p.21 表中的 H200 和 Rubin 初步配置上各落在哪边？**  
+   H200 的估算是 $989/4.8\approx206$ FLOP/B，190 落在左侧。Rubin 初步 BF16 拐点为 182，190 落在右侧。这是两条理想屋顶的对比，实际性能还要测有效带宽和运算吞吐。
 4. **Memory-bound且HBM没满是否矛盾？**  
    不矛盾。可能受延迟、依赖、并发、事务效率或另一级memory约束；低I只描述资源边界。
 5. **不同请求batch为什么主要提升权重强度，未必提升KV强度？**  

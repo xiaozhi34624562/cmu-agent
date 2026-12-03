@@ -128,6 +128,10 @@ Scaling 论文区分：**communication** 是信息传递；**coordination** 是�
 
 ### 2.3 讲义为什么要求分别画三张图？
 
+![控制图、任务图和通信图分别要回答的问题](figures/lecture-p07-control-task-communication.png)
+
+**读图。** 分别找负责人、任务依赖和实际消息流。三张图能在同一系统里采用不同结构。 [课程讲义，实际 PDF 第 7 页](5_agent_design_2.pdf#page=7)
+
 讲义第 7 页区分控制图、任务图和通信图。[^lec-graphs]
 
 | 图 | 回答的问题 | 一个研究任务中的例子 |
@@ -237,6 +241,10 @@ MetaGPT 附录讨论多 Agent 经济与服务购买，这是展望和初步平�
 
 ### 3.8 Dynamic topology：动态能力需要动态任务记录
 
+![主管、动态 DAG、共享状态及重规划的混合结构](figures/lecture-p17-hybrid-agent-topology.png)
+
+**读图。** 由主管定方向，任务在 DAG 上分发，结果经共享 Git 与审查者汇总。右侧回路表示要重规划时可以改变下面的任务图。 [课程讲义，实际 PDF 第 17 页](5_agent_design_2.pdf#page=17)
+
 动态拓扑允许任务升级时再加入专门执行者，避免简单任务承担完整团队的成本。讲义指出每次运行形态不同，故障也更难复现。[^lec-architecture]
 
 Anthropic 的主 Agent 根据研究缺口追加分支，是相关实践。其早期系统也曾对简单查询创建 50 个子 Agent，说明“能够创建”必须与“应该创建”分开。[^an-delegation]
@@ -268,6 +276,10 @@ Anthropic 的主 Agent 根据研究缺口追加分支，是相关实践。其早
 但某个步骤“可以命名”，不等于值得成为独立 Agent。一个简单数据库查询可能更适合作为工具；一个会根据证据多轮调整查询与核验方式的研究过程，才可能需要独立行动循环。
 
 ### 4.2 拆分边界必须考虑共享假设
+
+![重复范围、覆盖空白、隐藏依赖、格式不相容的任务切分](figures/lecture-p24-decomposition-failure-examples.png)
+
+**读图。** 先看范围有没有重合或漏掉，再看上游信息与输出能否合并。后两个错误只看 worker 任务列表时很容易漏。 [课程讲义，实际 PDF 第 24 页](5_agent_design_2.pdf#page=24)
 
 按文件、公司或章节分工，只描述表面边界。真正的依赖可能隐藏在共同指标、接口约定、时间范围和未说出的假设中。
 
@@ -319,6 +331,10 @@ Anthropic 早期的“研究半导体短缺”任务产生年份错位和重复�
 这对应讲义的 unmergeable outputs 和 lost global context。这里“无法合并”不仅包括格式冲突，也包括语义不兼容；后者是对讲义例子的工程扩展。[^lec-failures]
 
 ### 4.5 粒度：什么时候并行真的更快？
+
+![切分粒度对并行收益和协调成本的影响](figures/lecture-p22-delegation-granularity.png)
+
+**读图。** 用中间公式算完整时间。分块很粗，关键路径几乎不变，分块太碎，计划与合并的加项变大。 [课程讲义，实际 PDF 第 22 页](5_agent_design_2.pdf#page=22)
 
 讲义给出近似时间分解：
 
@@ -474,6 +490,10 @@ MetaGPT 主张把标准操作流程编码进提示序列，以缓解简单串联
 **综合解读：SOP 把一部分原本需要临时协商的内容，提前变成公共约定。** 下游不必反复猜测需求和接口。角色带来的价值，常常通过这些中间约束体现，而不是通过职位名称本身体现。
 
 ### 6.2 Figure 2 的左右两半，分别解决不同问题
+
+![MetaGPT 共享消息池以及可执行反馈的两个分图](figures/metagpt-p04-metagpt-communication-and-feedback.png)
+
+**读图。** 左边看谁写入并订阅结构化消息。右边沿执行结果返回到编程和测试的循环，定位重试发生的地方。 [MetaGPT，Figure 2，实际 PDF 第 4 页](readings/MetaGPT_Meta_Programming_for_a_Multi-Agent_Collaborative_Framework.pdf#page=4)
 
 左半图是通信协议：共享消息池，结构化发布，按角色订阅。右半图是工程师内部的迭代编程：编写代码，运行，检查错误，结合需求、设计和历史结果调试。[^mg-communication][^mg-feedback]
 
@@ -1003,6 +1023,10 @@ $$
 
 ### 11.2 状态机要区分“有结果”和“接受结果”
 
+![外部任务超时后执行结果不确定](figures/lecture-p33-uncertain-remote-outcome.png)
+
+**读图。** 请求向右发出，回程只收到超时。对照正文的幂等记录与任务查询来判断再执行是否会造成重复。 [课程讲义，实际 PDF 第 33 页](5_agent_design_2.pdf#page=33)
+
 一个教学用的内部状态流可以是：
 
 ```text
@@ -1121,11 +1145,17 @@ Anthropic 使用 rainbow deployments，让旧版本运行中的任务继续完�
 
 ### 12.3 任务不是只能“成功／失败”
 
+![A2A 任务的提交、等待输入与终态](figures/lecture-p40-a2a-task-lifecycle.png)
+
+**读图。** 从 Submitted 沿到 Working，先看等待输入或授权的两个暂停分支，再看右边的终态。输入补齐后可以沿原任务继续。 [课程讲义，实际 PDF 第 40 页](5_agent_design_2.pdf#page=40)
+
 讲义展示 Submitted、Working、Input required、Auth required、Completed、Failed、Rejected、Canceled。需要输入或认证时可以暂停，满足条件后继续。[^lec-a2a]
 
 缺少用户输入不是普通网络异常；等待授权也不应被标为完成。通过轮询、流式更新或推送可以跟踪任务，但它们只是不同状态交付方式。
 
 讲义明确强调：**A2A 标准化通信，不标准化 orchestration；委派、拆分和停止仍由 harness 负责。**
+
+沿讲义 p.40 的状态图跑一遍。主管委派一份横向比较，远端研究 Agent 建立任务 T-17，从 Submitted 进入 Working。它发现没有共同的报告日期，就把该任务置为 Input required，并发消息说明缺什么。主管把用户补充的日期关联回 T-17，远端恢复工作。等任务进入 Completed，主管再读取绑定到 T-17 的报告产物，并按本地验收约定核对日期和来源。远端状态说明工作到了哪里，整份研究能否交付由主管按照业务约定验收。[讲义实际 PDF pp.39–41](5_agent_design_2.pdf#page=40)
 
 ### 12.4 MCP 与 A2A 的讲义对照
 

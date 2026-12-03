@@ -91,6 +91,10 @@ $\binom{n}{k}$ 表示从 $n$ 个对象里选 $k$ 个的组合数。分子只从�
 
 在 [Large Language Monkeys §3–4](readings/Large_Language_Monkeys_Scaling_Inference_Compute_with_Repeated_Sampling.pdf#page=4) 中，多次采样确实让数学、证明、代码任务的覆盖范围扩大。但 [PDF 第 10 页 Figure 7](readings/Large_Language_Monkeys_Scaling_Inference_Compute_with_Repeated_Sampling.pdf#page=10)同时显示：在其 GSM8K、MATH 设置中，oracle 覆盖继续提高时，投票或奖励模型选出的答案已经趋于饱和。不能把蓝色的覆盖率曲线当成真实可交付的最终准确率。
 
+![重复采样的候选覆盖与实际选择方法的差距](figures/coverage-vs-selection.png)
+
+**读图。** 同样都画在尝试次数上，知道真值的覆盖率和用投票或评分选出的正确率不是同一个指标。 [论文，实际 PDF 第 10 页](readings/Large_Language_Monkeys_Scaling_Inference_Compute_with_Repeated_Sampling.pdf#page=10)
+
 你可以把它理解成 Java 服务里的候选实现池：把 A、B、C 都生产出来，是生成器的能力；能识别 B 的边界错误，是选择器的能力。扩大候选池只完成了前一半。
 
 ## 3. 候选不够好时，应该增加怎样的多样性
@@ -187,6 +191,10 @@ $$
 
 ## 6. 一个不完美的 verifier，为什么会让收益停在 76%
 
+![重复采样的理想候选覆盖与误接受条件下的结果正确率](figures/imperfect-verifier-limit.png)
+
+**读图。** 横轴是尝试次数且为对数尺度。红虚线是事后知道真值的覆盖，蓝线是该验证策略实际选出的正确比例。 [讲义，实际 PDF 第 15 页](lecture-20-search-basics.pdf#page=15)
+
 **讲义第 15 页；以下为同一过程的逐步推导。** 为了看清问题，先用固定的三个参数：
 
 - $p$：生成的候选实际正确的概率；
@@ -223,6 +231,8 @@ $$
 这使“下一笔预算投哪里”变得具体：当 $p$ 很低时，多产生候选可能有帮助；候选已经很多但误接受率高时，更应改善 verifier 的证据、测试覆盖和校准。只要求 verifier 更宽松，会提高接受率，却可能恶化最终正确率。只追求拒绝所有东西，则又会退回最后一次兜底。
 
 上述公式假设每次候选独立、$p,q,r$ 固定，不适用于所有 Best-of-N 排名器或会学习的多轮 Agent；它揭示一个机制，不是一条所有搜索系统的通用上限。对应的精确计算与随机模拟已在 [examples.py](examples.py) 中实际运行，结果见 [EXAMPLE_RUN.json](EXAMPLE_RUN.json)。
+
+**用正确和错误候选分别算一次改进。** 沿用讲义的模型，如果只把正确候选接受率 $q$ 从 95% 提到 100%，极限从 76% 变成约 76.9%。如果保持 $q=95\%$，把误接受率 $r$ 从 10% 降到 5%，则极限约为 $0.2375/(0.2375+0.0375)=86.4\%$。在这个例子里错误候选本来就多，所以误接受的影响更大。实际评估可以在同一批独立标注的候选上分别算 $q$ 与 $r$，再决定先修哪类判断。[讲义第 15 页](lecture-20-search-basics.pdf#page=15)
 
 ## 7. 从“挑一个”到“改好一个”：反馈究竟提供了什么
 
@@ -323,6 +333,10 @@ $$
 
 ### 9.2 Recursive Tournament Voting 为什么分小组
 
+![把长轨迹摘要组织成多轮小组评选的流程](figures/recursive-tournament-voting.png)
+
+**读图。** 同一组先由裁判比较可核对的摘要，胜者再进入下一轮。摘要漏掉关键限制会传到后续比较。 [讲义，实际 PDF 第 24 页](lecture-20-search-basics.pdf#page=24)
+
 讲义第 24 页的 RTV 先把候选摘要分成小组，让模型比较每组哪个更可能成功，对同一组多次判断后投票，留下赢家，再递归比较。这样一次判断不用同时处理十六条长轨迹。
 
 若有 16 个候选、每组 2 个、每组判断 8 次，完整二叉淘汰赛有 $8+4+2+1=15$ 次组间比较，共 $15\times8=120$ 个裁判调用，串行依赖为 4 轮。这里 8 个判断可以并行，但它们仍可能共享盲点；八次模型投票不是八份独立事实证据。
@@ -391,6 +405,10 @@ $$
 
 ### 10.4 几种“自我改进”改的不是同一个对象
 
+![WHALE 的交替优化路径与三类适应任务结果](figures/whale-alternating-updates.png)
+
+**读图。** 左图画出模型与 harness 两个变化方向，右图给适应后的结果。先看比较方法改变了哪些组件，再在同一个评测域内比较。 [论文，实际 PDF 第 1 页](references/WHALE_A_Simple_Recipe_for_Joint_Harness-Weight_Optimization.pdf#page=1)
+
 讲义第 29 页和相关参考，把范围扩展到权重与框架共同变化：
 
 | 方法 | 更新对象 | 怎样继承经验 | 本课要分清的边界 |
@@ -401,7 +419,7 @@ $$
 | Darwin Gödel Machine | Agent 的可执行代码 | 从归档中的候选继续演化，保留潜在跳板 | 基础模型冻结；实测改进不等于形式化证明 |
 | Group-Evolving Agents | 多个 Agent 的框架代码 | 共享成功与失败、轨迹和代码修改经验 | 共享经验不是共享梯度或自动合并权重 |
 
-[WHALE §3，PDF 第 3–5 页](references/WHALE_A_Simple_Recipe_for_Joint_Harness-Weight_Optimization.pdf#page=3)交替进行权重训练与 harness 搜索：程序固定时，从成功轨迹做训练；权重固定时，再寻找更合适的程序。一次阶段变了，另一阶段的输入分布也会变，因此评测时还要分别观察“只换程序”“只换权重”“两者都换”。这张表解释机制，不把其全部成绩等同于严格未见测试上的泛化结论。
+[WHALE §3，PDF 第 3–5 页](references/WHALE_A_Simple_Recipe_for_Joint_Harness-Weight_Optimization.pdf#page=3)交替进行权重训练与 harness 搜索：程序固定时，从成功轨迹做训练；权重固定时，再寻找更合适的程序。一次阶段变了，另一阶段的输入分布也会变，因此评测时还要分别观察“只换程序”“只换权重”“两者都换”。图 1(a) 的联合搜索空间用于示意交替更新，星号表示示意图里的联合最优点。图 1(b) 才是研究中不同适应方式的实际对照，横向比较应固定任务和测试安排。图中的成绩对应论文采用的适应与评估协议，仍需在其他未见任务上验证迁移。
 
 [Darwin Gödel Machine §2–3，PDF 第 3–5 页](references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=3)保留一组历史 Agent，允许从不一定当前最高分的候选继续演化。原因是暂时退步的结构可能成为后续改进的跳板。“Gödel”这个名称不意味着每次代码修改都附带数学正确性证明；它主要依靠实际任务评测。
 

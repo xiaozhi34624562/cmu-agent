@@ -421,6 +421,10 @@ Longformer 比较了循环版、分块向量化版和自定义 CUDA 版。循环
 
 ### 4.5 DSA：把预先规定的连接，变成 Query 相关的选择
 
+![固定注意力与内容相关注意力的连接对照](figures/sparse-attention-selection.png)
+
+**读图。** 每一行是一条 Query 的可见历史。左图由固定窗口和全局位置决定，右图会按当前内容重排候选。 [讲义，实际 PDF 第 24 页](lecture-03-long-context.pdf#page=24)
+
 固定窗口按预先规定的相对范围读取，例如“当前位置之前的 32 个位置”。窗口会随当前位置移动，但不会因为问题需要就自动跳到很远的证据处。DSA（DeepSeek Sparse Attention）增加一个较轻的筛选步骤：先估计哪些历史位置更值得读，再把主要计算用在它们身上。Indexer 是这个打分器；Top-K 指按分数保留前 K 个，K 在这里是数量，不是 Key 矩阵。
 
 附件 [DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf](references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf) 的实际内容是 DeepSeek-V3.2 技术报告。其 DSA 由 lightning indexer 与细粒度 token 选择组成：先给历史位置打分，再选择 Top-K KV 条目执行主注意力。[R09，§2.1，pp.3–4](#ref-r09)
@@ -431,6 +435,18 @@ Longformer 比较了循环版、分块向量化版和自定义 CUDA 版。循环
 → Top-K 选择
 → 在选中位置上进行主注意力，并重新归一化
 ```
+
+**历史位置的分数怎么得到？** [讲义第 24 页](lecture-03-long-context.pdf#page=24)把内容相关的选择器写成 $g(q_i,k_j)$。在 DeepSeek-V3.2 这项具体实现里，当前位置 $t$ 产生多个用于筛选的 Query，各自带一个由当前位置算出来的权重。每个历史位置 $s$ 提供一个索引 Key，供同一次筛选中的各个头使用。每个头先做 Query 与 Key 的点积，再用 ReLU 将负值置零。把各头结果按权重相加，就得到位置 $s$ 的一个分数。式中的 $H^I$ 表示索引头的数量。[R09，实际第 3 页，§2.1 式 (1)–(2)](references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf#page=3)。
+
+![DSA 索引支路选中的条目送入主注意力](figures/dsa-lightning-indexer.png)
+
+**读图。** 顺着绿色支路看索引器与 Top-K 选择，再进入上方主注意力。绿色支路做筛选，主注意力计算被选条目的权重。 [论文，实际 PDF 第 4 页](references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf#page=4)
+
+$$
+I_{t,s}=\sum_{j=1}^{H^I} w_{t,j}^I\max(0,q_{t,j}^I\cdot k_s^I)
+$$
+
+**教学算例。** 假设两个索引头的 Query 分别是 $(1,0)$ 和 $(0,1)$，权重分别为 2 和 1。历史位置 A 的 Key 是 $(2,-1)$，两个点积为 2 和 $-1$，所以它得 $2\times2+1\times0=4$。位置 B 的 Key 是 $(-1,3)$，得 3。位置 C 的 Key 是 $(1,0.5)$，得 2.5。只留两个位置时，主注意力读取 A 和 B 的 KV，再用主注意力自己的分数在这两个位置上计算权重。换一个 Query 后，排名也可能变。若这一步漏掉 C，即使主注意力本来会重视 C，这一层也读不到它。
 
 Longformer 的固定模式成本可预测，但不能为每个 Query 灵活改变连接；DSA 的选择更灵活，却增加了选择错误。当前层没有选中的位置，主注意力就无法在这一层直接读取。这个结论对应讲义第 24 页的对比。[L03，p.24](#ref-l03)
 
@@ -757,6 +773,10 @@ $$
 
 ### 6.3 KDA：不同特征方向，可以有不同的遗忘速度
 
+![KDA 状态先作通道衰减，再进行定向修正](figures/kda-decay.png)
+
+**读图。** 先看右侧两行公式。第一行改变各通道的保留程度，第二行在衰减后的矩阵上写入新关联。 [讲义，实际 PDF 第 23 页](lecture-03-long-context.pdf#page=23)
+
 上一节一个头用一个数决定整体保留程度，这个单独的数称为标量。KDA（Kimi Delta Attention）改为一组保留系数，也就是向量。假设两个特征方向的系数分别为 0.9 和 0.2，就可以让一个方向减弱得慢，另一个减弱得快。
 
 这里的“通道”可以先理解为内部表示中的一个特征分量。它不天然对应“用户约束”或“日志”。公式中的 $\operatorname{Diag}$ 把这组系数放到矩阵对角线上，其余位置为 0；这样左乘状态矩阵，就能分别缩放对应的行：
@@ -769,11 +789,11 @@ $$
 S_t=(I-\beta_tk_tk_t^\top)D_tS_{t-1}+\beta_tk_tv_t^\top
 $$
 
-它先按通道衰减旧状态，再做定向修正。不同 Key 空间特征可以有不同的记忆寿命。[R08，§3，p.4](#ref-r08)
+把公式拆回第 5.6 节的动作。第一步，$\widetilde S=D_tS_{t-1}$ 缩放旧状态的每一行。第二步，以当前 Key 读取衰减后的值 $\widetilde S^\top k_t$，计算距新值 $v_t$ 还差多少。第三步，与 Delta Rule 一样，沿当前 Key 写入差额的 $\beta_t$ 倍。将这两步写作 $S_t=\widetilde S+\beta_t k_t(v_t-\widetilde S^\top k_t)^\top$，展开就得到上式。$I$ 是单位矩阵，$kk^\top$ 是同一个向量与自身的外积，描述更新朝哪个方向作用。[讲义第 23 页](lecture-03-long-context.pdf#page=23) · [Kimi Linear，实际第 4 页式 (1)](references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf#page=4)
 
-阅读这条式子时先按操作顺序看：$D_tS_{t-1}$ 分别衰减旧状态，$I-\beta_tk_tk_t^\top$ 调整当前 Key 方向上的旧关联，最后一项写入新的关联。$I$ 是单位矩阵，可理解为矩阵乘法中的“1”；$kk^\top$ 是向量与自身的外积，得到一张描述该方向影响的表。
+**把旧的 10 改成新的 12。** 仍用第 5.6 节的例子，这次多给一个方向，旧状态是两行一列 $[10,8]^\top$。新 token 的 Key 取 $[1,0]^\top$，只沿第一行更新。两行先按 0.9、0.2 衰减，得到 $[9,1.6]^\top$，所以当前 Key 读到 9。若新值为 12 且 $\beta_t=0.5$，沿第一行补 $(12-9)\times0.5=1.5$，新状态就是 $[10.5,1.6]^\top$。第二行这次只衰减，没有得到新的写入。下一 token 仍更新相同大小的两行，空间保持固定，内容却可能被覆盖、逐渐衰减或因特征重叠而串扰。真实模型通过训练学习特征及保留系数，不能把某行预先解释成“用户约束”或“日志”。
 
-不能进一步断言“某个通道专门记用户约束、另一个专门记日志”。业务语义并非人为指定；通道级遗忘描述的是可学习机制，而不是预设分类。
+**接回 Gated DeltaNet。** 如果每一行使用同一个保留系数，$D_t$ 相当于给全状态乘一个数，退回第 6.1 节的标量门控。KDA 改变的是旧状态按什么粒度衰减，保留了随后按差额修正的机制。[讲义第 23 页](lecture-03-long-context.pdf#page=23)
 
 ### 6.4 为什么递归形式仍能高效训练？
 
@@ -846,6 +866,10 @@ $$
 这里有两种不同的“快”：一个人来问问题，他多久得到回答，叫单请求时延；很多人同时来问，一段时间能完成多少工作，叫吞吐。节省显存后，系统可能一次接待更多请求，使吞吐增加，却没有让每个请求都按相同倍数加速。
 
 Kimi Linear 第 13 页图 7 使用 batch size=1：1M 长度下，Prefill 标注约 2.9 倍，Decode 标注约 2.2 倍。第 16 页相关文字又使用约 2.3 倍的表述。本文保留这一细小不一致，不把不同标注强行合成一个精确值。[R08，p.13 图 7、p.16 效率讨论](#ref-r08)
+
+![Kimi Linear、GDN-H 与 MLA 在不同输入长度下的预填充和解码开销](figures/kimi-linear-prefill-decode-curves.png)
+
+**读图。** 左图是预填充总时间，右图是解码每个输出 token 的时间。这是 batch size 为 1 的测试，不能直接当成服务吞吐的提升倍数。 [论文，实际 PDF 第 13 页](references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf#page=13)
 
 论文更大的约 6 倍收益还与节省 KV 后允许更大批量有关，不能解释成同一固定 batch=1 条件下单请求快六倍。[R08，p.1 图 1、p.16](#ref-r08)
 
@@ -1333,6 +1357,10 @@ $$
 
 ### 9.3 Paged KV：降低分配浪费，不是压缩业务事实
 
+![分页 KV 缓存的逻辑页与物理页映射](figures/paged-kv-blocks.png)
+
+**读图。** 顺着一个逻辑块查块表，就能看到对应的物理位置。逻辑上相邻的块可以分开放。 [讲义，实际 PDF 第 41 页](lecture-03-long-context.pdf#page=41)
+
 假设给每个请求预留 100 格缓存，实际只用到 20 格，剩余 80 格就暂时浪费了。改成每块 4 格、用完再申请下一块，就能更贴近实际需求；块表记录逻辑上的第几块放在物理上的哪里。实际系统以 token 对应的 KV 块管理，这里用格子解释分配方式。
 
 讲义第 41 页展示逻辑 KV 块到物理块的映射。一个请求逻辑上连续的 KV 可以分散在不同物理块中，而不必预留一大段连续显存。[L03，p.41](#ref-l03)
@@ -1728,6 +1756,10 @@ MemGPT 选择建立主上下文与外部存储的层级，而不是要求一段�
 
 ### 12.2 MemGPT 的几个部分分别负责什么？
 
+![MemGPT 主上下文与外部记忆通过函数连接](figures/memgpt-memory-tiers.png)
+
+**读图。** 看哪些状态会随请求送进模型，哪些历史要经检索函数选取后才进入当前上下文。 [论文，实际 PDF 第 3 页](references/MemGPT_Towards_LLMs_as_Operating_Systems.pdf#page=3)
+
 先按“本轮桌面”和“桌外保存”来分：Working context 与近期消息参与当前输入，Recall storage 保存可回查的历史交互，Archival storage 保存其他持久资料。FIFO 是先进先出的队列，较早进入的消息先到移出边界。下表的管理器和执行器负责把这种安排变成实际运行过程。
 
 | 组件 | 作用 |
@@ -1800,6 +1832,10 @@ LongLLMLingua 则说明，当重要证据已经存在时，移除噪声并提高
 
 <a id="s13"></a>
 ## 13. Compaction：不是概括聊天，而是保存能够继续行动的状态
+
+![压缩后精确保留、结构化编码和外置证据的分工](figures/compaction-retained-state.png)
+
+**读图。** 上半部分是模型在恢复时还能直接读的状态，往下的箭头指向可回查的原始证据。 [讲义，实际 PDF 第 48 页](lecture-03-long-context.pdf#page=48)
 
 **本章的问题**：Agent 已经排查了几十步，窗口快满了，怎样让它接着做？可以把工作过程交接成一份较短的记录：任务是什么、限制有哪些、目前确认了什么、还没做什么、证据在哪里。Compaction 在这里指整理并缩短后续调用使用的历史视图；是否成功，要看交接后能否采取正确的下一步。
 
@@ -1993,6 +2029,10 @@ Pass@1 在这里衡量单次尝试成功的比例，越高越好。GAIA、Browse
 ### 13.12 摘要、裁剪和重置：保留得更多不一定在所有搜索任务中更好
 
 DeepSeek-V3.2 在上下文使用超过窗口 80% 时比较 Summary、丢弃前 75% 工具调用历史、丢弃全部工具调用历史，并加入多条独立轨迹的并行搜索基线。其 BrowseComp 实验中，Summary 在平均约 364 步的配置得到 60.2；Discard-all 在图示配置达到 67.6，并表现出不同的成本—质量曲线。[R09，§4.4，pp.16–17，图 6](#ref-r09)
+
+![四种搜索扩展方法的 BrowseComp 得分与成本曲线](figures/deepseek-compaction-budget-tradeoff.png)
+
+**读图。** 横轴是平均搜索步数，纵轴是准确率。在相近步数对照各曲线，再看最高点所需的不同预算。 [论文，实际 PDF 第 17 页](references/DeepSeek-V3.2_Pushing_the_Frontier_of_Open_Large_Language_Models.pdf#page=17)
 
 这些点不是严格相同步数下的配对结果，不能直接把差值当作“删除历史比摘要提高多少”。它们仍提供一个有用的反例：**摘要不是无需比较就应采用的默认最优策略**。清理历史可以减少噪声与继续扩展探索，但也可能丢掉约束和必须保留的证据。
 

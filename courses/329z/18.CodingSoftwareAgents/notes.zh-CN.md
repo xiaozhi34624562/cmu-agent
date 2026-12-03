@@ -20,13 +20,35 @@
 
 **讲义 pp.28–33 与原论文。** HumanEval 的 164 道原始 Python 题给 docstring，让候选补全函数，再用单元测试验证。不同风格的同义程序可能都通过。同一模型多次采样也会输出不同程序。原论文 §2 使用 $1-\binom{n-c}{k}/\binom nk$，其中 $n$ 是生成数，$c$ 是通过数，$k$ 是可挑选的候选数，然后在任务上平均。它量化候选中至少一次正确的概率，实际使用仍需 verifier 选择。执行型评测的盲区由测试覆盖决定。pp.30–33 中 HumanEval 和取样表反映独立函数层能力，对部署、依赖图和长交互没有直接结论。见 [HumanEval 原论文](references/Evaluating_Large_Language_Models_Trained_on_Code.pdf)。
 
+怎么读第 33 页的 pass@k？假设某题有 5 份候选补丁，2 份能过测试。随机取 1 份，成功率是 2/5。随机不放回地取 2 份，共有 10 种组合；只有从 3 份失败补丁中选出的 3 种组合会全部失败，所以 pass@2 的估计是 7/10。增加尝试让合格补丁有更多机会出现，调用端还要能用测试把它认出来。第 33 页 Codex-12B 的三列分别是 28.81%、46.81%、72.31%，对应每题 1、10、100 次机会。要判断一个只交付一份补丁的服务，应同时问它有多少生成预算、用什么依据选出最终那一份。[讲义第 33 页](slides/lecture18.pdf#page=33) · [HumanEval，§2.1，第 3 页](references/Evaluating_Large_Language_Models_Trained_on_Code.pdf#page=3)
+
+![HumanEval 的候选数量与通过率](figures/lecture-18-p033-humaneval-pass-at-k.png)
+
+固定模型读不同 k，或固定 k 再比较模型。多次采样需要可执行的筛选器才能转成交付收益。 [讲义实际 PDF 第 33 页](slides/lecture18.pdf#page=33)
+
 ### 3.2 把一次生成变成观察后修订
 
 **讲义 pp.34–41 与 InterCode 论文。** 人写代码会运行、定位错误、修订并再次检验。InterCode 把代码设为环境动作，把执行结果作为观察。论文 §§3–4 在 Bash 和 SQL 两种环境比较不同交互策略。表 3 对比 Bash 的单轮与最多 10 轮的 `Try Again`，图 4 显示成功率随轮数怎样变化。在表 3 的整体统计中，GPT-4 从 34.0% 到 48.5%，GPT-3.5 从 34.5% 到 46.5%。多轮方案有更多调用预算和观察机会。比较结果时要一起报告环境、交互轮数和预算。[InterCode](references/InterCode_Standardizing_and_Benchmarking_Interactive_Coding_with_Execution_Feedback.pdf)
 
+![InterCode Bash 单轮和最多十轮的成功率](figures/lecture-18-p040-intercode-interactive-results.png)
+
+先固定模型和文件系统列，再比较单轮和允许调试后重试的结果。All 汇总这四个文件系统的数据。 [讲义实际 PDF 第 40 页](slides/lecture18.pdf#page=40)
+
+![InterCode 中成功率随轮数的变化](figures/lecture-18-p041-intercode-success-by-turn.png)
+
+先分清所用环境，再看增加执行轮数后的收益，以及在同一轮数下的模型差异。 [讲义实际 PDF 第 41 页](slides/lecture18.pdf#page=41)
+
+![InterCode 提供执行观察与修订机会](figures/lecture-18-p039-intercode-loop.png)
+
+从模型的代码动作走到执行反馈，再看哪些信息能进入下一轮修订。 [讲义实际 PDF 第 39 页](slides/lecture18.pdf#page=39)
+
 ### 3.3 真仓库把上下文、定位、兼容性纳入任务
 
 **讲义 pp.42–50。** 一个孤立函数通常很难测到定位、跨模块依赖、代码风格和对现有用户的影响。SWE-bench 从真实 issue 与合并 PR 中组织任务。在一个冻结的 base commit 上给问题、仓库和依赖。Agent 交补丁。评测使用从真实改动提取的测试观察原有问题是否已改正。F2P（fail-to-pass）验证旧问题转为通过，P2P（pass-to-pass）检查列出的既有行为。pp.45–48 通过 issue、合并 PR、仓库分布、测试与补丁统计解释任务如何得到。p.49 的早期基线里模型通常远比“成功应用补丁”更难“成功解决问题”，两列分母相同但含义不同。版本、数据划分与 shell、RAG 等界面要固定后再做比较。SWE-bench 原论文链接见 [第 16 课来源](../16.GuestLectureSWEBench/SOURCES.md)。
+
+![SWE-bench 早期评测的解决率](figures/lecture-18-p049-swe-bench-early-results.png)
+
+这组对照来自早期系统，读数时保留原任务集和 RAG/SWE-Llama 等条件。 [讲义实际 PDF 第 49 页](slides/lecture18.pdf#page=49)
 
 **工程推导 · 费用报表的四元组。** ① 请求明确零值与缺失的期望行为。② 固定 SHA、依赖锁、临时工作区与无外部状态的输入。③ 设置步数、运行超时、观察预算及提交条件，超时单独记录。④ verifier 从干净环境应用补丁，运行失败转通过与既有行为测试，独立核对终态。保留一种有效替代补丁与一种伪修复的样例，确认测试认可真正的多解。测试集和运行器由评测端维护，Agent 通过自己的可见反馈学习，评测端从独立产物判断最终结果。
 
@@ -35,6 +57,24 @@
 **讲义 pp.51–63 与 SWE-agent 指定论文。** 早期 SWE-bench 的 RAG 基线先定位候选文件，再让模型按上下文产补丁。讲义还画了以 Code Llama 为起点、用 issue–PR 数据进行 LoRA 微调的 SWE-Llama。“如何选文件”和“是否微调”是不同变量。直接将终端 stdout 回传更灵活，但命令会静默，搜索输出会很长，文件版本会随编辑更新，格式不合法的修改又会引发连续故障。p.57 在这段历史里把 ACI、harness 和 scaffold 都用来指模型与终端间的接口。实际工程中可以再区分 ACI 的动作/反馈协议与 harness 的整套管理，包括预算、隔离与日志。
 
 SWE-agent 把搜索摘要、带范围和行号的窗口、替换指定范围的编辑动作放到同一界面，拒绝特定 lint 错误并反馈新旧上下文。成功且无输出也会显式说明。近期观测保留较多内容，早期输出折叠为一行，动作史仍可保留。模型调试依旧需要完整的外部轨迹。论文 §§3–5 对比所用接口、上下文与结果。表 1 在 full 的 2,294 道题上，GPT-4 Turbo 的 SWE-agent 解决率为 12.47%，其 RAG 设定为 1.31%。Lite 的 300 道题上同一 ACI 为 18.00%，其 Shell-only 设定为 11.00%。Lite 下平均成本依次为 1.67 美元和 1.46 美元。表 3 在 Lite 上把带 linter 的编辑换成无 linter 变 15.0%，把近 5 次观测改为全历史变 15.0%，文件窗口从 100 行换成全文为 12.7%。这些是各项消融的对照，不能把下降值相加预测另一套系统。p.63 的动作频率和失败类型提示从轨迹追到搜索、定位与实现，单看解决率找不到最该改的环节。[SWE-agent](readings/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf)
+
+![SWE-agent 的 Full 与 Lite 主结果](figures/paper-p006-swe-agent-main-results.png)
+
+比较同模型在同一子集上的解决率和平均成本。横跨 Full、Lite 或不同底座时要保留原设置。 [论文实际 PDF 第 6 页](readings/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf#page=6)
+
+![SWE-agent 的界面功能消融](figures/paper-p006-swe-agent-ablation.png)
+
+各列分别改变编辑、搜索、文件窗口或上下文。每项与报道的 Lite 基线比较，不能把影响直接相加。 [论文实际 PDF 第 6 页](readings/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf#page=6)
+
+第 59 页用同一个仓库问题对照三种搜索界面。Agent 想找 PVSystem 的构造逻辑。普通 shell 先返回目录名，Agent 还得猜该进哪个目录。早期搜索逐项展示 15 个匹配。第一项在一个总长 3,095 行的文件里，第 70 行虽然出现了 PVSystem，却没有直接给出类定义。Agent 得继续翻结果，容易把回合用在无关位置。改进版先搜类定义，把结果缩到一个文件，再打开定义附近的代码。界面把“到哪里看”的证据放在下一步能用的位置。第 63 页左图统计 GPT-4 Turbo 在完整测试集上成功解决的 286 条轨迹。右图取自 Lite 测试集的 248 条未解决轨迹，由 GPT-4o 对失败原因分类，其中 39.9% 被归为实现错误。左图里搜索动作出现得早，不能据此断定失败大多由搜索造成。要选择改搜索还是改编辑反馈，先取失败集，区分定位失败与定位正确后改错。[讲义第 58–63 页](slides/lecture18.pdf#page=59) · [SWE-agent，第 8 页图 7、8](readings/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf#page=8)
+
+![同一个 PVSystem 问题的三种搜索界面](figures/lecture-18-p059-aci-search-variants.png)
+
+对照普通 shell、早期搜索和改进搜索返回的路径、匹配数与定位信息。 [讲义实际 PDF 第 59 页](slides/lecture18.pdf#page=59)
+
+![成功轨迹的动作分布与未解决轨迹的原因分布](figures/lecture-18-p063-swe-agent-trajectory-contrast.png)
+
+左侧是 full 成功分组，右侧是 Lite 未解决分组及自动归因。两边不能作同一分母的对比。 [讲义实际 PDF 第 63 页](slides/lecture18.pdf#page=63)
 
 **工程推导。** 先用 shell 走通一个可重复任务，再根据证据加工具。若实际常见的失败是结果太大，先做带来源路径的限量搜索和翻页。若通过错误文件推断规范，先增加证据关联。若编辑后格式错误，加入验证失败返回与安全恢复。定义日志字段 `workspace_id`、`base_commit`、动作、退出码、观测摘要、观测原始产物引用与变更后的 workspace 状态。工具超时后先探查是否留下局部修改，再决定是否重试。每个候选独立工作区，结束后提供相对于 base 的补丁。
 
@@ -48,6 +88,10 @@ SWE-agent 把搜索摘要、带范围和行号的窗口、替换指定范围的�
 | OpenHands | Agent 可调度动作，Event Stream 记录行动/观测，Runtime 执行动作后返回观察。可组合专用 Agent 与多种工具环境 | 通用工具、可回放事件与运行时隔离适合多任务。扩展工具会增加系统状态和权限管理 |
 | SWE-search | 展开多个候选轨迹，评估并回溯，把测试时计算分配给有希望的分支 | 必须给每分支相同起点与资源隔离。比较总工具和模型预算，而非只比较单条轨迹 |
 | mini-SWE-agent / live-SWE-agent | 最简 Bash 循环依赖更强基础模型。动态工具方式在需要时构造新的工具能力 | 首先测裸 shell 能力，固定工具面与权限，按特定失效加小工具。动态方案增加运行时验证、成本与可追溯性 |
+
+![Agentless 的固定阶段与可验证产物](figures/lecture-18-p068-agentless-phases.png)
+
+沿定位、修复和验证三个阶段读图，留意哪里会产生候选和检查证据。 [讲义实际 PDF 第 68 页](slides/lecture18.pdf#page=68)
 
 课程展示若干历史系统。OpenHands 指定论文 §§2–3 将 Agent 的决策、共享的事件流和 Runtime 分开。CodeActAgent 可以通过 Python 与 Bash 等操作，有按需委托给专用 Agent 的架构。§4.2 表 4 在 SWE-bench Lite 的 300 道题上测试 CodeActAgent v1.8，无 hint。GPT-4o mini 的解决率与费用为 7.0% / 0.01 美元，GPT-4o 为 22.0% / 1.72 美元，Claude 3.5 Sonnet 为 26.0% / 1.10 美元。均为该论文的平均成本和模型快照。同表 SWE-agent 的模型不同，不能直接把 26 对 18 的差解释为框架提升。[OpenHands](readings/OpenHands_An_Open_Platform_for_AI_Software_Developers.pdf)
 

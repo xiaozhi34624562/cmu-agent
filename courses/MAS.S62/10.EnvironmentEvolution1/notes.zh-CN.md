@@ -17,6 +17,10 @@
 
 **讲义 pp.2–12。** 讲义先用训练数据的供给引出环境设计。监督微调看到专家走过的路径，例如读一份日志、数出状态码 500、把计数写到文件。训练数据能提高示范动作的概率。Agent 执行时会选择自己的命令，有可能正确解析，也有可能把 URL 中出现的 500 当状态码。若环境能从任务约定和最终产物给出反馈，这些不同尝试都可以为训练提供信号。p.3 的分叉图表现的是不同轨迹的结果奖励。一次终局得分仍需要由训练算法向先前动作分配学习信号。
 
+![专家示范路径与可独立评分的多条轨迹](figures/guest-p003.png)
+
+从同一个起点看右图各分支的终点，环境能给偏离示范的轨迹单独评分。[嘉宾讲义，第 3 页](slides/env_guest.pdf#page=3)
+
 讲义用三种接口说明需要哪些组件。Gym 式接口用 reset 初始化状态，用 step 接收动作并返回观察、奖励和结束信号。Docker 提供可复现的文件系统与程序依赖。Harbor 任务包把任务说明、运行环境和外部评分结合起来，Agent 可以在容器中用真实命令解决一个局部问题。[讲义 pp.4–6](slides/env_guest.pdf#page=4)
 
 | 任务包组件 | 执行职责 | 日志统计例子 |
@@ -29,11 +33,19 @@
 
 Harbor 先构建环境，再让 Agent 在里面工作。验证器最后运行，讲义示例通过奖励文件报告 0 或 1。正式收集轨迹前先跑两项基准检查。**Oracle** 用参考解检查任务可完成，**No-op** 检查保持初始状态能拿到多少分。测试端独立文件防止工作区状态变化影响答案来源。公开指令也要交代位置和格式，否则在奖励里混入了猜接口的能力。[讲义 pp.7–12](slides/env_guest.pdf#page=7)
 
+![Harbor 执行任务与两项基准检查](figures/guest-p012.png)
+
+沿构建、运行、验证、记录四步读；下方两列给出参考解和空解各自的检查意义。[嘉宾讲义，第 12 页](slides/env_guest.pdf#page=12)
+
 **贯穿案例，教学设计。** 假设要训练一个 Agent 修复订单结算程序。旧轨迹显示，它擅长单币种订单，却在“退款紧邻日界、账单按业务时区归属”这一类任务上反复失败。可先构造一个能重置的本地工作区，固定订单样本、时区、程序入口和快照。Agent 的观察来自文件和命令输出，动作是读文件、运行测试或写补丁。完成后由独立测试读取结果并评分。环境负责提供可交互的状态，验证器负责确认哪种结果符合结算规则，RL 更新求解策略参数。这三项职责在日志统计和真实代码任务中相同。
 
 ## 2. 出题者怎样从轨迹找到可学习的下一步
 
 **讲义 pp.13–23、32、39–45 与 AutoEnvScaling 论文 §3.1。** 讲义的原型先让研究者诊断失败、查找源码和文档、制作 Harbor 任务、校验奖励。随后把这些动作交给带终端工具的 proposer。Proposer 拿到父任务及当前 solver 的通过率和常见失败，读取成功和失败轨迹、验证结果、历史环境、技能和工作记忆。它可以在沙箱中写文件、启动子容器、跑参考解、读失败结果再修。网络访问受限，留出评测题不提供给 proposer。论文将构建、修复、验证组织为反复执行的 Agent 循环。[讲义 p.23](slides/env_guest.pdf#page=23) · [论文 pp.4–5](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=4)
+
+![由求解轨迹提出新环境](figures/guest-p023.png)
+
+从左到右跟随一条旧轨迹，看出题者如何据此提出、运行并修订新任务。[嘉宾讲义，第 23 页](slides/env_guest.pdf#page=23)
 
 1. **定位原因。** 讲义的父任务让 solver 从 checkpoint 重建 PyTorch 模型。最终超时只是现象，轨迹显示早先把应登记为 buffer 的张量当成可训练参数。这里的 buffer 随模块保存并参与计算，但不会被优化器当作模型参数更新。把这个错误放进更窄的任务，评分才有机会区分“结构大致正确”和“张量角色正确”。
 2. **构造变体。** 讲义用 manifest 明示每个张量的性质，并测试把残差接到错误位置的实现。沿父任务还能构造出更难的变体。等 solver 稳定通过基本任务，再引入新的依赖或更长交互。若只围绕超时增加运行时间，下一次结果可能改变，却无法判断是否学会重建。
@@ -45,6 +57,10 @@ Harbor 先构建环境，再让 Agent 在里面工作。验证器最后运行，
 ## 3. 一道题通过什么检查，才进入训练池
 
 **讲义 p.29 与论文 §3.2–3.3、附录 G.4。** 一个任务通过参考解，只证明这个解在这组检查下能拿满分。验证器可能有盲点，参考解和测试也可能重复同一错误假设。AutoEnvScaling 用 proposer 自测、宿主机校验和当前 solver 校准分三层收证据。[讲义 p.29](slides/env_guest.pdf#page=29) · [论文 p.5、附录 G](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=5)
+
+![任务进入训练池前的验证](figures/guest-p029.png)
+
+按列读任务内部检查、外部检查和当前求解器上的校准，分别对应不同失败。[嘉宾讲义，第 29 页](slides/env_guest.pdf#page=29)
 
 - **自测可执行性与评分区分度。** 参考解通过、空解失败之后，再检查完成程度不同的部分解是否得到合理分数。完整性保护出现异常时，拒绝该次评分。课件的具体案例展示 13/15、3/15 和 0 分，讲的是测试如何分辨部分工作。
 - **外部校验独立性。** 宿主机构建镜像，要求参考解得 1、空解小于 0.5，执行留出题去污染及 Harbor rubric 审阅。论文用指令 13-gram 重叠规则筛查文本近重复，改写或共享解法仍可能漏检。独立审稿还要检查语义重叠和参考解正确性。
@@ -60,19 +76,43 @@ Harbor 先构建环境，再让 Agent 在里面工作。验证器最后运行，
 
 **讲义 pp.24–28 与论文 §4.1。** 对比的出题策略依次为一次生成任务文件、取得环境反馈后修订、带终端的 Agent 反复检查与修复。作者在此用镜像构建、参考解通过和空解失败衡量环境有效性。表 2 中八个 proposer 的有效环境率均以 AutoEnvScaling 为最高。GPT-5.6-sol、terra、luna 用 Agent 方案时为 86.3%、92.5%、83.5%，一次生成时分别为 41.1%、40.0%、17.2%。DeepSeek-V4-Flash 的有效环境均摊成本从一次生成的 0.08 美元降到 0.02 美元。八个模型中六个降成本，Claude Opus 5 与 GPT-6-astra 在表 2 的终端方案中每个有效环境的成本上升。用成本总额除以通过数，能把失败任务也纳入出题支出。对强基线，更多工具回合的增量可能不抵成本。[讲义 pp.26–27](slides/env_guest.pdf#page=26) · [论文表 2](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=7)
 
+![三种出题策略的任务有效率](figures/guest-p026.png)
+
+左图每组柱子固定一个模型，组内比较三种出题方式，六组对应六个模型。右图只比较 GPT-5.6 家族的三个档位。两边纵轴都看生成的任务通过验证的比例。[嘉宾讲义，第 26 页](slides/env_guest.pdf#page=26)
+
 讲义 p.28 报告任务平均数据文件从 3.5 增至 20.4，solver 平均回合 33.8 增至 47.2、通过率从 61.0% 降至 51.0%，后两项以 Prompt + Env Feedback 作为比较对象。这些指标说明任务材料的规模扩大，求解花的回合更多。更难的任务是否更有训练价值，需要下一组实验验证。[讲义 p.28](slides/env_guest.pdf#page=28)
 
 ### 4.2 Solver 的旧轨迹是否真的有用
 
 **讲义 pp.33–34 与论文 §4.2。** 作者用同一外部 proposer 分别生成静态 Tmax 池与动态环境，匹配 solver 的更新次数，在隔离的 Terminal-Bench 2.1 上报告 avg@5。avg@5 反映五次尝试的平均表现。用同一 solver/proposer 配对相减，动态池四组领先 **3.8–7.4 分**。对 Qwen3.5-35B-A3B 移除 proposer 工作区中的历史 solver 轨迹，GPT-5.6-sol 组从 38.9 降到 35.3，Claude Opus 5 组从 39.3 降到 32.6。第二组还低于其静态池 35.5，支持历史反馈对这组课程有贡献。更新步数相同并未消除出题、采样和验证的计算差异。[讲义 p.34](slides/env_guest.pdf#page=34) · [论文表 3](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=8)
 
+![静态与动态课程的实验结果](figures/guest-p034.png)
+
+在同一个模型设置中比较静态池和读取自身轨迹的动态课程，再区分两个模型的结果。[嘉宾讲义，第 34 页](slides/env_guest.pdf#page=34)
+
 ### 4.3 求解和出题共享同一模型时，什么会变化
 
 **讲义 pp.35–38、54–55 与论文 §4.3、附录 G–H。** Qwen3.6-35B-A3B 先通过 600 条来自更强 proposer 的轨迹冷启动，论文中的有效环境率从 32.3% 升至 86.8%。随后同一策略既求解，也生成下一轮训练环境，两个角色使用不同上下文、工具环境和奖励，在同一参数上更新。论文附录把同一个出题要求采样的 128 条轨迹组成一组，单独减去组内平均奖励。该实验每 16 个求解更新生成新环境并训练出题角色，训练池也重新校准。[讲义 p.36](slides/env_guest.pdf#page=36) · [论文附录 G.1](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=39)
 
+![同一训练系统中的出题与解题角色](figures/guest-p032.png)
+
+沿两条角色路径找到各自的输入、输出和验证信号。[嘉宾讲义，第 32 页](slides/env_guest.pdf#page=32)
+
 共同冷启动点 41.1 在 Terminal-Bench 2.1 升至 53.3，静态池末值 47.2，分别对应相对起点增加 12.2 分、相对静态池多 6.1 分。Terminal-Bench 4.0 从 1.6 到 3.2，绝对表现仍很低。在第 160 个更新的可比点，完整、静态和不训练 proposer 三组为 48.9、44.9 和 40.1。移除 proposer 训练的组继续共享权重，但有效环境率跌到 22.4%，该组在第 160 步结束。完整组在第 288 步结束，末端有效率为 94.7%。课件明确将单次运行与长期持续改进分开，也保留了独立验证器审计的缺口。[讲义 pp.37–38、54](slides/env_guest.pdf#page=37) · [论文 pp.8–9、40](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=40)
 
+![出题和解题一起训练后的基准表现](figures/guest-p037.png)
+
+左图比较 Terminal-Bench 2.1，右图换为 4.0。旁边分别列相对起点和相对静态池的差额。[嘉宾讲义，第 37 页](slides/env_guest.pdf#page=37)
+
+![出题者持续训练与停止训练的结果](figures/guest-p038.png)
+
+看训练步数相同时两条曲线何时分开，再对照右侧末值。[嘉宾讲义，第 38 页](slides/env_guest.pdf#page=38)
+
 比较 rollout 收集时，作者按共同日志范围计量，完整方案留下的可用组比例为静态池的 3.1 倍，平均每次更新的采样收集时间短 42%。这是同等训练组数下的收集阶段结果。端到端成本还要加生成、构建、验证、冷启动和两角色的训练开销。[讲义 p.55](slides/env_guest.pdf#page=55) · [论文图 7 和附录 G.1](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=9)
+
+![可用 rollout 组与收集时间](figures/guest-p055.png)
+
+并排看可用比例与收集耗时。这两个量只描述采样阶段。[嘉宾讲义，第 55 页](slides/env_guest.pdf#page=55)
 
 ## 5. 把环境池接上实际工程
 
@@ -93,7 +133,13 @@ Harbor 先构建环境，再让 Agent 在里面工作。验证器最后运行，
 
 桌面任务可用表格产物的值和公式评分，网页任务可从应用内部状态读取结果，GPU kernel 任务需同时验正确性和性能并固定硬件。讲义 p.58 的 ragged RMSNorm 例子中，每行只有部分位置有效，填充区可能带 NaN。掩蔽加载确保无效元素不会污染求和，空行也要避免用零作分母。作者的参考 kernel 在 T4 上通过 96 项正确性试验，三种给定形状耗时约为 eager PyTorch 的 11%–20%。这是该任务生成的参考解结果。七领域实验从 1,489 个已完成且可评估的运行中验收了 1,061 个，约 71.3%，衡量技术准入。各领域训练迁移仍待检验。[讲义 pp.47–49、57–58](slides/env_guest.pdf#page=47) · [论文附录 C](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=18)
 
-HiL-Bench 用隐藏的需求细节和模拟提问工具检查何时应该向用户澄清。生成 500 道工程训练题的组，在论文设定下任务成功率为 33.9%，使用 100 道官方训练题的组为 6.8%。Ask-F1 从 29.6 到 55.3，描述提问命中所需信息的情况。实验包含冷启动、奖励设计及不同训练数据规模，无法从这个对比单独估计题目生成方法或题量的因果贡献。讲义 p.50 把人的任务目标与审核接回循环，并把按实际学习进展奖励 proposer 留作后续方向。[讲义 pp.50、56](slides/env_guest.pdf#page=50) · [论文 §4.5、表 5](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=11)
+HiL-Bench 把一部分需求藏起来，Agent 要用模拟提问工具向用户澄清。论文用 Qwen3.6-35B-A3B 比较两种训练数据：用 100 道官方工程题做 RL，留出任务成功率为 6.8%；用 500 道生成题做 RL，成功率为 33.9%。题量、内容都发生了变化，两组差值不能单独归因于生成方法。讲义也把让人指定学习目标、按实际学习进展给出题者反馈留作后续方向。[讲义第 50 页](slides/env_guest.pdf#page=50) · [论文 §4.5、表 5](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=11)
+
+为什么还要同时列提问率、Ask-F1 和任务成功率？第 56 页中，模型用 75 条示范冷启动后，已经在 71.4% 的任务中提问，Ask-F1 却只有 10.1%，任务成功率为 1.2%。以订单任务为例，若缺的是账单所属时区，问“还需要我做什么”也算开了口，却没问到完成结算所需的条件。表 5 后两行均从冷启动出发，使用官方题和生成题时，提问率分别为 84.2% 和 89.8%，相差 5.6 个百分点。衡量“有没有问到需要的信息”的 Ask-F1 却从 29.6% 到 55.3%，相差 25.7 个百分点。部署时若看到提问次数上升，先回看提问是否覆盖了被隐藏的条件，再看得到澄清后是否真正交付。订单例子属于教学推导。[讲义第 56 页](slides/env_guest.pdf#page=56) · [AutoEnvScaling，表 5](readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf#page=11)
+
+![求助行为与任务结果](figures/guest-p056.png)
+
+同一行从左到右读成功率、Ask-F1 和提问率，检查提问变多是否也问到了该问的任务。[嘉宾讲义，第 56 页](slides/env_guest.pdf#page=56)
 
 ## 7. 用指定阅读看清环境适合由谁生成
 

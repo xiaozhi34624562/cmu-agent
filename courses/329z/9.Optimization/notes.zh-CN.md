@@ -75,7 +75,13 @@ Bootstrapping 的思路是先用现有系统或较强教师处理训练输入，
 
 pp.14–18 用 prompt ordering 说明，示例集合相同并不表示条件分布相同。讲义展示两种统计：global entropy 看一批探测输入的预测标签分布是否塌缩到单一类；local entropy 看每个探测输入上类别分布的不确定性，再在探测集求平均。对离散分布 $p$，熵为 $H(p)=-\sum_k p_k\log p_k$，它衡量分布分散程度，不是正确率。[L9，pp.14–18](slides/lecture09.pdf#page=14)
 
-没有使用探测集真值，可以降低某些标注需求，却不能使熵自动成为可靠业务指标。一个预测总是自信但错误的模型可以具有低局部熵；一个类别分布平衡的系统也可能逐例全错。这里用排序启发式理解候选筛选，最终仍回到独立准确性与业务约束。讲义 pp.15、18 的图片链接指向其他背景材料，本文不据此宣称已经核实排序原论文的完整实验。
+举一个二分类例子。两个排序都让十个探测样本得到五个 A、五个 B，按预测类别统计的全局熵一样。排序甲每次给领先类别 99%，排序乙每次只给 51%，后者每条输入的类别分布更分散，所以平均局部熵更高。前者看一批输入里是否一边倒，后者看单条输入上的概率分散程度。两项都不使用真值。若预测类别与真值逐条相反，即使全局熵很高，准确率仍可能很低。
+
+第 18 页的表把不同模型规模、任务和选择方法放在一起。用熵筛排序，并不表示每个任务都与使用标注选出的 oracle 顺序打平。原始工作生成无标签探测集，用这两种统计选择有希望的示例排列，最后才用任务指标比较。在自己的系统里，提示候选可由该思路产生，最终仍应在独立样本上看指标和成本。讲义 pp.15、18 的图注明链接指向其他背景材料，排序研究可直接查看 Lu 等人的正式论文。[讲义实际 PDF pp.15–18](slides/lecture09.pdf#page=15) · [Lu 等，§3、Table 1](https://aclanthology.org/2022.acl-long.556/)
+
+![示例顺序选择的实验对照](figures/lecture-09-p018-prompt-order-results.png)
+
+固定任务及模型列，比较不同熵指标和使用标签挑选的 Oracle 结果。 [讲义实际 PDF 第 18 页](slides/lecture09.pdf#page=18)
 
 pp.19–22 再从“人工示例缺少中间推理”转向 STaR 和 DSPy 的拒绝采样。前者的整体研究包含训练环节，后者的这段课堂例子强调也可以只把成功轨迹用作上下文。相同的轨迹采集步骤，后续可以进入不同更新空间，不能仅凭使用了 reasoning traces 就判断发生了微调。[L9，pp.19–22](slides/lecture09.pdf#page=19)
 
@@ -149,6 +155,10 @@ System-aware merge 也不等于把两段长 prompt 拼在一起。它利用候�
 
 讲义 pp.66–67 使用隐私保护委托任务：一个模块把私有请求转换成外部模型可处理、又不暴露私有信息的请求；另一个模块利用外部回复服务原用户。反思可以发现哪些姓名、代码或细节该抽象，哪些任务条件必须保留。隐私与有用性都需评测，不能靠删掉所有信息取得“零泄漏”却无法完成任务的虚假成功。[L9，pp.66–67](slides/lecture09.pdf#page=66)
 
+![GEPA 利用反馈修改提示](figures/lecture-09-p067-gepa-reflection.png)
+
+看失败轨迹怎样连到文本反馈，再看反馈针对哪个提示提出变化。 [讲义实际 PDF 第 67 页](slides/lecture09.pdf#page=67)
+
 p.66 明确说明展示的是 GEPA 论文中的 baseline prompts，并不是原 PAPILLON 论文的 baseline。比较优化前后时，不能把这两个来源的基线和成绩拼接。这里用课堂例子解释反馈怎样变成提示规则，不复现其私有数据处理实验。
 
 ## 7. 怎样读“GEPA 可以超过 RL”的实验
@@ -193,6 +203,10 @@ $$
 
 $G$ 是同一问题的采样数，$r_i$ 是第 $i$ 个完整输出的奖励。该优势在原文相应设置中赋给输出的各 token；它表示“相对同组其他回答好多少”，不是这个回答绝对正确的概率。[DeepSeekMath，§4.1.2，PDF p.14](readings/DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf#page=14)
 
+![GRPO 组内奖励转成相对优势](figures/lecture-09-p092-grpo-advantages.png)
+
+同一题的多条答案先评分，用组内均值和方差确定各条相对表现。 [讲义实际 PDF 第 92 页](slides/lecture09.pdf#page=92)
+
 教学上，若一组奖励为 $(0,0,1,1)$，均值是 0.5；用总体标准差 0.5，可得优势 $(-1,-1,1,1)$。具体实现还要规定标准差约定、零方差处理、数值稳定项和无效轨迹处理。若全组都相同，无法从组内相对比较得到有效区分，不应机械除以零。
 
 ### 9.1 为什么还需要 old policy、clip 和 KL
@@ -216,6 +230,14 @@ $$
 
 因此要限定讲义 p.91 的“Only KL is per token”简写：奖励与该 outcome advantage 可在序列级给出，但目标中的策略概率比、裁剪、对数概率与梯度仍涉及 token。PPO 图中的“四模型”和 GRPO 图中的“三模型”也是逻辑角色说明，不应直接当成某部署必须常驻几份独立完整权重的显存公式。[L9，pp.83–93](slides/lecture09.pdf#page=83)
 
+![PPO 教学图中的四个逻辑角色](figures/lecture-09-p085-ppo-training-roles.png)
+
+找到策略、参考、奖励和价值估计器。图中分别绘出职责，实际部署还可以复用权重。 [讲义实际 PDF 第 85 页](slides/lecture09.pdf#page=85)
+
+![GRPO 教学图中的三个逻辑角色](figures/lecture-09-p089-grpo-training-roles.png)
+
+用组内回答与相对奖励提供优势估计，图中省去了 PPO 的独立价值估计器。奖励也可以由规则给出。 [讲义实际 PDF 第 89 页](slides/lecture09.pdf#page=89)
+
 ### 9.2 工具型 Agent 的奖励比数学答案更难
 
 对于代码任务，测试可以提供部分可执行反馈；对于公告摘要，“引用正确、口径正确、没有遗漏重要变化”需要多维验证；对于开放研究，正确答案可能没有唯一文本。最终一句用户满意，也无法说明检索、计算和权限全部正确。
@@ -229,6 +251,10 @@ $$
 普通蒸馏可以让小模型学习教师的输出或概率分布，但学生在实际生成时会走到自己的前缀。若训练只看教师的完美轨迹，学生犯错后进入的状态可能没有得到教学，这就是训练与推理的分布不匹配。
 
 GKD 的 on-policy 思路是：由学生生成序列，让教师在这些学生前缀上提供 token 分布反馈，再训练学生。它修正的是“在哪些状态上学”，不等于让学生无验证地把自己的回答当作真值。[On-Policy Distillation，§3.1、Algorithm 1，PDF pp.3–4](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf#page=3)
+
+![在学生生成的前缀上比较教师与学生](figures/lecture-09-p101-on-policy-example.png)
+
+先找到学生实际走到的位置，再看教师和学生在相同位置的预测。 [讲义实际 PDF 第 101 页](slides/lecture09.pdf#page=101)
 
 教师分布与学生分布的散度用于定义训练信号。完整概率蒸馏通常需要可获得的教师分布信息；一个只返回最终文字的 API，不能被直接当作同样的训练接口。把教师生成文本做 SFT 也是一种实用方式，但机制与论文的 token-level 分布蒸馏不同。
 
@@ -245,6 +271,10 @@ $$
 自回归分解把序列对数概率差展开为各 token 的和。它解释了为什么教师在学生实际到达的前缀上评分；却不等于“对随机采样所得的一个标量按普通确定性函数求导即可得到完整训练算法”，采样分布与梯度估计仍需相应实现。[L9，pp.97–100](slides/lecture09.pdf#page=100)
 
 补充的 GKD 原文允许前向 KL、反向 KL、JSD 以及固定数据与学生采样的混合，提供更一般的分布不匹配视角。讲义 p.103 的结果截图标注来自 Qwen3 技术报告，经博客引用，不是 GKD 的原始 T5 实验。这里保留这种来源差异，不把“on-policy 优于 RL”提升为所有任务、模型和训练预算上的定理。[GKD，§3.1，PDF pp.3–4](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf#page=4)；[L9，pp.101–103](slides/lecture09.pdf#page=103)
+
+![课程引用的 Qwen3 蒸馏结果对照表](figures/lecture-09-p103-on-policy-distillation-comparison.png)
+
+同一行读 AIME、GPQA 与 GPU 小时。第一行的训练成本未列出。这个对照来自 Qwen3 技术报告。 [讲义实际 PDF 第 103 页](slides/lecture09.pdf#page=103)
 
 ## 11. Agent 作为优化器：什么时候算系统在自我改进
 

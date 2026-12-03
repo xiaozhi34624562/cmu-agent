@@ -12,7 +12,7 @@
 | 谁决定下一步：workflow还是agent | [pp.8—12](slides/lecture06.pdf#page=8) | 第1节；R2 |
 | 五类workflow与STORM/Archon组合 | [pp.13—30](slides/lecture06.pdf#page=13) | 第2节及2.3；R2补适用条件 |
 | ReAct、Reflexion、外部验证、CodeAct | [pp.31—46](slides/lecture06.pdf#page=31) | 第3—6节；R1/R3/R4补机制、对照与失败证据 |
-| ReWOO/LLMCompiler：计划、执行和依赖 | [pp.47—54](slides/lecture06.pdf#page=47) | 第6.3节；按讲义图解说明，未声称精读全部原论文 |
+| ReWOO/LLMCompiler：计划、执行和依赖 | [pp.47—54](slides/lecture06.pdf#page=47) | 第6.3节，讲义图解与 LLMCompiler 论文 §§3、5 的局部对照 |
 | 日志、卸载、压缩、遮蔽、隔离与渐进披露 | [pp.55—75](slides/lecture06.pdf#page=55) | 第8—12节；R5补四类上下文操作 |
 | Pi：最小工具、树形历史和权限边界 | [pp.76—83](slides/lecture06.pdf#page=76) | 第13.1节；以课堂所述版本为准 |
 
@@ -58,6 +58,10 @@ worker 不能只返回“已核对，没有问题”。它应返回核对对象�
 
 讲义第22—25页用STORM说明一套研究流程如何组合模式：先调研并确定不同视角，多条对话围绕问题查询、筛选和合成资料，最后形成并修订提纲。第24页把前后步骤标成prompt chaining，把不同视角标成parallelization，也把局部问答循环近似标成evaluator-optimizer。[L6，pp.22—25] “近似”很重要：专家问答反馈不完全等同于一个独立质量评分器，动态视角分配也不意味着每一步都由自由多Agent规划。
 
+![STORM 把不同工作流模式组合起来](figures/lecture-06-p024-storm-composition.png)
+
+先找背景与视角，再看并行对话如何产生资料，最后在提纲处汇合。 [讲义实际 PDF 第 24 页](slides/lecture06.pdf#page=24)
+
 第26—29页的Archon进一步把生成、融合、批评、排序、验证和测试生成看成可组合的推理时组件。第27页表中每个组件有不同输入输出和调用成本。因此，架构搜索不只是“多采样几次”，也包括怎么路由候选、怎样筛选和组合；加入验证器仍会受到验证信号质量的约束。[L6，pp.26—29]
 
 这两个例子在本文依据课堂图解说明结构，没有把图中的结果当作本轮复现数据。迁移到研究助理，可以先生成不同核查视角，再并行收集证据，最后按同一来源与时点标准汇总；生产实现还要验证是否真的增加新证据，而不是增加几个表达相近的角色。
@@ -65,6 +69,10 @@ worker 不能只返回“已核对，没有问题”。它应返回核对对象�
 ## 3. ReAct：让思考、行动和观察互相更新
 
 ReAct 的核心是把推理与环境交互交错进行。模型根据当前上下文决定行动，工具返回新观察，观察又影响后续判断。论文把语言思考视为扩展动作空间的一部分：思考改变上下文，但本身不改变外部环境。[R1，§2，PDF p.3]
+
+![ReAct 的推理、动作与观察](figures/lecture-06-p034-react-loop.png)
+
+动作后出现真实观察。读图时找出是哪条返回改变了下一次决策。 [讲义实际 PDF 第 34 页](slides/lecture06.pdf#page=34)
 
 这解释了一个重要区别：“我已经检查日历”如果只是模型生成的句子，不代表发生过查询；真实工具事件及其回执才是外部观察。系统应分别记录计划、动作请求和执行结果，不能让模型自述替代工具证据。
 
@@ -192,11 +200,25 @@ CodeAct 论文区分简单原子工具调用与复杂多工具任务。后者的
 
 讲义第47—49页提出另一种控制安排：先由Planner生成带依赖的计划，再由Worker执行工具，最后由Solver结合计划与证据回答。ReWOO的图中，后续动作可以引用`#E1`、`#E2`等先前结果；规划时不需要逐步接收每个工具返回，但执行器会用真实返回替换依赖变量。[L6，pp.47—49] 因而“Without Observation”不能理解为整个系统不使用工具观察，差别主要在规划与外部执行的耦合方式。
 
+![ReWOO 的计划、工具结果与求解](figures/lecture-06-p048-rewoo-planner-worker-solver.png)
+
+找到计划中的 E1、E2 和它们的引用位置，再看 Worker 如何补齐结果供 Solver 使用。 [讲义实际 PDF 第 48 页](slides/lecture06.pdf#page=48)
+
 例如，先查三位参会者日历，随后汇总共同空闲时段，再生成邀请草稿。三份日历查询相互独立，可以并行；共同空闲计算依赖三份结果，不能提前执行。把这类依赖关系表示为有向无环图，能让执行器识别哪些任务已经具备输入，减少模型每执行一步都重新读全部历史的成本。
 
-第50—52页把LLMCompiler的特点概括为并行执行和动态重规划，图中包括函数调用Planner、依赖管理/任务调度以及Executor。[L6，pp.50—52] 计划结构相对稳定、工具依赖可以描述时，这类安排有价值；若查询结果可能彻底改变目标或揭示新的必要操作，则需要重规划或退回局部ReAct循环。提前规划减少一些反复推理，也可能让错误计划影响更大范围。
+**LLMCompiler 怎样执行同一份计划。** 第 51 页先画出两条独立的人物查询，再把两条观察交给最终判断。论文把职责拆成三步。Planner 输出任务及其依赖，用占位符引用前面的结果。Task Fetching Unit 找到依赖已满足的任务，把占位符换成实际值，再发送给 Executor。Executor 并发执行可独立运行的任务，结果回到调度端并解除下游依赖。论文还让 Planner 流式输出计划，首个无依赖任务可以在后续计划仍在生成时启动。调度「这个输入是否已就绪」可以交给程序，没必要每一步询问模型。[讲义实际 PDF pp.50–51](slides/lecture06.pdf#page=50) · [LLMCompiler，§§3.1–3.3、4.2](https://arxiv.org/html/2312.04511v3)
 
-本文对这两种方法的说明来自讲义图解，没有取得并完整核查其原论文，因而不复述具体加速倍数、准确率增益或实现API。工程上仍应分别测试计划正确率、依赖调度、取消、工具失败和重规划成本，不能把“可以并行”直接等同于端到端更快。
+![LLMCompiler 的并行查询与依赖汇合](figures/lecture-06-p051-llmcompiler-dependencies.png)
+
+对比左侧逐次搜索和右侧两条独立查询。最后判断依赖两份结果齐备。 [讲义实际 PDF 第 51 页](slides/lecture06.pdf#page=51)
+
+**什么时候计划需要改变。** 日历示例三路查询各耗 0.3、0.8、1.5 秒，串行共 2.6 秒。并行查询在理想情形下要等 1.5 秒才具备全部输入，还有规划、调度和汇总耗时。如果个人日历报无权限，能预先定义的分支由程序进入澄清或交接。若中间结果发现临时增加参会者，已有输入已不足以支撑原计划，执行器应把新观察交回 Planner，构造新的任务和依赖，再调度。LLMCompiler 论文的 Game of 24 用相似结构说明这一点：每轮并行生成和评价当前候选，只把筛出的中间状态交给下一轮重规划。日历例中的失败若来自权限约束，应先处理授权或交接。[讲义实际 PDF pp.50–52](slides/lecture06.pdf#page=50) · [LLMCompiler，§§3.4、5.3](https://arxiv.org/html/2312.04511v3) · 日历为教学推导。
+
+**读第 52 页的效果表。** 在 HotpotQA 的 GPT 列，对照是用额外提示抑制重复和提前结束的 ReAct。LLMCompiler 在该设置中从 7.12 秒降到 3.95 秒，准确率 62.00%，该 ReAct 变体为 62.47%。图中的 1.80 倍描述延迟，没有同时证明准确率升高。Game of 24 一行比较的是 Tree-of-Thoughts 基线，不能拿来当同一 ReAct 加速实验。部署时还要检查计划正确率、长尾工具、取消、错误传播与重规划次数。ReWOO 在这里按讲义图解，LLMCompiler 仅回查机制及所列论文对照，未复现实验或测试其接口。[讲义实际 PDF p.52](slides/lecture06.pdf#page=52) · [LLMCompiler，Table 1、Appendix D](https://arxiv.org/html/2312.04511v3)
+
+![LLMCompiler 的准确率与延迟表](figures/lecture-06-p052-llmcompiler-results.png)
+
+同时看同模型、同任务的准确率与秒数。带标记的 ReAct 是加过额外提示的对照。 [讲义实际 PDF 第 52 页](slides/lecture06.pdf#page=52)
 
 ## 7. 对照这些方法：它们分别改变哪一部分
 
@@ -248,6 +270,10 @@ LangChain 的指定阅读把上下文管理归为 write、select、compress、is
 
 风险是丢掉后续仍需要的信息，或破坏动作与结果的配对关系。工具协议若要求调用与结果匹配，裁剪时必须维持合法消息序列；原始事件也应保留完整关联。不能只删一半消息，再期待模型或 SDK 自动补齐。
 
+![观察遮蔽保留什么](figures/lecture-06-p067-observation-masking.png)
+
+左图是完整轨迹，中间遮蔽旧观察，右图用摘要取代部分历史。对照哪些动作和结果仍在模型输入中。 [讲义实际 PDF 第 67 页](slides/lecture06.pdf#page=67)
+
 在贯穿案例中，旧邮件全文可以被替换成“邮件e12，原提议10:00，已被e18修改；原文可重读”。但若旧邮件中的参会者仍是当前唯一来源，就不能把它全部遮蔽而不给替代结构化字段。裁剪规则应与当前任务的事实依赖相匹配。
 
 ### 11.1 为什么长轨迹的累计成本容易迅速增加
@@ -261,6 +287,10 @@ $$
 这说明累计输入规模可能按 $n^2$ 增长。它不是实际价格模型：缓存计费、输出 token、不同大小返回和服务实现都会改变成本，墙钟延迟也不一定与 token 数成严格比例。公式的作用是解释为什么仅减少某一次返回，还不够；应观察整条轨迹每轮重复携带的信息。
 
 第66—68页把观察遮蔽、LLM摘要与原始Agent放在成本—解题率图中，三种方法在不同模型上并不形成一个完全统一的质量顺序。[L6，pp.66—68] 图支持的是“需要一起看成本与质量，并做任务相关选择”，不能读成遮蔽在所有模型上都严格更准确。本讲未独立核查该图引用论文的全部实验设置，所以不从图中估读小数或转述无条件收益。
+
+![观察遮蔽与摘要的成本—效果图](figures/lecture-06-p068-observation-cost-quality.png)
+
+固定同一模型的子图，横向读成本、纵向读解题效果。不同模型下的相对位置可能不同。 [讲义实际 PDF 第 68 页](slides/lecture06.pdf#page=68)
 
 ## 12. Context isolation：隔离注意力，不自动隔离权限
 
@@ -333,6 +363,6 @@ scaffold 可以提供计划、工具、记忆、检查点和恢复策略，但�
 - R3：[Reflexion: Language Agents with Verbal Reinforcement Learning](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf)，arXiv:2303.11366v4；§3 机制，§4.3 测试误判和退化。
 - R4：[Executable Code Actions Elicit Better LLM Agents](readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf)，arXiv:2402.01030v4；§2 动作表示与实验，§3 轨迹数据及训练。
 - R5：[Context Engineering](readings/Context_Engineering.html)，LangChain，2025-07-02；Write、Select、Compress、Isolate 各节。
-- L6：[Agent Design Patterns and Scaffolds主讲义](slides/lecture06.pdf)，86页全文文本核对，STORM、Archon、ReWOO、LLMCompiler、观察遮蔽与Pi上下文关键图另外渲染检查。以上未列入R1—R5的论文/项目，只按讲义材料解释其课堂作用，没有冒充完整原论文精读、当前源码审计或模型实验复现。
+- L6：[Agent Design Patterns and Scaffolds 主讲义](slides/lecture06.pdf)，86 页。STORM、Archon、ReWOO、LLMCompiler、观察遮蔽与 Pi 上下文按课堂材料说明。LLMCompiler 另回查其论文中的调度机制和所引用的实验对照。
 
 本文未运行外部模型、真实邮件/日历操作或论文基准。控制循环是伪代码，成本式是教学近似，架构建议需要在具体任务、权限与预算下验证。正文引用的原始实验只在对应论文版本与条件下成立。
