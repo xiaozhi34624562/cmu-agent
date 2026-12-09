@@ -1,9 +1,9 @@
 {
   "course": "329z",
-  "review_date": "2026-12-03",
+  "review_date": "2026-12-09",
   "current_review_standard_version": "2026-12-03",
   "standard": "以主讲义问题链组织完整中文教学，串联指定阅读与辅助参考；主讲义全文阅读，实际PDF页序，高风险数字/公式/版本复核；最终全文复读，逐篇绑定原文和最终笔记SHA-256。",
-  "scope": "复核当前 16 篇讲解、2 篇录像导读中修订的教学问题。final_sha256 和 latest_update_review 对应当前文件；此前的整篇审核、来源核对和复读结论对应各自的 content_review_sha256。",
+  "scope": "课程当前有 17 篇完整讲解和 2 篇录像导读。本轮新增第 19 课整课内容复核，第 18 课仅更新来源索引的录像入口。各篇的内容、来源和复读结论对应其 content_review_sha256 与 latest_update_review 所列范围。",
   "documents": [
     {
       "note": "courses/329z/1.IntroductionWhatAreAgenticSystems/notes.zh-CN.md",
@@ -2215,10 +2215,295 @@
           ]
         }
       }
+    },
+    {
+      "note": "courses/329z/19.ProactiveAgents/notes.zh-CN.md",
+      "lesson": 19,
+      "status": "passed",
+      "final_sha256": "e6e608e62007867127b57882d072ba3493eae6b7111f6313405054489d905c74",
+      "content_review_sha256": "e6e608e62007867127b57882d072ba3493eae6b7111f6313405054489d905c74",
+      "review_standard_version": "2026-12-03",
+      "reviewed_at": "2026-12-09T17:46:14+08:00",
+      "coverage": "按讲义问题链完成 §1 引入及来源、§2 常驻回路、§3 GUM/GUMBO、§4 LongNAP、§5 打断阈值、§6 时机和内容评测、§7 Coco、§8 同意和部署及自测。核对原图、论文实验对象、数字和边界。",
+      "sources_read": [
+        {
+          "path": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+          "scope": "通读实际 PDF 1–59 页的文字和全部页缩略图；放大核对 18 张正文嵌图。核对事件周期、GUM、LongNAP、效用公式、时机与内容、Coco 以及隐私与本地部署的关键图表。",
+          "sha256": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f",
+          "visually_checked_pdf_pages": [
+            7,
+            16,
+            20,
+            22,
+            25,
+            27,
+            28,
+            34,
+            36,
+            37,
+            43,
+            45,
+            47,
+            48,
+            50,
+            54,
+            55,
+            56
+          ]
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/readings/Creating_General_User_Models_from_Computer_Use.pdf",
+          "scope": "arXiv v3，§4.3.2、§5、§§6.2–6.4、§7、§8；重点核对实际 PDF 7–16 页中的命题流程、效用公式、表 1、图 4/6 与两组研究的分母。",
+          "sha256": "a07b815f76c3e82cc3179484b66e9f6234cfc1d23b65c0e26e9a77c59c313ce7"
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/readings/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf",
+          "scope": "arXiv v1，§§3–5、表 3、图 4、图 9；重点核对实际 PDF 7–14 页的标注规模、两阶段预测、按时间或用户留出、相似度、pass@k 及补充结果。",
+          "sha256": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b"
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/references/OpenClaw_Your_assistant_on_your_devices_in_your_chats.md",
+          "scope": "固定提交 README 中的 Gateway、模型提供方以及工具和自动化入口。未运行部署。",
+          "sha256": "4089a47c2c351a632c156bfce300b1c10585a6c174efc67b41ec52c26d85e0f9"
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/references/Deep_Personalization_Continuous_Context_Observation_for_Local_Proactive_Agents.pdf",
+          "scope": "arXiv v1，§§3、5、6、附录 D；实际 PDF 3–7、8–9、25–26 页。核对观测、执行、记忆与反馈信号，实地 F1 代理，离线标签及两种端侧负载。",
+          "sha256": "d0fcf10ff3a1d115ceef86d61fda48033f79b44b50366e55d1a7fbb595f9bc0b"
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/references/Proactive_Agent_Shifting_LLM_Agents_from_Reactive_Responses_to_Active_Assistance.pdf",
+          "scope": "arXiv v3，§§3–4、表 2–3 与附录 C；区分奖励模型对人标的 F1 与 233 个测试事件上的 Agent F1，正文/表格数字差异按表格及讲义处理。",
+          "sha256": "94790a996623e6948da9c847b74ba9a55998f2fdd1748b0a513270c32ce07137"
+        },
+        {
+          "path": "courses/329z/19.ProactiveAgents/references/ProAgentBench_Evaluating_LLM_Agents_for_Proactive_Assistance_with_Real-World_Data.pdf",
+          "scope": "arXiv v2，§§3、6.3 与表 2；核对时机分类、意图准确率及同一模型和提示设定的两组结果。",
+          "sha256": "4069949620bb4b8bd2f19671c88ce1778abca033fd1e6129e681b5c9b58d3b9c"
+        },
+        {
+          "path": "courses/11-768/19.HumanAgentInteraction/references/Principles_of_Mixed-Initiative_User_Interfaces.pdf",
+          "scope": "复用既有 CHI 论文。比对原文的混合主动、效用、打断与用户控制。",
+          "sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2"
+        }
+      ],
+      "source_sha256": {
+        "courses/329z/19.ProactiveAgents/slides/lecture19.pdf": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f",
+        "courses/329z/19.ProactiveAgents/readings/Creating_General_User_Models_from_Computer_Use.pdf": "a07b815f76c3e82cc3179484b66e9f6234cfc1d23b65c0e26e9a77c59c313ce7",
+        "courses/329z/19.ProactiveAgents/readings/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b",
+        "courses/329z/19.ProactiveAgents/references/OpenClaw_Your_assistant_on_your_devices_in_your_chats.md": "4089a47c2c351a632c156bfce300b1c10585a6c174efc67b41ec52c26d85e0f9",
+        "courses/329z/19.ProactiveAgents/references/Deep_Personalization_Continuous_Context_Observation_for_Local_Proactive_Agents.pdf": "d0fcf10ff3a1d115ceef86d61fda48033f79b44b50366e55d1a7fbb595f9bc0b",
+        "courses/329z/19.ProactiveAgents/references/Proactive_Agent_Shifting_LLM_Agents_from_Reactive_Responses_to_Active_Assistance.pdf": "94790a996623e6948da9c847b74ba9a55998f2fdd1748b0a513270c32ce07137",
+        "courses/329z/19.ProactiveAgents/references/ProAgentBench_Evaluating_LLM_Agents_for_Proactive_Assistance_with_Real-World_Data.pdf": "4069949620bb4b8bd2f19671c88ce1778abca033fd1e6129e681b5c9b58d3b9c",
+        "courses/11-768/19.HumanAgentInteraction/references/Principles_of_Mixed-Initiative_User_Interfaces.pdf": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2"
+      },
+      "source_binding_scope": "全文复核范围以句内来源及 sources_read 为准，外链补充见 external_sources_read。",
+      "reread_result": "全文复读；从讲义反查教学链，核对正文机制、论文数字及适用边界。用 Python 分数计算复核三个效用案例和 80% 静默基线。18 张图及原始 PDF 的页序和校验值逐一对应。",
+      "remaining_issues": [],
+      "limitations": [
+        "中文讲解依据公开 59 页讲义和所列一手来源；仅核对 YouTube 链接和发布者，未复读整段录像或归档逐字稿。",
+        "补充论文按正文所用位置复核；未运行任何 Agent、模型、GPU、数据回放或论文实验。只执行可确定的算术核对。",
+        "未下载作业 2 互评学生提交、报告和运行轨迹。"
+      ],
+      "review_type": "一手资料对照、全文复读与离线结构校验。",
+      "external_sources_read": [
+        {
+          "url": "https://claude.com/resources/articles/building-always-on-agents",
+          "scope": "短轮次运行、事件收件箱、计时器、记忆、权限、发件箱的角色。"
+        },
+        {
+          "url": "https://nvlabs.github.io/deep-personalization/",
+          "scope": "论文作者项目说明中实地评测与本地训练和推理运行配置。"
+        }
+      ],
+      "latest_update_review": {
+        "date": "2026-12-09T17:46:14+08:00",
+        "review_standard_version": "2026-12-03",
+        "sha256": "e6e608e62007867127b57882d072ba3493eae6b7111f6313405054489d905c74",
+        "coverage": "按讲义问题链完成 §1 引入及来源、§2 常驻回路、§3 GUM/GUMBO、§4 LongNAP、§5 打断阈值、§6 时机和内容评测、§7 Coco、§8 同意和部署及自测。核对原图、论文实验对象、数字和边界。",
+        "sources_read": [
+          {
+            "path": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+            "scope": "通读实际 PDF 1–59 页的文字和全部页缩略图；放大核对 18 张正文嵌图。核对事件周期、GUM、LongNAP、效用公式、时机与内容、Coco 以及隐私与本地部署的关键图表。",
+            "sha256": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f",
+            "visually_checked_pdf_pages": [
+              7,
+              16,
+              20,
+              22,
+              25,
+              27,
+              28,
+              34,
+              36,
+              37,
+              43,
+              45,
+              47,
+              48,
+              50,
+              54,
+              55,
+              56
+            ]
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/readings/Creating_General_User_Models_from_Computer_Use.pdf",
+            "scope": "arXiv v3，§4.3.2、§5、§§6.2–6.4、§7、§8；重点核对实际 PDF 7–16 页中的命题流程、效用公式、表 1、图 4/6 与两组研究的分母。",
+            "sha256": "a07b815f76c3e82cc3179484b66e9f6234cfc1d23b65c0e26e9a77c59c313ce7"
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/readings/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf",
+            "scope": "arXiv v1，§§3–5、表 3、图 4、图 9；重点核对实际 PDF 7–14 页的标注规模、两阶段预测、按时间或用户留出、相似度、pass@k 及补充结果。",
+            "sha256": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b"
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/references/OpenClaw_Your_assistant_on_your_devices_in_your_chats.md",
+            "scope": "固定提交 README 中的 Gateway、模型提供方以及工具和自动化入口。未运行部署。",
+            "sha256": "4089a47c2c351a632c156bfce300b1c10585a6c174efc67b41ec52c26d85e0f9"
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/references/Deep_Personalization_Continuous_Context_Observation_for_Local_Proactive_Agents.pdf",
+            "scope": "arXiv v1，§§3、5、6、附录 D；实际 PDF 3–7、8–9、25–26 页。核对观测、执行、记忆与反馈信号，实地 F1 代理，离线标签及两种端侧负载。",
+            "sha256": "d0fcf10ff3a1d115ceef86d61fda48033f79b44b50366e55d1a7fbb595f9bc0b"
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/references/Proactive_Agent_Shifting_LLM_Agents_from_Reactive_Responses_to_Active_Assistance.pdf",
+            "scope": "arXiv v3，§§3–4、表 2–3 与附录 C；区分奖励模型对人标的 F1 与 233 个测试事件上的 Agent F1，正文/表格数字差异按表格及讲义处理。",
+            "sha256": "94790a996623e6948da9c847b74ba9a55998f2fdd1748b0a513270c32ce07137"
+          },
+          {
+            "path": "courses/329z/19.ProactiveAgents/references/ProAgentBench_Evaluating_LLM_Agents_for_Proactive_Assistance_with_Real-World_Data.pdf",
+            "scope": "arXiv v2，§§3、6.3 与表 2；核对时机分类、意图准确率及同一模型和提示设定的两组结果。",
+            "sha256": "4069949620bb4b8bd2f19671c88ce1778abca033fd1e6129e681b5c9b58d3b9c"
+          },
+          {
+            "path": "courses/11-768/19.HumanAgentInteraction/references/Principles_of_Mixed-Initiative_User_Interfaces.pdf",
+            "scope": "复用既有 CHI 论文。比对原文的混合主动、效用、打断与用户控制。",
+            "sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2"
+          }
+        ],
+        "reread_result": "全文复读；从讲义反查教学链，核对正文机制、论文数字及适用边界。用 Python 分数计算复核三个效用案例和 80% 静默基线。18 张图及原始 PDF 的页序和校验值逐一对应。",
+        "remaining_issues": [],
+        "figure_review": {
+          "date": "2026-12-09T17:46:14+08:00",
+          "scope": "从公开讲义实际 PDF 页渲染裁剪 18 张原图，保持关键信息可读，正文紧邻放入中文读图提示和页码链接。",
+          "figures": [
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p007-reactive-vs-proactive.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 7,
+              "sha256": "3cc764be2dd23a0f22e91197c5b85d1a74dd774ff93e0eb17c06f5c6e78ffb7e"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p016-components.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 16,
+              "sha256": "7894d2a00316f801515b9ed23c6d35d128289cdd32d64b5f26d48ce5f83da03b"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p020-always-on-loop.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 20,
+              "sha256": "e60ba87c580a518c53107d448b1a36391880f7e16db2d19f6d30f6d03c908cdc"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p022-always-on-three-designs.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 22,
+              "sha256": "3f613dbb66a79b05d9e633fd99a1e599288b6038c656528c24fff3be6fcfd037"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p025-gum-update.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 25,
+              "sha256": "1d149a82f409f10db10377e8732c565371a676a165ad47d7642d5637c3cf128e"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p028-gum-calibration.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 28,
+              "sha256": "b311545bcb16e93c840b53955c09832ce417ecc14f504f88bbefbcecf44eb5b5"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p034-napsack-labeling.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 34,
+              "sha256": "edb81f8dfde3bf70bfcc6a69f0e0e3602a3edcdb33f58df42faf45c49d5f0556"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p036-longnap-retrieve-predict.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 36,
+              "sha256": "dcbf619d3c020223dfec396f8143385247998f7c125b8a0d021d6640c7630712"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p037-longnap-results.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 37,
+              "sha256": "51105d67ca694bd65ed9a011206d4c211ec285564e8e7f92a3ef39e85e33d247"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p027-when-to-interrupt.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 27,
+              "sha256": "b7c1f087aeea9211f07740a25d4c8d98b836ca750e66a34ac8580c4c0b4bd25c"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p043-proactivebench-results.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 43,
+              "sha256": "b325a5d3b0dfa7b5c1841e6f2f8670bd37fd521f5c20a0af9f1222dad2cf6839"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p045-when-and-how-results.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 45,
+              "sha256": "313e46840b45b8a65d1c786088daaec4cd9c484fea386d44c23bf0474fc03483"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p047-coco-architecture.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 47,
+              "sha256": "124b03ce3171bb8682e8f9c33e3365c10c3e669d0fa254c482f95fce6862c622"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p048-coco-feedback-matrix.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 48,
+              "sha256": "b18fd8a686b221b9b4b92b606f5332f6a5a8cb4ab8748529cf1b6ae2e01f4653"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p050-coco-study.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 50,
+              "sha256": "6df3128acc9f5a4f375173b40cfcde00c89afb0094d033116163b8c5fda8d859"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p054-privacy-mitigations.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 54,
+              "sha256": "7f4e6d54701ab920fb386cccc71de2990f11ae48c7b6c68f8e5a05d8a14d7b65"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p055-local-compute-performance.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 55,
+              "sha256": "f812e49f44a6a50617a60514c4a730022119d3ff2723cb0a5d6eb8141f59f585"
+            },
+            {
+              "path": "courses/329z/19.ProactiveAgents/figures/lecture-19-p056-local-training-and-inference.png",
+              "source_pdf": "courses/329z/19.ProactiveAgents/slides/lecture19.pdf",
+              "pdf_page": 56,
+              "sha256": "0ac38bd0973277b75535032dac9ddc64b0ffbdf9102699f040a32cf1159873f6"
+            }
+          ]
+        }
+      }
     }
   ],
   "original_sources": {
-    "courses/329z/site/index.html": "913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a",
+    "courses/329z/site/index.html": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
     "courses/329z/site/logistics.html": "33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224",
     "courses/329z/site/project.html": "2b6d48a1f20829245886ee23cf5d7b2b513423f8c0b7dd27dc9c7617414b06d1",
     "courses/329z/site/static/images/stanford.png": "8fb3bbe22aeeef9f14ac65db6d5cb23649f7abf8cd6e2f45c2c57657a0cb739e",
@@ -2300,7 +2585,9 @@
     "courses/329z/readings/web/Claude_Code_Best_Practices_for_Agentic_Coding.html": "fb7fe9aa2ac89c0bccf439291a7f4ebe74b44b89027e92c4f994b1c559c379c0",
     "courses/329z/readings/web/Effective_Harnesses_for_Long-Running_Agents.html": "24e56cceb4b13c09a15734216fe1dbd10d8f3c14f9d95f44af6ed4443e6064a6",
     "courses/329z/readings/papers/Creating_General_User_Models_from_Computer_Use.pdf": "a07b815f76c3e82cc3179484b66e9f6234cfc1d23b65c0e26e9a77c59c313ce7",
-    "courses/329z/readings/papers/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b"
+    "courses/329z/readings/papers/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b",
+    "courses/329z/versions/913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a/site/index.html": "913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a",
+    "courses/329z/site/slides/lecture19.pdf": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f"
   },
   "video_guides": [
     {

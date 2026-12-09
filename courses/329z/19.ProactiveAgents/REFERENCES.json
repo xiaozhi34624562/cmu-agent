@@ -11,5 +11,41 @@
     "git_blob_sha": "1f2d8c3150b06340b9599bacbd69aa2252772145",
     "sha256": "4089a47c2c351a632c156bfce300b1c10585a6c174efc67b41ec52c26d85e0f9",
     "version_note": "Exact commit-pinned official README via GitHub API; original HTML repository page fetch failed. Not a full code snapshot or claim of2025 historical README."
+  },
+  {
+    "title": "Deep Personalization: Continuous Context Observation for Local Proactive Agents",
+    "url": "https://arxiv.org/abs/2611.13457v1",
+    "download_url": "https://arxiv.org/pdf/2611.13457",
+    "path": "references/Deep_Personalization_Continuous_Context_Observation_for_Local_Proactive_Agents.pdf",
+    "status": "saved",
+    "sha256": "d0fcf10ff3a1d115ceef86d61fda48033f79b44b50366e55d1a7fbb595f9bc0b",
+    "pages": 27,
+    "pdf_version": "2611.13457v1",
+    "retrieved_at": "2026-12-09T17:39:05+08:00",
+    "version_note": "讲义 pp.46–50、55 所引论文。Coco 双 Agent、隐式反馈以及端侧评测；arXiv v1。"
+  },
+  {
+    "title": "Proactive Agent: Shifting LLM Agents from Reactive Responses to Active Assistance",
+    "url": "https://arxiv.org/abs/2410.12361v3",
+    "download_url": "https://arxiv.org/pdf/2410.12361",
+    "path": "references/Proactive_Agent_Shifting_LLM_Agents_from_Reactive_Responses_to_Active_Assistance.pdf",
+    "status": "saved",
+    "sha256": "94790a996623e6948da9c847b74ba9a55998f2fdd1748b0a513270c32ce07137",
+    "pages": 21,
+    "pdf_version": "2410.12361v3",
+    "retrieved_at": "2026-12-09T17:39:02+08:00",
+    "version_note": "讲义 pp.7、41–43 所引论文。分别核对奖励模型与 ProactiveBench 使用的 F1；arXiv v3。"
+  },
+  {
+    "title": "ProAgentBench: Evaluating LLM Agents for Proactive Assistance with Real-World Data",
+    "url": "https://arxiv.org/abs/2602.04482v2",
+    "download_url": "https://arxiv.org/pdf/2602.04482",
+    "path": "references/ProAgentBench_Evaluating_LLM_Agents_for_Proactive_Assistance_with_Real-World_Data.pdf",
+    "status": "saved",
+    "sha256": "4069949620bb4b8bd2f19671c88ce1778abca033fd1e6129e681b5c9b58d3b9c",
+    "pages": 25,
+    "pdf_version": "2602.04482v2",
+    "retrieved_at": "2026-12-09T17:39:15+08:00",
+    "version_note": "讲义 pp.44–45 所引论文。对照何时提示与提示内容的实验；arXiv v2。"
   }
 ]

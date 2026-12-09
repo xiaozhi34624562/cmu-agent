@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Simple Is Better: Multiplication May Be All You Need for LLM Request Scheduling",
+    "url": "https://www.usenix.org/system/files/osdi26-zhang-dingyan.pdf",
+    "path": "references/Simple_Is_Better_Multiplication_May_Be_All_You_Need_for_LLM_Request_Scheduling.pdf",
+    "status": "saved",
+    "role": "lecture_reference",
+    "lecture_physical_page": 15,
+    "checked_at": "2026-12-09",
+    "version": "OSDI 2026 正式论文集 PDF（含封面）",
+    "pages": 20,
+    "sha256": "f11f5233c52bbae825b8b28bb7091787a5c56f839db13e012e816edf7b12cf27",
+    "original_filename": "osdi26-zhang-dingyan.pdf",
+    "scope": "§1、§5–6，实际 PDF 第 2、9–14 页，含图 21 的热点案例。"
+  },
+  {
+    "title": "Agentix: An Efficient Serving Engine for LLM Agents as General Programs",
+    "url": "https://www.usenix.org/system/files/nsdi26-luo.pdf",
+    "path": "references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
+    "status": "saved",
+    "role": "lecture_reference",
+    "lecture_physical_page": 23,
+    "checked_at": "2026-12-09",
+    "version": "NSDI 2026 正式论文集 PDF（含封面）",
+    "pages": 18,
+    "sha256": "d89291608cf74d5126f4f0c94d28b2880aa0faccd1f96cbdcc980bab779eff97",
+    "original_filename": "nsdi26-luo.pdf",
+    "scope": "§3–5、附录 A，实际 PDF 第 4–12、18 页，核对 PLAS 与 ATLAS 的计算和对照口径。"
+  },
+  {
+    "title": "Parrot: Efficient Serving of LLM-based Applications with Semantic Variable",
+    "url": "https://www.usenix.org/system/files/osdi24-lin-chaofan.pdf",
+    "path": "references/Parrot_Efficient_Serving_of_LLM-based_Applications_with_Semantic_Variable.pdf",
+    "status": "saved",
+    "role": "lecture_reference",
+    "lecture_physical_page": 25,
+    "checked_at": "2026-12-09",
+    "version": "OSDI 2024 正式论文集 PDF（含封面）",
+    "pages": 18,
+    "sha256": "ce334df62516ea037233b77650cd5303c6ae254e0cf7c267f86a92f69f2386ff",
+    "original_filename": "osdi24-lin-chaofan.pdf",
+    "scope": "§3–5，实际 PDF 第 4–11 页，核对语义变量、依赖图和共享前缀。"
+  }
+]

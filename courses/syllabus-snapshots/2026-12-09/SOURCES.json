@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "path": "harvard/index.html",
+      "url": "https://cs2680.com/",
+      "retrieved_at": "2026-12-09",
+      "status": "saved",
+      "bytes": 37933,
+      "sha256": "88ed532e9fea17498abe25da9a1e27e23ac12d2a4f42c40320c5a8e633d924bd"
+    },
+    {
+      "path": "stanford/index.html",
+      "url": "https://cs329z.stanford.edu/index.html",
+      "retrieved_at": "2026-12-09",
+      "status": "saved",
+      "bytes": 42820,
+      "sha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c"
+    },
+    {
+      "path": "harvard/schedule.json",
+      "derived_from": "harvard/index.html",
+      "status": "extracted",
+      "sha256": "08a5f585772feac39c208abcee4e6cd41d8e91e7f16087d508231134b690117a",
+      "bytes": 20284
+    },
+    {
+      "path": "stanford/schedule.json",
+      "derived_from": "stanford/index.html",
+      "status": "extracted",
+      "sha256": "ecb800db5079e2604352e1af6085c96c01eecaa6bd0c4315fb6f3617a35a112e",
+      "bytes": 40427
+    }
+  ]
+}

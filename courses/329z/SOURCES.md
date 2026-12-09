@@ -1,6 +1,6 @@
 # CS329Z 全部来源
 
-- 学期：Fall 2026；索引日期：2026-12-02
+- 学期：Fall 2026；索引日期：2026-12-09
 - saved 表示已检查正文；reused_from 表示复用旧归档，不是本次新下载。
 - 未公开、登录限制、下载失败分别保留；页面 HTTP 200 不足以证明有正文。
 
@@ -94,6 +94,7 @@
 | reading | OpenHands: An Open Platform for AI Software Developers | [saved](readings/papers/OpenHands_An_Open_Platform_for_AI_Software_Developers.pdf) | https://arxiv.org/abs/2407.16741 |
 | reading | Claude Code: Best Practices for Agentic Coding | [saved](readings/web/Claude_Code_Best_Practices_for_Agentic_Coding.html) | https://www.anthropic.com/engineering/claude-code-best-practices |
 | reading | Effective Harnesses for Long-Running Agents | [saved](readings/web/Effective_Harnesses_for_Long-Running_Agents.html) | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents |
+| lecture | Proactive Agents | [saved](site/slides/lecture19.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture19.pdf |
 | reading | Creating General User Models from Computer Use | [saved](readings/papers/Creating_General_User_Models_from_Computer_Use.pdf) | https://arxiv.org/abs/2505.10831 |
 | reading | Learning Next Action Predictors from Human-Computer Interaction | [saved](readings/papers/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf) | https://arxiv.org/abs/2603.05923 |
 | reading | OpenClaw: Open-source proactive AI agent | [saved](readings/web/OpenClaw_Open-source_proactive_AI_agent.html) | https://github.com/openclaw/openclaw |
@@ -107,5 +108,5 @@
 ## 其他来源与限制
 
 - [作业来源](assignment/SOURCES.md)；[项目来源](project/SOURCES.md)；[课堂代码](code/SOURCES.md)。
-- 官网列出 17 个录像链接，见逐课索引和 manifest；本地未归档录像或逐字稿。Canvas 录像需课程权限。
+- 官网列出 19 个录像链接，见逐课索引和 manifest；本地未归档录像或逐字稿。Canvas 录像需课程权限。
 - HW2 按官网链接归档固定提交，见作业索引。

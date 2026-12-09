@@ -1,0 +1,1443 @@
+<html>
+<!DOCTYPE html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default'></script>
+	<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/latest.min.js"></script> -->
+
+	<title>HQQ quantization</title>
+	<link rel="stylesheet" type="text/css" href="styling.css">
+	<link rel="icon" type="image/png" href="figs/aana_logo.png">
+	<link rel="stylesheet" href="https://use.typekit.net/pnf5khj.css">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet">
+	<!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Oxygen&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet"> -->
+
+
+	<meta name="description" content="Efficient data-free quantization for large language models (LLMs)">
+
+	<meta name="keywords"
+		content="Model Quantization, Machine Learning, Llama-2, Model Compression, Transformer Models, Neural Networks, AI Optimization">
+
+	<meta name="Hicham Badri and Appu Shaji" content="Mobius Labs GmbH">
+
+	<!-- Specific tags for Open Graph / social media sharing -->
+	<meta property="og:title" content="Half-Quadratic Quantization">
+	<meta property="og:description"
+		content="An in-depth article discussing the intricacies of efficient model quantization in machine learning and their application in large language models for improved efficiency.">
+	<meta property="og:image" content="https://mobiusml.github.io/hqq_blog/figs/aana_hqq_small.png">
+	<meta property="og:url" content="https://mobiusml.github.io/hqq_blog/">
+	<meta property="og:type" content="article">
+
+	<!-- Twitter Card data -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Half-Quadratic Quantization">
+	<meta name="twitter:description"
+		content="Discover the advanced strategies for model quantization in AI, highlighting optimizations for large language models such as Llama-2.">
+	<meta name="twitter:image" content="https://mobiusml.github.io/hqq_blog/figs/aana_hqq_small.png">
+	<meta name="twitter:creator" content="@appughar">
+
+	<!-- Meta tags for article publishing date and modification date -->
+	<meta name="article:published_time" content="2023-11-03T08:00:00+00:00">
+	<meta name="article:modified_time" content="2023-11-03T09:00:00+00:00">
+</head>
+
+<body>
+	<article id="low-rank-sparsity" class="page sans">
+		<header>
+			<h1 class="page-title">Half-Quadratic Quantization of Large Machine Learning Models</h1>
+
+		</header>
+		<div class="page-body">
+			<p><a href="https://scholar.google.com/citations?user=LxweMX4AAAAJ&hl=en"><mark
+						class="highlight-gray">Hicham Badri</mark></a><mark class="highlight-gray">, </mark><a
+					href="https://scholar.google.com/citations?user=HxZDDzUAAAAJ&hl=en"><mark
+						class="highlight-gray">Appu Shaji</mark></a><mark class="highlight-gray"></mark></p>
+			<p><mark class="highlight-gray"><a href="https://www.mobiuslabs.com/"><mark class="highlight-gray">Mobius
+							Labs GmbH</mark></a></p>
+			<hr />
+			<p>Large Language Models (LLMs) have revolutionized various subfields of machine learning like natural
+				language processing, speech recognition and computer vision, enabling machines to understand and
+				generate outputs with unprecedented accuracy and fluency. However, one of the most critical challenges
+				in deploying LLMs is their expensive memory requirements, for both training and inference. Quantization
+				methods such as <a href="https://github.com/TimDettmers/bitsandbytes">bitsandbytes</a>, <a
+					href="https://arxiv.org/abs/2210.17323">GPTQ</a> and <a
+					href="https://github.com/mit-han-lab/llm-awq">AWQ</a> have made it possible to use large models such
+				as the popular Llama-2 with significantly less memory, enabling the machine learning community to
+				conduct
+				remarkable research using a single consumer-grade GPU.
+			</p>
+			<p>In this article, we propose a new quantization technique called <b>H</b>alf-<b>Q</b>uadratic
+				<b>Q</b>uantization (<b>HQQ</b>). Our approach, requiring no calibration data, significantly speeds up
+				the quantization of large models, while offering compression quality competitive with that of
+				calibration-based methods. For instance, <b>HQQ</b> takes less than 5 minutes to process the colossal
+				Llama-2-70B, that’s over <em>50x</em> faster compared to the widely adopted GPTQ. Our Llama-2-70B
+				quantized to 2-bit outperforms the full-precision Llama-2-13B by a large margin for a comparable memory
+				usage.
+			</p>
+			<!-- <p id="c8835517-e8ec-4781-8d42-047d63df4d94" class=""><strong>Paper</strong>: <a
+                        href="https://arxiv.org/abs/2310.06694">https://arxiv.org/abs/2310.06694</a>
+                    <strong>Code</strong>: <a
+                        href="https://github.com/princeton-nlp/LLM-Shearing">https://github.com/princeton-nlp/LLM-Shearing</a>
+                    <strong>Models</strong>: <a
+                        href="https://huggingface.co/princeton-nlp/Sheared-Llama-1.3B">Sheared-Llama-1.3B</a>, <a
+                        href="https://huggingface.co/princeton-nlp/Sheared-Llama-2.7B">Sheared-Llama-2.7B</a>
+                </p> -->
+			<hr id="header_seperator" />
+			<div class="column-list">
+				<div style="width:32%" class="column">
+					<!-- <p class="page-description"><img src="./baby_aana.png" /></p> -->
+					<figure class="image" style="text-align:left"><a href="figs/aana_hqq_1.png"><img style="width:240px"
+								src="figs/aana_hqq_1.png" /></a>
+					</figure>
+					<p>
+						<strong><strong><strong><strong><strong><strong><strong>Table of
+													Contents</strong></strong></strong></strong></strong></strong></strong>
+					</p>
+					<nav class="table_of_contents">
+						<div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link"
+								href="#intro">Introduction</a></div>
+						<div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link"
+								href="#hqq">Half-Quadratic Quantization</a>
+							<div class="table_of_contents-item table_of_contents-indent-0"><a
+									class="table_of_contents-link" href="#processing_time">Processing Time</a>
+							</div>
+							<div class="table_of_contents-item table_of_contents-indent-0"><a
+									class="table_of_contents-link" href="#benchmark">Benchmark</a>
+							</div>
+							<div class="table_of_contents-item table_of_contents-indent-0"><a
+									class="table_of_contents-link" href="#conclusion">Conclusion</a>
+							</div>
+
+							<hr />
+
+							
+							<p><strong>Code</strong></p>
+							<div class="table_of_contents-item table_of_contents-indent-0"> 
+								Support code is
+									available at <a href="https://github.com/mobiusml/hqq"><mark
+											class="highlight-gray">https://github.com/mobiusml/hqq</mark></a>
+							</div>
+							<hr />
+							<p><strong>Related Works</strong></p>
+							<ol style="font-family: Poppins, Oxygen, Helvetica, sans-serif; margin-top: 0px; line-height: 150%; ">
+								
+							<li>
+								<a href="https://mobiusml.github.io/1bit_blog/">Towards 1-bit Machine Learning Models</a>
+							</li>
+							<li>
+								<a href="https://huggingface.co/collections/mobiuslabsgmbh/mixtral-hqq-meta-offloading-65e063011d8870833f722cb5">(2,3)-bit HQQ Quantized Mixtral Models</a>
+							</li>
+							<li><a href="https://huggingface.co/collections/mobiuslabsgmbh/llama2-hqq-quantized-models-6578594a6756d0b0166ddbab">Llama2 HQQ Quanztied Models</a></li>
+							<li><a href="https://huggingface.co/collections/mobiuslabsgmbh/vit-hqq-quantized-models-65796b16197a6182c378e3d7">ViT HQQ Quanztied Models</a></li>
+							</ol>
+							
+							<hr />
+
+							<p><strong> Talk to us at </strong></p>
+							<a href="https://discord.gg/du5KZ66JSM"><img
+								src="https://icons.iconarchive.com/icons/bootstrap/bootstrap/48/Bootstrap-discord-icon.png"
+								width="24"></a>
+							<a href="https://twitter.com/Mobius_Labs"><img
+								src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/X_logo_2023.svg/450px-X_logo_2023.svg.png"
+								width="24"></a>
+						
+							<hr />
+
+					</nav>
+
+				</div>
+				<div style="width:75%" class="column">
+					<h2 id="intro" class="">Introduction</h2>
+					<p>Model quantization is a crucial step to deploy large models with limited resources and save
+						costs, which is particularly relevant to LLMs for both training and inference. Software packages
+						such as bitsandbytes have made it possible to utilize large models on consumer-grade GPUs, which
+						has been a game-changer for the machine learning community.</p>
+
+					<p>When it comes to weight-only quantization, there are two classes of approaches: data-free
+						calibration techniques such as <a
+							href="https://github.com/TimDettmers/bitsandbytes">bitsandbytes</a> rely on using the
+						weights only without external
+						data, and calibration-based methods such as <a href="https://arxiv.org/abs/2210.17323">GPTQ</a>
+						and <a href="https://github.com/mit-han-lab/llm-awq">AWQ</a> that rely on an external dataset.
+						While calibration-based methods offer better quantization quality, they
+						suffer from two main issues:</p>
+					<ol>
+						<li><em>Calibration data bias</em>: the quality of quantization can be negatively affected
+							depending on the calibration data provided.</li>
+						<li><em>Quantization time</em>: calibration can be a heavy computational process especially for
+							very large models, which makes it difficult to test and deploy multiple models. </li>
+					</ol>
+					<p>Wouldn't it be great if we can achieve the quality of calibration-based methods for the speed of
+						calibration-free quantization methods? That’s exactly what we propose via our method
+						Half-Quadratic Quantization (HQQ). </p>
+
+
+					<h2 id="hqq" class="">Half-Quadratic Quantization</h2>
+
+					<p>Basic quantization often results in a loss of model accuracy. This is because the weights in
+						these models can have a wide range of values that can be
+						significantly altered after the quantization process. Weights that deviate from the
+						distribution, notably known as outliers, pose a particular challenge.
+						<a href="https://arxiv.org/abs/2210.17323">Group-wise Precision Tuning Quantization (GPTQ)</a>
+						and <a href="https://arxiv.org/abs/2306.00978">Activation-Aware Layer Quantization (AWQ)</a> are
+						algorithms that try to overcome this issue by relying on calibration data to minimize
+						the error on layer outputs.
+					</p>
+					<p>Unlike these approaches, our method focuses specifically on minimizing errors in the
+						<i>weights</i> rather than the layer activation. Additionally, by incorporating a
+						sparsity-promoting loss, such as the \( {l_{p<1}} \)-norm, we effectively model outliers through
+							a hyper-Laplacian distribution. This distribution more accurately captures the heavy-tailed
+							nature of outlier errors compared to the squared error, resulting in a more nuanced
+							representation of error distribution. </p>
+							<p>We propose a robust optimization formulation to find the quantization parameters
+								(zero-point \( z \) and scaling \( s \)). More specifically, we use a sparsity-promoting
+								loss function \( \phi() \) such as the \( {l_{p}} \) norm between the original weights
+								\( W \) and their dequantized version:</p>
+
+							$$\underset{z,s}{\text{argmin}}\,\phi(W-Q_{z,s}^{-1}(Q_{z,s}(W)),$$
+
+							<p>where \( Q_{z,s}() \) is the quantization operator which depends on the \( z \) and \( s
+								\)
+								parameters and generates the quantized weights \( W_{q} \). \( Q_{z,s}()^{-1} \) is the
+								de-quantization operator:</p>
+							$$\begin{array}{c}
+							Q_{z,s}(W)=\text{round}(W/s+z)=W_{q}\\
+							Q_{z,s}^{-1}(W_{q})=s(W_{q}-z)
+							\end{array}$$
+
+							<p>The use of the \( {l_{p<1}} \)-norm makes the problem non-convex. To find a solution, we
+									adopt a <a href="https://ieeexplore.ieee.org/document/120331">Half-Quadratic
+									solver</a> by introducing an extra variable \( W_{e} \). This additional parameter
+									allows us to split the main problem into sub-problems that are easier to solve.
+									Moreover, to make the problem simpler, we fix the scaling parameter \( s \) and only
+									optimize for the zero-point \( z \). </p>
+
+							$$\underset{z,W_{e}}{\text{argmin}}\,\phi(W_{e})+\frac{\beta}{2}||W_{e}-(W-Q_{z}^{-1}(Q_{z}(W))||_{2}^{2}$$
+
+							We then form sub-problems which are solved via alternate optimization:
+
+							$$\begin{array}{cc}
+							\text{(sp}_{1}) &
+							W_{e}^{(t+1)}\leftarrow\underset{}{\underset{W_{e}}{\text{argmin}}\,\phi(W_{e})+\frac{\beta^{(t)}}{2}||W_{e}-(W-Q_{z}^{-1}(Q_{z}(W))||_{2}^{2}}\\
+							\text{(sp}_{2}) &
+							z^{(t+1)}\leftarrow\underset{z}{\text{argmin}}\,\frac{1}{2}||Q_{z}^{-1}(Q_{z}(W))-(W-W_{e}^{(t+1)})||_{2}^{2}\\
+							& \beta^{(t+1)}\leftarrow\kappa\beta^{(t)},\end{array}$$
+							where \( \beta \) and \( \kappa \) and strictly positive parameters.
+
+							<h4>Sub-problem \( \text{(sp}_{1}) \)</h4>
+
+							<p>This problem takes the form of a <a
+									href="https://web.stanford.edu/~boyd/papers/pdf/prox_algs.pdf">Proximal
+									Operator</a>.
+								When \( \phi() \) is the \( l_{1} \) norm, the solution is the <a
+									href="https://sparse-plex.readthedocs.io/en/latest/book/opt/soft_thresholding.html">soft-thresholding
+									operator</a>. There exists a more general thresholding solution for the \(
+								l_{p}\)-norm
+								with \( 0 \le p \leq 1 \) that we adopt known is as the <a
+									href="https://inria.hal.science/hal-01317151/file/lowrank_ieee_tip.pdf">generalized
+									soft-thresholding operator</a>:</p>
+
+							$$\begin{array}{c}
+							W_{e}^{(t+1)}\leftarrow\text{shrink}_{l_{p}}\left(W-Q_{z}^{-1}(Q_{z}(W)),\beta\right)\\
+							\text{shrink}_{l_{p}}(x,\beta)=\text{sign}(x)\text{relu}(|x|-\frac{|x|^{p-1}}{\beta})
+							\end{array}$$
+
+							<h4>Sub-problem \( \text{(sp}_{2}) \)</h4>
+							<p>The second sub-problem can be rewritten as follows:</p>
+							$$\begin{array}{c}
+							z^{(t+1)}\leftarrow\underset{z}{\text{argmin}}\,\frac{1}{2}||z-\left(W_{q}^{(t+1)}-\frac{(W-W_{e}^{(t+1)})}{s}\right)||_{2}^{2}\\
+							W_{q}^{(t+1)}=\text{round}(W/s+z^{(t)})
+							\end{array}$$
+
+							<p>The solution is simply the average over the axis the quantization grouping is performed
+								on:</p>
+							$$z^{(t+1)}\leftarrow\langle W_{q}^{(t+1)}-\frac{(W-W_{e}^{(t+1)})}{s}\rangle$$
+
+							<p>In our implementation, we work with the inverse of the scale \( 1/s \) instead of \( s \)
+								which we found to be a bit more stable with the half-precision calculations.</p><br><br>
+
+							<p>Note that, contrary to using gradient descent with <a
+									href="https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html">autograd</a>,
+								the approach that we propose relies on closed-form solutions, which means that there are
+								no
+								gradients calculated. This allows us to run all the calculations in inference mode with
+								half-precision. Moreover, it only takes a few iterations for the solver to converge.
+								Conversely, using the AdamW optimizer and Pytorch’s autograd takes thousands of
+								iterations
+								to achieve good results. It also fails with \( p < 1 \), which is what we actually use
+									to promote sparsity. Thanks to the Half-Quadratic solution, our quantization method
+									achieves significant speed-up (over <b>100x</b> faster vs. autograd to quantize
+									Llama-2-7B), being
+									able to process even the largest models in only a few minutes.</p>
+
+							<h2 id="processing_time" class="">Processing Time</h2>
+							<p>We report the processing time to quantize the <a
+									href="https://ai.meta.com/llama/">Llama-2</a> models. We noticed that the processing
+								time for GPTQ and AWQ drastically changes from one machine to another. Our method
+								performs the whole quantization on the GPU with half-precision and
+								only uses the CPU to transfer data to the GPU once the solver is finished. HQQ takes
+								only a few minutes to quantize the largest Llama-2-70B model, which is over 50x faster
+								compared to GPTQ.
+
+							</p>
+
+
+							<center><img src="figs/llama2-7b_time.svg" /></center>
+							<center><img src="figs/llama2-13b_time.svg" /></center>
+							<center><img src="figs/llama2-70b_time.svg" /></center>
+
+							<h2 id="benchmark" class="">Benchmark</h2>
+							<h3 id="benchmark_Llama" class="">Llama-2 Benchmark</h3>
+
+							<p>To measure the quantization quality of our method, we use the perplexity metric
+								(<b>PPL</b>) on the widely adopted <a
+									href="https://huggingface.co/datasets/wikitext/viewer/wikitext-2-raw-v1">wikitext2</a>
+								dataset. We also report the runtime GPU memory in GB (<b>MEM</b>) the session takes to
+								run the quantized model (additional memory is required for prediction depending on the
+								sequence length). We compare against the popular approaches widely used by the
+								community: <a href="https://github.com/TimDettmers/bitsandbytes/">BNB (bitsandbytes)</a>
+								, <a href="https://github.com/PanQiWei/AutoGPTQ">GPTQ via AutoGPTQ</a> and <a
+									href="https://github.com/casper-hansen/AutoAWQ">AWQ via AutoAWQ</a>. </p>
+
+							<p>Regarding the parameters, we fix the Half-Quadratic solver with the following: <em>p=0.7,
+									beta=1, kappa=1.01, iterations=20</em>. Additionally, we use early-stopping to exit
+								the solver when the error doesn’t improve. We haven’t experimented much with the
+								parameters, so different settings might actually yield better results. Similar to the
+								other approaches, we use grouping to quantize the weights into buffers (<i>_g128</i>
+								means we use a group-size of 128). We also quantize the zero-point into 8-bit without
+								grouping or optimization. </p>
+
+							<center>
+								<table class="c106">
+									<tr class="c5">
+										<td class="c14" colspan="1" rowspan="2"><b>Method</b></td>
+										<td class="c6" colspan="1" rowspan="2"><b>nBits</b></td>
+										<td class="c85" colspan="2" rowspan="1"><b>Llama-2-7B</b></td>
+										<td class="c48" colspan="2" rowspan="1"><b>Llama-2-13B</b></td>
+										<td class="c85" colspan="2" rowspan="1"><b>Llama-2-70B</b></td>
+									</tr>
+									<tr style="text-align:center" class="c5">
+										<td class="c49" colspan="1" rowspan="1"><b>PPL &darr;</b></td>
+										<td class="c40" colspan="1" rowspan="1"><b>MEM &darr;</b></td>
+										<td class="c114" colspan="1" rowspan="1"><b>PPL &darr;</b></td>
+										<td class="c88" colspan="1" rowspan="1"><b>MEM &darr;</b></td>
+										<td class="c49" colspan="1" rowspan="1"><b>PPL &darr;</b></td>
+										<td class="c40" colspan="1" rowspan="1"><b>MEM &darr;</b></td>
+									</tr>
+									<tr>
+										<td colspan="1" rowspan="1">FP</td>
+										<td colspan="1" rowspan="1">16</td>
+										<td colspan="1" rowspan="1">5.18</td>
+										<td colspan="1" rowspan="1">13.5</td>
+										<td colspan="1" rowspan="1"><b>4.63</b></td>
+										<td colspan="1" rowspan="1">25.6</td>
+										<td colspan="1" rowspan="1">OOM</td>
+										<td colspan="1" rowspan="1">OOM</td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c30">
+										<td class="c54" colspan="1" rowspan="1">BNB</td>
+										<td class="c111" colspan="1" rowspan="1">8</td>
+										<td class="c101" colspan="1" rowspan="1">5.22</td>
+										<td class="c80" colspan="1" rowspan="1">7.9</td>
+										<td class="c34" colspan="1" rowspan="1">4.67</td>
+										<td class="c66" colspan="1" rowspan="1">14.4</td>
+										<td class="c97" colspan="1" rowspan="1">3.17</td>
+										<td class="c1" colspan="1" rowspan="1"><b>68.15</b></td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c32">
+										<td class="c27" colspan="1" rowspan="1">GPTQ_g128</td>
+										<td class="c44" colspan="1" rowspan="1">8</td>
+										<td class="c113" colspan="1" rowspan="1"><b>5.19</b></td>
+										<td class="c108" colspan="1" rowspan="1">7.8</td>
+										<td class="c115" colspan="1" rowspan="1"><b>4.63</b></td>
+										<td class="c69" colspan="1" rowspan="1">14.8</td>
+										<td class="c98" colspan="1" rowspan="1"><b>3.12</b></td>
+										<td class="c76" colspan="1" rowspan="1">74.87</td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c32">
+										<td class="c26" colspan="1" rowspan="1">HQQ_g128</td>
+										<td class="c75" colspan="1" rowspan="1">8</td>
+										<td class="c104" colspan="1" rowspan="1"><b>5.19</b></td>
+										<td class="c89" colspan="1" rowspan="1"><b>7.6</b></td>
+										<td class="c51" colspan="1" rowspan="1"><b>4.63</b></td>
+										<td class="c58" colspan="1" rowspan="1"><b>14</b></td>
+										<td class="c102" colspan="1" rowspan="1"><b>3.12</b></td>
+										<td class="c74" colspan="1" rowspan="1">69.32</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c30">
+										<td class="c86" colspan="1" rowspan="1">BNB_g64</td>
+										<td class="c87" colspan="1" rowspan="1">4</td>
+										<td class="c94" colspan="1" rowspan="1">5.43</td>
+										<td class="c39" colspan="1" rowspan="1">4.7</td>
+										<td class="c35" colspan="1" rowspan="1">4.79</td>
+										<td class="c118" colspan="1" rowspan="1">8.2</td>
+										<td class="c116" colspan="1" rowspan="1">3.29</td>
+										<td class="c39" colspan="1" rowspan="1">39.11</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td class="c95" colspan="1" rowspan="1">GPTQ_g128</td>
+										<td class="c93" colspan="1" rowspan="1">4</td>
+										<td class="c24" colspan="1" rowspan="1">5.41</td>
+										<td class="c23" colspan="1" rowspan="1">5</td>
+										<td class="c43" colspan="1" rowspan="1">4.74</td>
+										<td class="c9" colspan="1" rowspan="1">8.9</td>
+										<td class="c10" colspan="1" rowspan="1">3.24</td>
+										<td class="c23" colspan="1" rowspan="1">40</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td class="c95" colspan="1" rowspan="1">GPTQ_g64</td>
+										<td class="c93" colspan="1" rowspan="1">4</td>
+										<td class="c24" colspan="1" rowspan="1">5.38</td>
+										<td class="c23" colspan="1" rowspan="1">5</td>
+										<td class="c43" colspan="1" rowspan="1">4.73</td>
+										<td class="c9" colspan="1" rowspan="1">9.1</td>
+										<td class="c10" colspan="1" rowspan="1">3.23</td>
+										<td class="c23" colspan="1" rowspan="1">41.13</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td class="c95" colspan="1" rowspan="1">AWQ_g128</td>
+										<td class="c93" colspan="1" rowspan="1">4</td>
+										<td class="c10" colspan="1" rowspan="1">5.32</td>
+										<td class="c23" colspan="1" rowspan="1"><b>4.6</b></td>
+										<td class="c43" colspan="1" rowspan="1">4.71</td>
+										<td class="c9" colspan="1" rowspan="1">8.2</td>
+										<td class="c10" colspan="1" rowspan="1">3.21</td>
+										<td class="c23" colspan="1" rowspan="1"><b>35.78</b></td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c30">
+										<td class="c95" colspan="1" rowspan="1">AWQ_g64</td>
+										<td class="c93" colspan="1" rowspan="1">4</td>
+										<td class="c10" colspan="1" rowspan="1"><b>5.28</b></td>
+										<td class="c23" colspan="1" rowspan="1"><b>4.6</b></td>
+										<td class="c43" colspan="1" rowspan="1"><b>4.7</b></td>
+										<td class="c9" colspan="1" rowspan="1">8.5</td>
+										<td class="c10" colspan="1" rowspan="1">3.2</td>
+										<td class="c23" colspan="1" rowspan="1">37.08</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td class="c95" colspan="1" rowspan="1">HQQ_g128</td>
+										<td class="c93" colspan="1" rowspan="1">4</td>
+										<td class="c10" colspan="1" rowspan="1">5.35</td>
+										<td class="c23" colspan="1" rowspan="1"><b>4.6</b></td>
+										<td class="c43" colspan="1" rowspan="1">4.74</td>
+										<td class="c9" colspan="1" rowspan="1"><b>7.9</b></td>
+										<td class="c10" colspan="1" rowspan="1">3.21</td>
+										<td class="c23" colspan="1" rowspan="1">35.97</td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td class="c21" colspan="1" rowspan="1">HQQ_g64</td>
+										<td class="c96" colspan="1" rowspan="1">4</td>
+										<td class="c81" colspan="1" rowspan="1">5.3</td>
+										<td class="c45" colspan="1" rowspan="1"><b>4.6</b></td>
+										<td class="c28" colspan="1" rowspan="1"><b>4.7</b></td>
+										<td class="c68" colspan="1" rowspan="1">8.2</td>
+										<td class="c81" colspan="1" rowspan="1"><b>3.19</b></td>
+										<td class="c45" colspan="1" rowspan="1">37.52</td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td class="c22" colspan="1" rowspan="1">GPTQ_g128</td>
+										<td class="c7" colspan="1" rowspan="1">3</td>
+										<td class="c84" colspan="1" rowspan="1">6.3</td>
+										<td class="c52" colspan="1" rowspan="1">3.9</td>
+										<td class="c120" colspan="1" rowspan="1">5.25</td>
+										<td class="c59" colspan="1" rowspan="1">7</td>
+										<td class="c84" colspan="1" rowspan="1">3.85</td>
+										<td class="c52" colspan="1" rowspan="1">33.7</td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td class="c56" colspan="1" rowspan="1">GPTQ_g64</td>
+										<td class="c92" colspan="1" rowspan="1">3</td>
+										<td class="c47" colspan="1" rowspan="1">6.1</td>
+										<td class="c61" colspan="1" rowspan="1">4</td>
+										<td class="c37" colspan="1" rowspan="1">5.16</td>
+										<td class="c31" colspan="1" rowspan="1">7.3</td>
+										<td class="c47" colspan="1" rowspan="1">3.7</td>
+										<td class="c61" colspan="1" rowspan="1">33.47</td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td class="c56" colspan="1" rowspan="1">HQQ_g128</td>
+										<td class="c92" colspan="1" rowspan="1">3</td>
+										<td class="c47" colspan="1" rowspan="1">6.2</td>
+										<td class="c61" colspan="1" rowspan="1"><b>3.8</b></td>
+										<td class="c37" colspan="1" rowspan="1">5.15</td>
+										<td class="c31" colspan="1" rowspan="1"><b>6.8</b></td>
+										<td class="c47" colspan="1" rowspan="1">3.58</td>
+										<td class="c61" colspan="1" rowspan="1"><b>30.11</b></td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td class="c112" colspan="1" rowspan="1">HQQ_g64</td>
+										<td class="c70" colspan="1" rowspan="1">3</td>
+										<td class="c64" colspan="1" rowspan="1"><b>5.82</b></td>
+										<td class="c67" colspan="1" rowspan="1">4.5</td>
+										<td class="c105" colspan="1" rowspan="1"><b>4.98</b></td>
+										<td class="c83" colspan="1" rowspan="1">7.4</td>
+										<td class="c64" colspan="1" rowspan="1"><b>3.45</b></td>
+										<td class="c67" colspan="1" rowspan="1">33.46</td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td class="c119" colspan="1" rowspan="1">GPTQ_g64</td>
+										<td class="c78" colspan="1" rowspan="1">2</td>
+										<td class="c57" colspan="1" rowspan="1">nan</td>
+										<td class="c90" colspan="1" rowspan="1"><b>3.5</b></td>
+										<td class="c62" colspan="1" rowspan="1">13</td>
+										<td class="c110" colspan="1" rowspan="1">6</td>
+										<td class="c57" colspan="1" rowspan="1">9.44</td>
+										<td class="c90" colspan="1" rowspan="1">24.5</td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td class="c71" colspan="1" rowspan="1">HQQ_g32</td>
+										<td class="c72" colspan="1" rowspan="1">2</td>
+										<td class="c41" colspan="1" rowspan="1">15.61</td>
+										<td class="c79" colspan="1" rowspan="1"><b>3.5</b></td>
+										<td class="c42" colspan="1" rowspan="1">7.63</td>
+										<td class="c53" colspan="1" rowspan="1"><b>5.9</b></td>
+										<td class="c41" colspan="1" rowspan="1">4.82</td>
+										<td class="c79" colspan="1" rowspan="1"><b>24.2</b></td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td class="c71" colspan="1" rowspan="1">HQQ_g16</td>
+										<td class="c72" colspan="1" rowspan="1">2</td>
+										<td class="c41" colspan="1" rowspan="1"><b>7.3</b></td>
+										<td class="c79" colspan="1" rowspan="1">4.1</td>
+										<td class="c42" colspan="1" rowspan="1"><b>6.36</b></td>
+										<td class="c53" colspan="1" rowspan="1">6.9</td>
+										<td class="c41" colspan="1" rowspan="1"><b>4.12</b></td>
+										<td class="c79" colspan="1" rowspan="1">30.27</td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td class="c73" colspan="1" rowspan="1">HQQ_g16_s*</td>
+										<td class="c107" colspan="1" rowspan="1">2</td>
+										<td class="c33" colspan="1" rowspan="1">7.31</td>
+										<td class="c29" colspan="1" rowspan="1">3.7</td>
+										<td class="c99" colspan="1" rowspan="1">6.37</td>
+										<td class="c109" colspan="1" rowspan="1">6.1</td>
+										<td class="c33" colspan="1" rowspan="1">4.13</td>
+										<td class="c29" colspan="1" rowspan="1">26.37</td>
+									</tr>
+								</table>
+
+
+
+							</center>
+
+
+
+							<i>*: the scaling is also quantized to 8-bits with a group-size of 128.</i><br>
+
+							<p>As illustrated in the table above, our method showcases strong performance without the
+								need for calibration data. When applied to larger models like the Llama-2-70B, 2-bit
+								quantization via HQQ achieves a lower perplexity than the full-precision Llama-2-13B,
+								all while requiring a comparable level of memory usage.</p>
+
+							<p>The interactive graph below summarizes the various data points into a scatter plot. Hover
+								or click on a bubble to display the details. </p>
+
+							<!--                         <center><img src="figs/scatter_plot.svg" /></center> -->
+
+
+							<meta charset="utf-8">
+
+							<!-- Load d3.js -->
+							<script src="https://d3js.org/d3.v4.js"></script>
+
+							<!-- Load color scale -->
+							<script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+
+							<!-- Create a div where the graph will take place -->
+							<div id="my_dataviz"></div>
+
+							<!-- A bit of CSS: change stroke color of circle on hover (white -> black) -->
+							<style>
+								.bubbles {
+									stroke-width: 2px;
+									stroke: white;
+								}
+
+								.bubbles:hover {
+									stroke: black;
+								}
+							</style>
+
+							<script>
+
+								// set the dimensions and margins of the graph
+								var margin = { top: 10, right: 20, bottom: 30, left: 50 },
+									width = 500 - margin.left - margin.right,
+									height = 420 - margin.top - margin.bottom;
+
+								// append the svg object to the body of the page
+								var svg = d3.select("#my_dataviz")
+									.append("svg")
+									.attr("width", width + margin.left + margin.right)
+									.attr("height", height + margin.top + margin.bottom)
+									.append("g")
+									.attr("transform",
+										"translate(" + margin.left + "," + margin.top + ")");
+
+								// svg.append("rect")
+								// .attr("x",0)
+								// .attr("y",0)
+								// .attr("height", height)
+								// .attr("width", width)
+								// .style("fill", "none")
+								// .style("stroke", "black")
+
+								//Read the data
+								d3.csv("https://gist.githubusercontent.com/mobicham/8a376dbf2137c284cf575602609b9f3b/raw/87092985b2ef50047c3612c2d7996a8df75c903d/hqq_bubble_data.csv", function (data) {
+
+									var uniqueNbits = [...new Set(data.map(item => item.nbits))];
+									var uniqueMethodDetails = [...new Set(data.map(item => item.method_detail.split('-')[0]))];
+
+									// Create a container div for checkboxes
+									var checkboxesDiv = d3.select("#my_dataviz").append("div")
+										.style("margin", "10px")
+										.style("border", "solid")
+										.style("background-color", "#fff")
+										.style("border-width", "1px")
+										.style("border-radius", "5px")
+										.style("width", "auto")
+										.style("display", "inline-block") // Center the div
+										.style("text-align", "center") // Center the content inside the div
+
+
+									// Create div for nbits checkboxes
+									var nbitsDiv = checkboxesDiv.append("div").attr("id", "nbits-checkboxes")
+										// .style("border", "solid 1px black")
+										.style("padding", "2px")
+										.style("background-color", "#fee")
+										.style("border-radius", "2px")
+										.style("margin", "4px")
+										.style("display", "inline-block");
+									nbitsDiv.append("label").text("Num of bits:  ")
+										.style("font-weight", "bold")
+										.style("font-size", "10px");
+									uniqueNbits.forEach(function (nbits) {
+										nbitsDiv.append("input")
+											.attr("type", "checkbox")
+											.attr("value", nbits)
+											.attr("checked", true)
+											.on("change", updatePlot);
+										nbitsDiv.append("label").text(nbits)
+											.style("margin-right", "10px")
+											.style("font-size", "10px");
+									});
+
+									// Create div for method checkboxes
+									var methodDetailDiv = checkboxesDiv.append("div").attr("id", "method-detail-checkboxes")
+										.style("background-color", "#efe")
+										.style("padding", "2px")
+										.style("border-radius", "2px")
+										.style("margin", "4px")
+										.style("display", "inline-block");
+									methodDetailDiv.append("label").text("Model: ")
+										.style("font-weight", "bold")
+										.style("font-size", "10px");
+									uniqueMethodDetails.forEach(function (methodDetail) {
+										methodDetailDiv.append("input")
+											.attr("type", "checkbox")
+											.attr("value", methodDetail)
+											.attr("checked", true)
+											.on("change", updatePlot);
+										methodDetailDiv.append("label").text(methodDetail)
+											.style("margin-right", "10px")
+											.style("font-size", "10px");
+									});
+
+									// Event Listeners for the Selectors
+									// nbitsSelector.on('change', updatePlot);
+									// methodSelector.on('change', updatePlot);
+
+									// Add X axis
+									var x = d3.scaleLinear()
+										.domain([2, 42])
+										.range([0, width]);
+									svg.append("g")
+										.attr("transform", "translate(0," + height + ")")
+										.call(d3.axisBottom(x));
+
+									// Add Y axis
+									var y = d3.scaleLinear()
+										.domain([3, 6.5])
+										.range([height, 0]);
+									svg.append("g")
+										.call(d3.axisLeft(y));
+
+									// Add a scale for bubble size
+									var z = d3.scaleLinear()
+										.domain([2, 16])
+										.range([8, 16]);
+
+
+									var _methods = ["FP16", "BNB", "GPTQ", "AWQ", "HQQ"]
+									var _colors = ["#777777", "#3d85c6", "#f44336", "#ce7e00", "#8fce00"]
+									// Add a scale for bubble color
+									var myColor = d3.scaleOrdinal()
+										.domain(_methods)
+										//.range(d3.schemeSet2);
+										.range(_colors)
+
+									// -1- Create a tooltip div that is hidden by default:
+									var tooltip = d3.select("#my_dataviz")
+										.append("div")
+										.style("opacity", 0)
+										.attr("class", "tooltip")
+										.style("position", "absolute") // Position absolute for the tooltip
+										.style("background-color", "white")
+										.style("border", "solid")
+										.style("border-width", "1px")
+										.style("border-radius", "2px")
+										.style("padding", "10px")
+										.style("color", "black")
+										.style("pointer-events", "none"); // To prevent mouse events on the tooltip itself
+
+									// var tooltip = d3.select("#my_dataviz")
+									// 	.append("div")
+									// 	.style("opacity", 0)
+									// 	.attr("class", "tooltip")
+									// 	.style("background-color", "#777777")
+									// 	.style("border-radius", "5px")
+									// 	.style("padding", "10px")
+									// 	.style("color", "white")
+
+									// -2- Create 3 functions to show / update (when mouse move but stay on same circle) / hide the tooltip
+									// -2- Create 3 functions to show / update (when mouse move but stay on same circle) / hide the tooltip
+									var showTooltip = function (d) {
+										var content = "<ul>" + "<li><strong>Model:</strong> " + d.method_detail.split('-')[0] + "</li>" + "<li><strong>Number of Bits:</strong> " + d.nbits + "</li>" + "<li><strong>Type of Quantizer:</strong> " + d.method + "</li>" + "<li><strong>Perplexity:</strong> " + d.perplexity + "</li>" + "<li><strong>Memory:</strong> " + d.memory; + "</li></ul>"
+										tooltip
+											.transition()
+											.duration(200)
+										tooltip
+											.style("opacity", 0.6)
+											.html(content)
+											.style("left", (d3.event.pageX + 10) + "px") // Position tooltip to the right of the mouse
+											.style("top", (d3.event.pageY + 10) + "px"); // Position tooltip below the mouse
+									}
+									var moveTooltip = function (d) {
+										tooltip
+											.style("left", (d3.event.pageX + 10) + "px")
+											.style("top", (d3.event.pageY + 10) + "px");
+									}
+									var hideTooltip = function (d) {
+										tooltip
+											.transition()
+											.duration(200)
+											.style("opacity", 0);
+									}
+
+
+									//Axis
+									svg.append("text")
+										.attr("class", "x label")
+										.attr("text-anchor", "end")
+										.attr("x", width - width / 2 + 60)
+										.attr("y", height + 30)
+										// .style("margin", "10px")
+										// .style("padding","10px")
+										.style("font", "12px sans-serif")
+										.style("font-weight", "bold")
+										.text("Memory (GB)");
+
+									svg.append("text")
+										.attr("class", "y label")
+										.attr("text-anchor", "end")
+										.attr("y", -50)
+										.attr("dy", ".75em")
+										.attr("x", -height / 2 + 30)
+										.attr("transform", "rotate(-90)")
+										.style("font", "12px sans-serif")
+										.style("font-weight", "bold")
+										.text("Perplexity");
+
+
+									// Add dots
+									svg.append('g')
+										.selectAll("dot")
+										.data(data)
+										.enter()
+										.append("circle")
+										.attr("class", "bubbles")
+										.attr("cx", function (d) { return x(d.memory); })
+										.attr("cy", function (d) { return y(d.perplexity); })
+										.attr("r", function (d) { return z(d.nbits); })
+										.style("fill", function (d) { return myColor(d.method); })
+										// -3- Trigger the functions
+										.on("mouseover", showTooltip)
+										.on("mousemove", moveTooltip)
+										.on("mouseleave", hideTooltip)
+
+
+									//Legend
+									// Add one dot in the legend for each name.
+									svg.selectAll("legend_dots")
+										.data(_methods)
+										.enter()
+										.append("circle")
+										.attr("cx", 420)
+										.attr("cy", function (d, i) { return i * 20 }) // 100 is where the first dot appears. 25 is the distance between dots
+										.attr("r", 5)
+										.style("fill", function (d) { return myColor(d) })
+
+
+
+									svg.selectAll("legend_dots_labels")
+										.data(_methods)
+										.enter()
+										.append("text")
+										.attr("x", 420 - 40)
+										.attr("y", function (d, i) { return i * 20 + 3 }) // 100 is where the first dot appears. 25 is the distance between dots
+										.style("fill", function (d) { return myColor(d) })
+										.style("font", "10px sans-serif")
+										.text(function (d) { return d })
+										.attr("text-anchor", "left")
+										.style("alignment-baseline", "right")
+
+									function updatePlot() {
+										var selectedNbits = Array.from(document.querySelectorAll('#nbits-checkboxes input:checked')).map(d => d.value);
+										var selectedMethodDetails = Array.from(document.querySelectorAll('#method-detail-checkboxes input:checked')).map(d => d.value);
+
+										svg.selectAll(".bubbles")
+											.style('display', function (d) {
+												var nbitsMatch = selectedNbits.length === 0 || selectedNbits.includes(d.nbits); var methodDetailMatch = selectedMethodDetails.length === 0 || selectedMethodDetails.includes(d.method_detail.split('-')[0]); return nbitsMatch && methodDetailMatch ? null : 'none';
+											});
+									}
+
+								});
+
+							</script>
+
+
+
+
+							<h3 id="benchmark_vit" class="">ViT Benchmark</h3>
+							<p>We evaluate the effectiveness of our quantization method on vision models as well. More
+								specifically, we quantize various <a
+									href="https://arxiv.org/abs/2103.00020">OpenCLIP</a> models from the <a
+									href="https://arxiv.org/abs/2010.11929"> Visual Transformers (ViT)</a> family
+								trained on the <a href="https://arxiv.org/abs/2210.08402"> LAION dataset.</a> Since
+								Auto-GPTQ and Auto-AWQ calibration only works with text inputs, we can only evaluate
+								against bitsandbytes by replacing all the linear layers inside the transformer blocks
+								with their quantized versions.
+							</p>
+
+							<p>We conduct two sets of benchmarks and report the top-1 and top-5 accuracy on the <a
+									href="https://www.image-net.org/"> ImageNet dataset</a>. The first benchmark
+								consists in measuring the zero-shot performance of the quantized models. We use the <a
+									href="https://github.com/openai/CLIP/blob/main/data/prompts.md"> OpenAI prompts </a>
+								to generate zero-shot classifiers by averaging the text features over all the templates.
+								This benchmark directly measures the quality of the quantized models since there's no
+								training involved in the evaluation process. The second benchmark uses the quantized
+								models as a frozen backbone and trains a linear Softmax classifier on top of the
+								features. This is referred to as Linear Probing and measures the quality of the
+								quantized model as a frozen backbone. All results can be found in the table below:
+							</p>
+
+
+
+							<center>
+
+								<table class="c106">
+									<tr class="c5">
+										<td style="padding: 0 10px;" class="c14" colspan="1" rowspan="1"><b>Method<b>
+										</td>
+										<td style="padding: 0 5px;" class="c6" colspan="1" rowspan="1"><b>nBits<b></td>
+										<td style="padding: 0 20px;" class="c6" colspan="1" rowspan="1"><b>Model<b></td>
+										<td style="padding: 0 1px;  line-height: 1.2" class="c6" colspan="1"
+											rowspan="1"><b>Linear (top-1)<b></td>
+										<td style="padding: 0 1px; line-height: 1.2;;" class="c6" colspan="1"
+											rowspan="1"><b>Linear (top-5)<b></td>
+										<td style="padding: 0 1px;  line-height: 1.2" class="c6" colspan="1"
+											rowspan="1"><b>0-shot (top-1)<b></td>
+										<td style="padding: 0 1px;  line-height: 1.2" class="c6" colspan="1"
+											rowspan="1"><b>0-shot (top-5)<b></td>
+									</tr>
+									<tr style="text-align:center" class="c32">
+										<td colspan="1" rowspan="1"> FP </td>
+										<td colspan="1" rowspan="1"> 16 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"> 0.764 </td>
+										<td colspan="1" rowspan="1"> 0.941 </td>
+										<td colspan="1" rowspan="1"> 0.664 </td>
+										<td colspan="1" rowspan="1"> 0.896 </td>
+									</tr>
+									<tr style="text-align:center" class="c32">
+										<td colspan="1" rowspan="1"> FP </td>
+										<td colspan="1" rowspan="1"> 16 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"> 0.82 </td>
+										<td colspan="1" rowspan="1"> 0.964 </td>
+										<td colspan="1" rowspan="1"> 0.731 </td>
+										<td colspan="1" rowspan="1"> 0.93 </td>
+									</tr>
+									<tr style="text-align:center" class="c32">
+										<td colspan="1" rowspan="1"> FP </td>
+										<td colspan="1" rowspan="1"> 16 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"> 0.841 </td>
+										<td colspan="1" rowspan="1"> 0.973 </td>
+										<td colspan="1" rowspan="1"> 0.772 </td>
+										<td colspan="1" rowspan="1"> 0.949 </td>
+									</tr>
+									<tr style="background-color: #F0F0F0; text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"> 0.762 </td>
+										<td colspan="1" rowspan="1"> 0.94 </td>
+										<td colspan="1" rowspan="1"><b>0.663<b></td>
+										<td colspan="1" rowspan="1"><b>0.896<b></td>
+									</tr>
+									<tr style="background-color: #F0F0F0; text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"><b>0.763<b></td>
+										<td colspan="1" rowspan="1"><b>0.941<b></td>
+										<td colspan="1" rowspan="1"><b>0.663<b></td>
+										<td colspan="1" rowspan="1"><b>0.896<b></td>
+									</tr>
+									<tr style="background-color: #F0F0F0; text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"><b>0.82<b></td>
+										<td colspan="1" rowspan="1"><b>0.964<b></td>
+										<td colspan="1" rowspan="1"><b>0.731<b></td>
+										<td colspan="1" rowspan="1"><b>0.93<b></td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"><b>0.82<b></td>
+										<td colspan="1" rowspan="1"><b>0.964<b></td>
+										<td colspan="1" rowspan="1"><b>0.731<b></td>
+										<td colspan="1" rowspan="1"><b>0.93<b></td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"> 0.84 </td>
+										<td colspan="1" rowspan="1"> 0.972 </td>
+										<td colspan="1" rowspan="1"> 0.771 </td>
+										<td colspan="1" rowspan="1"> 0.949 </td>
+									</tr>
+									<tr style="background-color: #F0F0F0;text-align:center;" class="c30">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 8 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"><b>0.841<b></td>
+										<td colspan="1" rowspan="1"><b>0.973<b></td>
+										<td colspan="1" rowspan="1"><b>0.772<b></td>
+										<td colspan="1" rowspan="1"><b>0.95<b></td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"> 0.733 </td>
+										<td colspan="1" rowspan="1"> 0.925 </td>
+										<td colspan="1" rowspan="1"> 0.608 </td>
+										<td colspan="1" rowspan="1"> 0.859 </td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"><b>0.75</b></td>
+										<td colspan="1" rowspan="1"><b>0.933</b></td>
+										<td colspan="1" rowspan="1"><b>0.639</b></td>
+										<td colspan="1" rowspan="1"><b>0.881</b></td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220); text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"><b>0.815</b></td>
+										<td colspan="1" rowspan="1"> 0.961 </td>
+										<td colspan="1" rowspan="1"> 0.718 </td>
+										<td colspan="1" rowspan="1"> 0.925 </td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220); text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"><b>0.815<b></td>
+										<td colspan="1" rowspan="1"><b>0.962</b></td>
+										<td colspan="1" rowspan="1"><b>0.721</b></td>
+										<td colspan="1" rowspan="1"><b>0.926</b></td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> BNB </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"> 0.837 </td>
+										<td colspan="1" rowspan="1"> 0.971 </td>
+										<td colspan="1" rowspan="1"> 0.766 </td>
+										<td colspan="1" rowspan="1"> 0.947 </td>
+									</tr>
+									<tr style="background-color: rgb(220, 220, 220);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 4 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"><b>0.839</b></td>
+										<td colspan="1" rowspan="1"><b>0.973</b></td>
+										<td colspan="1" rowspan="1"><b>0.769</b></td>
+										<td colspan="1" rowspan="1"><b>0.948</b></td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 3 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"> 0.664 </td>
+										<td colspan="1" rowspan="1"> 0.881 </td>
+										<td colspan="1" rowspan="1"> 0.481 </td>
+										<td colspan="1" rowspan="1"> 0.753 </td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 3 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"> 0.799 </td>
+										<td colspan="1" rowspan="1"> 0.954 </td>
+										<td colspan="1" rowspan="1"> 0.689 </td>
+										<td colspan="1" rowspan="1"> 0.909 </td>
+									</tr>
+									<tr style="background-color: rgb(200, 200, 200);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 3 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"> 0.831 </td>
+										<td colspan="1" rowspan="1"> 0.969 </td>
+										<td colspan="1" rowspan="1"> 0.755 </td>
+										<td colspan="1" rowspan="1"> 0.943 </td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 2 </td>
+										<td colspan="1" rowspan="1"> ViT-B-32 </td>
+										<td colspan="1" rowspan="1"> 0.318 </td>
+										<td colspan="1" rowspan="1"> 0.551 </td>
+										<td colspan="1" rowspan="1"> 0.04 </td>
+										<td colspan="1" rowspan="1"> 0.106 </td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 2 </td>
+										<td colspan="1" rowspan="1"> ViT-L-14 </td>
+										<td colspan="1" rowspan="1"> 0.731 </td>
+										<td colspan="1" rowspan="1"> 0.917 </td>
+										<td colspan="1" rowspan="1"> 0.559 </td>
+										<td colspan="1" rowspan="1"> 0.815 </td>
+									</tr>
+									<tr style="background-color: rgb(180, 180, 180);text-align:center;" class="c32">
+										<td colspan="1" rowspan="1"> HQQ </td>
+										<td colspan="1" rowspan="1"> 2 </td>
+										<td colspan="1" rowspan="1"> ViT-H-14 </td>
+										<td colspan="1" rowspan="1"> 0.808 </td>
+										<td colspan="1" rowspan="1"> 0.96 </td>
+										<td colspan="1" rowspan="1"> 0.716 </td>
+										<td colspan="1" rowspan="1"> 0.924 </td>
+									</tr>
+								</table>
+
+							</center>
+
+
+							<p> As we can see, our method produces high-quality quantization models despite not using
+								any calibration data. It outperforms 4-bit bitsandbytes (BNB) by a large margin on
+								zero-shot performance (<b>+3.1%</b> top-1 accuracy with ViT-B-32). For extreme low-bit
+								quantization, our ViT-H-14 quantized to 3-bit outperforms the full-precision ViT-L-14
+								(<b>+2.4%</b> top-1 zero-shot accuracy), and the 2-bit version outperforms the ViT-32-B
+								full-precision by a large margin (<b>+5.2%</b> top-1 zero-shot accuracy).
+							</p>
+
+							<p> The plot below summarizes the various accuracy numbers into an interactive scatter plot.
+								Hover or click on a bubble to display the details. </p>
+
+							<meta charset="utf-8">
+
+
+							<!-- Create a div where the graph will take place -->
+							<div id="vit_dataviz"></div>
+
+							<!-- A bit of CSS: change stroke color of circle on hover (white -> black) -->
+							<style>
+								.bubbles {
+									stroke-width: 2px;
+									stroke: white;
+									opacity: 70%;
+								}
+
+								.bubbles:hover {
+									stroke: black;
+									opacity: 70%;
+								}
+							</style>
+
+							<script>
+								// set the dimensions and margins of the graph
+								var margin = { top: 10, right: 20, bottom: 30, left: 50 },
+									width = 500 - margin.left - margin.right,
+									height = 420 - margin.top - margin.bottom;
+
+								// append the svg object to the body of the page
+								var svg_vit = d3.select("#vit_dataviz")
+									.append("svg")
+									.attr("width", width + margin.left + margin.right)
+									.attr("height", height + margin.top + margin.bottom)
+									.append("g")
+									.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+
+								//Read the data
+								d3.csv("https://gist.githubusercontent.com/mobicham/be722d63138726f9a56ccbed38ac7894/raw/71fc4e32c8b45c44d324ebfe9dbe3c4d64a7e2da/hqq_vit_data.csv", function (data) {
+
+
+									var uniqueAcc = ["Linear (top-1)", "Linear (top-5)", "0-shot (top-1)", "0-shot (top-5)"];
+									var uniqueModels = [...new Set(data.map(item => item.model))];
+
+									//Create a container div 
+									var selectorBoxdiv = d3.select("#vit_dataviz").append("div")
+										.style("margin", "10px")
+										.style("border", "solid")
+										.style("background-color", "#fff")
+										.style("border-width", "1px")
+										.style("border-radius", "5px")
+										.style("width", "auto")
+										.style("display", "inline-block") // Center the div
+										.style("text-align", "center") // Center the content inside the div
+
+
+									var accDiv = selectorBoxdiv.append("div").attr("id", "acc-selector")
+										// .style("border", "solid 1px black")
+										.style("padding", "2px")
+										.style("background-color", "#fee")
+										.style("border-radius", "2px")
+										.style("margin", "4px")
+										.style("display", "inline-block");
+									accDiv.append("label").text("Accuracy:  ")
+										.style("font-weight", "bold")
+										.style("font-size", "10px");
+									uniqueAcc.forEach(function (acc) {
+										accDiv.append("input")
+											.attr("type", "radio")
+											.attr("name", "accuracyGroup")
+											.attr("value", acc)
+											.property("checked", acc === "0-shot (top-1)")
+											.on("change", updatePlot);
+										accDiv.append("label").text(acc)
+											.style("margin-right", "10px")
+											.style("font-size", "10px");
+									});
+
+									// var modelDiv = selectorBoxdiv.append("div").attr("id", "model-selector")
+									// 		// .style("border", "solid 1px black")
+									// 		.style("padding", "2px")
+									// 		.style("background-color", "#fee")
+									// 		.style("border-radius", "2px")
+									// 		.style("margin", "4px")
+									// 		.style("display", "inline-block");
+									// 	modelDiv.append("label").text("ViT Model Type:  ")
+									// 		.style("font-weight", "bold")
+									// 		.style("font-size", "10px");
+									// uniqueModels.forEach(function (model) {
+									// 	modelDiv.append("input")
+									// 		.attr("type", "radio")
+									// 		.attr("name", "modelGroup") 
+									// 		.attr("value", model)
+									// 		.property("checked", model === "ViT-B-32") 
+									// 		.on("change", updatePlot);
+									// 	modelDiv.append("label").text(model)
+									// 		.style("margin-right", "10px")
+									// 		.style("font-size", "10px");
+									// });
+
+
+									var modelDiv = selectorBoxdiv.append("div").attr("id", "model-checkbox")
+										// .style("border", "solid 1px black")
+										.style("padding", "2px")
+										.style("background-color", "#fee")
+										.style("border-radius", "2px")
+										.style("margin", "4px")
+										.style("display", "inline-block");
+									modelDiv.append("label").text("ViT Model Type:  ")
+										.style("font-weight", "bold")
+										.style("font-size", "10px");
+									uniqueModels.forEach(function (model) {
+										modelDiv.append("input")
+											.attr("type", "checkbox")
+											.attr("name", "modelGroup")
+											.attr("value", model)
+											.attr("checked", true)
+											.on("change", updatePlot);
+										modelDiv.append("label").text(model)
+											.style("margin-right", "10px")
+											.style("font-size", "10px");
+									});
+
+
+
+
+									// Add X axis
+									var x = d3.scaleLinear()
+										.domain([0, 16])
+										.range([0, width]);
+									svg_vit.append("g")
+										.attr("transform", "translate(0," + height + ")")
+										.call(d3.axisBottom(x));
+
+									// Add Y axis
+									var y = d3.scaleLinear()
+										.domain([0, 1.])
+										.range([height, 0]);
+									svg_vit.append("g")
+										.call(d3.axisLeft(y));
+
+									// Add a scale for bubble size
+									var z = d3.scaleLinear()
+										.domain([10, 18])
+										.range([10, 18]);
+
+									var _method_to_bsize = { "ViT-B-32": 10, "ViT-L-14": 14, "ViT-H-14": 18 };
+									var _methods = ["FP", "BNB", "HQQ"]
+									var _colors = ["#777777", "#3d85c6", "#8fce00"]
+									// Add a scale for bubble color
+									var myColor = d3.scaleOrdinal()
+										.domain(_methods)
+										//.range(d3.schemeSet2);
+										.range(_colors)
+
+									// -1- Create a tooltip div that is hidden by default:
+									var tooltip = d3.select("#vit_dataviz")
+										.append("div")
+										.style("opacity", 0)
+										.attr("class", "tooltip")
+										.style("position", "absolute") // Position absolute for the tooltip
+										.style("background-color", "white")
+										.style("border", "solid")
+										.style("border-width", "1px")
+										.style("border-radius", "2px")
+										.style("padding", "10px")
+										.style("color", "black")
+										.style("pointer-events", "none"); // To prevent mouse events on the tooltip itself
+
+
+									// -2- Create 3 functions to show / update (when mouse move but stay on same circle) / hide the tooltip
+									// -2- Create 3 functions to show / update (when mouse move but stay on same circle) / hide the tooltip
+									var showTooltip = function (d) {
+										var content = "<ul>"
+											+ "<li><strong>Model:</strong> " + d.model + "</li>"
+											+ "<li><strong>Number of Bits:</strong> " + d.nbits + "</li>"
+											+ "<li><strong>Type of Quantizer:</strong> " + d.method + "</li>"
+											// + "<li><strong>Linear (top-1):</strong> " + d.prob_acc_top1 + "</li>"
+											// + "<li><strong>Linear (top-5):</strong> " + d.prob_acc_top5 + "</li>"
+											// + "<li><strong>0-shot (top-1):</strong> " + d.zeroshot_acc_top1 + "</li>"
+											// + "<li><strong>0-shot (top-5):</strong> " + d.zeroshot_acc_top5 + "</li>"
+											+ "</ul>"
+										tooltip
+											.transition()
+											.duration(200)
+										tooltip
+											.style("opacity", 0.6)
+											.html(content)
+											.style("left", (d3.event.pageX + 10) + "px") // Position tooltip to the right of the mouse
+											.style("top", (d3.event.pageY + 10) + "px"); // Position tooltip below the mouse
+									}
+
+									var moveTooltip = function (d) {
+										tooltip
+											.style("left", (d3.event.pageX + 10) + "px")
+											.style("top", (d3.event.pageY + 10) + "px");
+									}
+
+									var hideTooltip = function (d) {
+										tooltip
+											.transition()
+											.duration(200)
+											.style("opacity", 0);
+									}
+
+									//Axis
+									svg_vit.append("text")
+										.attr("class", "x label")
+										.attr("text-anchor", "end")
+										.attr("x", width - width / 2 + 15)
+										.attr("y", height + 30)
+										// .style("margin", "10px")
+										// .style("padding","10px")
+										.style("font", "12px sans-serif")
+										.style("font-weight", "bold")
+										.text("nBits");
+
+									svg_vit.append("text")
+										.attr("class", "y label")
+										.attr("text-anchor", "end")
+										.attr("y", -50)
+										.attr("dy", ".75em")
+										.attr("x", -height / 2 + 30)
+										.attr("transform", "rotate(-90)")
+										.style("font", "12px sans-serif")
+										.style("font-weight", "bold")
+										.text("Accuracy");
+
+
+									// Add dots
+									svg_vit.append('g')
+										.selectAll("dot")
+										.data(data)
+										.enter()
+										.append("circle")
+										.attr("class", "bubbles")
+										.attr("cx", function (d) { return x(d.nbits); })
+										.attr("cy", function (d) { return y(d.zeroshot_acc_top1); })
+										.attr("r", function (d) { return _method_to_bsize[d.model]; }) //return z(d.model)
+										.style("fill", function (d) { return myColor(d.method); })
+										// -3- Trigger the functions
+										.on("mouseover", showTooltip)
+										.on("mousemove", moveTooltip)
+										.on("mouseleave", hideTooltip)
+
+
+									//Legend
+									// Add one dot in the legend for each name.
+									svg_vit.selectAll("legend_dots")
+										.data(_methods)
+										.enter()
+										.append("circle")
+										.attr("cx", 420 + 10)
+										.attr("cy", function (d, i) { return i * 15 + 325 }) // 100 is where the first dot appears. 25 is the distance between dots
+										.attr("r", 5)
+										.style("fill", function (d) { return myColor(d) })
+
+
+									svg_vit.selectAll("legend_dots_labels")
+										.data(_methods)
+										.enter()
+										.append("text")
+										.attr("x", 420 - 25)
+										.attr("y", function (d, i) { return i * 15 + 3 + 325 }) // 100 is where the first dot appears. 25 is the distance between dots
+										.style("fill", function (d) { return myColor(d) })
+										.style("font", "10px sans-serif")
+										.text(function (d) { return d })
+										.attr("text-anchor", "left")
+										.style("alignment-baseline", "right")
+
+
+									// Initially call updatePlot to apply the filter based on selected radio buttons
+									updatePlot();
+
+
+									function updatePlot() {
+
+										var selectedAcc = Array.from(document.querySelectorAll('#acc-selector input:checked')).map(d => d.value);
+										// var selectedModel= Array.from(document.querySelectorAll('#model-selector input:checked')).map(d => d.value);								
+										var selectedModel = Array.from(document.querySelectorAll('#model-checkbox input:checked')).map(d => d.value);
+
+
+										if (selectedAcc == "Linear (top-1)") {
+											svg_vit.selectAll(".bubbles").data(data).attr("cy", function (d) { return y(d.prob_acc_top1); });
+										}
+
+										if (selectedAcc == "Linear (top-5)") {
+											svg_vit.selectAll(".bubbles").data(data).attr("cy", function (d) { return y(d.prob_acc_top5); });
+										}
+
+										if (selectedAcc == "0-shot (top-1)") {
+											svg_vit.selectAll(".bubbles").data(data).attr("cy", function (d) { return y(d.zeroshot_acc_top1); });
+										}
+
+										if (selectedAcc == "0-shot (top-5)") {
+											svg_vit.selectAll(".bubbles").data(data).attr("cy", function (d) { return y(d.zeroshot_acc_top5); });
+										}
+
+
+
+										svg_vit.selectAll(".bubbles")
+											.style('display', function (d) {
+												var modelMatch = selectedModel.length === 0 || selectedModel.includes(d.model);
+												return modelMatch ? null : 'none';
+
+											});
+
+									}
+
+								});
+
+							</script>
+
+
+							<!-- <h2 id="Demo">Demo</h2>
+	<h3> HQQ Llama-2-13B quantized to 4bit running on A6000</h3>
+
+	<p>Please note that this is an unoptimized Streamlit demo. You might have to wait if there are other queries in the pipeline</p>
+	<iframe src="https://7fecd19b30f9.ngrok.app/" height="400" style="width:100%; border:0px;"></iframe>
+ -->
+
+
+
+							<h2 id="conclusion">Conclusion</h2>
+
+							<p>This article demonstrates that calibration-free quantization through our proposed
+								Half-Quadratic Quantization (HQQ)
+								method can achieve a quality competitive with popular data-dependent methods like GPTQ
+								and AWQ. We have demonstrated the effectiveness of HQQ even for extreme low-bit
+								quantization across different model sizes and applications. Moreover, by leveraging
+								efficient
+								optimization techniques such as Half-Quadratic splitting, our method cuts the
+								quantization time to only a few minutes even for the biggest models available such as
+								Llama-2-70B. </p>
+
+							<p>We provide the code to reproduce all the results presented in this article: <a
+									href="https://github.com/mobiusml/hqq">https://github.com/mobiusml/hqq</a>
+							</p>
+
+							<p>Ready-to-use quantized models can be found on our Hugging Face 🤗 page: <a
+									href="https://huggingface.co/mobiuslabsgmbh">https://huggingface.co/mobiuslabsgmbh</a>
+							</p>
+
+							<hr />
+
+							<h2 id="" citations">Citation</h2>
+							<div>
+								<pre><code style="background-color: #fff; color: #777;" >
+@misc{badri2023hqq,
+	title = {Half-Quadratic Quantization of Large Machine Learning Models},
+	url = {https://mobiusml.github.io/hqq_blog/},
+	author = {Hicham Badri and Appu Shaji},
+	month = {November},
+	year = {2023}
+}
+							</code></pre>
+							</div>
+
+
+							<div>
+								<p style="text-align: center;">Please feel free to  <a
+										href="mailto:hicham@mobiuslabs.com">contact us.</a>.</p>
+								<!--                             <p style="text-align: center; color:hotpink;">Check out our other blog post</p> -->
+
+							</div>
+
+				</div>
+
+
+
+
+			</div>
+			<p id="d9be7859-86c8-4e9e-8957-b0127ad9431d" class="">
+			<div class="indented">
+				<p id="7b0d7f13-0909-4e80-97fe-e0102053cc62" class="">
+				</p>
+			</div>
+			</p>
+		</div>
+	</article>
+</body>
+
+</html>

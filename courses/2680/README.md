@@ -6,7 +6,7 @@
 
 本目录按 CMU 11-768 资料库的方式，**以课次为单位**整理 Harvard CS2680: Modern AI Systems: Agents and System Optimizations（2026 年秋季学期）。目录保持稳定编号，当前授课顺序以官方日期为准；名称保留官网课程原题的词语及 I、II、III 等分节标记，课表后续改题时保留既有目录路径。每个目录包含原始讲义、`readings/` 阅读文件和逐课 `SOURCES.md`；本地课次包含论文讨论课，因此目录编号不等同于官网 PDF 文件名中的编号。
 
-官网同步日期：**2026-11-20**。[原课程网站](https://cs2680.com/) · [完整来源索引](SOURCES.md) · [课程信息](0.CourseInformation/SOURCES.md)
+官网同步日期：**2026-12-09**。[原课程网站](https://cs2680.com/) · [完整来源索引](SOURCES.md) · [课程信息](0.CourseInformation/SOURCES.md)
 
 <!-- BEGIN COURSE INDEX -->
 
@@ -40,11 +40,10 @@
 | 11-11 | [13. Efficient LLM serving: speculative decoding](13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) | [12_llm_serving_spec_decoding.pdf](13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf) | [中文讲解](13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md) |
 | 11-16 | [16. Efficient LLM serving: KV-cache optimization and model architectures](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) | 论文讨论课；官网未提供讲义 PDF | 暂无中文讲解 |
 | 11-18 | [24. Student sharing III: Showcase your serving engine (Assignment 4)](24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign/README.md) | PDF 需要密码；原件已归档，正文未取得 | 暂无中文讲解 |
-| 11-23 | [15. Efficient LLM serving: pruning and quantization](15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | 官网尚未提供 | 暂无中文讲解 |
-| 11-30 | [14. Efficient agentic systems: scheduling and prefix caching](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) | 官网尚未提供 | 暂无中文讲解 |
-| 12-02 | [17. Efficient agentic systems: routing and load balancing](17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | 官网尚未提供 | 暂无中文讲解 |
+| 11-30 | [15. Efficient LLM serving: quantization](15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | [13_llm_serving_quantization.pdf](15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf) | [中文讲解](15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md) |
+| 12-02 | [17. Systems for agents: routing, scheduling, prefix caching, and sandboxes](17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [14_agent_serving.pdf](17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf) | [中文讲解](17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) |
 
-完整日历和材料状态见[完整课表](COURSE_SCHEDULE.md)。目录编号保持稳定，表中按当前官方日期排序；历史 `18.EfficientAgenticSystems.Others`、`25.StudentSharingIV` 保留，不计为当前正式课次。原始 PDF 文件名保留官网编号。
+完整日历和材料状态见[完整课表](COURSE_SCHEDULE.md)。目录编号保持稳定，表中按当前官方日期排序；[原调度与前缀缓存专题](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md)已并入 12/2 的第 17 课。历史 `18.EfficientAgenticSystems.Others`、`25.StudentSharingIV` 保留，不计为当前正式课次。原始 PDF 文件名保留官网编号。
 
 ### 文件名与归档位置核对（2026-10-23 历史记录）
 
@@ -78,7 +77,7 @@
 
 ## 原始归档与更新
 
-官网页面最近同步于 2026-11-20；完整学期安排见 [COURSE_SCHEDULE.md](COURSE_SCHEDULE.md)。已有外部阅读复用此前归档，获取状态见 [SOURCES.md](SOURCES.md)，不将页面同步日期当作论文重新下载日期。部分 PDF 存在非致命解析告警；原始字节保留，局部渲染抽查可读不代表每张图均已检查。
+官网页面最近同步于 2026-12-09；完整学期安排见 [COURSE_SCHEDULE.md](COURSE_SCHEDULE.md)。已有外部阅读复用此前归档，获取状态见 [SOURCES.md](SOURCES.md)，不将页面同步日期当作论文重新下载日期。部分 PDF 存在非致命解析告警；原始字节保留，局部渲染抽查可读不代表每张图均已检查。
 
 - `site/`：课程网站的网页、幻灯片、样式和图片，保留原站目录结构。
 - `readings/`：外部论文与网页的原始下载归档；编号课次目录中有按主题命名的学习副本。
@@ -91,12 +90,10 @@
 
 ## 中文讲解复核与维护
 
-第 1–13 课及 11/2 的稳定目录 26 均有完整中文讲解；第9课按官方18篇阅读与讨论要求组织，没有教师讲义PDF。第2课另保留一篇补充工程讲解。当前讲解版本、内容审核范围和限制见 [REVIEW.json](REVIEW.json)。运行 `python3 tools/verify_course_notes.py --course 2680` 检查讲解覆盖、引用和资料完整性。后续更新需同步维护讲解与补充资料索引；自动检查不能代替原文精读。
+稳定目录 1–13、15、17 和 26 均有完整中文讲解；第9课按官方18篇阅读与讨论要求组织，没有教师讲义PDF。第2课另保留一篇补充工程讲解。当前讲解版本、内容审核范围和限制见 [REVIEW.json](REVIEW.json)。运行 `python3 tools/verify_course_notes.py --course 2680` 检查讲解覆盖、引用和资料完整性。后续更新需同步维护讲解与补充资料索引；自动检查不能代替原文精读。
 
-## 当前资料同步范围（2026-11-20）
+## 本次更新（2026-12-09）
 
-新增 11/11 推测解码的 78 页公开讲义，归入稳定目录 [13](13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md)，保留官网文件名 `12_llm_serving_spec_decoding.pdf`；文件编号 12 不等于本地目录编号。11/18 作业 4 分享的受密码保护原件已归档，入口见目录 [24](24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign/SOURCES.md)，正文和页数未核实。10/26、10/28 的受保护原件仍需密码。
+11 月 30 日的[量化](15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md)从数值格式讲到权重、激活和 KV cache。12 月 2 日的 [Agent 服务系统](17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md)把路由、工作流调度、前缀缓存和沙箱放进同一次任务中讲解。两个目录沿用旧编号，讲义文件保留官网编号 13、14。
 
-阅读页与导航已刷新，没有新增指定阅读；集群指南补充了 Slurm 跨天时限格式和最长 14 天作业示例。作业 5 的说明、6 页讲义和 starter archive 与上次归档一致，未来课程日期、题目和期限未变。当前源文件校验值及此前内容审核来源版本的关系保留在 REVIEW.json；外部阅读沿用已有归档，不把本次同步日期当作重新下载日期。
-
-新增 [推测解码完整中文讲解](13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md)，覆盖草稿、验证、提交、KV 管理与系统测量。完整复读记录和来源获取限制见 [REVIEW.json](REVIEW.json)。
+11 月 23 日改为自主项目时间。旧[调度与前缀缓存阅读](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md)可作延伸阅读。作业 3 的模型变更和项目展示时间见[来源索引](SOURCES.md)。

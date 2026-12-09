@@ -1,6 +1,6 @@
 # Stanford CS329Z：完整课表与目录
 
-核对日期：2026-12-02。目录编号保持稳定，授课顺序以官方日期为准。下表包括后续课次、嘉宾、分享、项目和停课；目录存在不表示材料已发布或学习已完成。
+核对日期：2026-12-09。目录编号保持稳定，授课顺序以官方日期为准。下表包括教学、嘉宾、分享、项目和停课。
 
 | 日期 | 官方题目 | 目录 | 材料状态 | 学习阶段 |
 |---|---|---|---|---|
@@ -23,11 +23,11 @@
 | 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](17.AgentSafetyGuardrails/SOURCES.md) | 64 页讲义和中文讲解已归档；[官网录像](https://youtu.be/svGRZtwuUs4) | P4 |
 | 2026-11-23 | No Class — Thanksgiving Recess | 停课 | 停课；保留日历记录 | BREAK |
 | 2026-11-25 | No Class — Thanksgiving Recess | 停课 | 停课；保留日历记录 | BREAK |
-| 2026-11-30 | Coding & Software Agents | [18.CodingSoftwareAgents](18.CodingSoftwareAgents/SOURCES.md) | 84 页讲义和中文讲解已归档 | P2 |
-| 2026-12-02 | Personal Agents | [19.ProactiveAgents](19.ProactiveAgents/SOURCES.md) | 已有指定阅读，未见讲义或录像 | P4 |
+| 2026-11-30 | Coding & Software Agents | [18.CodingSoftwareAgents](18.CodingSoftwareAgents/SOURCES.md) | 84 页讲义和中文讲解已归档；[官网录像](https://youtu.be/kx6314HoVPI) | P2 |
+| 2026-12-02 | Proactive Agents | [19.ProactiveAgents](19.ProactiveAgents/SOURCES.md) | 59 页讲义和中文讲解已归档；[官网录像](https://youtu.be/qGPH0rxoBwE) | P4 |
 | 2026-12-09 | Final Project Demo Day | [project](project/SOURCES.md) | 项目活动；按官方要求另排个人里程碑 | PROJECT |
 
-[四课路线](../ROADMAP.zh-CN.md) · [全部课程映射](../COURSE_LAYOUT.json) · [本次来源](../syllabus-snapshots/2026-12-02/README.md)
+[四课路线](../ROADMAP.zh-CN.md) · [全部课程映射](../COURSE_LAYOUT.json) · [本次来源](../syllabus-snapshots/2026-12-09/README.md)
 
 ## 官方截止安排
 

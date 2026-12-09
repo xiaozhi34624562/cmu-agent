@@ -1,6 +1,6 @@
 # 14. Efficient agentic systems: scheduling and prefix caching
 
-- Date: 2026-11-30
+原排期为 2026-11-30。官网最终将调度和前缀缓存并入 12/2 [第 17 课](../17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md)。以下保留原排期的阅读。
 
 ## Slides
 
@@ -107,7 +107,6 @@
 - [CacheLib](readings/The_CacheLib_Caching_Engine_Design_and_Experiences_at_Scale.html)
   - Source: https://www.usenix.org/conference/osdi20/presentation/berg
 
-## References
+## 课表变更来源
 
-- [Course reading notes](../site/readings/nov-30.html)
-  - Source: https://cs2680.com/readings/nov-30.html
+[11/20 课表快照](../../syllabus-snapshots/2026-11-20/harvard/index.html) · [12/9 课表快照](../../syllabus-snapshots/2026-12-09/harvard/index.html)

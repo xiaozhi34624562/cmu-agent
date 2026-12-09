@@ -391,5 +391,279 @@
     "acquired_on": "2026-11-13",
     "html_title": "Inside vLLM: Anatomy of a High-Throughput LLM Inference System | vLLM Blog",
     "title_verified_against": "HTML title/h1 and readable article or README text; not a code checkout"
+  },
+  "https://arxiv.org/abs/2409.16626": {
+    "title": "Ascend HiFloat8 Format for Deep Learning",
+    "official_index_title": "HiF8",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Ascend_HiFloat8_Format_for_Deep_Learning.pdf",
+    "sha256": "00aa435401e1461c7e0eefd1cfd7744bd1480bf909172f11e5c13bb657336654",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2310.10537": {
+    "title": "Microscaling Data Formats for Deep Learning",
+    "official_index_title": "MX formats",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Microscaling_Data_Formats_for_Deep_Learning.pdf",
+    "sha256": "3c22864ff532e69382d6d4d13e73bca3e4555c07b5a38059456ef18ef570bf2e",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2306.03078": {
+    "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+    "official_index_title": "SpQR",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/SpQR_A_Sparse-Quantized_Representation_for_Near-Lossless_LLM_Weight_Compression.pdf",
+    "sha256": "904667ab9efa016eff78411a59e1c7cb03bb96897762e154cb88c09d5a03a73a",
+    "acquired_on": "2026-12-09"
+  },
+  "https://dropbox.github.io/hqq_blog/": {
+    "title": "Half-Quadratic Quantization of Large Machine Learning Models",
+    "official_index_title": "HQQ",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/web/Half-Quadratic_Quantization_of_Large_Machine_Learning_Models.html",
+    "sha256": "05f8d43ae677763dadf65bf4fca29a62d4c51c38789e3ab0de7173c391044d7b",
+    "acquired_on": "2026-12-09",
+    "title_verified_against": "正文 H1"
+  },
+  "https://dropbox.github.io/1bit_blog/": {
+    "title": "Towards 1-bit Machine Learning Models",
+    "official_index_title": "HQQ+",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/web/Towards_1-bit_Machine_Learning_Models.html",
+    "sha256": "afc56e50b6340f944ddb628547eac10a7bc1d43582526be49273aa68c4062d4b",
+    "acquired_on": "2026-12-09",
+    "title_verified_against": "正文 H1"
+  },
+  "https://arxiv.org/abs/2309.05516": {
+    "title": "Optimize Weight Rounding via Signed Gradient Descent for the Quantization of LLMs",
+    "official_index_title": "AutoRound",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Optimize_Weight_Rounding_via_Signed_Gradient_Descent_for_the_Quantization_of_LLMs.pdf",
+    "sha256": "c2d0cb643c7c7a3cc4cf56cbed75d415c0bb51f4ac92d0aec80d536cc2100e5c",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2303.08302": {
+    "title": "ZeroQuant-V2: Exploring Post-training Quantization in LLMs from Comprehensive Study to Low Rank Compensation",
+    "official_index_title": "LoRC",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/ZeroQuant-V2_Exploring_Post-training_Quantization_in_LLMs_from_Comprehensive_Study_to_Low_Rank_Compensation.pdf",
+    "sha256": "1c50476dc1682fbd1269a9cbaf526d2d548fd62add80ea2717cdfb803fa918b8",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2402.02446": {
+    "title": "LQER: Low-Rank Quantization Error Reconstruction for LLMs",
+    "official_index_title": "LQER",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/LQER_Low-Rank_Quantization_Error_Reconstruction_for_LLMs.pdf",
+    "sha256": "1eaa4697eb447000af58fcb2d4f7f34eaf9573023a9fe36177a3c77475d94567",
+    "acquired_on": "2026-12-09"
+  },
+  "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md": {
+    "title": "GGUF file format specification",
+    "official_index_title": "GGUF",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/web/GGUF_file_format_specification.html",
+    "sha256": "933ffb352fcac4745e6991b623bf23109bfa63c18df4390d7346ca1558dea8fa",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2405.14852": {
+    "title": "PV-Tuning: Beyond Straight-Through Estimation for Extreme LLM Compression",
+    "official_index_title": "PV-Tuning",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/PV-Tuning_Beyond_Straight-Through_Estimation_for_Extreme_LLM_Compression.pdf",
+    "sha256": "91c3276e330d154ad73e136138f774ae3633e2c4db57b9bb40192a3483e46ebd",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2409.12517": {
+    "title": "Scaling FP8 training to trillion-token LLMs",
+    "official_index_title": "Smooth-SwiGLU",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+    "sha256": "6a7a8ac27d74a322a4c984fd06721c6f9722abe4e1d6195afeb8baf0349a648c",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2604.12374": {
+    "title": "Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning",
+    "official_index_title": "Nemotron 3 Super",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Nemotron_3_Super_Open_Efficient_Mixture-of-Experts_Hybrid_Mamba-Transformer_Model_for_Agentic_Reasoning.pdf",
+    "sha256": "fa7e8a9a1a8f9f716e38e46170371d4bc67c3f6d1ac3e4857c574e911f0e107f",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2411.17525": {
+    "title": "Pushing the Limits of Large Language Model Quantization via the Linearity Theorem",
+    "official_index_title": "HIGGS",
+    "official_index_title_source": "https://cs2680.com/readings.html#nov-30",
+    "status": "saved",
+    "archive_path": "readings/papers/Pushing_the_Limits_of_Large_Language_Model_Quantization_via_the_Linearity_Theorem.pdf",
+    "sha256": "e475bc16833ef25eacb3eadb9b128c0d5edb3b7d88de16aac2240222ce7fd650",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2603.13358": {
+    "title": "Not All Prefills Are Equal: PPD Disaggregation for Multi-turn LLM Serving",
+    "official_index_title": "PPD",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Not_All_Prefills_Are_Equal_PPD_Disaggregation_for_Multi-turn_LLM_Serving.pdf",
+    "sha256": "3b53ebc8158aae53e2aedb37855b80fe40a0474bc7be37d3797f8226b6ad8c32",
+    "acquired_on": "2026-12-09"
+  },
+  "https://trace.agentic-system.org/": {
+    "title": "FreeInference Agentic Dataset",
+    "official_index_title": "FreeInference Agentic Dataset",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/web/FreeInference_Agentic_Dataset.html",
+    "sha256": "c911624e329d165736c7a392eae6587f6e5278f0d23b25f757c7cf85d5d0857f",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2602.13692": {
+    "title": "ThunderAgent: A Simple, Fast and Program-Aware Agentic Inference System",
+    "official_index_title": "ThunderAgent",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/ThunderAgent_A_Simple_Fast_and_Program-Aware_Agentic_Inference_System.pdf",
+    "sha256": "538beb3cbb5ee876ddc69307a4a5f02287a70b8d721ddaee1bc9e4fabef3d9d4",
+    "acquired_on": "2026-12-09"
+  },
+  "https://doi.org/10.1145/3676641.3716278": {
+    "title": "Towards End-to-End Optimization of LLM-based Applications with Ayo",
+    "official_index_title": "Ayo (formerly Teola)",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "link_only",
+    "reason": "ACM 正式版返回 HTTP 403。",
+    "author_preprint_url": "https://arxiv.org/abs/2407.00326",
+    "version_note": "作者另列早期预印本 Teola；标题和作者表与 ASPLOS 2025 正式版不同。"
+  },
+  "https://arxiv.org/abs/2402.01869": {
+    "title": "InferCept: Efficient Intercept Support for Augmented Large Language Model Inference",
+    "official_index_title": "InferCept",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/InferCept_Efficient_Intercept_Support_for_Augmented_Large_Language_Model_Inference.pdf",
+    "sha256": "f271f45b55e3cd26aac474547e0c9cf40798e6b56f06a5f9e30b609175e92320",
+    "acquired_on": "2026-12-09"
+  },
+  "https://doi.org/10.1145/3600006.3613147": {
+    "title": "FIFO Queues are All You Need for Cache Eviction",
+    "official_index_title": "S3-FIFO",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "page_count": 20,
+    "archive_path": "readings/papers/FIFO_Queues_are_All_You_Need_for_Cache_Eviction.pdf",
+    "download_url": "https://www.cs.cmu.edu/~rvinayak/papers/s3-fifo-sosp-2023-fifo-queues-are-all-you-need-for-cache-eviction.pdf",
+    "sha256": "0009434bbd81d2a927634a64b6a1ec5e1cf529e4e3541de5c4a04725df8d5f73",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2609.28870": {
+    "title": "When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse",
+    "official_index_title": "When Fancy Eviction Fails",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/When_Fancy_Eviction_Fails_Rethinking_Cache_Replacement_For_LLM_Prefix_Reuse.pdf",
+    "sha256": "fc8f57aaef35c9d5d26b3920b229b86dd942045c21135a0b04a2fd71a113311b",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2609.32278": {
+    "title": "RR-Evict: Fine-Grained Prefix Cache Eviction beyond LRU for Agentic LLM Serving",
+    "official_index_title": "RR-Evict",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/RR-Evict_Fine-Grained_Prefix_Cache_Eviction_beyond_LRU_for_Agentic_LLM_Serving.pdf",
+    "sha256": "a6904c6c634e90725dacc157f050511a421fe97c30c787165e7534400586d511",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.00391": {
+    "title": "Rethinking KV Cache Eviction for Agentic LLM Serving",
+    "official_index_title": "Penelope",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Rethinking_KV_Cache_Eviction_for_Agentic_LLM_Serving.pdf",
+    "sha256": "06cdbb839c28a73c4f701b5df44a1021717ef9e07ed0bc9e024eec4089a7ef8f",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2601.22705": {
+    "title": "CONCUR: High-Throughput Agentic Batch Inference of LLM via Congestion-Based Concurrency Control",
+    "official_index_title": "CONCUR",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf",
+    "sha256": "d156f16d1d3fbf0a8aa72288cd423a41e8e9189ce268ee09e2ca3b2591a58378",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.02543": {
+    "title": "When Cache Pressure Becomes a Trap: Metastability in Agent Serving",
+    "official_index_title": "BASIN",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+    "sha256": "0caf1b00b2aaff4bdb479e72addf019b69dae1547f93f01c7b45224de216ccd6",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.22171": {
+    "title": "Readie: Low-Latency Code Sandboxes for AI Agents",
+    "official_index_title": "Readie",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Readie_Low-Latency_Code_Sandboxes_for_AI_Agents.pdf",
+    "sha256": "27ddaaf21edc17689fc623e18539843b98ab3b234a503facdef64b7a422394b4",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.00051": {
+    "title": "TenonAgent: Virtualizing Execution Residency for Memory-Oversubscribed LLM Agents",
+    "official_index_title": "TenonAgent",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/TenonAgent_Virtualizing_Execution_Residency_for_Memory-Oversubscribed_LLM_Agents.pdf",
+    "sha256": "489463e4c48cfab19534189ef6904fb140f215a1681ceecf88e9b3b00c73a8e0",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.35212": {
+    "title": "Ambar: Memory Management for Agentic AI Sandboxes at Scale",
+    "official_index_title": "Ambar",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
+    "sha256": "8241b46c3087c306771c0ee625ca21a44d68d31b800d31bbed485c2aa14bebae",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2604.13536": {
+    "title": "Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems",
+    "official_index_title": "YoloFS",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Don_t_Let_AI_Agents_YOLO_Your_Files_Information_and_Control_in_Agent-Native_Filesystems.pdf",
+    "sha256": "e5d55c3faa7219b2f841f95f519266054b6c27d02b46cee07c5a46ca7aebf653",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2604.28138": {
+    "title": "Crab: A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes",
+    "official_index_title": "Crab",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Crab_A_Semantics-Aware_Checkpoint_Restore_Runtime_for_Agent_Sandboxes.pdf",
+    "sha256": "faa2188190cc191240596a92487b86df4fda75e345da8b3b41542773c0ab23c0",
+    "acquired_on": "2026-12-09"
+  },
+  "https://arxiv.org/abs/2611.10453": {
+    "title": "BunshinRL: Whole-Workspace Forking for Agentic Reinforcement Learning Rollouts",
+    "official_index_title": "BunshinRL",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/BunshinRL_Whole-Workspace_Forking_for_Agentic_Reinforcement_Learning_Rollouts.pdf",
+    "sha256": "7cd62636bf4bf9ae3bb34925ae705459d0f95a71cb6b1bbae9fcfdbac5056b4c",
+    "acquired_on": "2026-12-09"
   }
 }

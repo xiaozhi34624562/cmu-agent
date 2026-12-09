@@ -44,6 +44,7 @@ VENDOR = {
     "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js": ROOT / "site/vendor/bootstrap.bundle.min.js",
 }
 ALTERNATE_READINGS = {
+    "https://doi.org/10.1145/3600006.3613147": "https://www.cs.cmu.edu/~rvinayak/papers/s3-fifo-sosp-2023-fifo-queues-are-all-you-need-for-cache-eviction.pdf",
     "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
     "https://docs.nvidia.com/cuda/cuda-c-programming-guide/": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Programming_Guide.pdf",
     "https://doi.org/10.1177/1094342005051521": "https://www.mcs.anl.gov/~thakur/papers/ijhpca-coll.pdf",

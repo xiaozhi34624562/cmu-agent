@@ -11,7 +11,7 @@
 1. **一行对应一讲或一份作业。** 先沿“主讲义”确定本讲的问题，再配合“中文讲解”逐段学习；“全部资料”包含指定 readings、references、嘉宾和其他学习材料，按讲义主线穿插阅读。四门课的所有内容均保留。
 2. **遇到作业行就做作业。** 按正式原题完成必做要求，不等四门课全部看完才开始；同一时间只推进一项主要编码作业。
 3. **遇到“回访”只补本行明确的章节/目标。** 本讲所有部分、指定阅读与相应练习完成后，才标记整讲完成；不是把同一讲重新从头看一遍。
-4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** 12/2 核对后已更新 MIT 与 Stanford 资料，CMU 与 Harvard 未新增公开讲义。MIT W7 已复核旧版教程的引用，W9 使用现行版。版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
+4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** 12/9 核对后新增 Harvard 两讲与 Stanford 一讲，见第 75、76 与 53 步。MIT W7 已复核旧版教程的引用，W9 使用现行版。版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
 
 你当前的掌握程度和每周投入时间尚未测量，所以这里给出明确顺序和验收，不编造完成日期或已学进度。
 
@@ -144,7 +144,7 @@
 | <a id="step-50"></a>50 | Stanford 17 · Agent Safety & Guardrails | [中文讲解](329z/17.AgentSafetyGuardrails/notes.zh-CN.md) · [主讲义](329z/17.AgentSafetyGuardrails/slides/lecture17.pdf) · [全部资料](329z/17.AgentSafetyGuardrails/SOURCES.md) | 结合隐私与注入风险，检查授权、沙箱、人工审批和可审计性。 |
 | <a id="step-51"></a>51 | CMU 16 · Agents and the Future of Work（10/27） | [中文讲解](11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md) · [主讲义](11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf) · [全部资料](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | 理解自动化与增强的不同评价；用真实工作任务和人类交付要求定义价值。 |
 | <a id="step-52"></a>52 | CMU 19 · Human-Agent Interaction（11/10） | [89页讲义](11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf) · [全部资料](11-768/19.HumanAgentInteraction/SOURCES.md) · [完整中文讲解](11-768/19.HumanAgentInteraction/notes.zh-CN.md) | 讲义与阅读已归档；按正式内容学习人工接管、反馈与人机协作。 |
-| <a id="step-53"></a>53 | Stanford 19 · Personal Agents | [全部资料](329z/19.ProactiveAgents/SOURCES.md) · **待讲义** | 先读用户建模的指定阅读和下一步动作预测的延伸阅读，再对照讲义讨论主动触发与用户授权。 |
+| <a id="step-53"></a>53 | Stanford 19 · Proactive Agents | [中文讲解](329z/19.ProactiveAgents/notes.zh-CN.md) · [资料](329z/19.ProactiveAgents/SOURCES.md) | 读用户建模与下一步动作预测的实验，再用打断成本判断系统应何时等待、建议或行动。 |
 
 **本阶段验收：** 在长期项目实际测试工具写入后崩溃、超时/限流、重启恢复、取消、权限拒绝和回滚；说明哪些情况仍需人工处理。
 
@@ -191,14 +191,14 @@
 | <a id="step-70"></a>70 | Harvard 12 · Batching, Paging & Parallelism（11/4） | [59页主讲义](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/11_llm_serving_basics_3.pdf) · [全部资料](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md) · **中文讲解暂缓** | 从迭代批处理到 KV 分页、调度与多卡并行；配 CPU 算例、代价和诊断。 |
 | <a id="step-71"></a>71 | **Harvard HW4 · Mads-Serve** | [原题](2680/site/assignments/assignment4.html) · [作业讲义](2680/assignment/assignment-4/assignment4.pdf) · [starter](2680/assignment/assignment-4/SOURCES.md) | 完成原题的服务实现与实验，先留下端到端基线。后续课程未有讲义时，按已公开 handout 推进其允许的部分。 |
 | <a id="step-72"></a>72 | Harvard 13 · Speculative Decoding | [78页讲义](2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf) · [全部资料](2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) · [完整中文讲解](2680/13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md) | 理解 speculative decoding 的适用条件，测量端到端收益。 |
-| <a id="step-73"></a>73 | Harvard 14 · Scheduling & Prefix Caching | [全部资料](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) · **待讲义/分享材料** | 待讲义；连接调度、prefix reuse、等待时间与吞吐。 |
+| <a id="step-73"></a>73 | Harvard · 调度与前缀缓存专题 | [中文讲解](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) · [原第 14 课阅读](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) | 先读 12/2 讲义中的工作流调度与前缀缓存，再在第 76 步串起请求全程。 |
 | <a id="step-74"></a>74 | Harvard 16 · KV Cache & Model Architectures | [全部资料](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) · **待讲义/分享材料** | 待讲义；分析 KV cache 优化与模型架构对容量和性能的影响。 |
-| <a id="step-75"></a>75 | Harvard 15 · Pruning & Quantization | [全部资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) · **待讲义/分享材料** | 待讲义；分析剪枝/量化的质量、内存和真实速度取舍。 |
-| <a id="step-76"></a>76 | Harvard 17 · Routing & Load Balancing | [全部资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) · **待讲义/分享材料** | 待讲义；分析 routing、load balancing 与不同请求的服务质量。 |
+| <a id="step-75"></a>75 | Harvard 15 · Quantization | [中文讲解](2680/15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md) · [资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | 手算一次量化误差，再解释权重、激活与 KV cache 降位宽各自解决什么瓶颈。 |
+| <a id="step-76"></a>76 | Harvard 17 · Systems for agents | [中文讲解](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) · [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | 沿同一次任务跟踪路由、排队、缓存与沙箱恢复，比较模型单步延迟与任务总时长。 |
 | <a id="step-77"></a>77 | Harvard 20 · Why Infrastructure Sets the Pace of AI | [全部资料](2680/20.GuestLectureWhyInfrastructureSetsThePaceOfAI/SOURCES.md) · **待讲义/分享材料** | 待嘉宾材料；用前面的测量理解基础设施为什么约束可实现的 AI 产品。 |
 | <a id="step-78"></a>78 | Harvard 24 · Showcase Your Serving Engine（11/18） | [全部资料](2680/24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign/SOURCES.md) · **分享PDF需密码** | Assignment4学生展示文件已原样归档，正文暂不可读，不计为已取得可读讲义；目录名保留原稳定编号。 |
 | <a id="step-79"></a>79 | **Harvard HW5 · Mads-Stack** | [完整原题](2680/site/assignments/assignment5.html) · [6页作业PDF](2680/assignment/assignment-5/assignment5.pdf) · [starter与来源](2680/assignment/assignment-5/SOURCES.md) | 正式材料已公开，按原题完成任务、实验与提交；保留starter未实现部分。 |
-| <a id="step-80"></a>80 | Harvard 25 · 历史分享占位 | [历史入口](2680/25.StudentSharingIV/SOURCES.md) | 当前12/2已改为Routing课程，不再额外安排一次旧分享课。 |
+| <a id="step-80"></a>80 | Harvard 25 · 历史分享占位 | [历史入口](2680/25.StudentSharingIV/SOURCES.md) | 当前 12/2 已改为 Agent 服务系统课，不再额外安排一次旧分享课。 |
 
 **本阶段验收：** 在同一 Agent 工作负载下拆解排队、模型推理、工具和传输耗时；报告质量、TTFT/TPOT、吞吐、显存与成本，完成已公开原题要求。
 
@@ -255,7 +255,7 @@
 |---|---|---|
 | <a id="project-stanford"></a>Stanford project | 阶段 1 proposal → 阶段 4 midpoint → 阶段 8 final | [项目要求](329z/project/SOURCES.md)：任务/数据/环境、工作原型、评测、报告与演示；官网演示明确为 12/09 15:30–18:30，最终报告截止为 12/11 23:59；均为 Pacific Time。 |
 | <a id="project-cmu"></a>CMU mini research project | 阶段 3 问题/proposal → 阶段 5 check-in → 阶段 8 report/poster | [项目要求](11-768/project/SOURCES.md)：研究问题、基线、机制实验与反例；11/05 project hours、12/01 和 12/03 poster 均保留。完整项目指南已归档：2–4人，Project Hours 5%、Poster 15%、Report 30%；报告ACL格式正文6–9页。报告12/4 23:59截止，可使用最多3天late days至12/7 23:59；官网未注明时区，Project Hours与Poster不可late days。 |
-| <a id="project-harvard"></a>Harvard project | 阶段 3 proposal → 阶段 6 性能/产品实验 → 阶段 8 final | [正式要求](2680/project/SOURCES.md)：选择 product/research track；按原题完成比较、消融、反例、成本与可复现报告；12/07 poster/demo 保留。 |
+| <a id="project-harvard"></a>Harvard project | 阶段 3 proposal → 阶段 6 性能/产品实验 → 阶段 8 final | [正式要求](2680/project/SOURCES.md)：选择 product/research track；按原题完成比较、消融、反例、成本与可复现报告；12/7 展示（SEC 1.402，10:00–13:00），12/8 提交最终博客，代码仓库可选。 |
 | <a id="project-mit-proposal"></a>MIT W4 · Project Proposal | 阶段 3 结束前 | [W4 活动](MAS.S62/4.ProjectProposalPresentations/SOURCES.md) · [本学期大纲](MAS.S62/site/syllabus/ai4ai-syllabus.pdf)：明确演化对象、研究问题与可信评测，提交相关工作综述和初步基线结果，并做 proposal 展示。 |
 | <a id="project-mit-midterm"></a>MIT W8 · Project Midterm | 阶段 7 的模型实验形成基线后 | [W8 活动](MAS.S62/8.ProjectMidtermPresentations/SOURCES.md)：说明已得到的证据、失败与下一步假设。 |
 | <a id="project-mit-final"></a>MIT W13 · Project Final | 阶段 8 收束 | [W13 活动](MAS.S62/13.ProjectFinalPresentations/SOURCES.md) · [项目入口](MAS.S62/project/SOURCES.md)：W13（12/2）期末展示，最终报告按官方大纲在W14提交；项目入口中的往届案例仅供参考。 |
@@ -303,6 +303,6 @@
 - 每讲以 lecture slides 决定主线，readings 补机制与证据，references 补背景与实现；讨论课按正式阅读要求组织。每个“全部资料”入口都保留未取得材料的状态。
 - 一个阶段可以“可执行部分完成，仍有待回访项”。后续讲义未发布时，继续前置已满足的任务；不把占位、阅读过概要或下载文件记成学会。
 - 同 URL 正文修订时保留来源版本，复查受影响的讲解、页码和作业约束；日期变更只调整课表，知识依赖有变化才重排步骤。
-- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[12/2 核对来源](syllabus-snapshots/2026-12-02/README.md)。
+- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[12/9 核对来源](syllabus-snapshots/2026-12-09/README.md)。
 
 学到 Senior 所需的证据包括：能运行、能解释失败、能做设计取舍、能在变化的任务中检验边界，并让他人理解和复现。课程项目提供练习场，真实运行维护和协作继续检验这些能力。

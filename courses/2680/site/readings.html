@@ -1239,7 +1239,7 @@
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3</strong></a><span class="reading-subtitle">Technical Report</span><span class="reading-also">also <a href="#nov-11">Nov 11</a></span></td>
+<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3</strong></a><span class="reading-subtitle">Technical Report</span><span class="reading-also">also <a href="#nov-11">Nov 11</a>, <a href="#nov-30">Nov 30</a></span></td>
 <td>2024</td>
 <td>
 <p><strong>Background.</strong> An open-weight mixture-of-experts model at frontier scale, 671B total parameters with 37B activated per token, pretrained on 14.8T tokens for 2.788M H800 GPU hours. By 2024 the frontier labs had stopped publishing numbers of this kind.</p>
@@ -1654,7 +1654,7 @@
 <th colspan="3" scope="colgroup">Prefix caching</th>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2312.07104" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SGLang / RadixAttention</strong></a><span class="reading-subtitle">SGLang: Efficient Execution of Structured Language Model Programs</span><span class="reading-also">also <a href="#nov-30">Nov 30</a></span></td>
+<td><a href="https://arxiv.org/abs/2312.07104" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SGLang / RadixAttention</strong></a><span class="reading-subtitle">SGLang: Efficient Execution of Structured Language Model Programs</span><span class="reading-also">also <a href="#dec-02">Dec 2</a></span></td>
 <td>2023</td>
 <td>
 <p><strong>Background.</strong> Chat turns, few-shot prompts, agent loops, and shared system prompts resend token sequences the server has already processed. Serving systems of the time freed a request's KV cache the moment the request finished.</p>
@@ -1917,7 +1917,7 @@
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3 MTP</strong></a><span class="reading-subtitle">DeepSeek-V3 Technical Report</span><span class="reading-also">also <a href="#oct-19">Oct 19</a></span></td>
+<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3 MTP</strong></a><span class="reading-subtitle">DeepSeek-V3 Technical Report</span><span class="reading-also">also <a href="#oct-19">Oct 19</a>, <a href="#nov-30">Nov 30</a></span></td>
 <td>2024</td>
 <td>
 <p><strong>Background.</strong> Medusa adds draft heads to a finished model and trains them afterwards, so the heads learn from a fine-tuning dataset rather than from the data the model was pretrained on. DeepSeek-V3 is a 671B-parameter mixture-of-experts model whose report describes its architecture, pretraining, and post-training together.</p>
@@ -2305,7 +2305,7 @@
 </table>
 </div>
 </div>
-<div class="subsection reading-meeting" id="nov-16">
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/1911.02150 https://arxiv.org/abs/2305.13245 https://arxiv.org/abs/2405.04434 https://arxiv.org/abs/2502.11089 https://arxiv.org/abs/2312.00752" id="nov-16">
 <h2><span class="reading-date">Nov 16</span> Efficient LLM serving: KV-cache optimization and model architectures</h2>
 <p>A cache entry is a product of four dimensions, heads times layers times tokens times dimensions,
           and every group below attacks one of them. Multi-query and grouped-query attention share heads, latent
@@ -2496,17 +2496,17 @@
 </table>
 </div>
 </div>
-<div class="subsection reading-meeting" id="nov-23">
-<h2><span class="reading-date">Nov 23</span> Efficient LLM serving: pruning and quantization</h2>
-<p>Quantization asks how to represent the same model with fewer bits after training. The first groups
-          establish the available number formats, explain why activation outliers make a uniform INT8 conversion
-          fail, and turn those observations into post-training weight-quantization methods. The later groups
-          extend the same question to the growing KV cache, ask which low-precision kernels turn smaller tensors
-          into speed, and follow the numerical effects into fine-tuning, extreme formats, and model reliability.
-          Rotations change the distribution before quantization, while pruning removes values or structures
-          instead of representing them more compactly. Read every group against the same test: a reduction in
-          bits or FLOPs matters only when the hardware executes less work and the model retains the behavior the
-          application needs.</p>
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/2209.05433 https://arxiv.org/abs/2510.25602 https://arxiv.org/abs/2208.07339 https://arxiv.org/abs/2210.17323 https://arxiv.org/abs/2306.00978 https://arxiv.org/abs/2402.02750" id="nov-30">
+<h2><span class="reading-date">Nov 30</span> Efficient LLM serving: quantization</h2>
+<p>Quantization asks how to represent the same model with fewer bits. The first groups establish the
+          available number formats, explain why activation outliers make a uniform INT8 conversion fail, and
+          turn those observations into post-training weight-quantization methods. The later groups extend the
+          same question to the growing KV cache, ask which low-precision kernels and model file formats turn
+          smaller tensors into speed in deployment, and follow the numerical effects into fine-tuning,
+          low-precision training, extreme formats, and model reliability. Rotations change the distribution
+          before quantization, while pruning removes values or structures instead of representing them more
+          compactly. Read every group against the same test: a reduction in bits or FLOPs matters only when the
+          hardware executes less work and the model retains the behavior the application needs.</p>
 <div class="table-responsive">
 <table class="table table-hover readings-table">
 <thead>
@@ -2541,6 +2541,30 @@
 <p><strong>Findings.</strong> Across CNNs, RNNs, and transformer models as large as 175B parameters, FP8 training matches the quality of the corresponding 16-bit sessions without changing their hyperparameters.</p>
 <p><strong>Why it matters.</strong> It presents a format as an allocation of dynamic range, and the tensor's role in the computation as what decides the allocation. Once E4M3 and E5M2 read that way, the 4-bit microscaling formats below are the same tradeoff with less to spend.</p>
 <p><strong>Adoption.</strong> E4M3 and E5M2 are the two FP8 types in NVIDIA's Transformer Engine and in Hopper and Blackwell tensor cores, and they are PyTorch's float8_e4m3fn and float8_e5m2; vLLM serves FP8 weights and KV cache in them.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.16626" rel="noopener noreferrer" target="_blank"><strong class="reading-name">HiF8</strong></a><span class="reading-subtitle">Ascend HiFloat8 Format for Deep Learning</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> FP8 training splits its 8 bits two ways: E4M3 for weights and activations and E5M2 for activation gradients, each with per-tensor scaling. FP16 mixed precision needed one format and only a global loss scale, because FP16 covers 40 powers of two (binades).</p>
+<p><strong>Problem.</strong> A fixed split at 8 bits gives up either the range gradients need or the precision weights and activations need, so no single FP8 type covers every GEMM input. Posit formats vary the split with magnitude, but the authors report that 8-bit posits do not balance precision and range well enough for training.</p>
+<p><strong>Key idea.</strong> Add a prefix-coded dot field after the sign that states how many exponent bits follow, so values with exponent magnitude up to 3 keep 3 mantissa bits, 4-7 keep 2, and 8-15 keep 1. A denormal mode extends the range to 38 binades and a maximum magnitude of 32,768, against 18 binades for E4M3 and 32 for E5M2 when subnormals are counted.</p>
+<p><strong>Findings.</strong> With simulated HiF8 (no hardware supported it when the paper was written), casting the GEMM inputs of FP16 mixed-precision training to HiF8 changes validation perplexity by -0.08 to +0.13 across T5-11B, GPT-3-style models from 350M to 13B parameters, and LLaMA-7B and 13B. For post-training inference, a direct cast adds at most 0.06 WikiText-2 perplexity on LLaMA-7B, 13B, and 65B, while OPT-66B rises from 7.74 to 106.9 and recovers to 8.16 with per-tensor scaling or 7.92 with SmoothQuant.</p>
+<p><strong>Why it matters.</strong> It is the lecture's example of tapered precision: the split between range and precision changes with each value's magnitude inside one format, instead of being fixed per tensor by choosing E4M3 or E5M2. Its FP16-like range lets the paper train the convolutional and smaller transformer networks with FP16's global loss scaling and no per-tensor scales, although some of the LLM runs add per-tensor scaling.</p>
+<p><strong>Adoption.</strong> vLLM-Ascend stores the KV cache of GLM-5.3-Flash's sparse-attention MLA layers in HiF8 on Huawei's Ascend 950 accelerators, which support HiF8 in hardware, using one byte per cached element instead of BF16's two.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.10537" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MX formats</strong></a><span class="reading-subtitle">Microscaling Data Formats for Deep Learning</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> FP8 and INT8 hardware maps each tensor into the format's range with one scale factor per tensor. Research formats that attach a scale to each small block of a tensor had worked better below 8 bits, but none was an open standard.</p>
+<p><strong>Problem.</strong> Below 8 bits, per-tensor scaling is insufficient because the formats' dynamic range is too narrow. A block-scaled format then has to satisfy three requirements at once: low hardware cost, accuracy close to FP32, and use in existing training and inference frameworks without changes to the recipe.</p>
+<p><strong>Key idea.</strong> Each block of 32 elements shares one 8-bit power-of-two scale (E8M0), and the elements are FP8, FP6, FP4, or INT8, giving MXFP8, MXFP6, MXFP4, and MXINT8. MXFP4 therefore costs 4 + 8/32 = 4.25 bits per value, and the authors, from Microsoft, AMD, Intel, Meta, NVIDIA, and Qualcomm, publish the formats as an Open Compute Project specification.</p>
+<p><strong>Findings.</strong> In GPU emulation, GPT-style models from 20M to 1.5B parameters trained with MXFP6 (E3M2) weights, activations, and gradients, reusing FP32-tuned hyperparameters, reach a final loss within 0.03 of FP32 (2.75 versus 2.74 at 1.5B). Direct-cast MXINT8 inference matches FP32 within the standard deviation on GPT-3 175B and LLaMA-7B, while direct-cast MXFP4 raises LLaMA-7B WikiText perplexity from 9.488 to 27.201.</p>
+<p><strong>Why it matters.</strong> MX is the standardized form of the lecture's block-scale slide, in which an outlier coarsens only its own block, and it makes the scale's cost explicit in bits per value. Its power-of-two scale is what NVFP4 replaces with a 16-element E4M3 scale, and because the scale runs along one axis, quantizing a matrix and transposing it do not commute, so training must store a weight and its transpose separately.</p>
+<p><strong>Adoption.</strong> NVIDIA's Transformer Engine provides an MXFP8 training recipe with 32-element E8M0 scales, gpt-oss ships its mixture-of-experts weights in MXFP4, and llama.cpp's GGUF format includes an MXFP4 tensor type.</p>
 </td>
 </tr>
 <tr>
@@ -2604,6 +2628,18 @@
 <p><strong>Why it matters.</strong> It is the useful baseline because it names all three pieces of the problem at once: the scheme, the accuracy recovery, and the kernel. Read it as the reminder that a reported bit width is half a claim, and whether a kernel exists is the other half.</p>
 </td>
 </tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2306.03078" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SpQR</strong></a><span class="reading-subtitle">A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> GPTQ made 3-4 bit weight quantization practical, but at those widths it still lost measurable perplexity, especially on models of 1-10B parameters that fit edge devices. LLM.int8() had kept outlier activation features at 16 bits, which left open whether weights have outliers of their own.</p>
+<p><strong>Problem.</strong> Weight quantization error is concentrated: in some layers 1% of the weights account for more than 75% of the total error, and those weights appear both as small structured groups and as isolated entries. Under group-wise quantization, one such weight stretches its group's range and coarsens the grid for every other weight in the group.</p>
+<p><strong>Key idea.</strong> Two mechanisms. First, mark as an outlier any weight whose retention at 16 bits lowers the GPTQ layer-output error by at least a threshold, store those weights (under 1% of the total) in a compressed-sparse-row matrix, and compute group statistics without them. Second, use very small groups (8-16 weights) and quantize each group's scale and zero point to 3 bits, so the small groups add little metadata.</p>
+<p><strong>Findings.</strong> On LLaMA-65B at 3.90 average bits per parameter, SpQR reaches a WikiText-2 perplexity of 3.68, against 3.83 for 4-bit GPTQ and 3.53 at 16 bits. At 4.63-4.71 bits it stays within 1% of 16-bit perplexity from LLaMA-7B to LLaMA-65B, and its kernel generates 57 tokens per second for LLaMA-7B at batch size 1 on an A100, against 47 at FP16.</p>
+<p><strong>Why it matters.</strong> It is the lecture's weight-side case of keeping outliers in higher precision, the strategy LLM.int8() applies to activations. The cost is an irregular sparse path that needs its own kernel, and the paper runs its sparse multiply separately from the dense one; LQER's low-rank branch and AWQ's uniform format are both arranged to avoid that path.</p>
+<p><strong>Adoption.</strong> Hugging Face Transformers loads SpQR-quantized checkpoints through a dedicated integration.</p>
+</td>
+</tr>
 <tr class="reading-topic">
 <th colspan="3" scope="colgroup">Post-training weight quantization</th>
 </tr>
@@ -2652,6 +2688,52 @@
 <p><strong>Findings.</strong> On Llama models at 3 bits, SqueezeLLM reduces the perplexity gap from FP16 by up to 2.1× relative to methods under the same memory budget. Its A6000 implementation runs up to 2.3× faster than the paper's baseline.</p>
 <p><strong>Why it matters.</strong> It splits low-bit failure into two causes with separate fixes, bad level placement and a few extreme values, and it establishes a sparse side path as the alternative to widening the format for every weight.</p>
 <p><strong>Adoption.</strong> vLLM ships a dedicated SqueezeLLM quantization path and kernel.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://dropbox.github.io/hqq_blog/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">HQQ</strong></a><span class="reading-subtitle">Half-Quadratic Quantization of Large Machine Learning Models</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> Post-training quantization methods differ in what they need. Data-free methods such as round-to-nearest and NF4 read only the weights, while calibration-based methods such as GPTQ and AWQ also run sample inputs through the model, which improves accuracy at low bit widths but adds forward passes over a calibration set and makes the result depend on the chosen data.</p>
+<p><strong>Problem.</strong> A data-free quantizer still has to choose each group's scale and zero point from the weights alone. Minimizing squared weight error lets the few largest errors dominate that choice, so the fit serves the outliers at the expense of the remaining weights in the group.</p>
+<p><strong>Key idea.</strong> Keep each group's min-max scale and fit only the zero point, minimizing an ℓp norm of the weight reconstruction error with p &lt; 1 (the post uses p = 0.7), a loss that tolerates a few large errors. Half-quadratic splitting turns this non-convex problem into two alternating closed-form updates (a generalized soft-thresholding step and a zero-point update), so the solver needs no gradients or calibration data and runs in half precision on the GPU.</p>
+<p><strong>Findings.</strong> At 4 bits with group size 64, HQQ's Llama-2-70B WikiText-2 perplexity is 3.19, against 3.20 for AWQ and 3.23 for GPTQ at the same group size. At 2 bits with group size 16, the 70B model reaches 4.12 using 30.3 GB of runtime GPU memory, against 4.63 using 25.6 GB for full-precision Llama-2-13B. The post reports quantizing Llama-2-70B in under five minutes without calibration data.</p>
+<p><strong>Why it matters.</strong> It is the robust-fit option among the lecture's data-free methods: it keeps the weight-only objective of round-to-nearest and NF4 but changes the loss, and at 4 bits that change matches calibration-based accuracy on Llama-2-70B without calibration data. Its objective still compares weights to weights, so it cannot weight each error by the activations that multiply it the way GPTQ and AWQ do. A follow-up, <a href="https://dropbox.github.io/1bit_blog/" rel="noopener noreferrer" target="_blank">HQQ+</a>, adds trainable low-rank adapters to an HQQ backbone to recover accuracy at 1-2 bits.</p>
+<p><strong>Adoption.</strong> Hugging Face Transformers integrates HQQ through HqqConfig, which quantizes a model to 1, 2, 3, 4, or 8 bits while it loads.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.05516" rel="noopener noreferrer" target="_blank"><strong class="reading-name">AutoRound</strong></a><span class="reading-subtitle">Optimize Weight Rounding via Signed Gradient Descent for the Quantization of LLMs</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> Round-to-nearest decides each weight's rounding independently of every other weight. AdaRound showed on smaller networks that learning whether each weight rounds up or down, against the layer's output, recovers accuracy, and FlexRound extended the idea, but its official settings tune each block for 5,000 steps with hyperparameters set per model and task.</p>
+<p><strong>Problem.</strong> Learning rounding decisions for an LLM with Adam needs a tuned learning rate, and within a small step budget the variation in gradient magnitude keeps the decisions from converging. The decision space is bounded, however: a weight's rounding offset matters only within half a quantization step in each direction.</p>
+<p><strong>Key idea.</strong> Add a learnable offset in [-0.5, 0.5] to each weight before rounding and two learnable clipping factors to each group's range, then tune them block by block for 200 steps of signed gradient descent against the block's output error on calibration data (the paper names the method SignRound; Intel releases it as AutoRound). Signed steps ignore gradient magnitude, and a learning rate decaying linearly from 0.005 over 200 steps caps each offset's total movement at 0.5, the range in which its rounding can change. The tuned offsets fold into the stored integers, so inference costs nothing extra.</p>
+<p><strong>Findings.</strong> At 2 bits with group size 128, average zero-shot accuracy across 11 tasks is 52.71 for Mistral-7B, against 39.61 for GPTQ and 63.30 at 16 bits; for Llama-2-70B it is 61.69, against 51.31 for OmniQuant and 66.12 at 16 bits. On one A100 80GB with 512 calibration samples, quantizing Llama-2-70B to 4-bit per-channel weights takes 9,116 seconds, against 18,517 for GPTQ.</p>
+<p><strong>Why it matters.</strong> It is the lecture's other smarter-rounding method next to GPTQ. GPTQ compensates rounding error with a closed-form second-order update, while AutoRound learns the rounding decisions by gradient steps on block output, which places it with learning-based methods such as OmniQuant even though it tunes only rounding offsets and clipping ranges. Its margin over the baselines grows as the bit width falls.</p>
+<p><strong>Adoption.</strong> Hugging Face Transformers loads AutoRound checkpoints through AutoRoundConfig, and vLLM documents serving AutoRound W4A16 checkpoints on Intel platforms.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.08302" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LoRC</strong></a><span class="reading-subtitle">ZeroQuant-V2: Exploring Post-training Quantization in LLMs from Comprehensive Study to Low Rank Compensation</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> ZeroQuant-V2 measured round-to-nearest, GPTQ, and ZeroQuant on OPT and BLOOM models from 125M to 176B parameters, in weight-only and weight-and-activation settings. INT8 weight-only quantization changed perplexity by less than 0.05, but no existing method recovered the original quality with INT4 weights or with INT4 weights and INT8 activations, and fine-grained grouping (block sizes 64-256) narrowed the gap without closing it.</p>
+<p><strong>Problem.</strong> After the best available solver has run, every weight matrix still carries a residual error, the difference between its original and quantized values. Raising the bit width of every weight to remove that error costs memory across the whole matrix.</p>
+<p><strong>Key idea.</strong> Approximate the error with a rank-m product from its truncated singular value decomposition and add it back, so the layer computes with the quantized matrix plus two thin factors. The error's spectrum flattens after about the eighth component, so rank 8 is enough, storing the factors in INT8 instead of FP16 changes perplexity by at most 0.03, and the added parameters are 3m/(2h) of the model for hidden size h (at most 1.6% at rank 8 when h is at least 768).</p>
+<p><strong>Findings.</strong> With 3-bit per-row GPTQ weights, rank-8 INT8 LoRC lowers OPT-66B's perplexity averaged over WikiText-2, PTB, and C4 from 17.77 to 10.63, against 10.33 at 16 bits. With 2-bit weights, the same correction lowers it from 225.45 to 13.01.</p>
+<p><strong>Why it matters.</strong> It is the base case of the lecture's low-rank fix: instead of rounding better, it adds a small high-precision branch that cancels the largest components of the remaining error, and it composes with any quantizer, including GPTQ and fine-grained grouping. The correction is computed from the error by SVD rather than trained, which distinguishes it from QLoRA-style adapters and HQQ+. LQER keeps this structure and changes which error the SVD approximates.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2402.02446" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LQER</strong></a><span class="reading-subtitle">Low-Rank Quantization Error Reconstruction for LLMs</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Adding a truncated SVD of the quantization error back to the quantized weight recovers accuracy, as LoRC showed. Weight-and-activation methods below 8 bits usually lost more than 1% average downstream accuracy, and methods that keep outliers at 16 bits, such as LLM.int8() and SpQR, must scatter and gather values at irregular memory locations.</p>
+<p><strong>Problem.</strong> For most layers the singular values of the raw quantization error decay slowly, so a low-rank approximation needs a high rank. On OPT-1.3B (hidden size 2048) with 3-bit weights and 8-bit activations, plain error reconstruction needs a rank of about 600 to approach FP16 perplexity.</p>
+<p><strong>Key idea.</strong> Scale each input-channel row of the error by a factor derived from calibration activation magnitudes before the SVD, then undo the scaling inside one low-rank factor. This variant, L2QER, moves the errors on weights that see large activations into the top singular components, so rank 64 suffices in the same OPT-1.3B setting. Inference computes one dense low-precision matmul plus two thin high-precision matmuls with no scatter or gather, and calibration profiles 32 samples without gradient-based optimization.</p>
+<p><strong>Findings.</strong> With 4-bit weights and 8-bit activations in MXINT (integers sharing one exponent per block) and rank 32, L2QER's average accuracy across six downstream tasks on nine OPT, LLaMA, and LLaMA-2 models from 6.7B to 70B parameters is 0.3 percentage points below FP16. On LLaMA-7B at W4A8, the WikiText-2 perplexity increase over FP16 is 0.50 for plain MXINT, 0.39 for unscaled error reconstruction, and 0.22 for L2QER.</p>
+<p><strong>Why it matters.</strong> It applies the lecture's move from weight-space to output-space error to the low-rank fix: LoRC approximates the weight error itself, while LQER approximates the error weighted by the activations it will multiply, the same reason GPTQ and AWQ use activation statistics. It also handles outliers with a dense, regular low-rank branch instead of the sparse high-precision path of LLM.int8() and SpQR.</p>
 </td>
 </tr>
 <tr class="reading-topic">
@@ -2738,6 +2820,18 @@
 <p><strong>Why it matters.</strong> It answers a question the quantization papers leave open, which is why the accuracy-optimal bit width is never the one you can serve. Move layout into the compiler and the bit width becomes a parameter you search rather than a kernel you commission.</p>
 </td>
 </tr>
+<tr>
+<td><a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md" rel="noopener noreferrer" target="_blank"><strong class="reading-name">GGUF</strong></a><span class="reading-subtitle">GGUF (ggml)</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> llama.cpp runs quantized LLMs on CPUs and consumer GPUs. Its legacy quantization types, such as Q4_0 and Q8_0, give each block of 32 weights one FP16 scale (4.5 and 8.5 bits per weight), and before GGUF its models were stored in the GGML, GGMF, and GGJT file formats.</p>
+<p><strong>Problem.</strong> Those file formats kept hyperparameters as an untyped list and did not record the model architecture, so a new hyperparameter broke existing readers without a way to detect it, and each architecture needed its own conversion script. On the quantization side, a 16-bit scale per 32 weights costs 0.5 bits per weight, and rounding each weight to the nearest level ignores how strongly the activations amplify its error.</p>
+<p><strong>Key idea.</strong> Store the model as one file: a header, typed key-value metadata (architecture, hyperparameters, and tokenizer), a table of tensor names, shapes, types, and offsets, and tensor data aligned for memory mapping. K-quants group 256 weights into a super-block with an FP16 scale and quantize the sub-block scales too (6-bit in Q4_K, 4.5 bits per weight). I-quants add non-uniform grids and codebooks of frequent weight patterns, down to 2.0625 bits per weight in IQ2_XXS, and an importance matrix of mean squared activations from calibration text weights the rounding error.</p>
+<p><strong>Findings.</strong> In the k-quants pull request, Q4_K_M (Q6_K for half of the attention value and feed-forward down-projection tensors, Q4_K elsewhere) raises LLaMA-7B WikiText perplexity from 5.9066 at F16 to 5.9601 with a file 3.4× smaller than the F16 file. Q6_K stays within 0.1% of F16 perplexity (5.9110).</p>
+<p><strong>Why it matters.</strong> It is where the lecture's quantization ideas reach local deployment: block scales, quantized scales, non-uniform grids, codebooks, and activation-weighted rounding all appear as named tensor types that one runtime loads from one file. The bits-per-weight figures include the scales, so they compare directly with the lecture's bits-per-weight accounting.</p>
+<p><strong>Adoption.</strong> Ollama imports GGUF files directly, and the Hugging Face Hub has a GGUF metadata and tensor viewer and documents GGUF use with llama.cpp, LM Studio, GPT4All, and Ollama.</p>
+</td>
+</tr>
 <tr class="reading-topic">
 <th colspan="3" scope="colgroup">Quantized fine-tuning</th>
 </tr>
@@ -2750,6 +2844,54 @@
 <p><strong>Key idea.</strong> Backpropagate through a frozen 4-bit base model into 16-bit LoRA adapters. NormalFloat 4 represents normally distributed weights, double quantization compresses the quantization constants, and paged optimizers absorb memory spikes.</p>
 <p><strong>Findings.</strong> QLoRA fine-tunes a 65B-parameter model on one 48 GB GPU while matching the task performance of full 16-bit fine-tuning. The reported Guanaco model trains in 24 hours on one GPU and reaches 99.3% of ChatGPT's score on the paper's Vicuna evaluation.</p>
 <p><strong>Why it matters.</strong> The precision of frozen weights and the precision of trainable updates become separate decisions. This composition makes large-model fine-tuning a memory-allocation problem rather than a requirement for a multi-GPU training cluster.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.14852" rel="noopener noreferrer" target="_blank"><strong class="reading-name">PV-Tuning</strong></a><span class="reading-subtitle">Beyond Straight-Through Estimation for Extreme LLM Compression</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> At 1-2 bits per parameter, gains from better one-shot quantizers are flattening, and the most accurate methods, QuIP# and AQLM, add fine-tuning on calibration data. That fine-tuning either updates only continuous parameters such as codebooks and scales, or updates the discrete codes through a straight-through estimator (STE).</p>
+<p><strong>Problem.</strong> Discrete code assignments have no gradient. Updating only the continuous parameters leaves most of the representation fixed, and STE applies a gradient computed at the dequantized weights as if rounding were the identity, which is unstable for heavily quantized LLMs and has no convergence guarantee.</p>
+<p><strong>Key idea.</strong> Alternate two steps against a global objective, the KL divergence from the original model's outputs. The P step fixes the code assignments and updates codebooks and scales by backpropagation; the V step fixes those values and reassigns codes only for the subset of weights with the largest gradients, sized so that each update changes the weights by at most 1% in norm. The result keeps the original representation, so existing inference kernels serve it.</p>
+<p><strong>Findings.</strong> On Llama-2-7B quantized with 2.14-bit GPTQ, WikiText-2 perplexity is 3,290 after calibration alone, 8.79 after STE fine-tuning, and 8.49 after PV-Tuning. With vector quantization, Llama-2-13B at 1.97 bits per parameter reaches 5.12, equal to 16-bit Llama-2-7B and below QuIP# at 2.01 bits (5.35).</p>
+<p><strong>Why it matters.</strong> It is the retraining end of the lecture's summary, where fine-tuning after quantization recovers what rounding alone cannot at 1-2 bits. The cost moves from the minutes of data-free methods to GPU-days: 70B models need an 8×A100 server, and the longest run took two days on eight GPUs to pass all baselines. The paper reports that this moves the Pareto-optimal bit width for Llama 2, below which compressing a larger model loses to a smaller model at the same total bytes, from 2.5 to 2.0 bits.</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">Low-precision training</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3 FP8 training</strong></a><span class="reading-subtitle">DeepSeek-V3 Technical Report</span><span class="reading-also">also <a href="#oct-19">Oct 19</a>, <a href="#nov-11">Nov 11</a></span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> FP8 training frameworks before DeepSeek-V3 scaled each tensor as a whole, often from the maximum values of earlier iterations (delayed scaling), and used E4M3 in the forward pass and E5M2 for gradients. DeepSeek-V3 is a 671B-parameter mixture-of-experts model (37B active per token) pretrained on 14.8T tokens with FP8 GEMMs.</p>
+<p><strong>Problem.</strong> A per-tensor scale is set by the largest value, so activation outliers push the remaining values toward underflow. The report also measures that FP8 GEMMs on H800 tensor cores keep only about 14 bits of accumulation precision, which produces a maximum relative error near 2% for random matrices with an inner dimension of 4,096.</p>
+<p><strong>Key idea.</strong> Run all three GEMMs of each linear layer (forward, activation gradient, and weight gradient) in E4M3, with a scale computed online for each 1×128 activation tile and each 128×128 weight block. Every 128 elements along the inner dimension, copy tensor-core partial sums into FP32 registers on CUDA cores and apply the group scales there. Keep the embedding, output head, MoE gating, normalization, and attention in BF16 or FP32, master weights and gradients in FP32, and Adam moments in BF16.</p>
+<p><strong>Findings.</strong> Against BF16 training of MoE models with about 16B total parameters on 1.33T tokens and about 230B on about 0.9T tokens, the recipe keeps the relative loss error below 0.25%. Quantizing activation gradients in 128×128 blocks instead of 1×128 tiles makes a 16B-parameter MoE run of about 300B tokens diverge.</p>
+<p><strong>Why it matters.</strong> It applies the lecture's block-scaling idea at 128-element granularity to a production pretraining run on H800 GPUs, whose FP8 GEMMs do not support per-group scales along the inner dimension, by applying the scales during the FP32 promotion step. It also shows that FP8 accuracy depends on the accumulation path and on a stated list of operators that stay in BF16 or FP32, not only on the 8-bit format.</p>
+<p><strong>Adoption.</strong> NVIDIA's Transformer Engine implements this scheme as its Float8BlockScaling recipe (1×128 blocks for activations and gradients, 128×128 for weights, with split accumulation).</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.12517" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Smooth-SwiGLU</strong></a><span class="reading-subtitle">Scaling FP8 training to trillion-token LLMs</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Standard FP8 training keeps a high-precision weight copy, quantizes to E4M3 in the forward pass and E5M2 in the backward pass, and picks each tensor's scale from earlier iterations (delayed scaling), which assumes a tensor's range changes slowly. Published FP8 LLM training runs had stopped at about 100B tokens.</p>
+<p><strong>Problem.</strong> On Llama2-7B, FP8 training diverges after about 200B tokens, a length earlier studies never reached. The paper traces the divergence to SwiGLU, which multiplies two projections of the same input: under L2 regularization the two weight vectors of some channels align, and those channels then emit sporadic large outliers into the MLP's last linear layer.</p>
+<p><strong>Key idea.</strong> Multiply the linear branch of each SwiGLU channel by a per-channel scale before quantization and divide it out after the last linear layer, so the function is unchanged and the quantized input no longer carries the outlier. At inference the scales fold into the first and third weight matrices at no cost. The paper also stores Adam's first moment in E4M3 and its second moment in E5M2.</p>
+<p><strong>Findings.</strong> Llama2-7B trained on 2T tokens with Smooth-SwiGLU and FP8 Adam moments, on 256 Intel Gaudi2 devices, matches the BF16 baseline on zero-shot accuracy and perplexity (Lambada accuracy 62.1 versus 61.98). On 8 Gaudi2 devices it raises throughput by 33.52% over BF16, against 37.08% for full FP8, which diverges, and 27.04% for keeping the SwiGLU output in BF16.</p>
+<p><strong>Why it matters.</strong> It is the lecture's example of preventing outliers during training instead of handling them afterwards: a function-preserving per-channel rescale, the same change of variables SmoothQuant applies offline, applied at every step. It also shows that an FP8 recipe validated on a short run says little about a long one, because these outliers form only after hundreds of billions of tokens.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.12374" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Nemotron 3 Super</strong></a><span class="reading-subtitle">Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> The NVFP4 pretraining study established a 4-bit training recipe: 16-element blocks with E4M3 scales and an FP32 tensor scale, two-dimensional blocks for weights, random Hadamard transforms on weight-gradient inputs, stochastic rounding of gradients, and selected layers in higher precision. Nemotron 3 Super is a 120B-parameter (12B active) hybrid Mamba-attention mixture-of-experts model pretrained on 25T tokens.</p>
+<p><strong>Problem.</strong> That study pretrained a 12B-parameter model. Whether the recipe holds for a larger mixture-of-experts model with Mamba layers over a full production run, and which of that architecture's layers need more than 4 bits, had not been shown.</p>
+<p><strong>Key idea.</strong> Run the forward, activation-gradient, and weight-gradient GEMMs of most linear layers in NVFP4 with Transformer Engine's kernels, and state the exceptions by layer type. The final 15% of the network, the latent projections, MTP layers, QKV and attention projections, and embeddings stay in BF16, and the Mamba output projection uses MXFP8 because it underflows heavily in NVFP4.</p>
+<p><strong>Findings.</strong> Zero-valued weight-gradient elements grow to 7% of total parameters by the end of the 25T-token run, and a 1T-token Nemotron 3 Nano ablation produces roughly 3× as many under NVFP4 as under BF16, which the report attributes to NVFP4 underflowing already-small gradients. Promoting all tensors to MXFP8 at 19T tokens and continuing to 20.6T improved the loss but not downstream accuracy, so the released model is pretrained in NVFP4 for the whole run.</p>
+<p><strong>Why it matters.</strong> It is the last step of the lecture's progression from FP16 to FP8 to FP4 training: a released model whose pretraining GEMMs run in 4 bits, with the BF16 and MXFP8 exceptions listed layer by layer. The zero-gradient analysis also gives a failure signal specific to 4-bit training, underflow of small gradients, that you can measure during a run.</p>
 </td>
 </tr>
 <tr class="reading-topic">
@@ -2896,6 +3038,18 @@
 <p><strong>Why it matters.</strong> It corrects the assumption that SpinQuant-style rotation is format-agnostic. A quantization method's gains hold relative to a scaling granularity, so moving a recipe onto a new hardware format is a re-derivation and not a port.</p>
 </td>
 </tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2411.17525" rel="noopener noreferrer" target="_blank"><strong class="reading-name">HIGGS</strong></a><span class="reading-subtitle">Pushing the Limits of Large Language Model Quantization via the Linearity Theorem</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Most post-training methods quantize one layer at a time and minimize a per-layer error, such as output mean squared error. Data-free formats such as NF4 also assume that weights are normally distributed and place their levels for that distribution.</p>
+<p><strong>Problem.</strong> No result connected a layer's quantization error to the model's perplexity increase, so a quantizer had no principled answer to which error it should minimize or how to divide bits among layers whose sensitivities differ. Weight groups also have heavier tails than the normal distribution that NF4's levels assume.</p>
+<p><strong>Key idea.</strong> The linearity theorem states that, while per-layer errors are small (the paper validates 3-8 bits), the perplexity increase is approximately a sum of each layer's relative ℓ2 weight error times a layer-specific coefficient that does not depend on the quantizer. HIGGS (Hadamard Incoherence with Gaussian MSE-optimal GridS) therefore minimizes weight error without data: a random Hadamard rotation makes each weight group approximately Gaussian, and the group is rounded to a grid that is MSE-optimal for a Gaussian. A dynamic variant uses the coefficients to choose per-layer bit widths under an average-bit budget as a knapsack problem.</p>
+<p><strong>Findings.</strong> On Llama 3.1 8B at 3.25 bits per parameter, data-free HIGGS with 4-dimensional grids reaches a WikiText-2 perplexity of 6.64, against 7.68 for NormalFloat and 7.32 for HQQ at the same bit width and 5.61 for FP16. At about 4 bits, the data-free dynamic variant reaches 5.91, against 6.24 for GPTQ and 6.23 for AWQ, both of which use calibration data.</p>
+<p><strong>Why it matters.</strong> It is the rotate-first option among the lecture's data-free methods, applying the Hadamard incoherence of QuIP# and QuaRot without calibration data. The theorem also bounds when a weight-space objective is enough: in the paper's Llama 3.1 8B test, predicted and measured perplexity agree above about 3 bits and diverge below it. At inference the activations must be rotated by the same Hadamard matrix, which the paper's FLUTE-based kernels apply on the fly.</p>
+<p><strong>Adoption.</strong> Hugging Face Transformers integrates HIGGS through HiggsConfig for 2-4 bit weights, running the matmuls on FLUTE kernels.</p>
+</td>
+</tr>
 <tr class="reading-topic">
 <th colspan="3" scope="colgroup">Pruning, sparsity, and cheaper architectures</th>
 </tr>
@@ -2959,14 +3113,28 @@
 </table>
 </div>
 </div>
-<div class="subsection reading-meeting" id="nov-30">
-<h2><span class="reading-date">Nov 30</span> Efficient agentic systems: scheduling and prefix caching</h2>
-<p>This meeting asks what changes when the serving unit is an agent program rather than an isolated
-          request: first measure and replay the workload, then expose workflow structure, schedule whole
-          programs, and optimize across their execution graphs.</p>
-<p>Prefix-cache reuse is the other half of this meeting: recognize shared token spans, place their KV
-          state, and choose what to retain. Scheduling and caching together prepare the serving work in
-          Assignment 4.</p>
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/2407.00023 https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan https://arxiv.org/abs/2607.08565 https://trace.agentic-system.org/ https://www.usenix.org/conference/osdi24/presentation/lin-chaofan https://www.usenix.org/conference/nsdi26/presentation/luo https://arxiv.org/abs/2609.28870" id="dec-02">
+<h2><span class="reading-date">Dec 2</span> Systems for agents: routing, scheduling, prefix caching, and sandboxes</h2>
+<p>This meeting asks what changes when the client of a serving system is an agent rather than a
+          person. An agent sends a session of calls that belong to one program, pauses between calls while its
+          tools run, and needs a machine to run those tools on. Therefore, a serving system makes four decisions
+          on every agent turn: where to route the call, when to schedule it, which cached context to retain
+          during a tool pause, and how to provision the agent's sandbox. The readings follow those four
+          decisions in order.</p>
+<p>Routing names two decisions that look similar at an API boundary but optimize different outcomes. A
+          load balancer chooses among equivalent replicas, trading queue length against cache affinity and
+          migration cost. A model router chooses among non-equivalent models, trading response quality against
+          latency or price. Read the two groups side by side: both predict the cost of a destination before
+          sending a request, but only the second is allowed to change the answer the user receives.</p>
+<p>Scheduling starts from the workload. First measure and replay it, then expose workflow structure to
+          the serving layer, schedule whole programs, and optimize across their execution graphs.</p>
+<p>The prefix-cache groups then ask how to recognize shared token spans, where to place their KV
+          state, what to retain while an agent waits on a tool, and how many agents to admit before their
+          histories outgrow the cache.</p>
+<p>The sandbox groups cover the machine an agent's tools run on. A sandbox holds files and processes
+          for the whole task but is busy only during tool calls. Therefore, the readings ask how to hide its
+          start-up, how to release or tier its memory while it is idle, and how to make its state cheap to undo,
+          checkpoint, and fork.</p>
 <div class="table-responsive">
 <table class="table table-hover readings-table">
 <thead>
@@ -2976,6 +3144,121 @@
 <th scope="col">Why read it</th>
 </tr>
 </thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">Load balancing</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.00023" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Preble</strong></a><span class="reading-subtitle">Efficient Distributed Prompt Scheduling for LLM Serving</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Prefix caching lets an instance skip prefill work for a prompt sharing a prefix with one it served earlier. On a single instance that is a cache replacement problem.</p>
+<p><strong>Problem.</strong> Across a cluster the reuse depends on where the request lands. A load-balanced router scatters requests that share a prefix over many instances, so each one recomputes the same prefix and the cache that would have paid for itself is never hit.</p>
+<p><strong>Key idea.</strong> Schedule and place requests with prefix reuse as an explicit objective, so a request carrying a long shared prefix reaches the instance that already holds it. Cache reuse becomes a scheduling and placement question rather than a per-instance cache policy.</p>
+<p><strong>Findings.</strong> Across five workloads on clusters of two to eight GPUs, Preble lowers average request latency by 1.5-14.5× and p99 latency by 2-10× against distributed SGLang.</p>
+<p><strong>Why it matters.</strong> It makes prefix locality a first-class input to routing, and it sets up the tension the rest of this meeting works on. Affinity concentrates traffic exactly where the popular prefixes live.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.03243" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Llumnix</strong></a><span class="reading-subtitle">Dynamic Scheduling for Large Language Model Serving</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> A serving cluster picks an instance for each request when the request arrives, and the request stays on that instance until it finishes generating.</p>
+<p><strong>Problem.</strong> Output lengths are unknown at arrival, so a placement that was balanced when it was made goes stale. Memory fills unevenly, requests get preempted on one instance while another has room, and a one-shot scheduler can no longer touch either.</p>
+<p><strong>Key idea.</strong> Migrate running requests between instances, KV cache included, so a placement can be revised while the request is still generating. Scheduling becomes a continuous decision rather than a single admission-time choice.</p>
+<p><strong>Findings.</strong> Against the evaluated serving systems, Llumnix improves tail latency by an order of magnitude, accelerates high-priority requests by up to 1.5×, and reduces cost by up to 36% at similar tail latency.</p>
+<p><strong>Why it matters.</strong> It puts LLM serving on the same ground as virtual-machine live migration, and makes the cost of moving state the quantity to reason about. Every later routing paper either pays that cost or explains why it only reroutes queued requests.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.06502" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DualMap</strong></a><span class="reading-subtitle">Enabling Both Cache Affinity and Load Balancing for Distributed LLM Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Prefix-aware routers send each request to the instance that already holds its prefix, which is what makes distributed prefix caching pay for itself.</p>
+<p><strong>Problem.</strong> Affinity and balance pull in opposite directions. Pinning a prefix to one instance sends every request carrying that prefix there, and the popular prefixes are the ones carrying the most traffic, so the best cache hit rate produces the worst load skew.</p>
+<p><strong>Key idea.</strong> Hash each request to two candidate instances using independent prompt hashes, then choose between them by live load. Power-of-two-choices adapted to prefix locality, with a fallback to load-aware placement once TTFT breaches the SLO.</p>
+<p><strong>Findings.</strong> On real workloads, DualMap supports up to 2.25× more requests than prior schedulers under the same time-to-first-token SLO.</p>
+<p><strong>Why it matters.</strong> It quantifies the cache-affinity versus load-balance conflict rather than asserting it, and shows what a second candidate buys: most of the balance back, at the cost of one more place each prefix has to be cached.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LMetric</strong></a><span class="reading-subtitle">Simple Is Better: Multiplication May Be All You Need for LLM Request Scheduling</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Prefix-aware routing tries to send a request to an instance that already caches its prefix, while load-aware routing tries to keep work balanced. Existing schedulers combine the two signals.</p>
+<p><strong>Problem.</strong> A linear combination requires workload-specific weights, and a simulator requires an accurate model of the hardware and traffic. Both add tuning cost and can still choose a poor operating point.</p>
+<p><strong>Key idea.</strong> Multiply two indicators: the number of new prefill tokens if the request is routed to an instance, and that instance's current batch size. The comparison cancels the hyperparameters that a linear combination would expose, so the score needs no workload-specific tuning.</p>
+<p><strong>Findings.</strong> On real chatbot and coding-agent workloads, LMetric reduces time to first token by 92% against vLLM-v1 and 39% against a production scheduler. Time per output token falls by 24% and 51%, respectively. The paper also derives detectable conditions under which multiplication can fail.</p>
+<p><strong>Why it matters.</strong> LMetric replaces a tuned tradeoff with a score whose two factors retain clear units. The derived failure conditions make its simplicity auditable rather than heuristic.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.08565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SMetric</strong></a><span class="reading-subtitle">Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Every router above decides one request at a time. DualMap chooses between two candidates per request and CacheRoute plans per prefix key, but the unit being placed is still the individual request.</p>
+<p><strong>Problem.</strong> An agent does not send individual requests, it sends a session, and the requests within a session share almost all of their prefix. A per-request rule therefore re-derives the same affinity decision on every turn, and inherits the same load skew each time it does.</p>
+<p><strong>Key idea.</strong> Move the decision to the session. Route a session's first request purely for load balance, then route its follow-ups cache-aware to whichever instance the first one landed on. Balance is chosen once, at the moment nothing is cached yet and the choice costs no reuse, and reuse is then collected on every turn after.</p>
+<p><strong>Findings.</strong> KV reuse exceeds 80% of request tokens in a production trace from BAILIAN, against 54-62% in chat, which is what makes a single placement per session sufficient. Measured against state-of-the-art schedulers, cluster throughput rises 10-16% under prefill-decode colocation with a global store, and prefill throughput rises 2-34% under disaggregation.</p>
+<p><strong>Why it matters.</strong> Routing granularity can remove the affinity-balance tradeoff: choose balance before state exists, then preserve affinity. The result depends on sessions being long and prefix-stable.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.13358" rel="noopener noreferrer" target="_blank"><strong class="reading-name">PPD</strong></a><span class="reading-subtitle">Not All Prefills Are Equal: PPD Disaggregation for Multi-turn LLM Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Prefill-decode disaggregation runs prompt processing and token generation on separate GPU pools, and the prefill node sends each request's KV cache to a decode node. The transfer runs in one direction only, so KV state computed on the decode node, including every generated response, is unavailable to the prefill nodes.</p>
+<p><strong>Problem.</strong> Each new turn of a multi-turn conversation therefore returns to a prefill node, which recomputes the conversation history, including the previous response, and transfers the KV cache to a decode node again. The decode node that served the previous turn already holds that history, and under load the repeated transfers saturate the interconnect.</p>
+<p><strong>Key idea.</strong> Distinguish a full prefill, which processes a prompt with no cached context, from an append-prefill, which processes only a follow-up turn's new tokens against cached KV. PPD sends each first turn through the standard prefill-to-decode path and decides for each later turn whether the decode node runs the append-prefill locally, using an offline lookup table over context length, input-output ratio, and load that is weighted by the operator's time-to-first-token and time-per-output-token targets.</p>
+<p><strong>Findings.</strong> On one H100 with Llama-3.1-8B at decode batch size 200, a co-running 1,024-token full prefill slows decode by about 48%, while a 1,024-token append-prefill slows it by about 2%. On ShareGPT and WildChat conversations served on four H100 GPUs, PPD reduces time to first token for second and later turns by about 68% on average against standard disaggregation, and it keeps a 100% request success rate at every tested load, while the 2P2D and 3P1D disaggregated baselines fall below 95% at most load levels.</p>
+<p><strong>Why it matters.</strong> PPD routes each turn to where its history already resides, which is the locality argument SMetric makes across replicas, applied between the prefill and decode pools of one disaggregated deployment. An agent session resends its growing history on every turn, so every turn after the first is a candidate for append-prefill on the decode node.</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">Model routing</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.18665" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouteLLM</strong></a><span class="reading-subtitle">Learning to Route LLMs with Preference Data</span><span class="reading-also">also <a href="#oct-07">Oct 7</a></span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Instance routers choose where one model runs. A deployment with cheap and expensive models must instead choose which model answers.</p>
+<p><strong>Problem.</strong> Most requests do not need the strong model, but their quality gain is unknown before either model answers. A fixed traffic split cannot follow a changing budget.</p>
+<p><strong>Key idea.</strong> Learn the gain from human preference data. Train router models on pairwise preferences between model outputs to predict whether the weak model's answer would be preferred for a given prompt, then expose one threshold that trades quality against cost, so the router traces a frontier rather than sitting at a single operating point.</p>
+<p><strong>Findings.</strong> On the evaluated benchmarks, learned routers sometimes cut cost by more than 2× against always using the strong model with no measured quality loss. Performance largely transfers to replacement model pairs.</p>
+<p><strong>Why it matters.</strong> The quality-cost frontier becomes the design object, and existing preference data becomes a training signal for allocating model cost.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.14618" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Hybrid LLM</strong></a><span class="reading-subtitle">Cost-Efficient and Quality-Aware Query Routing</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> A small model that fits on a low-cost device, an edge device included, is far cheaper to run than a large model behind a cloud API, and it answers many requests about as well.</p>
+<p><strong>Problem.</strong> It does not answer all of them as well, and the deployment cannot tell in advance which ones those are. Routing on the prompt alone therefore means predicting how hard a request is. Moreover, how much difficulty is tolerable is not a fixed quantity: it depends on how much quality the deployment is willing to give up, which differs between scenarios and can change after the router is trained.</p>
+<p><strong>Key idea.</strong> Train a router to predict query difficulty and send the easy requests to the small model, with the desired quality level as an explicit second input to the routing rule. That level is tunable at test time, so one trained router covers the whole range of quality-cost operating points instead of one.</p>
+<p><strong>Findings.</strong> The approach makes up to 40% fewer calls to the large model with no drop in response quality, measured against routing every request to the large model.</p>
+<p><strong>Why it matters.</strong> It separates the two quantities RouteLLM folds into a single threshold: a difficulty estimate, which is a property of the request, and a quality target, which is a property of the deployment. Separating them is what lets the same router serve a strict deployment and a thrifty one.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.12963" rel="noopener noreferrer" target="_blank"><strong class="reading-name">AutoMix</strong></a><span class="reading-subtitle">Automatically Mixing Language Models</span></td>
+<td>2023</td>
+<td>
+<p><strong>Background.</strong> Both routers above commit before any model runs, using only the prompt as evidence.</p>
+<p><strong>Problem.</strong> The prompt is weak evidence. Whether the small model will get a request right depends on the answer it would actually produce, and that evidence is nearly free, because the small model is the cheap one and running it first costs little.</p>
+<p><strong>Key idea.</strong> Let the small model answer, have it verify its own answer with a few-shot self-verification prompt, and escalate to a larger model only when the verification is unconvincing. Self-verification is noisy, so the escalation decision is posed as a POMDP whose hidden state is the correctness of the answer in hand and whose observation is the confidence score, which is the natural formulation once routing is a sequence of decisions rather than one.</p>
+<p><strong>Findings.</strong> Across five language models and five hard datasets, AutoMix consistently beats strong cascading baselines and reduces computational cost by more than 50% relative to the baselines whose performance it matches.</p>
+<p><strong>Why it matters.</strong> It moves routing from prediction to observation, making the cheap model's own attempt the feature the decision reads. The cost is that every escalated request pays for the small model's answer as well as the large model's, so the saving holds only while the escalation rate stays low, which is the quantity to watch in any cascade.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.12031" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouterBench</strong></a><span class="reading-subtitle">A Benchmark for Multi-LLM Routing System</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> Each router above reports a quality-cost frontier, and each reports it on its own model pair, its own benchmark mix, and its own cost accounting.</p>
+<p><strong>Problem.</strong> Those frontiers are not comparable to one another, so a new routing policy cannot be placed against the published ones. Evaluating one honestly also means knowing what every candidate model would have answered on every query, which is expensive enough to discourage measuring it at all.</p>
+<p><strong>Key idea.</strong> Precompute the outcomes once and share them. RouterBench releases more than 405,000 inference outcomes from representative LLMs over a benchmark mix, so a routing policy is evaluated by looking up what each model would have produced rather than by calling it. The paper adds a theoretical framework for routing and a comparative analysis of existing approaches under one metric.</p>
+<p><strong>Why it matters.</strong> Read it before designing a router. It fixes what a frontier means, supplies the non-routing reference points a router has to beat, and reduces an evaluation that would otherwise cost inference on every model to a table lookup, which is what makes iterating on a routing policy affordable.</p>
+</td>
+</tr>
 <tr class="reading-topic">
 <th colspan="3" scope="colgroup">Workloads, traces, and evaluation</th>
 </tr>
@@ -3021,6 +3304,17 @@
 <p><strong>Key idea.</strong> Measure coding-agent KV reuse first, then design around the measurement: prefix-aware scheduling plus reuse-aware eviction, driven by lightweight predictions from tool-call metadata, implemented in vLLM.</p>
 <p><strong>Findings.</strong> On the collected coding-agent traces, CacheWise reduces KV-cache evictions by 2-2.6× and improves total agent-session completion time by as much as 3.5× over conventional cache management.</p>
 <p><strong>Why it matters.</strong> It is the concrete case that eviction order should follow predicted reuse rather than recency, and it shows the prediction can come from metadata already attached to the request instead of from the model.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://trace.agentic-system.org/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FreeInference Agentic Dataset</strong></a><span class="reading-subtitle">From Requests to Sessions: A Large-Scale Characterization of Human-Driven Agentic Workloads</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Public LLM serving traces such as BurstGPT, Mooncake, and Qwen Bailian record chat and general API requests. Studies of coding agents have mostly replayed benchmarks such as SWE-Bench or collected client-side logs from one or two harnesses, as TraceLab and CacheWise above do.</p>
+<p><strong>Problem.</strong> A serving system that sees an agent one request at a time misses the structure that sets its cost. A session alternates LLM-tool loops with long user idle gaps, its context grows over hours, and its harness sometimes rewrites earlier context. Benchmark replays remove the human idle time, and that idle time determines how long a prefix cache has to keep a session's KV state.</p>
+<p><strong>Key idea.</strong> Characterize 3.7 months of provider-side traffic from FreeInference, a public inference service: 12,002 sessions, 1.19 million requests, 209 billion input tokens, and 1.21 million tool calls across 13 agent harnesses. Sessions are reconstructed by matching each response to its copy in a later request's history. The released trace carries per-request timing, tool calls, and KV-block hashes, and this site lets you browse individual sessions.</p>
+<p><strong>Findings.</strong> Among requests that report cache usage, cached input is 97% of token volume and 73% of API cost. Halving tool latency speeds up a typical session by 1.38×, against 1.16× for halving decode time and 1.09× for halving prefill time, yet 84.5% of requests issue a single tool call. A 15-minute KV retention time captures much of the available reuse, while capturing nearly all of it takes a day of retention and 25.6× more storage. SWE-Bench replays produce sessions 9.4× shorter in duration and 5.1× smaller in context than human-driven sessions.</p>
+<p><strong>Why it matters.</strong> It makes the session, not the request, the unit you evaluate an agent-serving system on, and it keeps the idle gaps and context rewrites that benchmark replays drop. You can replay it to choose a prefix-cache retention time or to test a scheduler on human-driven sessions. When Fancy Eviction Fails, in the eviction group below, evaluates eviction policies on a separate seven-day trace from the same service.</p>
 </td>
 </tr>
 <tr>
@@ -3171,17 +3465,6 @@
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2607.08565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SMetric</strong></a><span class="reading-subtitle">Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</span><span class="reading-also">also <a href="#dec-02">Dec 2</a></span></td>
-<td>2026</td>
-<td>
-<p><strong>Background.</strong> Serving metrics were defined for humans reading streamed output, so time to first token and inter-token latency drive the scheduler. Agents consume responses programmatically, and they issue many requests per session.</p>
-<p><strong>Problem.</strong> Under that objective, cache-aware routing looks wrong: sending a session's requests to the instance holding its prefix overloads a few instances while others idle. Load balance and KV reuse pull against each other, and per-token latency does not say which should win.</p>
-<p><strong>Key idea.</strong> Take cluster throughput as the objective, then balance only each session's first request and route the follow-ups cache-aware. The tradeoff being managed is reuse against load balance, not latency against fairness.</p>
-<p><strong>Findings.</strong> Relative to state-of-the-art schedulers, SMetric improves cluster throughput by 10-16% for colocated prefill and decode with a global cache, and improves prefill throughput by 2-34% under disaggregation while also lowering per-token latency.</p>
-<p><strong>Why it matters.</strong> It shows that a metric chosen for one consumer misprices a mechanism for another. Once the reader is an agent, deliberate imbalance is the right call, and that is a general lesson about which objective a scheduler is allowed to optimize.</p>
-</td>
-</tr>
-<tr>
 <td><a href="https://arxiv.org/abs/2606.01839" rel="noopener noreferrer" target="_blank"><strong class="reading-name">observation not prediction</strong></a><span class="reading-subtitle">Observation, Not Prediction: Conversation-Level Disaggregated Scheduling for Agentic Serving</span></td>
 <td>2026</td>
 <td>
@@ -3212,6 +3495,29 @@
 <p><strong>Key idea.</strong> Predict each stage's output length and memory footprint, then spend the predictions at three levels: co-locate several models on a node by caching weights, route across clusters to dodge cold starts, and prioritize globally by workflow to limit head-of-line blocking.</p>
 <p><strong>Findings.</strong> Across prototype experiments and trace-driven simulations, Maestro reduces reserved KV-cache HBM by 67.2% and improves high-contention SLO attainment over earliest-deadline-first scheduling by 23.6 percentage points.</p>
 <p><strong>Why it matters.</strong> The useful scheduling input turns out to be a prediction about the stage rather than a measurement of the request. Read it for what workload-awareness costs as well, because all three levels inherit whatever the predictor gets wrong.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.13692" rel="noopener noreferrer" target="_blank"><strong class="reading-name">ThunderAgent</strong></a><span class="reading-subtitle">A Simple, Fast and Program-Aware Agentic Inference System</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Agentic inference today pairs an LLM inference engine such as vLLM with a separate tool orchestrator such as Kubernetes. Each component schedules and allocates its own resources one request at a time, with no record that a sequence of LLM calls and tool calls forms one workflow.</p>
+<p><strong>Problem.</strong> Per-request scheduling causes three costs: (1) under memory pressure the engine evicts the KV cache of agents waiting on tools, so each returning call re-prefills its whole history; (2) pinning a workflow to one node leaves some nodes full and others idle as contexts grow; and (3) the orchestrator cannot tell a finished workflow from a paused one, so finished sandboxes keep their disk space and network ports while new environments are set up only when an agent asks for them.</p>
+<p><strong>Key idea.</strong> Represent each workflow as an LLM program that records its ID, context length, tool environments, node, execution phase (reasoning or acting), and status. When a node's program contexts exceed its KV capacity, the scheduler pauses whole programs, acting programs first and then the shortest contexts, because re-prefill cost grows quadratically with context length; paused programs resume from a queue shared by all nodes, and their tool environments are rebuilt asynchronously before GPU memory is assigned.</p>
+<p><strong>Findings.</strong> At high concurrency on coding, routing, and scientific-discovery agents, ThunderAgent delivers 1.48-3.58× the serving throughput of vLLM and 1.17-3.31× that of Continuum, holding the KV hit rate near 100% on mini-SWE-bench and OpenHands while Continuum's falls from above 90% to about 60%. In GLM-4.6 RL rollout on two H100 nodes, it raises throughput by 1.79-3.92× over vLLM with the SGLang gateway.</p>
+<p><strong>Why it matters.</strong> It extends the program-as-scheduling-unit argument of Agentix from ordering calls to pausing and resuming them, and it counts an agent's sandbox as program state alongside its KV cache. A request-level engine under memory pressure evicts some agent's cache anyway; ThunderAgent makes that choice explicit, pauses the agents whose eviction costs the least recomputation, and leaves the other agents' caches intact.</p>
+<p><strong>Adoption.</strong> NVIDIA Dynamo includes an experimental native frontend plugin that ports ThunderAgent's program scheduler and is enabled through router-policy configuration, and SkyRL's main repository ships a recipe that uses ThunderAgent as the rollout gateway for agentic RL training.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.18897" rel="noopener noreferrer" target="_blank"><strong class="reading-name">PASTE</strong></a><span class="reading-subtitle">Parallelizing Tool Execution and LLM Generation for Low-Latency Agent Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> An agent turn runs in a fixed order: the model generates a tool call, the runtime executes it, and the model reads the result before generating again. The GPU and the tool executor therefore take turns being idle.</p>
+<p><strong>Problem.</strong> The serial loop puts every tool's full latency on the critical path, even when the next call can be predicted from earlier outputs. Engine schedulers such as Agentix reorder LLM calls but do not shorten the tool time between them.</p>
+<p><strong>Key idea.</strong> Mine recurring tool-call patterns from past traces, including where each argument of the next call comes from in earlier outputs, and run the predicted call while the model is still generating. A speculative result stays out of the session until the model emits a matching call, and a co-scheduler paces returning sessions so the saved tool time does not turn into LLM queueing.</p>
+<p><strong>Findings.</strong> On deep-research, coding, and scientific-agent workloads, PASTE lowers end-to-end latency relative to vLLM, Agentix, ORION, and SpecFaaS, reducing average task completion time by up to 43.5%. Its average tool-side speedup is 1.71× over ORION and 1.83× over SpecFaaS.</p>
+<p><strong>Why it matters.</strong> The other readings in this group decide which call runs next, while PASTE removes tool time from the critical path. It applies the idea behind speculative decoding to the tool half of the agent loop, and its gain likewise depends on how often the prediction is right.</p>
 </td>
 </tr>
 <tr class="reading-topic">
@@ -3259,17 +3565,6 @@
 <p><strong>Key idea.</strong> Schedule the online-revealed DAG directly: rank ready calls by projected risk of missing the workflow's completion horizon, then jointly pick prefill placement, decode placement, and queue priority. The objective is workflow-level latency, not per-call latency.</p>
 <p><strong>Findings.</strong> Across agent workloads on heterogeneous A100, H100, and H200 clusters, HexAGenT lowers the SLO scale needed for timely completion by 20.1% on average at 95% attainment and by 33.0% at 99% attainment.</p>
 <p><strong>Why it matters.</strong> It joins two decisions the field usually treats separately, what to run next and where to run it, and shows that heterogeneity and workflow structure have to be resolved together rather than in sequence.</p>
-</td>
-</tr>
-<tr>
-<td><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/b7971d31a7d5eb0f1eed2f8f6f368195-Abstract-Conference.html" rel="noopener noreferrer" target="_blank"><strong class="reading-name">KVFlow</strong></a><span class="reading-subtitle">Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows</span></td>
-<td>2025</td>
-<td>
-<p><strong>Background.</strong> Multi-agent workflows repeatedly invoke specialized agents whose fixed role prompts create reusable prefixes. Prefix caching can preserve the corresponding KV tensors instead of recomputing them on every invocation.</p>
-<p><strong>Problem.</strong> Least-recently-used eviction sees only past accesses. It may discard an agent's cached prefix immediately before the workflow invokes that agent again, causing recomputation or a host-to-device reload even when the workflow exposes the future execution order.</p>
-<p><strong>Key idea.</strong> Represent the workflow as an Agent Step Graph and assign each agent a steps-to-execution value that estimates when it will run again. Use that value for fine-grained KV-node eviction, and prefetch the next step's tensors from CPU memory while the current step executes.</p>
-<p><strong>Findings.</strong> Relative to SGLang with its hierarchical radix cache, KVFlow speeds up a single workflow with large prompts by as much as 1.83× and workloads with many concurrent workflows by as much as 2.19×.</p>
-<p><strong>Why it matters.</strong> KVFlow shows why agent structure belongs in the cache manager as well as the scheduler. When the workflow reveals near-future reuse, recency is an avoidable approximation, and prefetching can turn the same structural signal into overlap rather than a generation stall.</p>
 </td>
 </tr>
 <tr class="reading-topic">
@@ -3479,6 +3774,42 @@
 </td>
 </tr>
 <tr class="reading-topic">
+<th colspan="3" scope="colgroup">KV cache across tool pauses</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2402.01869" rel="noopener noreferrer" target="_blank"><strong class="reading-name">InferCept</strong></a><span class="reading-subtitle">Efficient Intercept Support for Augmented Large Language Model Inference</span></td>
+<td>2024</td>
+<td>
+<p><strong>Background.</strong> An augmented LLM pauses generation whenever it calls a tool or another model or waits for a human reply, and it resumes when the result arrives; the paper calls each pause an interception. Pause lengths range from under a millisecond for a calculator call to more than a minute for a person typing the next chat prompt.</p>
+<p><strong>Problem.</strong> Inference systems of the time, vLLM included, treated each interception as the end of the request, discarded its KV cache, and recomputed the full context as a new request when the result returned. On a mix of six augmentation types, that recomputation took 37-40% of total model forwarding time; however, keeping the KV cache resident holds GPU memory idle for the whole pause, and swapping it to CPU memory stalls the running batch on the GPU-CPU link.</p>
+<p><strong>Key idea.</strong> Express the GPU memory wasted by each option (discard, preserve, swap) as memory held multiplied by time, then reduce each one: pipeline swaps layer by layer within a per-iteration swap budget, and recompute discarded contexts in chunks that fit the compute left unused by decode iterations. At each interception the scheduler gives the swap budget to the requests with the highest potential waste and preserves or discards the rest according to which option wastes less.</p>
+<p><strong>Findings.</strong> On A100 GPUs with GPT-J-6B, Vicuna-13B, and Llama3-70B across six augmentation types, InferCept sustains 1.6-2× the serving load of vLLM at similar per-token latency and completes more than 2× as many requests per second.</p>
+<p><strong>Why it matters.</strong> It frames the tool pause as a choice among three costs: idle GPU memory while the KV cache is kept, recomputation when it is dropped, and GPU-CPU link time when it is swapped. Later agent systems, including Continuum with its time-to-live and ThunderAgent with its time-decayed retention of paused programs, decide the same tradeoff from different signals about how long the tool will run.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.02230" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Continuum</strong></a><span class="reading-subtitle">Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live</span></td>
+<td>2025</td>
+<td>
+<p><strong>Background.</strong> A multi-turn agent session pauses between turns while a tool runs, then resumes with nearly the same context. The KV cache for that context is expensive to rebuild and holds GPU memory while nothing is running.</p>
+<p><strong>Problem.</strong> A scheduler that keeps every paused session resident runs out of memory, and one that evicts under pressure discards caches that were about to be reused. Neither policy knows how long a given session is worth holding.</p>
+<p><strong>Key idea.</strong> Pin a paused session's KV cache for a time-to-live chosen per tool call. The TTL weighs the probability that the tool returns in time, estimated from that tool's past durations, against the memory held, the reload cost, and the queueing delay that eviction would add. A returning turn resumes before new programs are admitted.</p>
+<p><strong>Findings.</strong> Compared with vLLM, vLLM with LMCache CPU offloading, Autellix, and InferCept, Continuum reduces delay by 1.12-3.66× and improves throughput by 1.10-3.22× across its trace experiments. On 500 SWE-bench Verified tasks run by a SWE-agent deployment on H100 GPUs, it reduces delay by up to 8.18×.</p>
+<p><strong>Why it matters.</strong> InferCept chooses what to do with a paused call's KV cache from its expected waste; Continuum adds a time limit derived from each tool's measured durations. Session lifetime becomes a scheduling input instead of a side effect of cache replacement.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/b7971d31a7d5eb0f1eed2f8f6f368195-Abstract-Conference.html" rel="noopener noreferrer" target="_blank"><strong class="reading-name">KVFlow</strong></a><span class="reading-subtitle">Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows</span></td>
+<td>2025</td>
+<td>
+<p><strong>Background.</strong> Multi-agent workflows repeatedly invoke specialized agents whose fixed role prompts create reusable prefixes. Prefix caching can preserve the corresponding KV tensors instead of recomputing them on every invocation.</p>
+<p><strong>Problem.</strong> Least-recently-used eviction sees only past accesses. It may discard an agent's cached prefix immediately before the workflow invokes that agent again, causing recomputation or a host-to-device reload even when the workflow exposes the future execution order.</p>
+<p><strong>Key idea.</strong> Represent the workflow as an Agent Step Graph and assign each agent a steps-to-execution value that estimates when it will run again. Use that value for fine-grained KV-node eviction, and prefetch the next step's tensors from CPU memory while the current step executes.</p>
+<p><strong>Findings.</strong> Relative to SGLang with its hierarchical radix cache, KVFlow speeds up a single workflow with large prompts by as much as 1.83× and workloads with many concurrent workflows by as much as 2.19×.</p>
+<p><strong>Why it matters.</strong> KVFlow shows why agent structure belongs in the cache manager as well as the scheduler. When the workflow reveals near-future reuse, recency is an avoidable approximation, and prefetching can turn the same structural signal into overlap rather than a generation stall.</p>
+</td>
+</tr>
+<tr class="reading-topic">
 <th colspan="3" scope="colgroup">Eviction policies</th>
 </tr>
 <tr>
@@ -3524,6 +3855,64 @@
 <p><strong>Adoption.</strong> W-TinyLFU is the admission filter in Caffeine, which backs the caches in Cassandra, Solr, and Druid, and the design was carried into Go's Ristretto and Rust's moka.</p>
 </td>
 </tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.28870" rel="noopener noreferrer" target="_blank"><strong class="reading-name">When Fancy Eviction Fails</strong></a><span class="reading-subtitle">Rethinking Cache Replacement For LLM Prefix Reuse</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Serving engines keep the KV blocks of earlier requests in a prefix cache, both in per-replica HBM (24-120 GiB per GPU) and in global DRAM and SSD pools (0.25-12 TiB), and most of them evict with LRU. In web and storage caches, policies that combine recency, frequency, or learned signals often beat LRU.</p>
+<p><strong>Problem.</strong> Whether those policies transfer to prefix caches had not been measured on production agent traffic. Existing public traces lack either block identities shared across sessions or multi-turn agent sessions, so a policy comparison could not reproduce how agent histories are reused.</p>
+<p><strong>Key idea.</strong> Replay production traces from two public inference services, totaling over 20 billion processed tokens, against 14 eviction policies and Belady's offline optimum, then compare their structure with web and block-storage traces. Most reuse comes from successive turns of active sessions arriving at a steady pace, which makes recency a strong predictor, so the paper keeps LRU as the base and adds three fixes for what recency ignores: demote one-hit prompts quickly, weight eviction by recomputation cost, which grows with token depth, and evict at block granularity in HBM but at session granularity in large pools.</p>
+<p><strong>Findings.</strong> On both traces no policy consistently beats LRU: most match it, quick-demotion policies gain on some workloads and lose several points on others, frequency-based policies such as LFU and W-TinyLFU fall far behind, and Belady's optimum remains well above all of them. The targeted fixes do help: on a Qwen Bailian trace at 24 GiB, S3-FIFO reaches a 0.491 hit ratio against LRU's 0.403, and on vLLM serving Qwen3-Coder-30B on an H200 with a 48 GiB cache, partial-node compute-aware eviction cuts average time to first token by 19.9% against LRU.</p>
+<p><strong>Why it matters.</strong> Read it before designing an agent-aware eviction policy: recency already follows the steady pacing of agent turns, so design effort belongs on the properties recency ignores. Penelope acts on the depth-dependent miss cost, and RR-Evict acts on the all-or-nothing loss that occurs when one agent's whole history is evicted at once.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.32278" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RR-Evict</strong></a><span class="reading-subtitle">Fine-Grained Prefix Cache Eviction beyond LRU for Agentic LLM Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Each call from an agent extends its previous context, so the call matches the agent's entire cached history in the prefix tree. Agents usually share only a short prefix, such as a system prompt, and the rest of each history is private.</p>
+<p><strong>Problem.</strong> Matching a history refreshes all of its cache nodes at the same moment, so an agent's private nodes carry nearly the same recency; the paper calls this recency synchronization. LRU therefore evicts most or all of one idle agent's history before touching another's, and when that agent returns it recomputes nearly its whole context, which produces a large time-to-first-token outlier even while other agents keep high reuse.</p>
+<p><strong>Key idea.</strong> Group idle eviction candidates by agent and visit the agents in round-robin order, evicting a tail chunk (1,024 tokens in the evaluation) from each, so every idle agent keeps a valid prefix and recomputes only a shorter suffix on return. In a simplified model, LRU and round-robin eviction have the same mean recomputation, but round-robin divides it evenly instead of placing the full cost on a few agents. The policy needs no prediction of arrivals or tool latency, and applications can report finished agents so that their cache is freed first.</p>
+<p><strong>Findings.</strong> In SGLang on H100 GPUs, replaying τ²-bench conversational agents on Qwen3-Coder-30B-A3B with 64-96 concurrent agents, RR-Evict cuts P99 time to first token by up to 75.4% and P99 uncached prompt tokens by up to 65.7% against LRU, and by up to 46.9% and 30.6% against LRU that also frees finished agents. On SWE-bench coding agents with Qwen3-8B under prefill-decode disaggregation, the P99 time-to-first-token reduction against LRU reaches 60.7%.</p>
+<p><strong>Why it matters.</strong> In the paper's model, RR-Evict changes how cache loss is distributed across agents rather than its mean, which targets the tail latency that whole-history misses cause when agents resend long histories. Its useful regime is bounded: active contexts must fit in the cache while idle histories do not, and admission control such as CONCUR and BASIN acts on the other side of that boundary by keeping the active set within the cache.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.00391" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Penelope</strong></a><span class="reading-subtitle">Rethinking KV Cache Eviction for Agentic LLM Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> When a serving engine evicts part of a cached sequence, it removes the end: vLLM frees a request's blocks from its tail, and SGLang removes leaf nodes of its radix tree. Evicting from the end keeps a contiguous prefix that any request with a matching start can reuse.</p>
+<p><strong>Problem.</strong> Under causal attention each token attends to every earlier token, so a late token costs more to recompute than an early one, and tail eviction removes the most expensive tokens. Agent contexts make the difference large: on Qwen3-8B with one H100, evicting 30% of the cached tokens starting at position 2K instead of from the end makes the next request 1.14× faster at 8K tokens and 2.93× faster at 128K, and the median request in the TraceLab coding-agent traces has about 132K input tokens.</p>
+<p><strong>Key idea.</strong> Keep LRU to choose which history to trim, then evict from the start of that history's private part, after any prefix shared with other sessions, and keep its recent suffix. A returning request recomputes only the missing span, through a prefill-only request batched with the real one, while reusing the cached prefix and suffix; GPU and CPU memory are managed as one cache with a single eviction order.</p>
+<p><strong>Findings.</strong> On 24 Claude Code sessions (4,688 requests) replayed in SGLang on H100 GPUs with Qwen3-8B, Qwen3-32B, and Qwen3-235B-A22B, Penelope reduces mean time to first token by 36-60% and mean job completion time by 27-37% against SGLang's LRU eviction with a GPU-only cache. In an ablation at the same block granularity, evicting from the start of the private history instead of the tail raises the hit rate by only 1.9 points but lowers time to first token by a further 33%. On Codex-style FreeInference traces, where sessions spend most of their time in tool waits, job completion time improves by only about 2%.</p>
+<p><strong>Why it matters.</strong> Penelope keeps LRU for choosing the victim history, consistent with When Fancy Eviction Fails, and changes only which tokens of that history are evicted. RR-Evict makes the opposite positional choice, trimming tails so that every agent keeps a contiguous prefix, whereas Penelope trims heads because an agent's newest tokens sit deepest in its growing history and cost the most to rebuild.</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">Admission control</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.22705" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CONCUR</strong></a><span class="reading-subtitle">High-Throughput Agentic Batch Inference of LLM via Congestion-Based Concurrency Control</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Agentic batch inference (RL rollouts, distillation, and agentic evaluation) runs many long-lived agents at once on one serving engine. Each agent's context, and with it its KV cache footprint, grows with every step, and agents that wait on tools leave their cache idle.</p>
+<p><strong>Problem.</strong> Under LRU, idle agents' prefixes are evicted as memory fills, and each returning agent rebuilds its full history. In a trace of DeepSeek-V3 agents, the run spent over 90% of its execution time in a middle phase where KV usage stayed near saturation while the hit rate fell, the extra recomputation accounted for 49.1% of end-to-end latency, and adding agents during this phase lowered throughput.</p>
+<p><strong>Key idea.</strong> Admit agents, not requests, through a window adjusted by additive increase and multiplicative decrease, the rule TCP uses for congestion control. CONCUR adds two agents to the window while KV usage is below 20%, halves the window when usage exceeds 50% and the hit rate is below 20%, and pauses agents outside the window at tool boundaries without discarding their execution state.</p>
+<p><strong>Findings.</strong> On H100 GPUs with SGLang as the engine, CONCUR finishes a batch of 256 Qwen3-32B agents on eight GPUs in 362 s, against 1,480 s for SGLang (4.09×) and 976 s for SGLang with HiCache. On DeepSeek-V3 with 40 agents on 16 GPUs, it is 1.90× faster than SGLang.</p>
+<p><strong>Why it matters.</strong> CONCUR treats the number of admitted agents, not the eviction policy, as the variable that sets the hit rate: once the admitted agents' combined histories exceed the cache and all of those agents will return, any eviction policy removes state that some agent will need. It targets offline batches such as RL rollouts, where a paused agent has no user waiting on it; BASIN applies admission control to online serving under arrival surges.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.02543" rel="noopener noreferrer" target="_blank"><strong class="reading-name">BASIN</strong></a><span class="reading-subtitle">When Cache Pressure Becomes a Trap: Metastability in Agent Serving</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> Agent sessions arrive independently, but each session sends its next call only after its previous call and tool finish, and each call resends most of the session's context. In the Terminal-Bench traces the paper replays, the median prompt has 25.6K tokens, and 98% of those tokens appeared in the preceding call.</p>
+<p><strong>Problem.</strong> A brief arrival surge can leave a prefill-decode disaggregated engine degraded after arrivals return to a rate it previously sustained. Slower calls keep sessions active longer and enlarge the working set of active contexts; the hit rate declines from 0.95 to 0.80 and then drops to about 0.3 once the working set reaches roughly twice the cache capacity, and the added recomputation slows calls further. On SGLang, a ten-minute surge cut goodput by about 88% over the following hour, although utilization, queue length, and KV usage before the surge showed ample headroom.</p>
+<p><strong>Key idea.</strong> Apply Denning's working-set principle at session granularity. BASIN gives each session a fixed priority from its arrival time and predicted peak context, admits a session only if the predicted peak contexts of admitted sessions fit within an adaptive budget set below the working-set size at which the hit rate drops, lends idle decode-instance memory to the prefix cache, and sheds demand that persistently exceeds what the engine can complete.</p>
+<p><strong>Findings.</strong> On H200 deployments with one prefill and three decode instances, under surges that include long-context SWE-bench Pro sessions, a prototype that orders sessions by arrival time and admits by current context achieves 1.20-1.70× the goodput (completed sessions per hour within slowdown and inter-token latency targets) of Continuum and 2.35-3.59× that of SGLang's HiCache alone. In simulation, the full policy with the context predictor achieves 1.20-2.05× the goodput of the strongest baseline across six surge scenarios.</p>
+<p><strong>Why it matters.</strong> Cache capacity bounds how many agent sessions can stay active before reuse falls, and crossing that bound during a surge leaves the engine degraded after the surge ends, a failure that utilization and queue-length signals do not predict. Admission against a cache budget, which CONCUR uses to raise offline batch throughput, here keeps an online engine out of that state.</p>
+</td>
+</tr>
 <tr class="reading-topic">
 <th colspan="3" scope="colgroup">Cache engines and simulators</th>
 </tr>
@@ -3548,127 +3937,98 @@
 <p><strong>Why it matters.</strong> It is the clearest account of what a production cache has to handle beyond the eviction policy: sizing, admission, flash, and warm restarts. Read it as the list of conditions a research policy has to survive contact with.</p>
 </td>
 </tr>
-</table>
-</div>
-</div>
-<div class="subsection reading-meeting" id="dec-02">
-<h2><span class="reading-date">Dec 2</span> Efficient agentic systems: routing and load balancing</h2>
-<p>Routing names two decisions that look similar at an API boundary but optimize different outcomes. A
-          load balancer chooses among equivalent replicas, trading queue length against cache affinity and
-          migration cost. A model router chooses among non-equivalent models, trading response quality against
-          latency or price. Read the two groups side by side: both predict the cost of a destination before
-          sending a request, but only the second is allowed to change the answer the user receives.</p>
-<div class="table-responsive">
-<table class="table table-hover readings-table">
-<thead>
-<tr class="table-light">
-<th scope="col">Paper</th>
-<th scope="col">Year</th>
-<th scope="col">Why read it</th>
-</tr>
-</thead>
 <tr class="reading-topic">
-<th colspan="3" scope="colgroup">Load balancing</th>
+<th colspan="3" scope="colgroup">Sandbox start-up and idle memory</th>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2407.00023" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Preble</strong></a><span class="reading-subtitle">Efficient Distributed Prompt Scheduling for LLM Serving</span></td>
-<td>2024</td>
-<td>
-<p><strong>Background.</strong> Prefix caching lets an instance skip prefill work for a prompt sharing a prefix with one it served earlier. On a single instance that is a cache replacement problem.</p>
-<p><strong>Problem.</strong> Across a cluster the reuse depends on where the request lands. A load-balanced router scatters requests that share a prefix over many instances, so each one recomputes the same prefix and the cache that would have paid for itself is never hit.</p>
-<p><strong>Key idea.</strong> Schedule and place requests with prefix reuse as an explicit objective, so a request carrying a long shared prefix reaches the instance that already holds it. Cache reuse becomes a scheduling and placement question rather than a per-instance cache policy.</p>
-<p><strong>Findings.</strong> Across five workloads on clusters of two to eight GPUs, Preble lowers average request latency by 1.5-14.5× and p99 latency by 2-10× against distributed SGLang.</p>
-<p><strong>Why it matters.</strong> It makes prefix locality a first-class input to routing, and it sets up the tension the rest of this meeting works on. Affinity concentrates traffic exactly where the popular prefixes live.</p>
-</td>
-</tr>
-<tr>
-<td><a href="https://arxiv.org/abs/2406.03243" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Llumnix</strong></a><span class="reading-subtitle">Dynamic Scheduling for Large Language Model Serving</span></td>
-<td>2024</td>
-<td>
-<p><strong>Background.</strong> A serving cluster picks an instance for each request when the request arrives, and the request stays on that instance until it finishes generating.</p>
-<p><strong>Problem.</strong> Output lengths are unknown at arrival, so a placement that was balanced when it was made goes stale. Memory fills unevenly, requests get preempted on one instance while another has room, and a one-shot scheduler can no longer touch either.</p>
-<p><strong>Key idea.</strong> Migrate running requests between instances, KV cache included, so a placement can be revised while the request is still generating. Scheduling becomes a continuous decision rather than a single admission-time choice.</p>
-<p><strong>Findings.</strong> Against the evaluated serving systems, Llumnix improves tail latency by an order of magnitude, accelerates high-priority requests by up to 1.5×, and reduces cost by up to 36% at similar tail latency.</p>
-<p><strong>Why it matters.</strong> It puts LLM serving on the same ground as virtual-machine live migration, and makes the cost of moving state the quantity to reason about. Every later routing paper either pays that cost or explains why it only reroutes queued requests.</p>
-</td>
-</tr>
-<tr>
-<td><a href="https://arxiv.org/abs/2602.06502" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DualMap</strong></a><span class="reading-subtitle">Enabling Both Cache Affinity and Load Balancing for Distributed LLM Serving</span></td>
+<td><a href="https://arxiv.org/abs/2607.23933" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SpecBox</strong></a><span class="reading-subtitle">Speculative Sandbox Scheduling for Efficient LLM Agent Serving</span></td>
 <td>2026</td>
 <td>
-<p><strong>Background.</strong> Prefix-aware routers send each request to the instance that already holds its prefix, which is what makes distributed prefix caching pay for itself.</p>
-<p><strong>Problem.</strong> Affinity and balance pull in opposite directions. Pinning a prefix to one instance sends every request carrying that prefix there, and the popular prefixes are the ones carrying the most traffic, so the best cache hit rate produces the worst load skew.</p>
-<p><strong>Key idea.</strong> Hash each request to two candidate instances using independent prompt hashes, then choose between them by live load. Power-of-two-choices adapted to prefix locality, with a fallback to load-aware placement once TTFT breaches the SLO.</p>
-<p><strong>Findings.</strong> On real workloads, DualMap supports up to 2.25× more requests than prior schedulers under the same time-to-first-token SLO.</p>
-<p><strong>Why it matters.</strong> It quantifies the cache-affinity versus load-balance conflict rather than asserting it, and shows what a second candidate buys: most of the balance back, at the cost of one more place each prefix has to be cached.</p>
+<p><strong>Background.</strong> An agent tool call runs in an isolated sandbox, and the sandbox has to exist before the call can run. Starting one on demand puts its start-up latency directly in the critical path of the agent loop.</p>
+<p><strong>Problem.</strong> A platform does not know a sandbox is needed until the model has emitted the tool call, and by then the request is already waiting. Keeping sandboxes running in advance instead spends memory on the ones no request asks for.</p>
+<p><strong>Key idea.</strong> Schedule the sandbox speculatively with two predictors. Within a step, SpecBox reads the streamed tokens and boots the sandbox once the tool intent appears; across steps, a dependency graph mined from past traces predicts the next sandbox, within a budget of warm sandboxes.</p>
+<p><strong>Findings.</strong> On high-concurrency, multi-turn agent traces, SpecBox reduces P99 end-to-end latency by up to 2.9× against on-demand sandbox creation and peak memory by 45.9% against permanently reserved sandboxes.</p>
+<p><strong>Why it matters.</strong> It makes sandbox start-up a scheduling decision rather than a fixed cost. Speculation buys latency with resources that a wrong guess wastes, and the exchange rate depends on how well the next tool call can be predicted.</p>
 </td>
 </tr>
 <tr>
-<td><a href="https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LMetric</strong></a><span class="reading-subtitle">Simple Is Better: Multiplication May Be All You Need for LLM Request Scheduling</span></td>
+<td><a href="https://arxiv.org/abs/2611.22171" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Readie</strong></a><span class="reading-subtitle">Low-Latency Code Sandboxes for AI Agents</span></td>
 <td>2026</td>
 <td>
-<p><strong>Background.</strong> Prefix-aware routing tries to send a request to an instance that already caches its prefix, while load-aware routing tries to keep work balanced. Existing schedulers combine the two signals.</p>
-<p><strong>Problem.</strong> A linear combination requires workload-specific weights, and a simulator requires an accurate model of the hardware and traffic. Both add tuning cost and can still choose a poor operating point.</p>
-<p><strong>Key idea.</strong> Multiply two indicators: the number of new prefill tokens if the request is routed to an instance, and that instance's current batch size. The comparison cancels the hyperparameters that a linear combination would expose, so the score needs no workload-specific tuning.</p>
-<p><strong>Findings.</strong> On real chatbot and coding-agent workloads, LMetric reduces time to first token by 92% against vLLM-v1 and 39% against a production scheduler. Time per output token falls by 24% and 51%, respectively. The paper also derives detectable conditions under which multiplication can fail.</p>
-<p><strong>Why it matters.</strong> LMetric replaces a tuned tradeoff with a score whose two factors retain clear units. The derived failure conditions make its simplicity auditable rather than heuristic.</p>
+<p><strong>Background.</strong> Many agents send the code they generate to a separate code sandbox, which runs each execution in a fresh, isolated container. The container must hold every package the code imports before the code can run, and platforms supply those packages through a custom image per request, a hand-built snapshot, or one large shared image.</p>
+<p><strong>Problem.</strong> Agent code is not known in advance, so a custom image or snapshot often misses a package, while a shared image still imports each package from disk at start-up. In the paper's measurements, a sandbox started from an uncached custom image with pandas, PyTorch, and NLTK was ready after 17.4 s, whereas restoring a snapshot taken after importing one of those packages took 0.29-0.42 s.</p>
+<p><strong>Key idea.</strong> Learn a small set of startup snapshots offline, each small enough to clone quickly and together covering most agent code. Readie chooses the set from about 15K public and LLM-generated scripts by solving a storage-budgeted optimization whose cost model uses measured package load times, and for each request it clones the snapshot with the lowest estimated initialization time and imports only the missing packages.</p>
+<p><strong>Findings.</strong> On 1,535 held-out data-science requests under a 15 GB storage budget, Readie's 33 snapshots take 0.33 h of total initialization, against 0.98 h for per-request snapshots with an LRU cache (3.0×) and 2.07 h for a shared fat image (6.3×). Replaying Claude Haiku 5.5 trajectories from three data-analysis benchmarks, it reduces total initialization from 1.23 h to 0.14 h and end-to-end time from 4.40 h to 3.35 h against each benchmark's provided sandbox.</p>
+<p><strong>Why it matters.</strong> It addresses the start-on-demand policy from the lecture, under which a cold start precedes every tool call. SpecBox hides start-up by booting the predicted sandbox during generation, whereas Readie shortens start-up itself by preparing snapshots offline, and it states the cost of doing so as a storage budget.</p>
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2607.08565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SMetric</strong></a><span class="reading-subtitle">Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</span><span class="reading-also">also <a href="#nov-30">Nov 30</a></span></td>
+<td><a href="https://arxiv.org/abs/2611.00051" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TenonAgent</strong></a><span class="reading-subtitle">Virtualizing Execution Residency for Memory-Oversubscribed LLM Agents</span></td>
 <td>2026</td>
 <td>
-<p><strong>Background.</strong> Every router above decides one request at a time. DualMap chooses between two candidates per request and CacheRoute plans per prefix key, but the unit being placed is still the individual request.</p>
-<p><strong>Problem.</strong> An agent does not send individual requests, it sends a session, and the requests within a session share almost all of their prefix. A per-request rule therefore re-derives the same affinity decision on every turn, and inherits the same load skew each time it does.</p>
-<p><strong>Key idea.</strong> Move the decision to the session. Route a session's first request purely for load balance, then route its follow-ups cache-aware to whichever instance the first one landed on. Balance is chosen once, at the moment nothing is cached yet and the choice costs no reuse, and reuse is then collected on every turn after.</p>
-<p><strong>Findings.</strong> KV reuse exceeds 80% of request tokens in a production trace from BAILIAN, against 54-62% in chat, which is what makes a single placement per session sufficient. Measured against state-of-the-art schedulers, cluster throughput rises 10-16% under prefill-decode colocation with a global store, and prefill throughput rises 2-34% under disaggregation.</p>
-<p><strong>Why it matters.</strong> Routing granularity can remove the affinity-balance tradeoff: choose balance before state exists, then preserve affinity. The result depends on sessions being long and prefix-stable.</p>
+<p><strong>Background.</strong> An agent platform usually keeps one container or microVM per agent for the whole workflow, so later actions can reuse its files, processes, and caches. Tool execution allocates memory in bursts, while a sandbox waiting for the model allocates almost nothing but keeps what earlier actions left resident.</p>
+<p><strong>Problem.</strong> Reserving each sandbox's lifetime peak leaves memory unused during waiting phases, and admitting more agents than peak memory allows causes out-of-memory kills and workflow retries when several sandboxes grow at once. A static cgroup limit is set once per sandbox, while demand changes at every action boundary.</p>
+<p><strong>Key idea.</strong> Separate the logical agent (controller state and a durable workspace) from the physical sandbox (processes, caches, and connections), so an idle sandbox can be released under memory pressure and rebuilt for the next action. At action boundaries an orchestrator predicts each action's memory demand and admits it against the remaining headroom, and during a tool run a sched_ext kernel gate delays sandboxes whose memory grows beyond their admission. A sandbox is released only at a boundary where no required state lives solely in processes or connections; otherwise it stays resident.</p>
+<p><strong>Findings.</strong> Replaying GPT-5.5 agent trajectories in a 4-vCPU, 8-GiB VM, TenonAgent completes a ScienceAgentBench batch in 7.9 minutes, against 43.4 minutes for unmanaged Linux and 293.4 minutes for AgentCgroup, with retries of failed workflows included. In load bursts whose summed per-workflow peak memory reaches 8.6× host capacity, it reports a 100% task success rate.</p>
+<p><strong>Why it matters.</strong> It makes the lecture's oversubscription policy safe to run. The agent keeps its identity and workspace for the whole task but holds a physical sandbox only while an action needs it or memory is available, so idle sandboxes stop holding memory and concurrent growth is delayed rather than killed.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.35212" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Ambar</strong></a><span class="reading-subtitle">Memory Management for Agentic AI Sandboxes at Scale</span></td>
+<td>2026</td>
+<td>
+<p><strong>Background.</strong> A sandbox runs a tool for a fraction of a second, then waits seconds for the model or minutes to hours for the user, and it keeps its memory throughout because the next tool depends on earlier state. On the two most densely packed hosts the authors measured, sandboxes requested 93% and 96% of host memory while using 5.6% and 9.1% of the CPU cores.</p>
+<p><strong>Problem.</strong> Memory capacity, rather than CPU, therefore limits how many agents a server can host. Destroying an idle sandbox loses its state and puts re-initialization before the next tool, while compressing it or moving it to CXL memory or an SSD costs CPU time and delays the next tool if restoration has not finished.</p>
+<p><strong>Key idea.</strong> Choose each idle sandbox's memory tier from what the agent is waiting for. Ambar predicts the idle time from the agent's state, uses offline profiles of each tier's reclaim and restore time to select compression, CXL memory, SSD, or a combination that can return before the next tool call, and prefetches the pages that tool is likely to touch. It offloads compression and data movement to hardware accelerators.</p>
+<p><strong>Findings.</strong> On a 96-core server with 128 GB of DRAM, 128 GB of CXL memory, and an SSD, replaying 2-hour SWE-agent and DABStep traces with an 800 MB reservation per agent, Ambar admits all 965 agents in the arrival trace against 163 under per-agent reservations (5.9×). It raises P50 task time by 5.5% in SWE-agent and 3.3% in DABStep, with accelerator compression emulated from profiles measured on Intel IAA.</p>
+<p><strong>Why it matters.</strong> It acts on the lecture's observation that a sandbox is idle most of the time, using the agent's state to predict how long each idle period will last. TenonAgent frees memory by releasing a sandbox and rebuilding it later, whereas Ambar keeps every sandbox's state and pays instead in restore time from a slower tier.</p>
 </td>
 </tr>
 <tr class="reading-topic">
-<th colspan="3" scope="colgroup">Model routing</th>
+<th colspan="3" scope="colgroup">Sandbox state: undo, checkpoint, and fork</th>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2406.18665" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouteLLM</strong></a><span class="reading-subtitle">Learning to Route LLMs with Preference Data</span><span class="reading-also">also <a href="#oct-07">Oct 7</a></span></td>
-<td>2024</td>
+<td><a href="https://arxiv.org/abs/2604.13536" rel="noopener noreferrer" target="_blank"><strong class="reading-name">YoloFS</strong></a><span class="reading-subtitle">Don't Let AI Agents YOLO Your Files: Information and Control in Agent-Native Filesystems</span></td>
+<td>2026</td>
 <td>
-<p><strong>Background.</strong> Instance routers choose where one model runs. A deployment with cheap and expensive models must instead choose which model answers.</p>
-<p><strong>Problem.</strong> Most requests do not need the strong model, but their quality gain is unknown before either model answers. A fixed traffic split cannot follow a changing budget.</p>
-<p><strong>Key idea.</strong> Learn the gain from human preference data. Train router models on pairwise preferences between model outputs to predict whether the weak model's answer would be preferred for a given prompt, then expose one threshold that trades quality against cost, so the router traces a frontier rather than sitting at a single operating point.</p>
-<p><strong>Findings.</strong> On the evaluated benchmarks, learned routers sometimes cut cost by more than 2× against always using the strong model with no measured quality loss. Performance largely transfers to replacement model pairs.</p>
-<p><strong>Why it matters.</strong> The quality-cost frontier becomes the design object, and existing preference data becomes a training signal for allocating model cost.</p>
+<p><strong>Background.</strong> Local coding agents run shell commands on the user's machine with the user's file access. Harnesses guard that access with approval prompts, command filters, and optional sandboxes, and users who tire of the prompts often approve everything or disable them.</p>
+<p><strong>Problem.</strong> From 290 public reports of agents corrupting, deleting, or leaking files, the authors identify two gaps. First, neither the user nor the agent knows which files a command reads or changes. Second, existing guardrails can neither prevent the harm beforehand nor undo it afterward.</p>
+<p><strong>Key idea.</strong> Move information and control into the filesystem. YoloFS stages every write in a layer until the user commits it, snapshots the staged state after each command so the agent can inspect what changed and travel back to an earlier state, and asks the user only about sensitive accesses, under rules the user can change during the run.</p>
+<p><strong>Findings.</strong> On 11 tasks whose commands have hidden destructive side effects, Claude Code alone fails to prevent the harm in 10, while with YoloFS it detects and undoes the damage on its own in 8 and leaves the other 3 staged for the user to reject. On 112 routine file tasks, YoloFS passes 99% against 98% for Claude Code alone, with 0.4 user interactions per task against 0.9.</p>
+<p><strong>Why it matters.</strong> It covers the case the lecture lists last, an agent running with the user's own file access instead of in a disposable sandbox. Staging and per-command snapshots give the filesystem the checkpoint and rollback that the other papers build for sandboxes, and the commit marks the point at which the agent's changes become permanent.</p>
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2404.14618" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Hybrid LLM</strong></a><span class="reading-subtitle">Cost-Efficient and Quality-Aware Query Routing</span></td>
-<td>2024</td>
+<td><a href="https://arxiv.org/abs/2604.28138" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Crab</strong></a><span class="reading-subtitle">A Semantics-Aware Checkpoint/Restore Runtime for Agent Sandboxes</span></td>
+<td>2026</td>
 <td>
-<p><strong>Background.</strong> A small model that fits on a low-cost device, an edge device included, is far cheaper to run than a large model behind a cloud API, and it answers many requests about as well.</p>
-<p><strong>Problem.</strong> It does not answer all of them as well, and the deployment cannot tell in advance which ones those are. Routing on the prompt alone therefore means predicting how hard a request is. Moreover, how much difficulty is tolerable is not a fixed quantity: it depends on how much quality the deployment is willing to give up, which differs between scenarios and can change after the router is trained.</p>
-<p><strong>Key idea.</strong> Train a router to predict query difficulty and send the easy requests to the small model, with the desired quality level as an explicit second input to the routing rule. That level is tunable at test time, so one trained router covers the whole range of quality-cost operating points instead of one.</p>
-<p><strong>Findings.</strong> The approach makes up to 40% fewer calls to the large model with no drop in response quality, measured against routing every request to the large model.</p>
-<p><strong>Why it matters.</strong> It separates the two quantities RouteLLM folds into a single threshold: a difficulty estimate, which is a property of the request, and a quality target, which is a property of the deployment. Separating them is what lets the same router serve a strict deployment and a thrifty one.</p>
+<p><strong>Background.</strong> Checkpoint and restore of an agent sandbox supports fault tolerance, preemptible instances, RL branching, and rollback after a harmful action. The state to save spans the filesystem, running processes, and installed packages as well as the chat history.</p>
+<p><strong>Problem.</strong> Saving only the conversation is cheap but misses the OS effects of shell commands, and checkpointing the whole sandbox after every turn is correct but slows execution by up to 3.78× at 96 co-located sandboxes because their checkpoints contend for host I/O. The agent framework sees tool calls but not their OS effects, and the OS sees state changes but not which turn caused them.</p>
+<p><strong>Key idea.</strong> Decide each turn's checkpoint from its OS-visible effects. An eBPF inspector classifies each turn as needing no checkpoint, a filesystem-only checkpoint, a process-only checkpoint, or a full one; a coordinator on the agent-LLM path takes checkpoints at turn boundaries during the LLM wait; and a host engine schedules checkpoint traffic across co-located sandboxes. The authors find that more than 75% of agent turns produce no state needed for recovery.</p>
+<p><strong>Findings.</strong> With one injected crash per task on Terminal-Bench and SWE-Bench, Crab recovers the correct sandbox state in 100% of cases and stays within 1.9% of fault-free execution time without checkpoints. On Terminal-Bench, chat-only recovery is correct in 8-13% of cases and chat-plus-filesystem recovery in 28-42%. Crab classifies up to 87% of turns as needing no checkpoint.</p>
+<p><strong>Why it matters.</strong> Because a sandbox is idle while the model generates the next turn, a checkpoint can run during that wait instead of delaying the agent. DeltaBox and Crab lower checkpoint cost in two different ways: DeltaBox makes each checkpoint smaller, and Crab skips the checkpoints of turns that changed nothing the agent needs to recover.</p>
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2310.12963" rel="noopener noreferrer" target="_blank"><strong class="reading-name">AutoMix</strong></a><span class="reading-subtitle">Automatically Mixing Language Models</span></td>
-<td>2023</td>
+<td><a href="https://arxiv.org/abs/2605.22781" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeltaBox</strong></a><span class="reading-subtitle">Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents</span></td>
+<td>2026</td>
 <td>
-<p><strong>Background.</strong> Both routers above commit before any model runs, using only the prompt as evidence.</p>
-<p><strong>Problem.</strong> The prompt is weak evidence. Whether the small model will get a request right depends on the answer it would actually produce, and that evidence is nearly free, because the small model is the cheap one and running it first costs little.</p>
-<p><strong>Key idea.</strong> Let the small model answer, have it verify its own answer with a few-shot self-verification prompt, and escalate to a larger model only when the verification is unconvincing. Self-verification is noisy, so the escalation decision is posed as a POMDP whose hidden state is the correctness of the answer in hand and whose observation is the confidence score, which is the natural formulation once routing is a sequence of decisions rather than one.</p>
-<p><strong>Findings.</strong> Across five language models and five hard datasets, AutoMix consistently beats strong cascading baselines and reduces computational cost by more than 50% relative to the baselines whose performance it matches.</p>
-<p><strong>Why it matters.</strong> It moves routing from prediction to observation, making the cheap model's own attempt the feature the decision reads. The cost is that every escalated request pays for the small model's answer as well as the large model's, so the saving holds only while the escalation rate stays low, which is the quantity to watch in any cascade.</p>
+<p><strong>Background.</strong> Tree search and reinforcement learning roll an agent's sandbox back to earlier states many times per task. Each rollback needs a checkpoint of both the files and the live processes in the sandbox.</p>
+<p><strong>Problem.</strong> Existing checkpoint/restore mechanisms duplicate the entire sandbox state, which costs hundreds of milliseconds to seconds per operation. At that price, checkpoints are taken rarely and rollback stays coarse.</p>
+<p><strong>Key idea.</strong> Checkpoint only what changed since the previous checkpoint. Files live in layers, and a checkpoint freezes the writable layer and starts a new one; process state is dumped incrementally, and rollback forks a frozen template process instead of restoring a full image.</p>
+<p><strong>Findings.</strong> On SWE-bench, DeltaBox's checkpoint work takes 10.83 ms and is hidden under model inference, and a rollback takes 1.86 ms on average.</p>
+<p><strong>Why it matters.</strong> Checkpoint cost sets the granularity of everything built on it: speculative branches, retries after a bad tool call, and packing idle sessions off a host. A rollback measured in milliseconds makes a sandbox state something a search can fork and discard.</p>
 </td>
 </tr>
 <tr>
-<td><a href="https://arxiv.org/abs/2403.12031" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouterBench</strong></a><span class="reading-subtitle">A Benchmark for Multi-LLM Routing System</span></td>
-<td>2024</td>
+<td><a href="https://arxiv.org/abs/2611.10453" rel="noopener noreferrer" target="_blank"><strong class="reading-name">BunshinRL</strong></a><span class="reading-subtitle">Whole-Workspace Forking for Agentic Reinforcement Learning Rollouts</span></td>
+<td>2026</td>
 <td>
-<p><strong>Background.</strong> Each router above reports a quality-cost frontier, and each reports it on its own model pair, its own benchmark mix, and its own cost accounting.</p>
-<p><strong>Problem.</strong> Those frontiers are not comparable to one another, so a new routing policy cannot be placed against the published ones. Evaluating one honestly also means knowing what every candidate model would have answered on every query, which is expensive enough to discourage measuring it at all.</p>
-<p><strong>Key idea.</strong> Precompute the outcomes once and share them. RouterBench releases more than 405,000 inference outcomes from representative LLMs over a benchmark mix, so a routing policy is evaluated by looking up what each model would have produced rather than by calling it. The paper adds a theoretical framework for routing and a comparative analysis of existing approaches under one metric.</p>
-<p><strong>Why it matters.</strong> Read it before designing a router. It fixes what a frontier means, supplies the non-routing reference points a router has to beat, and reduces an evaluation that would otherwise cost inference on every model to a table lookup, which is what makes iterating on a routing policy affordable.</p>
+<p><strong>Background.</strong> Agentic RL training samples several rollouts per task, and each rollout needs its own isolated workspace, which for a computer-use agent includes a browser, a display server, and desktop applications. With 4 GB per workspace, a batch of 256 rollouts needs 1 TB of CPU memory.</p>
+<p><strong>Problem.</strong> Rollouts of the same task hold largely identical memory, yet checkpoint-and-restore forking with CRIU gives every copy private memory, and a few slow tool calls delay the whole synchronous batch. Reusing an earlier tool result or running a predicted call early requires the workspace state that call produced, including processes and application memory, not only its output.</p>
+<p><strong>Key idea.</strong> Fork the live container copy-on-write. BunshinFork rebuilds the process tree in new namespaces, shares unchanged memory pages, and gives each fork a private file view. BunshinRL uses that fork to share memory across rollouts of a task, to restore cached snapshots for tool-call prefixes seen in earlier iterations, and to run predicted tool calls during generation with rollback on a miss.</p>
+<p><strong>Findings.</strong> Training Qwen3-VL-8B with GRPO, BunshinRL lowers peak environment memory by 30% against CRIU on OSWorld and by 43% against the Firecracker-based AgentENV on WebArena. On OSWorld, adding prefix caching and speculation to memory sharing alone shortens an epoch from 20.8 to 17.0 minutes, raises peak memory by about 1 GiB over 69 GiB, and leaves the training reward unchanged.</p>
+<p><strong>Why it matters.</strong> RL training is the bursty end of the lecture's sandbox workload, where thousands of sandboxes are requested at once and most of their state is identical. Once a live fork is cheap, sharing memory, reusing an earlier result, and speculating on the next call become the same operation.</p>
 </td>
 </tr>
 </table>

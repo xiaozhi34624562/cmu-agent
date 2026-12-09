@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-09",
   "timezone": "Asia/Shanghai",
   "scope": "完整公开日历；phase/local_path/status 为规划与本地核对字段，不是官方学习顺序",
   "phases": {
@@ -5078,7 +5078,7 @@
       "readings": [],
       "local_path": "courses/2680/1.CourseOverviewAndLogistics",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "1",
         "2026-09-02",
@@ -5102,7 +5102,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "2",
         "2026-09-07",
@@ -5145,7 +5145,7 @@
       ],
       "local_path": "courses/2680/2.AgentsUseI.HowClaudeCodeWorks",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "2",
         "2026-09-09",
@@ -5191,7 +5191,7 @@
       ],
       "local_path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "3",
         "2026-09-14",
@@ -5237,7 +5237,7 @@
       ],
       "local_path": "courses/2680/4.AgentsDesignI.ContextManagementAndToolDesign",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "3",
         "2026-09-16",
@@ -5261,7 +5261,7 @@
       "readings": [],
       "local_path": "courses/2680/21.StudentSharingI",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "4",
         "2026-09-21",
@@ -5307,7 +5307,7 @@
       ],
       "local_path": "courses/2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "4",
         "2026-09-23",
@@ -5349,7 +5349,7 @@
       ],
       "local_path": "courses/2680/6.AgentsDesignIII.AgentMemoryAndReliability",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "5",
         "2026-09-28",
@@ -5382,7 +5382,7 @@
       ],
       "local_path": "courses/2680/7.AgentDesignIV.AgentEvaluation",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "5",
         "2026-09-30",
@@ -5406,7 +5406,7 @@
       "readings": [],
       "local_path": "courses/2680/19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "6",
         "2026-10-05",
@@ -5440,7 +5440,7 @@
       ],
       "local_path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "6",
         "2026-10-07",
@@ -5464,7 +5464,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "7",
         "2026-10-12",
@@ -5494,7 +5494,7 @@
       ],
       "local_path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "7",
         "2026-10-14",
@@ -5540,7 +5540,7 @@
       ],
       "local_path": "courses/2680/10.EfficientLLMServingBasicsI.IntroToLLMs",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "8",
         "2026-10-19",
@@ -5578,7 +5578,7 @@
       ],
       "local_path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "8",
         "2026-10-21",
@@ -5607,7 +5607,7 @@
       "readings": [],
       "local_path": "courses/2680/22.Assignment3StudentSharing",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "9",
         "2026-10-26",
@@ -5636,7 +5636,7 @@
       "readings": [],
       "local_path": "courses/2680/23.Assignment3Feedback",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "9",
         "2026-10-28",
@@ -5669,7 +5669,7 @@
       "readings": [],
       "local_path": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "10",
         "2026-11-02",
@@ -5711,7 +5711,7 @@
       ],
       "local_path": "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "10",
         "2026-11-04",
@@ -5735,7 +5735,7 @@
       "readings": [],
       "local_path": "courses/2680/20.GuestLectureWhyInfrastructureSetsThePaceOfAI",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "11",
         "2026-11-09",
@@ -5785,7 +5785,7 @@
       ],
       "local_path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "11",
         "2026-11-11",
@@ -5806,16 +5806,37 @@
       "kind": "teaching",
       "phase": "P6",
       "materials": [],
-      "readings": [],
+      "readings": [
+        {
+          "label": "MQA",
+          "url": "https://arxiv.org/abs/1911.02150"
+        },
+        {
+          "label": "GQA",
+          "url": "https://arxiv.org/abs/2305.13245"
+        },
+        {
+          "label": "MLA",
+          "url": "https://arxiv.org/abs/2405.04434"
+        },
+        {
+          "label": "NSA",
+          "url": "https://arxiv.org/abs/2502.11089"
+        },
+        {
+          "label": "Mamba",
+          "url": "https://arxiv.org/abs/2312.00752"
+        }
+      ],
       "local_path": "courses/2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "12",
         "2026-11-16",
         "Students",
         "Efficient LLM serving: KV-cache optimization and model architectures",
-        "",
+        "MQA ; GQA ; MLA ; NSA ; Mamba ; more reading →",
         ""
       ],
       "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
@@ -5838,7 +5859,7 @@
       "readings": [],
       "local_path": "courses/2680/24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "12",
         "2026-11-18",
@@ -5855,23 +5876,20 @@
       "course": "Harvard CS2680",
       "id": "H-2026-11-23",
       "date": "2026-11-23",
-      "title": "Efficient LLM serving: pruning and quantization",
-      "kind": "teaching",
-      "phase": "P6",
+      "title": "No class — final project work",
+      "kind": "break",
+      "phase": "BREAK",
       "materials": [],
       "readings": [],
-      "local_path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization",
+      "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "13",
         "2026-11-23",
-        "Juncheng Yang",
-        "Efficient LLM serving: pruning and quantization",
-        "",
-        "Assignment 5 due Tue Nov 24, 11:59pm"
+        "No class — final project work ; Assignment 5 due Tue Nov 24, 11:59pm"
       ],
-      "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
+      "material_status": "自主推进期末项目；保留作业 5 截止安排",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 13
     },
@@ -5886,7 +5904,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "13",
         "2026-11-25",
@@ -5900,23 +5918,53 @@
       "course": "Harvard CS2680",
       "id": "H-2026-11-30",
       "date": "2026-11-30",
-      "title": "Efficient agentic systems: scheduling and prefix caching",
+      "title": "Efficient LLM serving: quantization",
       "kind": "teaching",
       "phase": "P6",
-      "materials": [],
-      "readings": [],
-      "local_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching",
+      "materials": [
+        {
+          "label": "[slide]",
+          "url": "https://cs2680.com/slides/13_llm_serving_quantization.pdf"
+        }
+      ],
+      "readings": [
+        {
+          "label": "FP8 formats",
+          "url": "https://arxiv.org/abs/2209.05433"
+        },
+        {
+          "label": "INT vs FP",
+          "url": "https://arxiv.org/abs/2510.25602"
+        },
+        {
+          "label": "LLM.int8()",
+          "url": "https://arxiv.org/abs/2208.07339"
+        },
+        {
+          "label": "GPTQ",
+          "url": "https://arxiv.org/abs/2210.17323"
+        },
+        {
+          "label": "AWQ",
+          "url": "https://arxiv.org/abs/2306.00978"
+        },
+        {
+          "label": "KIVI",
+          "url": "https://arxiv.org/abs/2402.02750"
+        }
+      ],
+      "local_path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "14",
         "2026-11-30",
         "Juncheng Yang",
-        "Efficient agentic systems: scheduling and prefix caching",
-        "",
+        "Efficient LLM serving: quantization [slide]",
+        "FP8 formats ; INT vs FP ; LLM.int8() ; GPTQ ; AWQ ; KIVI ; more reading →",
         ""
       ],
-      "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
+      "material_status": "64 页量化讲义与中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 14
     },
@@ -5924,23 +5972,57 @@
       "course": "Harvard CS2680",
       "id": "H-2026-12-02",
       "date": "2026-12-02",
-      "title": "Efficient agentic systems: routing and load balancing",
+      "title": "Systems for agents: routing, scheduling, prefix caching, and sandboxes",
       "kind": "teaching",
       "phase": "P6",
-      "materials": [],
-      "readings": [],
+      "materials": [
+        {
+          "label": "[slide]",
+          "url": "https://cs2680.com/slides/14_agent_serving.pdf"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Preble",
+          "url": "https://arxiv.org/abs/2407.00023"
+        },
+        {
+          "label": "LMetric",
+          "url": "https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan"
+        },
+        {
+          "label": "SMetric",
+          "url": "https://arxiv.org/abs/2607.08565"
+        },
+        {
+          "label": "FreeInference Agentic Dataset",
+          "url": "https://trace.agentic-system.org/"
+        },
+        {
+          "label": "Parrot",
+          "url": "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan"
+        },
+        {
+          "label": "Agentix",
+          "url": "https://www.usenix.org/conference/nsdi26/presentation/luo"
+        },
+        {
+          "label": "When Fancy Eviction Fails",
+          "url": "https://arxiv.org/abs/2609.28870"
+        }
+      ],
       "local_path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "14",
         "2026-12-02",
         "Juncheng Yang",
-        "Efficient agentic systems: routing and load balancing",
-        "",
+        "Systems for agents: routing, scheduling, prefix caching, and sandboxes [slide]",
+        "Preble ; LMetric ; SMetric ; FreeInference Agentic Dataset ; Parrot ; Agentix ; When Fancy Eviction Fails ; more reading →",
         ""
       ],
-      "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
+      "material_status": "59 页 Agent 服务系统讲义与中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 14
     },
@@ -5955,13 +6037,13 @@
       "readings": [],
       "local_path": "courses/2680/project",
       "source": "https://cs2680.com/",
-      "evidence": "../2026-11-20/harvard/index.html",
+      "evidence": "harvard/index.html",
       "raw_cells": [
         "14",
         "2026-12-07",
         "Students",
         "Final project poster and demo",
-        "Present your final project as a poster and a live demo. Location: SEC 1.402 from\n                  9:00 AM to 1:00 PM",
+        "Present your final project as a poster and a live demo. Location: SEC 1.402 from\n                  10:00 AM to 1:00 PM",
         "Final project due Tue Dec 8, 11:59pm"
       ],
       "material_status": "公开项目要求已归档；活动安排见来源索引",
@@ -5985,7 +6067,7 @@
       "readings": [],
       "local_path": "courses/MAS.S62/1.CourseIntroduction",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "9/9",
         "Week 1 Course introduction [slides] Basics of LLMs and foundation models AI agents and self-evolution",
@@ -6050,7 +6132,7 @@
       ],
       "local_path": "courses/MAS.S62/2.ContextEvolution1",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "9/16",
         "Week 2 Context evolution 1 [slides 1] [tutorial] [slides 2] Prompt optimization Memory, tools, knowledge",
@@ -6103,7 +6185,7 @@
       ],
       "local_path": "courses/MAS.S62/3.ContextEvolution2",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "9/23",
         "Week 3 Context evolution 2 [slides] LLMs as optimizers LLMs for discovery",
@@ -6126,7 +6208,7 @@
       "readings": [],
       "local_path": "courses/MAS.S62/4.ProjectProposalPresentations",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "9/30",
         "Week 4 Project proposal presentations",
@@ -6195,7 +6277,7 @@
       ],
       "local_path": "courses/MAS.S62/5.HarnessEvolution1",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "10/7",
         "Week 5 Harness evolution 1 [slides 1] [slides 2] Harness components Agent memory Harness evolution",
@@ -6256,7 +6338,7 @@
       ],
       "local_path": "courses/MAS.S62/6.HarnessEvolution2",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "10/14",
         "Week 6 Harness evolution 2 [slides 1] [slides 2] Harness engineering tutorial Tool and skill evolution Multi-agent evolution",
@@ -6329,7 +6411,7 @@
       ],
       "local_path": "courses/MAS.S62/7.ModelEvolution1",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "10/21",
         "Week 7 Model evolution 1 [slides 1] [slides 2] Reinforcement learning Distillation Test-time training",
@@ -6352,7 +6434,7 @@
       "readings": [],
       "local_path": "courses/MAS.S62/8.ProjectMidtermPresentations",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "10/28",
         "Week 8 Project midterm presentations",
@@ -6409,7 +6491,7 @@
       ],
       "local_path": "courses/MAS.S62/9.ModelEvolution2",
       "source": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
-      "evidence": "mit/schedule.html",
+      "evidence": "../2026-12-02/mit/schedule.html",
       "raw_cells": [
         "11/4",
         "Week 9 Model evolution 2 [slides 1] [slides 2] RL in practice Self-play approaches",
@@ -7441,6 +7523,10 @@
         {
           "label": "Slides",
           "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/kx6314HoVPI"
         }
       ],
       "readings": [
@@ -7471,20 +7557,29 @@
       "raw_cells": [
         "11",
         "Mon Nov 30",
-        "Coding Agents & Personal Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents. Slides",
+        "Coding Agents & Proactive Agents Coding & Software Agents How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents. Slides Video",
         "Readings : Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024). Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025). Additional readings Anthropic. \"Claude Code: Best Practices for Agentic Coding.\" (2025). Young. \"Effective Harnesses for Long-Running Agents.\" Anthropic (2025)."
       ],
-      "material_status": "84 页讲义与中文讲解已归档",
+      "material_status": "84 页讲义与中文讲解已归档，官网列有录像",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
       "course": "Stanford CS329Z",
       "id": "S-2026-12-02",
       "date": "2026-12-02",
-      "title": "Personal Agents",
+      "title": "Proactive Agents",
       "kind": "teaching",
       "phase": "P4",
-      "materials": [],
+      "materials": [
+        {
+          "label": "Slides",
+          "url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/qGPH0rxoBwE"
+        }
+      ],
       "readings": [
         {
           "label": "Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025).",
@@ -7508,10 +7603,10 @@
       "raw_cells": [
         "11",
         "Wed Dec 2",
-        "Personal Agents From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
+        "Proactive Agents From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative). Slides Video",
         "Readings : Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025). Additional readings Shaikh et al. \"Learning Next Action Predictors from Human-Computer Interaction.\" arXiv (2026). Steinberger. \"OpenClaw: Open-source proactive AI agent.\" (2025)."
       ],
-      "material_status": "官网题目已更新，阅读见来源索引，尚无讲义或录像链接",
+      "material_status": "59 页讲义与中文讲解已归档，官网列有录像",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7537,16 +7632,20 @@
       "description": "3:30–6:30 p.m. Pacific Time; location TBA"
     }
   ],
-  "layout_updated_at": "2026-12-02",
-  "source_snapshot": "courses/syllabus-snapshots/2026-12-02/README.md",
+  "layout_updated_at": "2026-12-09",
+  "source_snapshot": "courses/syllabus-snapshots/2026-12-09/README.md",
   "legacy_items": [
+    {
+      "local_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching",
+      "status": "旧 11/30 调度与前缀缓存专题，现并入 12/2 第 17 课；保留原阅读。"
+    },
     {
       "local_path": "courses/2680/18.EfficientAgenticSystems.Others",
       "status": "历史课表占位；旧资料保留，当前正式日期/主题见完整课表"
     },
     {
       "local_path": "courses/2680/25.StudentSharingIV",
-      "status": "旧12/2分享课占位；当前官网12/2为routing，本目录保留历史导航"
+      "status": "旧 12/2 分享课占位；同日现为 Agent 服务系统。"
     },
     {
       "local_path": "courses/MAS.S62/12.FutureTopics",
@@ -7559,10 +7658,10 @@
     "courses/MAS.S62/assignment/assignment-4"
   ],
   "course_checked_at": {
-    "CMU 11-768": "2026-12-02",
-    "Harvard CS2680": "2026-12-02",
-    "MIT MAS.S62": "2026-12-02",
-    "Stanford CS329Z": "2026-12-02"
+    "CMU 11-768": "2026-12-09",
+    "Harvard CS2680": "2026-12-09",
+    "MIT MAS.S62": "2026-12-09",
+    "Stanford CS329Z": "2026-12-09"
   },
   "homework_uncertainties": [
     {

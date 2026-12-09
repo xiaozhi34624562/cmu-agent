@@ -1,8 +1,8 @@
 # 四门课程完整公开课表与目录覆盖
 
-四门课程于 2026-12-02 核对。MIT 与 Stanford 有新增资料，CMU 与 Harvard 未新增公开讲义。94 条日历记录采用稳定目录，历史占位另列。
+四门课程于 2026-12-09 核对。Harvard 新增两份讲义，Stanford 新增一份讲义和两条录像链接。94 条日历记录采用稳定目录，历史占位另列。
 
-[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/2 核对来源](syllabus-snapshots/2026-12-02/README.md)
+[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/9 核对来源](syllabus-snapshots/2026-12-09/README.md)
 
 ## CMU 11-768
 
@@ -70,10 +70,10 @@
 | 2026-11-11 | Efficient LLM serving: speculative decoding | [13.EfficientLLMServing.SpeculativeDecoding](2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) | [第 72 步](ROADMAP.zh-CN.md#step-72) | 78页推测解码讲义已归档；既有阅读保留；完整中文讲解已复读 |
 | 2026-11-16 | Efficient LLM serving: KV-cache optimization and model architectures | [16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) | [第 74 步](ROADMAP.zh-CN.md#step-74) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
 | 2026-11-18 | Student sharing III: Showcase your serving engine (Assignment 4) | [24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign](2680/24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign/SOURCES.md) | [第 78 步](ROADMAP.zh-CN.md#step-78) | 分享PDF原件已归档但需密码，正文不可读、页数未核实；不计为已取得可读讲义 |
-| 2026-11-23 | Efficient LLM serving: pruning and quantization | [15.EfficientLLMServing.PruningAndQuantization](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | [第 75 步](ROADMAP.zh-CN.md#step-75) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
+| 2026-11-23 | No class — final project work | 自主项目 | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 当日停课，留给期末项目 |
 | 2026-11-25 | No class — Thanksgiving recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
-| 2026-11-30 | Efficient agentic systems: scheduling and prefix caching | [14.EfficientAgenticSystems.SchedulingAndPrefixCaching](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
-| 2026-12-02 | Efficient agentic systems: routing and load balancing | [17.EfficientAgenticSystem.RoutingAndLoadBalancing](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 76 步](ROADMAP.zh-CN.md#step-76) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
+| 2026-11-30 | Efficient LLM serving: quantization | [资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | [第 75 步](ROADMAP.zh-CN.md#step-75) | 64 页量化讲义与中文讲解已归档 |
+| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) / [第 76 步](ROADMAP.zh-CN.md#step-76) | 59 页 Agent 服务系统讲义与中文讲解已归档 |
 | 2026-12-07 | Final project poster and demo | [project](2680/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 公开项目要求已归档；活动安排见来源索引 |
 
 ## MIT MAS.S62
@@ -122,14 +122,15 @@
 | 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](329z/17.AgentSafetyGuardrails/SOURCES.md) | [第 50 步](ROADMAP.zh-CN.md#step-50) | 64 页讲义与中文讲解已归档，官网列有录像链接 |
 | 2026-11-23 | No Class — Thanksgiving Recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-25 | No Class — Thanksgiving Recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
-| 2026-11-30 | Coding & Software Agents | [18.CodingSoftwareAgents](329z/18.CodingSoftwareAgents/SOURCES.md) | [第 30 步](ROADMAP.zh-CN.md#step-30) | 84 页讲义与中文讲解已归档 |
-| 2026-12-02 | Personal Agents | [19.ProactiveAgents](329z/19.ProactiveAgents/SOURCES.md) | [第 53 步](ROADMAP.zh-CN.md#step-53) | 官网题目已更新，阅读见来源索引，尚无讲义或录像链接 |
+| 2026-11-30 | Coding & Software Agents | [资料](329z/18.CodingSoftwareAgents/SOURCES.md) | [第 30 步](ROADMAP.zh-CN.md#step-30) | 84 页讲义与中文讲解已归档，官网列有录像 |
+| 2026-12-02 | Proactive Agents | [资料](329z/19.ProactiveAgents/SOURCES.md) | [第 53 步](ROADMAP.zh-CN.md#step-53) | 59 页讲义与中文讲解已归档，官网列有录像 |
 | 2026-12-09 | Final Project Demo Day | [project](329z/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-stanford) | 项目活动；按官方要求另排个人里程碑 |
 
 ## 历史与待确认入口
 
+- [14. Scheduling and prefix caching](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) 保留旧阅读；正式授课归入 12/2 的第 17 课。
 - [18.EfficientAgenticSystems.Others](2680/18.EfficientAgenticSystems.Others/SOURCES.md)：历史课表占位；旧资料保留，当前正式日期/主题见完整课表。
-- [25.StudentSharingIV](2680/25.StudentSharingIV/SOURCES.md)：旧12/2分享课占位；当前官网12/2为routing，本目录保留历史导航。
+- [25.StudentSharingIV](2680/25.StudentSharingIV/SOURCES.md)：旧 12/2 分享课占位；同日现为 Agent 服务系统，本目录保留历史导航。
 - [12.FutureTopics](MAS.S62/12.FutureTopics/SOURCES.md)：旧W12 Future topics计划；当前大纲合并至W14，保留目录与历史入口。
 
-MIT的W9新版教程与W7历史版本已分别归档；大纲/网页原始冲突与采用理由见当前来源规则。HW4仍待官方确认。停课10条，教学目录编号不等于当前Week或授课顺序。
+MIT的W9新版教程与W7历史版本已分别归档；大纲/网页原始冲突与采用理由见当前来源规则。HW4仍待官方确认。停课11条，教学目录编号不等于当前Week或授课顺序。

@@ -1,9 +1,9 @@
 {
   "course": "2680",
-  "review_date": "2026-12-03",
+  "review_date": "2026-12-09",
   "current_review_standard_version": "2026-12-03",
   "standard": "按《中文课程讲解怎么写》从课程原材料核对难点、图表、机制、证据与技术边界，记录逐篇实际审核范围及最终文件校验值。",
-  "scope": "2026-12-03 对 14 个已有正式讲解的课次（15 份讲解）进行来源对照及局部内容修订与复核。最终文件的局部更新范围见每篇 latest_update_review，原整课审核日期、来源、复读事实及 content_review_sha256 仍对应各自历史内容版本。 同日为 15 份讲解就近嵌入并复核归档原图，相关页码和范围见每篇 latest_update_review.embedded_figures。",
+  "scope": "2026-12-03 对 14 个已有正式讲解的课次（15 份讲解）进行来源对照及局部内容修订与复核。最终文件的局部更新范围见每篇 latest_update_review，原整课审核日期、来源、复读事实及 content_review_sha256 仍对应各自历史内容版本。 同日为 15 份讲解就近嵌入并复核归档原图，相关页码和范围见每篇 latest_update_review.embedded_figures。 2026-12-09 新增 11/30 量化和 12/2 Agent 服务系统两讲的整课审核，核对范围和实验限制见各自条目。",
   "documents": [
     {
       "note": "courses/2680/1.CourseOverviewAndLogistics/notes.zh-CN.md",
@@ -3852,6 +3852,527 @@
       }
     },
     {
+      "note": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md",
+      "lesson": 15,
+      "status": "passed",
+      "reviewed_at": "2026-12-09",
+      "content_review_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
+      "final_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
+      "coverage": "从 70B 模型部署出发，贯穿数值格式、scale 开销、逐组误差、PTQ/QAT/低精度预训练、权重/激活/KV 量化、GGUF 格式与实际推理瓶颈。核对 64 页教师讲义与 20 张原图。",
+      "sources_read": [
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "sha256": "8b9f1b944279e2b2eda6d31d64b5993f8cf359671cc58e6e39e65bee1e531110",
+          "role": "lecture",
+          "scope": "通读 PDF 实际第 1–64 页，按实际页序复核正文图表。",
+          "pages": "1–64"
+        },
+        {
+          "path": "courses/2680/site/readings/nov-30.html",
+          "sha256": "01c4174eea4e1b05e277f39872490394a895f01e083cebe687a66e871d807026",
+          "role": "course_reading_index",
+          "scope": "核对公开分组与阅读入口。"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/FP8_Formats_for_Deep_Learning.pdf",
+          "sha256": "809a9557e907765b452c5a1b7308a92e31dd31a07e668d49d14b1594b6c0cf0c",
+          "role": "reference",
+          "scope": "2–4"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Ascend_HiFloat8_Format_for_Deep_Learning.pdf",
+          "sha256": "00aa435401e1461c7e0eefd1cfd7744bd1480bf909172f11e5c13bb657336654",
+          "role": "reference",
+          "scope": "2–4"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Microscaling_Data_Formats_for_Deep_Learning.pdf",
+          "sha256": "3c22864ff532e69382d6d4d13e73bca3e4555c07b5a38059456ef18ef570bf2e",
+          "role": "reference",
+          "scope": "2–3"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QLoRA_Efficient_Finetuning_of_Quantized_LLMs.pdf",
+          "sha256": "33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "role": "reference",
+          "scope": "4–5"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/GPTQ_Accurate_Post-Training_Quantization_for_Generative_Pre-trained_Transformers.pdf",
+          "sha256": "35e339171cd48bbf8dda246bd018b11aa33a5cda0c4a1587cdae574208f56396",
+          "role": "reference",
+          "scope": "3–5，算法 1"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/AWQ_Activation-aware_Weight_Quantization_for_LLM_Compression_and_Acceleration.pdf",
+          "sha256": "6e35c8fe7af1f18a5c48dd2524629d859a2013a91d4b3666b554705287a17764",
+          "role": "reference",
+          "scope": "3–5，表 1–3"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/LLM.int8_8-bit_Matrix_Multiplication_for_Transformers_at_Scale.pdf",
+          "sha256": "40da3ce2d38eb3baa8b638cab093bd048178205c1eb4d0671e79c108f72906bf",
+          "role": "reference",
+          "scope": "5–9"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/SmoothQuant_Accurate_and_Efficient_Post-Training_Quantization_for_Large_Language_Models.pdf",
+          "sha256": "d17856490ff664a99f8d08fe76eabd83219ed048cd1bc18ce3d0571e71056ff8",
+          "role": "reference",
+          "scope": "3–5"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QuaRot_Outlier-Free_4-Bit_Inference_in_Rotated_LLMs.pdf",
+          "sha256": "f611888c63ef63a5c0232e2c8416619f0c9ace08d0e05692731da82791202e3e",
+          "role": "reference",
+          "scope": "3–7"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/KIVI_A_Tuning-Free_Asymmetric_2bit_Quantization_for_KV_Cache.pdf",
+          "sha256": "df31ef32d71bfb280c533c5db8220cadf5ef42076bf45d82ba4c8da8e50ea5f4",
+          "role": "reference",
+          "scope": "3–6"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/KVQuant_Towards_10_Million_Context_Length_LLM_Inference_with_KV_Cache_Quantization.pdf",
+          "sha256": "7ca1001fee6be5013d40ebf00e81df3bb677c90f1feb5c78b413cba64589ecfc",
+          "role": "reference",
+          "scope": "4–6"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QServe_W4A8KV4_Quantization_and_System_Co-design_for_Efficient_LLM_Serving.pdf",
+          "sha256": "2e8ff61b02bd6a0f0a4a55f94b1c77095905bfb53b77d3a324df43d789a7286d",
+          "role": "reference",
+          "scope": "摘要，7–11"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Pretraining_Large_Language_Models_with_NVFP4.pdf",
+          "sha256": "8f0a2eeab9cdd71c36af759922f7e41a43c00cc6fc3cd8525e23b2c8d0d82565",
+          "role": "reference",
+          "scope": "1–5"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/DeepSeek-V3_Technical_Report.pdf",
+          "sha256": "812a3fd645c80725354de9d831a6785503007a60681461407f64e97305fa9330",
+          "role": "reference",
+          "scope": "§3.3"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Half-Quadratic_Quantization_of_Large_Machine_Learning_Models.html",
+          "sha256": "05f8d43ae677763dadf65bf4fca29a62d4c51c38789e3ab0de7173c391044d7b",
+          "role": "reference",
+          "scope": "作者网页的方法说明"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/GGUF_file_format_specification.html",
+          "sha256": "933ffb352fcac4745e6991b623bf23109bfa63c18df4390d7346ca1558dea8fa",
+          "role": "reference",
+          "scope": "模型容器格式规范"
+        }
+      ],
+      "reread_result": "对照讲义次序复读全文，复核正文用到的图表、数字、适用条件、PDF 页序与文中区分的推导。",
+      "embedded_figures": [
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p007-decode-bandwidth-ceiling.png",
+          "sha256": "11cd8e905d8d06eba56ba4f3a577362544ac0482b03c9d73981dc355539874df",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 7
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p014-hif8-decoding.png",
+          "sha256": "21670c427eb46b285a5ffd93b87d464ad94f2cff5c7880fbbb65943946ef5cc3",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 14
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p015-fp4-block-scales.png",
+          "sha256": "b69615b414d2948a9e836063fe5b534f08f59e0f73d0cb909013ca78995bcb9d",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 15
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p016-shared-scale-overhead.png",
+          "sha256": "0da1e89de3fa8dc8d1390adbd99ecaae70aa63f09b6d6c66d26267a3f21241a0",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 16
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p023-quantization-targets.png",
+          "sha256": "1583e37cc9c51c8fb1e4049cf70b85f31211479259940dfdae2a701116f4be03",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 23
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p025-ptq-families.png",
+          "sha256": "dbe1000a2b53c517093066921ab99250657c77d0515e77d0e300c68fbdd142e2",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 25
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p029-nf4-codebook.png",
+          "sha256": "8d946881aec145946dfca6405485b6ae71195e9933bdbeca818e0eea4de64a9b",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 29
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p035-gptq-compensation.png",
+          "sha256": "4abdbb86d41cf25ec73a80b9a0201eaebdee7d2c4c695169d60cc109a7dabfec",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 35
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p037-awq-salient-channels.png",
+          "sha256": "9e42f133eefe342bf695bf1a70a3375b008d531113de161e9d7b5228b13f12a6",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 37
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p042-llm-int8-two-paths.png",
+          "sha256": "f5b2fec574a36dfaf81fcdd357efb438ba072f6fe495cf07958178e5c00fca03",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 42
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p044-smoothquant-channel-scales.png",
+          "sha256": "7a9b5b1b19cb7b98e297c75898979ec616c01580c5130558ae6aba8589125671",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 44
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p045-hadamard-rotation.png",
+          "sha256": "e04eecdbf736c7620bfebca136f48e93404ff99b3843cc4539bbc3d2b7b0741e",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 45
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p047-training-and-ptq.png",
+          "sha256": "42ffb83b5664e9b55e7f6cc8008170645363c4189e809b484530922835e89f78",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 47
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p049-kv-cache-memory.png",
+          "sha256": "4b5ba45315f70dd70f2113c1212ac191c090ab4ab901d02844e0a02195d31b49",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 49
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p051-key-and-value-outliers.png",
+          "sha256": "7ad22dab67ddd3ae9ee768e7aad2b091ecc869c35580e0b9805e6a2d455bd0a1",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 51
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p052-streaming-kv-quantization.png",
+          "sha256": "ecefdd8121a2a967d7598aded4f873e73e24833444d33525622ef029f9e7eea1",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 52
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p056-gguf-k-quant.png",
+          "sha256": "fc56ec58a5d6025a3c9d7e92549db3fa904e62fe034873182debd4b2dcff36c3",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 56
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p058-gguf-importance-matrix.png",
+          "sha256": "f7611b62c79f58356ce7f39c1588cedfb03841cf478d6bc20d604b10c95f8235",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 58
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p060-simulated-kernels-and-bpw.png",
+          "sha256": "bbdd9e0d626f9b0761c3e1ad8056f27a87a91edb98465d7d97f49b692b999cdb",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 60
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p061-step-time-breakdown.png",
+          "sha256": "101c5b77b4c156a1012ae9b40a3ffc2a07592c8047cf4e095e50cfd48a131fa7",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+          "pdf_page": 61
+        }
+      ],
+      "examples": "用 Python 核对权重位宽、带宽上限、KV 容量、Hadamard 变换、K-quant 打包和 Amdahl 定律。",
+      "remaining_issues": [],
+      "limitations": [
+        "部署压测为验证方案。未执行 GPU 推理、模型训练或论文实验。官网扩展阅读按关键结论回查。"
+      ]
+    },
+    {
+      "note": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md",
+      "lesson": 17,
+      "status": "passed",
+      "reviewed_at": "2026-12-09",
+      "content_review_sha256": "a49484b248a9ecc62441a80c72fc86f873b54806efbe8713fb0ee26f09328b43",
+      "final_sha256": "a49484b248a9ecc62441a80c72fc86f873b54806efbe8713fb0ee26f09328b43",
+      "coverage": "按物理页序通读 59 页主讲义。结合报表 Agent 的执行链讲解多轮负载、路由与模型选择、程序级调度、KV 前缀复用、逐出和准入、沙箱的启动/内存/状态恢复，覆盖讲义结尾的系统取舍。23 张讲义截图与 3 张论文图在相应段落就近说明。",
+      "sources_read": [
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "sha256": "cfa305d465240bb273641f9f59418459110d321d1aa8ce4f35ec7637a72cdfd2",
+          "role": "lecture",
+          "scope": "通读 PDF 实际第 1–59 页，按实际页序复核正文图表。",
+          "pages": "1–59"
+        },
+        {
+          "path": "courses/2680/site/readings/dec-02.html",
+          "sha256": "3a8936eea6537d570a1ac5f22173115973302108bb690676e35b6b8c7d436797",
+          "role": "course_reading_index",
+          "scope": "核对公开分组与阅读入口。"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Simple_Is_Better_Multiplication_May_Be_All_You_Need_for_LLM_Request_Scheduling.pdf",
+          "sha256": "f11f5233c52bbae825b8b28bb7091787a5c56f839db13e012e816edf7b12cf27",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：2, 10, 11"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Agentic_AI_Workload_Characteristics.pdf",
+          "sha256": "1ac1dec2a35de7f55bcbe009e0712b58fece92e52583300a25bca7eac2250881",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：7"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Preble_Efficient_Distributed_Prompt_Scheduling_for_LLM_Serving.pdf",
+          "sha256": "44114cf18e9e33e52fdc7c45c69dbbac8ddd69ae3cabefcd3b366d5660e39750",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：5"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Not_All_Prefills_Are_Equal_PPD_Disaggregation_for_Multi-turn_LLM_Serving.pdf",
+          "sha256": "3b53ebc8158aae53e2aedb37855b80fe40a0474bc7be37d3797f8226b6ad8c32",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：4, 7"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
+          "sha256": "d89291608cf74d5126f4f0c94d28b2880aa0faccd1f96cbdcc980bab779eff97",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：7"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Parrot_Efficient_Serving_of_LLM-based_Applications_with_Semantic_Variable.pdf",
+          "sha256": "ce334df62516ea037233b77650cd5303c6ae254e0cf7c267f86a92f69f2386ff",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：5"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Parallelizing_Tool_Execution_and_LLM_Generation_for_Low-Latency_Agent_Serving.pdf",
+          "sha256": "edf6ff58b17652804a793b7dda94691ccb1fa16672c0ceb846e278eaa79b9275",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：6"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Rethinking_KV_Cache_Eviction_for_Agentic_LLM_Serving.pdf",
+          "sha256": "06cdbb839c28a73c4f701b5df44a1021717ef9e07ed0bc9e024eec4089a7ef8f",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：2"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+          "sha256": "0caf1b00b2aaff4bdb479e72addf019b69dae1547f93f01c7b45224de216ccd6",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：3"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/TenonAgent_Virtualizing_Execution_Residency_for_Memory-Oversubscribed_LLM_Agents.pdf",
+          "sha256": "489463e4c48cfab19534189ef6904fb140f215a1681ceecf88e9b3b00c73a8e0",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：5"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Readie_Low-Latency_Code_Sandboxes_for_AI_Agents.pdf",
+          "sha256": "27ddaaf21edc17689fc623e18539843b98ab3b234a503facdef64b7a422394b4",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：3"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/BunshinRL_Whole-Workspace_Forking_for_Agentic_Reinforcement_Learning_Rollouts.pdf",
+          "sha256": "7cd62636bf4bf9ae3bb34925ae705459d0f95a71cb6b1bbae9fcfdbac5056b4c",
+          "role": "reference",
+          "scope": "正文具体引用的 PDF 定位页：7"
+        }
+      ],
+      "reread_result": "对照讲义次序复读全文，复核正文用到的图表、数字、适用条件、PDF 页序与文中区分的推导。",
+      "embedded_figures": [
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p05-turn-decisions.png",
+          "sha256": "92e5417f1bcca2c2d90ede3fd9ac3a992b4508c8a7b56317a68758807d1d40de",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 5
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p12-cache-affinity.png",
+          "sha256": "170af3d7d28e603b53e7da30f859a871f4bd175f930d4966a66053d01b6d777a",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 12
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p15-lmetric-scores.png",
+          "sha256": "f90e764e8fe7fb01154f83b16ce1e718a56e08b133ee05177eca0193d4b0e052",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 15
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lmetric-p11-hotspot.png",
+          "sha256": "415f8ba9d777dc57e1d8cf9a3b7ba83658d4cbfc4a5a9dcc66b685c60abd2706",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Simple_Is_Better_Multiplication_May_Be_All_You_Need_for_LLM_Request_Scheduling.pdf",
+          "pdf_page": 11
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p16-dualmap-candidates.png",
+          "sha256": "0e3230b67e8c81fdfcbc8e11e8f8f10d06291319f540cd9100f332dc5771a2ee",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 16
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p18-ppd-timeline.png",
+          "sha256": "ce5a34a2fe868fa1b76b262dc2718b2a2a9bb181ee411ef1c35964afe0b7663d",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 18
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/ppd-p04-interference.png",
+          "sha256": "cea9f2de9f5f5c0751fbde09ee5349318a5254fb609fc44f6bb0facea707ec0f",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Not_All_Prefills_Are_Equal_PPD_Disaggregation_for_Multi-turn_LLM_Serving.pdf",
+          "pdf_page": 4
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p21-engine-blindness.png",
+          "sha256": "11072511b14284854d16edba8ee32d5665a4f3651302ebf9ef81466af62b3af4",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 21
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p23-agentix-order.png",
+          "sha256": "feece6011a6fe415cadb5cff9526510646f2b13c3ee1b1071ebb5c0fb81d1301",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 23
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p25-parrot-variable.png",
+          "sha256": "1254d31af7a81de1050f9e939e6cf2dbd7c94c939cbc488f8f780efe028f0190",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 25
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p27-paste-overlap.png",
+          "sha256": "ee26c357731ccec4f2c1a0b682103d723847cda8dcb1087fa1b846774e17034f",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 27
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p08-tool-pause-lru.png",
+          "sha256": "b9da9af43ae3d92f5c8439fe18b69bd446ac5d4c4d803ea8dca0af2a0319aa9e",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 8
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p33-keep-drop-swap.png",
+          "sha256": "2525f45864e8e3e630ab0496964308b41d27bed3e1ceed741d44869b38b9d2e5",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 33
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p35-kvflow-next-use.png",
+          "sha256": "3729e59605ae50bec128b56250cddd222da887f9d94fb2a32fee84db50395450",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 35
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p37-round-robin-eviction.png",
+          "sha256": "6a98bb38e1bb858b290c90dcb1ba4d351928f028af658d9a49b80ef30a505cf4",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 37
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p38-penelope-gap.png",
+          "sha256": "d216cd6a2b73d05fda3083b5a948638a4e71c139264e95460be6e9d4b6c17d2e",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 38
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p40-basin-surge.png",
+          "sha256": "74c5e094632bacd73e5c1d3522c435056b5d26a5f320b33dd20c5516340e1561",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 40
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/basin-p03-surge-experiment.png",
+          "sha256": "671d6621962677140a5f4d3331ee17d1ac4463d6a91cb1947e767eaf46519dbb",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+          "pdf_page": 3
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p43-sandbox-residency.png",
+          "sha256": "bf6ae26aa5f11a062e73e26e24f79c605ea8b1931267659ea22722ae57a3b766",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 43
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p46-specbox-prewarm.png",
+          "sha256": "deb002df6085a5b07af3910a708b5191362215b1b922721e75c9b7bc67c8ae35",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 46
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p47-readie-snapshot.png",
+          "sha256": "4b5f97e6d4b31a26fdf99eee41e8021eb80cfa1451960ea805a1e1381b84c2b2",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 47
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p48-tenon-residency.png",
+          "sha256": "c2179f9e8fe3a791ef01868aeb58d33be7ed26160d5dd6687de1f76d1738a849",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 48
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p49-ambar-tiers.png",
+          "sha256": "f81227cbec01fb065872bd7ec1a04a0fd0cb0231b7b6df2bb925b24de93036b9",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 49
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p50-yolofs-staging.png",
+          "sha256": "790f1595588abef24dab65609ded467052e3a30448279f5e31ccf1376617ee13",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 50
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p52-deltabox-rollback.png",
+          "sha256": "421a780abbb234526bcf7b0d5dd9c9f6321f779edf434966cfc2735f5f6b6649",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 52
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p53-bunshinrl-fork.png",
+          "sha256": "6cc68ad1d86909597d5f141f0e5f6bfa21b2864a815f5b016cbc9aaacbe9bf9a",
+          "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+          "pdf_page": 53
+        }
+      ],
+      "examples": "用排队与重算时间比较副本，用升级比例计算模型路由成本，并核对共享、写时复制和完整任务时间的推导。",
+      "remaining_issues": [],
+      "limitations": [
+        "课堂与论文中的结果有特定工作负载和硬件条件，本次未复现 GPU 集群、模型推理或沙箱性能实验。官网列出的全部扩展阅读保留索引，正文按论点选读；Ayo 会议正文链接受限，DeltaBox 的版本区别见正文。"
+      ],
+      "unavailable_sources": [
+        {
+          "title": "Ayo",
+          "url": "https://doi.org/10.1145/3676641.3716278",
+          "status": "正式版访问返回 403；已在来源索引注明作者的 Teola 早期版本。"
+        },
+        {
+          "title": "LPC",
+          "url": "https://openreview.net/forum?id=Vj48eXaQDM",
+          "status": "保留旧浏览器验证页，未取得论文正文。"
+        }
+      ],
+      "reading_review_scope": "逐论点核对 Preble、DualMap、Llumnix、SMetric、LMetric §1、5–6、PPD §4–6，Agentix §3–5 和附录、Parrot §3–5、Pythia、ThunderAgent、PASTE；核对 InferCept、Continuum、KVFlow、RR-Evict、Penelope、CONCUR、BASIN 的方法和部分对照，以及 SpecBox、Readie、TenonAgent、Ambar、YoloFS、Crab、DeltaBox、BunshinRL。"
+    },
+    {
       "note": "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/notes.zh-CN.md",
       "lesson": 26,
       "status": "passed",
@@ -4897,10 +5418,10 @@
     "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/MagicDec_Breaking_the_Latency-Throughput_Tradeoff_for_Long_Context_Generation_with_Speculative_Decoding.pdf": "a790569abe3000955becc89de7faecb613180a2e87131d3a34e2d114aa018ea5",
     "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/DSpark_Confidence-Scheduled_Speculative_Decoding_with_Semi-Autoregressive_Generation.pdf": "522036b0cc16ad4678bd7c278dd0a0ab4da31170af7b97c2041067cc09a8289a",
     "courses/2680/site/to_release.html": "72c2a6b5d777f98f90ed32ce8b2f616d4944d48e76161b481093d8d9e0244102",
-    "courses/2680/site/index.html": "7aee548eede038aa94cd22932bcf36cd97ce982f44f96c128f8689b63795d553",
+    "courses/2680/site/index.html": "35eaf68d8ba1546c9ab8db4b2c010bf8bc991be8aff8cedc802f9f935b19f1fb",
     "courses/2680/site/seas-logo.png": "3bac23521d2edf3e90e628fef2ddeef8720944816d51269c69b0206815c4e797",
-    "courses/2680/site/readings.html": "f51d23cc3a68251d04699501865541c571ded230a84dabfa6ac33c6e8a60c001",
-    "courses/2680/site/project.html": "557048a00cf3d59c893d62f3ddbe1057ae1a9d232a3d67d4810eec3d034ee00a",
+    "courses/2680/site/readings.html": "9bba675c831796dfa52c6668ceb9554b3be34fe5eb88a40d01f29d9ef1f97d3a",
+    "courses/2680/site/project.html": "1f0f163e7ea2539d1d8ead624c427a6c371f696904f1b51ad330cd697a5fd6ed",
     "courses/2680/site/header.html": "0167746c267af6b678a3b9dbe62a8dd90e5fe8138f36f36ddd28fd2261deb5d5",
     "courses/2680/site/discussion.html": "b7294fa3e2b9fbf4181c333e0298b64970b56e30fff03c368612a40e77ef4b74",
     "courses/2680/site/favicon.svg": "1c46089593e84ef2567da962983139b5ad72bac7dc1d783e3ce31db2f91024b6",
@@ -4908,7 +5429,7 @@
     "courses/2680/site/assignments/assignment2.tar.gz": "b3c150a27dd774133f4f2f76c656c54d1c116c54d589fe37892ce2793e6a122a",
     "courses/2680/site/assignments/assignment2.html": "ea8667c4c6a71d01cfe3b97ac836c821b3e598026a60ac906685765ab1fb7c4c",
     "courses/2680/site/assignments/index.html": "94767dded9d6d1ef2c94d35b82ecb25d65acde01669f9969236c6898179c5a8c",
-    "courses/2680/site/assignments/assignment3.html": "5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe",
+    "courses/2680/site/assignments/assignment3.html": "54a498fd42bf6ec2b253fca276c10134a84f5b8da26b803788a866d002887dff",
     "courses/2680/site/assignments/assignment4.html": "bb32d531057b744b4400e6d9e82c5c74ee19add37c1e3418693db16416761ccf",
     "courses/2680/site/assignments/assignment4.tar.gz": "5165475e1ae37b0581bcb2b1a17acef5d8839944ea0f0f6dc6f11f1e26a12b62",
     "courses/2680/site/assignments/assignment3.tar.gz": "6da8e16187337ee631532d7a01f67a44f5ac4903f6cb85ea6ebecb120c01ae87",
@@ -4935,15 +5456,15 @@
     "courses/2680/site/notes/cost-effective-agents.html": "8ac8d775e0533abebef458b23b9fdd21fa4c189a05870fe8248ad214d711a31b",
     "courses/2680/site/notes/transformers.html": "128ede0514a07fdf2b0174041981d842c1fca0a60cbb277d0071d14515b04ae3",
     "courses/2680/site/readings/sep-28.html": "63e6fa7710007a630b54625d81362c4e945a3d560eece35e306819925aeadf83",
-    "courses/2680/site/readings/index.html": "3f16ededc185ecc08d321ea0db62a502faab37975e98cdaded09aa52f0af679c",
+    "courses/2680/site/readings/index.html": "013a11cae3820adc242d59d5655e7b594f6d4772c045e0451007f8a8cab27a6b",
     "courses/2680/site/readings/sep-09.html": "b94ba7f3a91dca7baf797e27f6b97cce8b2453e49a1a3a26750a948ecd2ca386",
     "courses/2680/site/readings/sep-14.html": "3a7953468070a30997b12f2643bc23066e733257e28430718d96ab3adb8f0d4d",
     "courses/2680/site/readings/oct-14.html": "cf6a77486217c8d50592149121b34e9d4042a48ef0834fa06439d6cf84001818",
     "courses/2680/site/readings/sep-23.html": "36261406682ba3e58167593d1e8c3ddd81c27d7b240d8043cd83c412fd9ed2c7",
-    "courses/2680/site/readings/oct-19.html": "f8eb37ba58f283938d7b60f6c876d1e865948fb64ba3e45172ddd1914497b882",
+    "courses/2680/site/readings/oct-19.html": "df5234720d9b78aec5cb039fa95dc6815a4643520cdfd944856c3e613da8fe77",
     "courses/2680/site/readings/sep-16.html": "60888f249683a1461dcf415282dbd745188b2579bf275e664bec2e64a61ae424",
     "courses/2680/site/readings/oct-21.html": "91d39c9ee1745421d5454d4a6df1d0ce758e68591c777e70d8a862b98ecbad2e",
-    "courses/2680/site/readings/nov-16.html": "c18dcf26ac72cb436a81424cc1ac6e238d577c4ddab30b28f262fad94ba7970d",
+    "courses/2680/site/readings/nov-16.html": "32c2037258b52b933c582d4d3e9e6711732fac744a5a4f3f12bf120667d1c4b9",
     "courses/2680/site/staff/charles.jpg": "cee87335470078054c0e9b9e3476920cb60b0db28487455bb30e36e5fd42a356",
     "courses/2680/site/staff/yiyu-liu.jpg": "7606e3a2b0bed9168d8df50ae3de8d306bd9eb6482e6dc7593a2278c6bea70bf",
     "courses/2680/site/staff/juncheng-yang.jpg": "22000edb51796ab9b973a310dcd2b535b01e0e5e9ac70f920cbb6a8d8a437317",
@@ -4997,7 +5518,7 @@
     "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/readings/Fairness_in_Serving_Large_Language_Models.pdf": "2fa74f1e7ff787bdf4ce7702ac0c28be0a4d627ecd08dab19df5b65f530060da",
     "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/readings/Locality-aware_Fair_Scheduling_in_LLM_Serving.pdf": "440269188e4163e15fecca730a2c91d4e8078f61118fc2df3d60b5a191187a2b",
     "courses/2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/readings/Optimization_of_Collective_Communication_Operations_in_MPICH.pdf": "6df2d9582ea1b9e39e7d79d7f5d11fe1516b37e48a700537e71f0e2b8287fdca",
-    "courses/2680/site/readings/nov-04.html": "81f6fe4e144978ac7c70621f74430021ceca1d73aaa07e639bd35587f78e814b",
+    "courses/2680/site/readings/nov-04.html": "b469a1088a67a2bc6a43fe651cd82c0225f82bcedc02ee1748072c540a0e8336",
     "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/feedback_assignment.pdf": "8dd91d586685210214cb24305e11eee7a52c06035522c1fc8b43f8f2e3648b88",
     "courses/2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/10_llm_serving_basics_2b.pdf": "716ce76802eea4be08bd20e95aad55d6a39e636c8d3ed2411da807cbf90b9bc8",
     "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/references/PyTorch_2_Faster_Machine_Learning_Through_Dynamic_Python_Bytecode_Transformation_and_Graph_Compilation.pdf": "9fba949b34051ae1b0936c91ddb23e43638912b180dba490616256e5446f4e6e",
@@ -5029,10 +5550,34 @@
     "courses/2680/source-versions/a69a29d4b15f5ee9220fabf5255a118d416788269a8e4b7f2d06c2d86bace452/cluster.html": "a69a29d4b15f5ee9220fabf5255a118d416788269a8e4b7f2d06c2d86bace452",
     "courses/2680/source-versions/f8614d60da3600f6c9f1dfb1ec065fdd69ebd475f578728668881b5c4762eca4/nov-04.html": "f8614d60da3600f6c9f1dfb1ec065fdd69ebd475f578728668881b5c4762eca4",
     "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
-    "courses/2680/site/slides/12_llm_serving_spec_decoding.pdf": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593"
+    "courses/2680/site/slides/12_llm_serving_spec_decoding.pdf": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
+    "courses/2680/source-versions/5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe/assignment3.html": "5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe",
+    "courses/2680/source-versions/557048a00cf3d59c893d62f3ddbe1057ae1a9d232a3d67d4810eec3d034ee00a/project.html": "557048a00cf3d59c893d62f3ddbe1057ae1a9d232a3d67d4810eec3d034ee00a",
+    "courses/2680/source-versions/1e7d1f9d673053e0541d55f4655fadb23caeee4afe30579b9404e0bada20e868/nov-11.html": "1e7d1f9d673053e0541d55f4655fadb23caeee4afe30579b9404e0bada20e868",
+    "courses/2680/site/readings/nov-11.html": "ecca70eba700b5befed6bd78dd6b8f089c188246e58cab16809e75e7749b0040",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf": "8b9f1b944279e2b2eda6d31d64b5993f8cf359671cc58e6e39e65bee1e531110",
+    "courses/2680/site/readings/nov-30.html": "01c4174eea4e1b05e277f39872490394a895f01e083cebe687a66e871d807026",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Ascend_HiFloat8_Format_for_Deep_Learning.pdf": "00aa435401e1461c7e0eefd1cfd7744bd1480bf909172f11e5c13bb657336654",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Microscaling_Data_Formats_for_Deep_Learning.pdf": "3c22864ff532e69382d6d4d13e73bca3e4555c07b5a38059456ef18ef570bf2e",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/DeepSeek-V3_Technical_Report.pdf": "812a3fd645c80725354de9d831a6785503007a60681461407f64e97305fa9330",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/GGUF_file_format_specification.html": "933ffb352fcac4745e6991b623bf23109bfa63c18df4390d7346ca1558dea8fa",
+    "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Half-Quadratic_Quantization_of_Large_Machine_Learning_Models.html": "05f8d43ae677763dadf65bf4fca29a62d4c51c38789e3ab0de7173c391044d7b",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf": "cfa305d465240bb273641f9f59418459110d321d1aa8ce4f35ec7637a72cdfd2",
+    "courses/2680/site/readings/dec-02.html": "3a8936eea6537d570a1ac5f22173115973302108bb690676e35b6b8c7d436797",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Simple_Is_Better_Multiplication_May_Be_All_You_Need_for_LLM_Request_Scheduling.pdf": "f11f5233c52bbae825b8b28bb7091787a5c56f839db13e012e816edf7b12cf27",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Agentic_AI_Workload_Characteristics.pdf": "1ac1dec2a35de7f55bcbe009e0712b58fece92e52583300a25bca7eac2250881",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Not_All_Prefills_Are_Equal_PPD_Disaggregation_for_Multi-turn_LLM_Serving.pdf": "3b53ebc8158aae53e2aedb37855b80fe40a0474bc7be37d3797f8226b6ad8c32",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf": "d89291608cf74d5126f4f0c94d28b2880aa0faccd1f96cbdcc980bab779eff97",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Parrot_Efficient_Serving_of_LLM-based_Applications_with_Semantic_Variable.pdf": "ce334df62516ea037233b77650cd5303c6ae254e0cf7c267f86a92f69f2386ff",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Parallelizing_Tool_Execution_and_LLM_Generation_for_Low-Latency_Agent_Serving.pdf": "edf6ff58b17652804a793b7dda94691ccb1fa16672c0ceb846e278eaa79b9275",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Rethinking_KV_Cache_Eviction_for_Agentic_LLM_Serving.pdf": "06cdbb839c28a73c4f701b5df44a1021717ef9e07ed0bc9e024eec4089a7ef8f",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf": "0caf1b00b2aaff4bdb479e72addf019b69dae1547f93f01c7b45224de216ccd6",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/TenonAgent_Virtualizing_Execution_Residency_for_Memory-Oversubscribed_LLM_Agents.pdf": "489463e4c48cfab19534189ef6904fb140f215a1681ceecf88e9b3b00c73a8e0",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Readie_Low-Latency_Code_Sandboxes_for_AI_Agents.pdf": "27ddaaf21edc17689fc623e18539843b98ab3b234a503facdef64b7a422394b4",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/BunshinRL_Whole-Workspace_Forking_for_Agentic_Reinforcement_Learning_Rollouts.pdf": "7cd62636bf4bf9ae3bb34925ae705459d0f95a71cb6b1bbae9fcfdbac5056b4c"
   },
   "source_version_maintenance": {
-    "updated_at": "2026-11-20",
+    "updated_at": "2026-12-09",
     "scope": "Current source integrity and preserved reviewed source versions; does not re-review Chinese note content",
     "sources": [
       {
@@ -5047,7 +5592,7 @@
         "path": "courses/2680/site/index.html",
         "reviewed_source_path": "courses/2680/source-versions/30f3c39abf5ee270bd84057b5017ec1b8538d8d927c1a29a3611dcd741b375b5/index.html",
         "reviewed_sha256": "30f3c39abf5ee270bd84057b5017ec1b8538d8d927c1a29a3611dcd741b375b5",
-        "current_sha256": "7aee548eede038aa94cd22932bcf36cd97ce982f44f96c128f8689b63795d553",
+        "current_sha256": "35eaf68d8ba1546c9ab8db4b2c010bf8bc991be8aff8cedc802f9f935b19f1fb",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous reviewed bytes retained"
       },
@@ -5055,7 +5600,7 @@
         "path": "courses/2680/site/readings.html",
         "reviewed_source_path": "courses/2680/source-versions/a0e4979e2c247879b1f13f44cb8ddc851e928ce35e0496893e27129263910012/readings.html",
         "reviewed_sha256": "a0e4979e2c247879b1f13f44cb8ddc851e928ce35e0496893e27129263910012",
-        "current_sha256": "f51d23cc3a68251d04699501865541c571ded230a84dabfa6ac33c6e8a60c001",
+        "current_sha256": "9bba675c831796dfa52c6668ceb9554b3be34fe5eb88a40d01f29d9ef1f97d3a",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous reviewed bytes retained"
       },
@@ -5087,7 +5632,7 @@
         "path": "courses/2680/site/readings/index.html",
         "reviewed_source_path": "courses/2680/source-versions/9d7ad0290d651e881bb53a1ec57e482d4234be614b5e73e0b1d407e8e7f9fb34/index.html",
         "reviewed_sha256": "9d7ad0290d651e881bb53a1ec57e482d4234be614b5e73e0b1d407e8e7f9fb34",
-        "current_sha256": "3f16ededc185ecc08d321ea0db62a502faab37975e98cdaded09aa52f0af679c",
+        "current_sha256": "013a11cae3820adc242d59d5655e7b594f6d4772c045e0451007f8a8cab27a6b",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous reviewed bytes retained"
       },
@@ -5095,7 +5640,7 @@
         "path": "courses/2680/site/readings/oct-19.html",
         "reviewed_source_path": "courses/2680/source-versions/262b725c3a2326a5a73fc7699bbc4cb34a37c0ce3d4cea1da9c23f301d5a7e50/oct-19.html",
         "reviewed_sha256": "262b725c3a2326a5a73fc7699bbc4cb34a37c0ce3d4cea1da9c23f301d5a7e50",
-        "current_sha256": "f8eb37ba58f283938d7b60f6c876d1e865948fb64ba3e45172ddd1914497b882",
+        "current_sha256": "df5234720d9b78aec5cb039fa95dc6815a4643520cdfd944856c3e613da8fe77",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous reviewed bytes retained"
       },
@@ -5119,7 +5664,7 @@
         "path": "courses/2680/site/readings/nov-16.html",
         "reviewed_source_path": "courses/2680/source-versions/760a9be9bd26253090b1e339b5f7bd970c63a2db2b3927b51b9b7e1348d154cd/nov-16.html",
         "reviewed_sha256": "760a9be9bd26253090b1e339b5f7bd970c63a2db2b3927b51b9b7e1348d154cd",
-        "current_sha256": "c18dcf26ac72cb436a81424cc1ac6e238d577c4ddab30b28f262fad94ba7970d",
+        "current_sha256": "32c2037258b52b933c582d4d3e9e6711732fac744a5a4f3f12bf120667d1c4b9",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous source bytes retained; no Chinese note content review performed"
       },
@@ -5135,9 +5680,30 @@
         "path": "courses/2680/site/readings/nov-04.html",
         "reviewed_source_path": "courses/2680/source-versions/f8614d60da3600f6c9f1dfb1ec065fdd69ebd475f578728668881b5c4762eca4/nov-04.html",
         "reviewed_sha256": "f8614d60da3600f6c9f1dfb1ec065fdd69ebd475f578728668881b5c4762eca4",
-        "current_sha256": "81f6fe4e144978ac7c70621f74430021ceca1d73aaa07e639bd35587f78e814b",
+        "current_sha256": "b469a1088a67a2bc6a43fe651cd82c0225f82bcedc02ee1748072c540a0e8336",
         "content_review": "not_repeated_user_deferred",
         "reason": "Official raw website refreshed during materials sync; previous source bytes retained; no Chinese note content review performed"
+      },
+      {
+        "path": "courses/2680/site/assignments/assignment3.html",
+        "reviewed_source_path": "courses/2680/source-versions/5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe/assignment3.html",
+        "reviewed_sha256": "5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe",
+        "current_sha256": "54a498fd42bf6ec2b253fca276c10134a84f5b8da26b803788a866d002887dff",
+        "reason": "保存先前归档的官网页面，网页更新不改变旧笔记的审核版本。"
+      },
+      {
+        "path": "courses/2680/site/project.html",
+        "reviewed_source_path": "courses/2680/source-versions/557048a00cf3d59c893d62f3ddbe1057ae1a9d232a3d67d4810eec3d034ee00a/project.html",
+        "reviewed_sha256": "557048a00cf3d59c893d62f3ddbe1057ae1a9d232a3d67d4810eec3d034ee00a",
+        "current_sha256": "1f0f163e7ea2539d1d8ead624c427a6c371f696904f1b51ad330cd697a5fd6ed",
+        "reason": "保存先前归档的官网页面，网页更新不改变旧笔记的审核版本。"
+      },
+      {
+        "path": "courses/2680/site/readings/nov-11.html",
+        "reviewed_source_path": "courses/2680/source-versions/1e7d1f9d673053e0541d55f4655fadb23caeee4afe30579b9404e0bada20e868/nov-11.html",
+        "reviewed_sha256": "1e7d1f9d673053e0541d55f4655fadb23caeee4afe30579b9404e0bada20e868",
+        "current_sha256": "ecca70eba700b5befed6bd78dd6b8f089c188246e58cab16809e75e7749b0040",
+        "reason": "保存先前归档的官网页面，网页更新不改变旧笔记的审核版本。"
       }
     ]
   },

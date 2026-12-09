@@ -74,11 +74,11 @@ LESSONS = (
     Lesson(11, "11.EfficientLLMServingBasicsII.IntroToGPUs", "2026-10-21", "Efficient LLM serving basics II: intro to GPUs", "oct-21"),
     Lesson(12, "12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism", "2026-11-04", "Efficient LLM serving basics III: Batching, paging, and parallelism", "nov-04"),
     Lesson(13, "13.EfficientLLMServing.SpeculativeDecoding", "2026-11-11", "Efficient LLM serving: speculative decoding", "nov-11"),
-    Lesson(14, "14.EfficientAgenticSystems.SchedulingAndPrefixCaching", "2026-11-30", "Efficient agentic systems: scheduling and prefix caching", "nov-30"),
-    Lesson(15, "15.EfficientLLMServing.PruningAndQuantization", "2026-11-23", "Efficient LLM serving: pruning and quantization", "nov-23"),
+    # Scheduling and prefix caching (historical folder 14) now belong to the Dec 2 lecture.
+    Lesson(15, "15.EfficientLLMServing.PruningAndQuantization", "2026-11-30", "Efficient LLM serving: quantization", "nov-30"),
     Lesson(16, "16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures", "2026-11-16", "Efficient LLM serving: KV-cache optimization and model architectures", "nov-16",
            references=(("Paper discussion format", "discussion.html"),), paper_discussion=True),
-    Lesson(17, "17.EfficientAgenticSystem.RoutingAndLoadBalancing", "2026-12-02", "Efficient agentic systems: routing and load balancing", "dec-02"),
+    Lesson(17, "17.EfficientAgenticSystem.RoutingAndLoadBalancing", "2026-12-02", "Systems for agents: routing, scheduling, prefix caching, and sandboxes", "dec-02"),
     # Directory identities remain stable when the official calendar inserts meetings.
     # Historical 18.Others stays on disk but is not a current scheduled meeting.
     Lesson(19, "19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting", "2026-10-05", "Guest lecture: Developing and Evaluating Agents in Enterprise Setting", None),
@@ -467,7 +467,7 @@ def update_course_index() -> None:
                 note_status += " · " + markdown_link("补充学习文档", folder / "SOURCES.md", ROOT)
             sections.append(f"| {lesson.date[5:]} | {markdown_link(f'{lesson.number}. {lesson.title}', entry, ROOT)} | {status} | {note_status} |")
         sections.append("")
-    sections += ["完整日历和材料状态见[完整课表](COURSE_SCHEDULE.md)。目录编号保持稳定，表中按当前官方日期排序；历史 `18.EfficientAgenticSystems.Others`、`25.StudentSharingIV` 保留，不计为当前正式课次。原始 PDF 文件名保留官网编号。", ""]
+    sections += ["完整日历和材料状态见[完整课表](COURSE_SCHEDULE.md)。目录编号保持稳定，表中按当前官方日期排序；[原调度与前缀缓存专题](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md)已并入 12/2 的第 17 课。历史 `18.EfficientAgenticSystems.Others`、`25.StudentSharingIV` 保留，不计为当前正式课次。原始 PDF 文件名保留官网编号。", ""]
     sections += ["### 文件名与归档位置核对（2026-10-23 历史记录）", "",
                  "2026-10-23 曾按当时课表日期、讲义封面、阅读链接和原始归档的校验值核对 18 个课次及 264 份阅读副本；该计数只描述当时版本。当前材料、获取限制及保留的旧阅读以本次 SOURCES.md 和 CHECKSUMS.sha256 为准。LPC 的历史 HTML 是浏览器验证页，不能视为阅读正文。", "",
                  "| 容易混淆的文件 | 核对结论与处理 |", "|---|---|",

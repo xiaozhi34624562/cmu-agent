@@ -33,7 +33,7 @@
 <h1>Final project</h1>
 <p class="lead">In the final project, you choose a problem, build a system or an experiment to address it, and support one claim with measurements.</p>
 <p>In the assignments, the course specifies the problem and the evaluation. In the project, you choose both. You can take one of two tracks: the <a href="#product-track">product track</a>, in which you build a tool that solves a practical problem, or the <a href="#research-track">research track</a>, in which you make an original claim about agents or the systems that run them. Both tracks have the same deadlines, deliverables, and rubric. The research track is held to a higher standard of novelty and evidence.</p>
-<p>The project is individual and is worth <strong>20% of the course grade</strong>. Each student submits one proposal, presents one poster and demo, and publishes one blog post and repository. You can start before the proposal deadline. Email the instructor if you want feedback on an idea or its scope, need a compute allocation, or want someone to read a draft.</p>
+<p>The project is individual and is worth <strong>20% of the course grade</strong>. Each student submits one proposal, presents one poster and demo, and publishes one blog post. You can start before the proposal deadline. Email the instructor if you want feedback on an idea or its scope, need a compute allocation, or want someone to read a draft.</p>
 <h2 id="deliverables">Deliverables and deadlines</h2>
 <div class="table-responsive">
 <table class="table table-bordered">
@@ -53,14 +53,14 @@
 <td>One PDF on Canvas</td>
 </tr>
 <tr>
-<td><strong>Mon Dec 7</strong>, 9:00am–1:00pm</td>
+<td><strong>Mon Dec 7</strong>, 10:00am–1:00pm</td>
 <td><a href="#poster">Poster and demo</a>, including <a href="#peer-review">peer evaluation</a></td>
 <td>10%</td>
 <td>In person, SEC 1.402</td>
 </tr>
 <tr>
 <td><strong>Tue Dec 8</strong>, 11:59pm</td>
-<td><a href="#blog">Blog post and repository</a></td>
+<td><a href="#blog">Blog post</a></td>
 <td>8%</td>
 <td>Pull request to the course blog repository</td>
 </tr>
@@ -142,7 +142,7 @@
 </div>
 <div class="col-12 section" id="poster">
 <h1>Poster and demo</h1>
-<p><strong>Mon Dec 7, 9:00am–1:00pm, SEC 1.402</strong> · 10%</p>
+<p><strong>Mon Dec 7, 10:00am–1:00pm, SEC 1.402</strong> · 10%</p>
 <p>Present the project as a poster at the poster session after classes end. A visitor should be able to find the problem, the gap, the system or experiment, and the main result within a few minutes. Include at least one figure that is legible from two meters away. If a live demonstration suits the project, prepare a version that runs reliably in about two minutes.</p>
 <h2 id="peer-review">Peer evaluation</h2>
 <p>The poster session includes peer evaluation, and peer scores count toward the project grade. Each student reviews several other projects, and the reviews are part of the deliverable.</p>
@@ -151,7 +151,7 @@
 <hr/>
 </div>
 <div class="col-12 section" id="blog">
-<h1>Blog post and repository</h1>
+<h1>Blog post</h1>
 <p><strong>Tue Dec 8, 11:59pm</strong> · 8%</p>
 <p>Publish the write-up on the <a href="https://blog.cs2680.com/" rel="noopener noreferrer" target="_blank">course blog</a> by opening a pull request to the course blog repository, following the <a href="https://blog.cs2680.com/publish/" rel="noopener noreferrer" target="_blank">publishing guide</a>. The deadline is the time the pull request is opened. It does not need to be merged by then.</p>
 <h2>Blog post</h2>
@@ -163,16 +163,17 @@
 <li>The results, including comparisons in which your system or hypothesis did worse.</li>
 <li>The limitations, failure modes, and threats to validity.</li>
 <li>Which of the proposal's goals (75%, 100%, or 125%) you reached, and what changed since the proposal.</li>
-<li>Links to the repository and to any public demo.</li>
+<li>Links to any public demo, and to the repository if you make it public.</li>
 <li>The note required by the <a href="policy.html#ai-policy">AI use policy</a>: what you delegated to AI, what you did yourself, where AI helped, where it misled you, how you detected the problem, and what it cost.</li>
 </ol>
-<h2>Repository</h2>
-<p>The repository must let another person reproduce the main result. Include an installation and execution guide, the raw measurements behind each figure, the scripts that generate the figures, and the hardware, software versions, and workload used for every reported number. Label all axes and units, and keep figures legible in print and in grayscale.</p>
+<p>Label all axes and units, and keep figures legible in print and in grayscale.</p>
+<h2>Repository (optional)</h2>
+<p>You do not have to make your code public, so the link to the repository is optional. If you link one, it should let another person reproduce the main result. Include an installation and execution guide, the raw measurements behind each figure, the scripts that generate the figures, and the hardware, software versions, and workload used for every reported number.</p>
 <hr/>
 </div>
 <div class="col-12 section" id="grading">
 <h1>Grading</h1>
-<p>The proposal is graded as described in <a href="#proposal">Proposal</a>, and the poster session is partly scored by peers. The blog post and repository are graded on the four dimensions below, weighted equally. Both tracks use the same dimensions. Research projects are held to a higher standard of novelty, experimental control, reproducibility, and engagement with published work because they claim to add to the published record.</p>
+<p>The proposal is graded as described in <a href="#proposal">Proposal</a>, and the poster session is partly scored by peers. The blog post is graded on the four dimensions below, weighted equally. Both tracks use the same dimensions. Research projects are held to a higher standard of novelty, experimental control, reproducibility, and engagement with published work because they claim to add to the published record.</p>
 <div class="table-responsive">
 <table class="table table-bordered rubric-table">
 <thead>
@@ -263,7 +264,7 @@
 <li><strong>Week 1.</strong> Fix the problem or question. Test the closest systems or reproduce the closest result, and record the baseline.</li>
 <li><strong>Week 2.</strong> Run an end-to-end prototype or a small version of the complete experiment.</li>
 <li><strong>Weeks 3 and 4.</strong> Improve the system and run the controlled experiments.</li>
-<li><strong>Week 5.</strong> Analyze the results and prepare the poster, demo, blog post, and repository.</li>
+<li><strong>Week 5.</strong> Analyze the results and prepare the poster, demo, and blog post.</li>
 </ol>
 <p>Run the complete path once and take the first measurement before building more infrastructure. If the project needs a GPU, include queue time and reruns in the plan.</p>
 <p>The project overlaps with <a href="assignments/index.html#assignment-4">Assignment 4</a> (due Tue Nov 10) and <a href="assignments/index.html#assignment-5">Assignment 5</a> (due Tue Nov 24). The poster session is Mon Dec 7 and the blog post is due Tue Dec 8, so start the poster and the blog post before the final week.</p>

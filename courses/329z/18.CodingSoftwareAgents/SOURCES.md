@@ -8,6 +8,7 @@
 - [lecture18.pdf](slides/lecture18.pdf) — 84 页；SHA-256：`a9ab8fb0915bd28afa986714d54eed3801257b92ded755383a4cb01acd235334`
   - Source: https://web.stanford.edu/class/cs329z/slides/lecture18.pdf
   - 官方文件名编号：18；实际 PDF 页序从 1 开始，与 Week / 本地课次分别记录。
+- [官网录像入口](https://youtu.be/kx6314HoVPI)；外部链接，本地未归档录像或逐字稿。
 
 ## Assigned readings
 
