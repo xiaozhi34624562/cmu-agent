@@ -29,7 +29,7 @@
 | 2026-10-20 | Frameworks 2: Orchestration and Monitoring | [15.OrchestrationAndMonitoring](11-768/15.OrchestrationAndMonitoring/SOURCES.md) | [第 45 步](ROADMAP.zh-CN.md#step-45) | 讲义、中文讲解和 4 篇指定阅读已归档，补齐 Hugging Face 事件原文 |
 | 2026-10-22 | Safety 2: Observability and Monitoring | [17.ObservabilityAndMonitoring](11-768/17.ObservabilityAndMonitoring/SOURCES.md) | [第 47 步](ROADMAP.zh-CN.md#step-47) | 指定阅读、[中文阅读导学](11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)和覆盖率算例已归档，尚无公开讲义 |
 | 2026-10-27 | Agents and the Future of Work | [16.AgentsAndTheFutureOfWork](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | [第 51 步](ROADMAP.zh-CN.md#step-51) | 62 页讲义、5 篇指定阅读、31 项参考和中文讲解已归档 |
-| 2026-10-29 | Interaction 1: Multi-Agent Interaction | [18.MultiAgentInteraction](11-768/18.MultiAgentInteraction/SOURCES.md) | [第 25 步](ROADMAP.zh-CN.md#step-25) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-10-29 | Interaction 1: Multi-Agent Interaction | [18.MultiAgentInteraction](11-768/18.MultiAgentInteraction/SOURCES.md) | [第 25 步](ROADMAP.zh-CN.md#step-25) | 44 页讲义、6 篇指定阅读、17 项参考与完整中文讲解已归档 |
 | 2026-11-03 | University holiday (no class) | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-05 | Project hours | [project](11-768/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-cmu) | 公开项目要求已归档；报告12/4 23:59截止，最多3天late days至12/7 23:59，官网未注明时区 |
 | 2026-11-10 | Interaction 2: Human-Agent Interaction | [19.HumanAgentInteraction](11-768/19.HumanAgentInteraction/SOURCES.md) | [第 52 步](ROADMAP.zh-CN.md#step-52) | 89页讲义已归档；5项指定阅读、10项参考资料及获取限制见来源索引；完整中文讲解已复读 |
@@ -82,7 +82,7 @@
 
 | 日期 | 当前题目 | 稳定目录 | 学习步骤 | 状态 |
 |---|---|---|---|---|
-| 2026-09-09 | Course introduction | [1.CourseIntroduction](MAS.S62/1.CourseIntroduction/SOURCES.md) | [第 06 步](ROADMAP.zh-CN.md#step-06) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-09 | Course introduction | [1.CourseIntroduction](MAS.S62/1.CourseIntroduction/SOURCES.md) | [第 06 步](ROADMAP.zh-CN.md#step-06) | 公开讲义与中文讲解已归档，含重试默认值的回归测试案例 |
 | 2026-09-16 | Context evolution 1 | [2.ContextEvolution1](MAS.S62/2.ContextEvolution1/SOURCES.md) | [第 61 步](ROADMAP.zh-CN.md#step-61) | 主讲、嘉宾讲义和 TextGrad 教程已归档，[中文讲解](MAS.S62/2.ContextEvolution1/notes.zh-CN.md)含 ACE 客服与故障分析案例 |
 | 2026-09-23 | Context evolution 2 | [3.ContextEvolution2](MAS.S62/3.ContextEvolution2/SOURCES.md) | [第 62 步](ROADMAP.zh-CN.md#step-62) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-30 | Project proposal presentations | [4.ProjectProposalPresentations](MAS.S62/4.ProjectProposalPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-proposal) | 项目活动；按官方要求另排个人里程碑 |

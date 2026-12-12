@@ -150,9 +150,9 @@ Chain-of-Thought 将中间推理显式放入序列；讲义还给出 zero-shot r
 | 执行轨迹 | 模型输入输出、工具参数、文件差异、工具返回 | 分析系统做了什么 |
 | 评估轨迹 | 哪个断言失败、测试环境、判分规则、人工复核 | 分析为什么获得这个分数 |
 
-沿用本课的配置修复例子。Agent 交出一份补丁，这次运行记为 R17。评估程序从指定版本取出这份补丁，在干净环境里运行用例，输入是显式给出的零次重试。断言把期望值 0 和实际值 3 一起返回。评估程序把这条断言、用例名、测试版本和结果写入 R17 对应的评估记录，再按判分规则给这次尝试记 0 分。这样即使 Agent 自己说“已修复”，读者也能沿这条记录找到哪一项没过。
+沿用本课的配置修复例子。Agent 先重现错误，这次基线运行记为 `run-017`。评估程序在干净环境里检出指定的代码版本，运行显式给出零次重试的用例。断言失败，日志里有期望值 0 和实际值 3。评估程序把断言、用例名、测试版本和结果写入 `run-017` 对应的评估记录，按判分规则记 0 分。Agent 交出补丁后，另记一次运行。比较两版在这个用例上的结果，可以核实零次重试是否已经修好。其他输入是否退步，还得看第 14 节的整组测试。
 
-如果测试环境启动失败，评估程序只能记录“本次未取得结果”及错误原因，不能断言补丁会返回 3。修好环境后，可以用同一份补丁重跑，保留两次评估各自的记录。如果换成模型裁判，记录的则是裁判看到的产物、评分条目、判定及所引用的证据。这里的运行编号和字段属于工程示例，讲义提供的是动作与观察的交互模型。[讲义第 32–33 页](slides/lec1%20-%20intro.pdf#page=32)
+如果测试环境启动失败，评估程序只能记录“本次未取得结果”及错误原因，不能断言这版代码会返回 3。修好环境后，可以用同一版代码重跑，保留两次评估各自的记录。如果换成模型裁判，记录的则是裁判看到的产物、评分条目、判定及所引用的证据。这里的运行编号和字段属于工程示例，讲义提供的是动作与观察的交互模型。[讲义第 32–33 页](slides/lec1%20-%20intro.pdf#page=32)
 
 ### 3.3 从单次成功走向跨次改进，还差一个更新过程
 
@@ -248,7 +248,7 @@ DGM 采取经验路线：由 Agent 修改自己的代码，在编码基准上评
 
 ![Darwin Gödel Machine 的候选档案](figures/lecture-p055.png)
 
-从父版本沿分支看后代。一次评测落后的候选仍有机会成为后续改进的起点。[主讲义，第 55 页](slides/lec1%20-%20intro.pdf#page=55)
+从父版本沿分支看后代。一次评测落后的候选仍有机会成为后续改进的起点。[主讲义，第 55 页](slides/lec1%20-%20intro.pdf#page=55) 中的档案可以对照 [DGM 图 3，第 7 页](references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7) 来读。沿最终优胜者的祖先往回追，会看到两次分数回落。第 5 周[第 9.2 节](../5.HarnessEvolution1/notes.zh-CN.md)进一步比较只改最新可用版本、只改最高分版本和保留多条分支的实验。
 
 这里的价值来自潜在搜索路径，不意味着所有次优候选都应该无限保留。档案维护、重复版本去重、环境依赖和评估成本都是实际约束。DGM 的开放探索解释为什么需要多样性；工程系统还应决定档案容量和淘汰策略。
 
@@ -560,14 +560,14 @@ $$
 
 下面把前面几节连成一个完整实验，而不提供虚构的实测分数。
 
-**任务**：修复 Python 配置处理函数。缺省和 None 使用 3，显式 0 使用 0。基线错误实现如下：
+**任务。** 修复 Python 配置处理函数。键缺失或值为 `None` 时使用 3，显式给出 0 时保留 0。第 3.2 节的 `run-017` 测了这版基线代码。
 
 ```python
 def retry_count(config):
     return config.get("retries") or 3
 ```
 
-**第 1 次执行**：Agent 看到 `0` 的失败用例，改为 `config.get("retries", 3)`。显式 None 仍然失败。执行记录保留这两个不同现象。
+**第一次修补。** Agent 把返回表达式改为 `config.get("retries", 3)`。这次 `0` 保住了，但原先通过的 `None` 用例出现了回归。字典的 `get` 只在键缺失时用默认值。键存在、值为 `None` 时，它会原样返回 `None`。只重跑刚才失败的那条测试就会漏掉这个问题。
 
 **反馈与候选**：反思模块提出策略：“先枚举缺省、None、合法假值，再选择判断条件。”候选包含需求引用和失败用例的类型，不保存隐藏测试答案。
 
@@ -579,7 +579,15 @@ def retry_count(config):
     return 3 if value is None else value
 ```
 
-**本地验证范围**：已用 Python 检查缺失键、None、0、2 四个输入；错误版本在 0 上失败，正确版本四项均符合上述约定。这只验证两段函数与教学规格的关系，没有调用 LLM，也没有执行自演化实验。
+**本地验证。** 用 Python 3.11.10 实际运行三个版本，表中记录每次调用的返回值。前两版都通过了四项中的三项，只看总分会漏掉哪一项修好了、哪一项退步了。
+
+| 版本 | 键缺失 | `None` | `0` | `2` |
+|---|---|---|---|---|
+| 基线 `or 3` | 3 | 3 | **3（错）** | 2 |
+| 首次修补 `get("retries", 3)` | 3 | **`None`（错）** | 0 | 2 |
+| 显式检查 `is None` | 3 | 3 | 0 | 2 |
+
+这里只验证函数与教学规格的关系，没有调用 LLM，也没有执行自演化实验。
 
 这段代码只满足本教学任务的语义。若另一个系统要求键存在且值为 None 时抛错，它就不是正确实现。
 
@@ -679,7 +687,7 @@ def retry_count(config):
 - **R3**：Yao et al.，*ReAct: Synergizing Reasoning and Acting in Language Models*，[本地 PDF](references/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf)，[原文](https://arxiv.org/abs/2210.03629)。使用 §2、图 1 的交互定义与机制。
 - **R4**：Shao et al.，*DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*，arXiv:2402.03300v3，[本地 PDF](references/DeepSeekMath_Pushing_the_Limits_of_Mathematical_Reasoning_in_Open_Language_Models.pdf)，[原文](https://arxiv.org/abs/2402.03300)。使用 §4.1 及图 4（PDF p.13），区分组相对优势与完整训练目标；图 2 是数学语料收集流程，不用于 GRPO 机制定位。
 - **R5**：Yang et al.，*SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering*，[本地 PDF](references/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf)，[原文](https://arxiv.org/abs/2405.15793)。使用 §2—3 关于 ACI、工具反馈和执行上下文的设计。
-- **R6**：Zhang et al.，*Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents*，本地为 ICLR 2026 版本，[本地 PDF](references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf)，[原文](https://arxiv.org/abs/2505.22954)。使用 §2—3 的经验自修改与档案探索；不将有限实验推广为全局保证。
+- **R6**：Zhang et al.，*Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents*，本地为 ICLR 2026 版本，[本地 PDF](references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf)，[原文](https://arxiv.org/abs/2505.22954)。使用 §2—3 的经验自修改与档案探索、图 3 的最终版本谱系，有限实验不能给出全局保证。
 - **R7**：Zhao et al.，*Absolute Zero: Reinforced Self-play Reasoning with Zero Data*，本地首页日期 2025-10-17，[本地 PDF](references/Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf)，[原文](https://arxiv.org/abs/2505.03335)。使用任务提出、执行验证、求解与课程共同变化的机制。
 
 **本课结论**：先明确演化对象和反馈来源，再设计更新循环；先区分任务内搜索、跨任务记忆与参数学习，再评价收益。工程成熟度最终体现在能否说明一次改变为什么有效、在哪些任务无效，以及能否恢复和检验它。

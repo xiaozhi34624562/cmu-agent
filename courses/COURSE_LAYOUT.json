@@ -4000,7 +4000,7 @@
         ],
         "milestone": "Assignment 3 due: Training"
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "44 页讲义、6 篇指定阅读、17 项参考与完整中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -6073,7 +6073,7 @@
         "Week 1 Course introduction [slides] Basics of LLMs and foundation models AI agents and self-evolution",
         ""
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "公开讲义与中文讲解已归档，含重试默认值的回归测试案例",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 1,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"

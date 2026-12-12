@@ -27,7 +27,7 @@
 | [阶段 5：在可靠评测之上优化搜索、上下文和 Harness](#p5) | 54–67 | Harvard HW3 · Mads-Opt → MIT Context Evolution · 计划作业 → MIT Harness Evolution · 计划作业 |
 | [阶段 6：补齐推理服务与全栈性能能力](#p6) | 68–80 | Harvard HW4 · Mads-Serve → Harvard HW5 · Mads-Stack |
 | [阶段 7：学习 SFT、RL 和模型演化](#p7) | 81–90 | CMU HW3 · Training → MIT Model Evolution · 计划作业 |
-| [阶段 8：学习环境演化与前沿，并完成项目](#p8) | 91–95 | MIT Task Evolution · 计划作业 |
+| [阶段 8：学习环境演化与前沿，并完成项目](#p8) | 91–95 | MIT HW4 · 旧计划待确认 |
 
 [项目与非编码任务](#projects) · [待定嘉宾与历史占位](#pending) · [作业怎么做](#homework-method) · [完整日历反查学习步骤](SYLLABUS-COVERAGE.zh-CN.md)
 
@@ -160,7 +160,7 @@
 |---|---|---|---|
 | <a id="step-54"></a>54 | Harvard 08 · Agent Cost & Performance | [中文讲解](2680/8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md) · [主讲义](2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf) · [全部资料](2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md) | 把成功率、时延、token 和每成功任务成本放在同一比较条件下。 |
 | <a id="step-55"></a>55 | Stanford 09 · Optimization（后续 [第 85 步](#step-85)） | [讲解定位](329z/9.Optimization/notes.zh-CN.md#1-优化之前先把可改变的对象写清楚) · [主讲义](329z/9.Optimization/slides/lecture09.pdf) · [全部资料](329z/9.Optimization/SOURCES.md) | **本次读 §1–7、§11–15**：示例/提示/程序优化、反馈、候选选择与实验流程；§8–10 在阶段 7 学。 |
-| <a id="step-56"></a>56 | CMU 20 · Reranking & Critic Models（11/12） | [31页主讲义](11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf) · [全部资料](11-768/20.RerankingAndCriticModels/SOURCES.md) · **中文讲解暂缓** | 从采样覆盖到 verifier、反馈、PDR、长轨迹选择与 harness 搜索；配 Java 例子与概率推导。 |
+| <a id="step-56"></a>56 | CMU 20 · Reranking & Critic Models（11/12） | [中文讲解](11-768/20.RerankingAndCriticModels/notes.zh-CN.md) · [31页主讲义](11-768/20.RerankingAndCriticModels/lecture-20-search-basics.pdf) · [全部资料](11-768/20.RerankingAndCriticModels/SOURCES.md) | 从采样覆盖到 verifier、反馈、PDR、长轨迹选择与 harness 搜索；配 Java 例子与概率推导。 |
 | <a id="step-57"></a>57 | CMU 21 · Tree Search（11/17） | [100页讲义](11-768/21.TreeSearch/2026-11-17-jy-koh.pdf) · [全部资料](11-768/21.TreeSearch/SOURCES.md) · [完整中文讲解](11-768/21.TreeSearch/notes.zh-CN.md) | 在 critic/reranking 后学 Tree Search；比较时显式计入额外推理预算。 |
 | <a id="step-58"></a>58 | **Harvard HW3 · Mads-Opt** | [原题](2680/site/assignments/assignment3.html) · [starter](2680/assignment/assignment-3/SOURCES.md) | 在 HW2 基线上完成原题优化；同任务、同预算比较成功率、耗时与成本，说明每项改动的作用。 |
 | <a id="step-59"></a>59 | Harvard 22 · Student Sharing II: Harness Optimization | [全部资料](2680/22.Assignment3StudentSharing/SOURCES.md) · **原件有密码保护，正文待取得** | 在 HW3 后展示基线、改动、失败与取舍；官方分享材料待取得。 |
@@ -187,8 +187,8 @@
 |---|---|---|---|
 | <a id="step-68"></a>68 | Harvard 10 · Intro to LLMs **（回访）** | [讲解定位](2680/10.EfficientLLMServingBasicsI.IntroToLLMs/notes.zh-CN.md#7-参数量与-flops把70b拆开) · [主讲义](2680/10.EfficientLLMServingBasicsI.IntroToLLMs/9_llm_serving_basics_1.pdf) · [全部资料](2680/10.EfficientLLMServingBasicsI.IntroToLLMs/SOURCES.md) | **回访 §7–17，并复查 §1、§3、§6**：参数/FLOPs、显存、模型架构、CPU 检查与性能实验。 |
 | <a id="step-69"></a>69 | Harvard 11 · Intro to GPUs | [中文讲解](2680/11.EfficientLLMServingBasicsII.IntroToGPUs/notes.zh-CN.md) · [主讲义](2680/11.EfficientLLMServingBasicsII.IntroToGPUs/10_llm_serving_basics_2a.pdf) · [全部资料](2680/11.EfficientLLMServingBasicsII.IntroToGPUs/SOURCES.md) | 理解 GPU 执行、带宽、算力和 kernel；把瓶颈推断转为可验证测量。 |
-| <a id="step-69a"></a>69a | Harvard 26 · 作业反馈与GPU续讲（11/2） | [全部原始资料](2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/SOURCES.md) · **中文讲解暂缓** | 整合作业反馈与 GPU 续讲：可信迭代、执行与测量、融合、attention、调度和通信。 |
-| <a id="step-70"></a>70 | Harvard 12 · Batching, Paging & Parallelism（11/4） | [59页主讲义](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/11_llm_serving_basics_3.pdf) · [全部资料](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md) · **中文讲解暂缓** | 从迭代批处理到 KV 分页、调度与多卡并行；配 CPU 算例、代价和诊断。 |
+| <a id="step-69a"></a>69a | Harvard 26 · 作业反馈与GPU续讲（11/2） | [中文讲解](2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/notes.zh-CN.md) · [作业反馈](2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/feedback_assignment.pdf) · [GPU 续讲](2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/10_llm_serving_basics_2b.pdf) · [全部资料](2680/26.AssignmentsFeedbackAndAgentPitfallsGPUProgrammingContinued/SOURCES.md) | 整合作业反馈与 GPU 续讲：可信迭代、执行与测量、融合、attention、调度和通信。 |
+| <a id="step-70"></a>70 | Harvard 12 · Batching, Paging & Parallelism（11/4） | [中文讲解](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/notes.zh-CN.md) · [59页主讲义](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/11_llm_serving_basics_3.pdf) · [全部资料](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md) | 从迭代批处理到 KV 分页、调度与多卡并行；配 CPU 算例、代价和诊断。 |
 | <a id="step-71"></a>71 | **Harvard HW4 · Mads-Serve** | [原题](2680/site/assignments/assignment4.html) · [作业讲义](2680/assignment/assignment-4/assignment4.pdf) · [starter](2680/assignment/assignment-4/SOURCES.md) | 完成原题的服务实现与实验，先留下端到端基线。后续课程未有讲义时，按已公开 handout 推进其允许的部分。 |
 | <a id="step-72"></a>72 | Harvard 13 · Speculative Decoding | [78页讲义](2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf) · [全部资料](2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) · [完整中文讲解](2680/13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md) | 理解 speculative decoding 的适用条件，测量端到端收益。 |
 | <a id="step-73"></a>73 | Harvard · 调度与前缀缓存专题 | [中文讲解](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) · [原第 14 课阅读](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) | 先读 12/2 讲义中的工作流调度与前缀缓存，再在第 76 步串起请求全程。 |
@@ -219,7 +219,7 @@
 | <a id="step-85"></a>85 | Stanford 09 · Optimization **（回访）** | [讲解定位](329z/9.Optimization/notes.zh-CN.md#8-sft让模型更像经过筛选的成功行为) · [主讲义](329z/9.Optimization/slides/lecture09.pdf) · [全部资料](329z/9.Optimization/SOURCES.md) | **回访 §8–10，并对照 §7、§13**：SFT、GRPO、on-policy distillation；解释何时该改权重。 |
 | <a id="step-86"></a>86 | CMU 12 · RL Systems | [中文讲解](11-768/12.TrainingRLSystems/notes.zh-CN.md) · [主讲义](11-768/12.TrainingRLSystems/lecture-12-rl-systems.pdf) · [全部资料](11-768/12.TrainingRLSystems/SOURCES.md) | 理解 rollout、训练和版本同步的系统约束，连接前面的 serving 经验。 |
 | <a id="step-87"></a>87 | **CMU HW3 · Training** | [原题](11-768/assignment/assignment-3/ASSIGNMENT.md) · [starter 与运行边界](11-768/assignment/assignment-3/SOURCES.md) | 完成轨迹处理、同步 REINFORCE/GRPO、异步 GRPO、TextCraft 和原题必做实验；真实训练结果与离线测试分开记录。 |
-| <a id="step-88"></a>88 | MIT W07 · Model Evolution 1 | [旧版中文讲解（待复核）](MAS.S62/7.ModelEvolution1/notes.zh-CN.md) · [主讲义](<MAS.S62/7.ModelEvolution1/slides/lec6 - training.pdf>) · [嘉宾讲义](MAS.S62/7.ModelEvolution1/slides/model_guest.pdf) · [教程](<MAS.S62/7.ModelEvolution1/tutorials/lec6 - rl in practice.pdf>) · [全部资料](MAS.S62/7.ModelEvolution1/SOURCES.md) | 读 Model Evolution 主讲、嘉宾与 RL 实践教程，比较训练和自蒸馏机制。 |
+| <a id="step-88"></a>88 | MIT W07 · Model Evolution 1 | [中文讲解](MAS.S62/7.ModelEvolution1/notes.zh-CN.md) · [主讲义](<MAS.S62/7.ModelEvolution1/slides/lec6 - training.pdf>) · [嘉宾讲义](MAS.S62/7.ModelEvolution1/slides/model_guest.pdf) · [历史版教程，15 页](<MAS.S62/7.ModelEvolution1/tutorials/lec6 - rl in practice.pdf>) · [全部资料](MAS.S62/7.ModelEvolution1/SOURCES.md) | 读 Model Evolution 主讲、嘉宾与 RL 实践教程，比较训练和自蒸馏机制。 |
 | <a id="step-89"></a>89 | MIT W09 · Model Evolution 2 | [19页RL教程](<MAS.S62/9.ModelEvolution2/tutorials/lec6 - rl in practice.pdf>) · [63页Self-Play讲义](<MAS.S62/9.ModelEvolution2/slides/lec7 - self play.pdf>) · [完整中文讲解](MAS.S62/9.ModelEvolution2/notes.zh-CN.md) · [全部资料](MAS.S62/9.ModelEvolution2/SOURCES.md) | 从 RL 反馈与蒸馏接到竞争和协作式自博弈，解释任务生成、验证差距和学习循环。 |
 | <a id="step-90"></a>90 | **MIT Model Evolution · 计划作业** | [计划作业 3](MAS.S62/assignment/assignment-3/SOURCES.md) | **待完整题目。** 以大纲暂定的 test-time training / continual learning 方向预习，正文公开后核对实现要求。 |
 
@@ -269,7 +269,7 @@
 | <a id="stanford-peer-reviews"></a>Stanford 同伴评审 | 阶段 3 的论文视频与 HW2 评测；阶段 4 的中期 demo、阶段 8 的最终 demo | [课程概要](329z/site/logistics.html#coursework) 仍统一写每类 2 份；新 [HW2 handout p.15](329z/assignment/assignment-2/upstream/cs329z_assignment2_evaluation.pdf#page=15) 要求评审 **3 份任务**，具体截止以[官网课表](329z/COURSE_SCHEDULE.md#官方截止安排)更新的 12/05 23:59（Pacific Time）为准。课程 gallery 未取得，替代评审单独标作自学练习。 |
 | CMU lecture highlights | 每一讲结束 | [官方大纲](syllabus-snapshots/2026-11-01/cmu/syllabus.json)：记录一个有证据的 takeaway、一个仍不明白的问题；正式课程提交规则以官网为准。 |
 | MIT 4 次 reading assignments | 阶段 5 Context 一次、Harness 一次；阶段 7 Model 一次；阶段 8 Task/Environment 一次 | [大纲与计划](MAS.S62/site/syllabus/ai4ai-syllabus.pdf)：每次提交指定论文的主旨总结，并结合本人数据或研究回答 research question probes。配套阅读见对应 lecture 的“全部资料”；四次作业的具体篇目和问题待核实，按主题插入是本路线的个人安排。 |
-| Harvard 讨论与学生分享 | 已插在相关 lecture / HW 后 | 第 9 项讨论与第 21–25 项分享/反馈都在主表中，不能因为没有教师 slides 而跳过。 |
+| Harvard 讨论与学生分享 | 已插在相关 lecture / HW 后 | 第 9、16 课按论文分组讨论。第 21–24 课为分享或反馈，按各课资料状态回访。第 25 课只保留历史入口，12/2 的正式授课见第 76 步。 |
 
 <a id="pending"></a>
 
@@ -283,7 +283,7 @@
 | <a id="pending-s14"></a>Stanford 14 · Fireside Chat with Andrew Ng（11/09） | [中文录像导读](329z/14.FiresideChatWithAndrewNg/video-guide.zh-CN.md) · [官网录像](https://youtu.be/aDHf1r6ZZRA) · [全部资料](329z/14.FiresideChatWithAndrewNg/SOURCES.md) | 从录像了解嘉宾交流内容，公开讲义与逐字稿待补。 |
 | <a id="legacy-h18"></a>Harvard 18 · Others 历史占位 | [保留资料与状态](2680/18.EfficientAgenticSystems.Others/SOURCES.md) | 已不对应当前正式课表的确定主题；资料保留，有明确内容后再归位，不额外虚构一讲。 |
 
-10 条停课记录仍保留在 [完整日历](SYLLABUS-COVERAGE.zh-CN.md)：CMU 4 条、Harvard 3 条、MIT 1 条、Stanford 2 条。停课不产生学习任务。主表覆盖已取得资料或已安排学习步骤的教学/讨论/分享，另表覆盖这 2 次嘉宾课、8 条项目日历与历史占位。
+[完整日历](SYLLABUS-COVERAGE.zh-CN.md)中有 11 条无课记录，CMU 4 条、Harvard 4 条、MIT 1 条、Stanford 2 条。其中 Harvard 11/23 留给自主项目，作业 5 的截止要求仍有效。其余 10 条无需另排课程。两次嘉宾课、8 条项目日历和历史入口另表列出。
 
 <a id="homework-method"></a>
 
@@ -294,7 +294,7 @@
 3. 完成原题全部必做要求，再做一项有明确假设的对照/消融；记录模型、数据、代码版本、配置、结果、失败轨迹、成本与耗时。
 4. 最后把已经验证的机制迁移到投研项目。官方 coding/chess/邮件/可视化任务先按原题做；迁移实践另记，不替代官方作业。
 
-14 个正式或计划作业位置全部已插入主表：Harvard 5、Stanford 2、CMU 3、MIT 4。MIT Context 的公开 notebook 编号冲突，以及其余未取得的正式题目，均在相应行标明。补充 SFT 练习是个人能力验收，不计入这 14 项。
+主表保留 14 个作业位置，包括 Harvard 5 项、Stanford 2 项、CMU 3 项及 MIT 的 3 项计划和 1 个待确认的历史入口。MIT Context 的公开 notebook 编号冲突，以及其余未取得的正式题目，均在相应行标明。补充 SFT 练习是个人能力验收，不计入这 14 项。
 
 涉及 API/GPU 时，先核对原题版本、可用账号、硬件和预算；学校资源不假定可用。离线/mock 检查、真实推理、真实训练分别计进度，公开测试通过不代替原题实验。
 

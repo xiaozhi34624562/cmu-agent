@@ -3,7 +3,7 @@
   "review_date": "2026-12-12",
   "current_review_standard_version": "2026-12-03",
   "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
-  "scope": "21 个有讲义课次的 24 篇中文讲解及专题，另有第 17 课的指定阅读导学。第 3、6、11、13、14、15、16 课的修订与原文核对范围见各篇记录。",
+  "scope": "21 个有讲义课次的 24 篇中文讲解及专题，另有第 17 课的指定阅读导学。第 3、6、11、13、14、15、16、18 课的修订与原文核对范围见各篇记录。",
   "documents": [
     {
       "note": "courses/11-768/1.WhatIsAnAgent/notes.zh-CN.md",
@@ -947,13 +947,13 @@
       "note": "courses/11-768/6.CodingAgents/coding_agent_lecture06_integrated_notes.md",
       "lesson": 6,
       "status": "passed",
-      "final_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
+      "final_sha256": "65e5f2c90aa07547de7afa39af9cb35aabb9f9223457ddb32644347557ec9cff",
       "reviewed_at": "2026-12-12",
-      "content_review_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
+      "content_review_sha256": "65e5f2c90aa07547de7afa39af9cb35aabb9f9223457ddb32644347557ec9cff",
       "coverage": {
         "suitability": "适合 Senior AI Engineer：按数据/模型能力、代码评估、定位—编辑—验证、执行环境数据工厂、长期维护与预测执行的主线展开，不停留于论文摘要。",
         "completeness": "82页主讲义的问题链覆盖完整；给出符号/损失/假设、贯穿重试契约案例、可运行验证、选型与成本预算、故障诊断及8道自测答案。",
-        "accuracy": "本轮回查高风险公式、具体数据、表列和实验条件均相符；正确保留 Qwen 原文比例/讲义数值差异、pass@k 与最终选择、FIM成本、SWE-smith准入基线等边界。",
+        "accuracy": "复核公式、量纲、分母、表列与实验条件，区分 Qwen 论文和讲义比例、pass@k 与最终选择、功能与非功能验收、连续维护与独立评测、模拟器预测与规划。",
         "remaining_gaps": "训练成本和迁移效果按论文原设置说明，未复现训练。"
       },
       "sources_read": [
@@ -1095,11 +1095,21 @@
         {
           "path": "courses/11-768/6.CodingAgents/references/010_DrRepair.html",
           "actual_scope": "摘要及元数据全文，不声称读过论文正文"
+        },
+        {
+          "path": "courses/11-768/6.CodingAgents/references/Training_Versatile_Coding_Agents_in_Synthetic_Environments.pdf",
+          "sha256": "3a37615a7bd5525570eada4ba48227a3ab7d437b052d3a34557319bccc84a856",
+          "scope": "3–5，图 2–3"
+        },
+        {
+          "path": "courses/11-768/6.CodingAgents/references/Hybrid-Gym_Training_Coding_Agents_to_Generalize_Across_Tasks.pdf",
+          "sha256": "d08bb65362eb4e6dd81390d05675fc245a946efe60d29f2f63517972cc1b41af",
+          "scope": "3–6，表 3–4"
         }
       ],
       "reread_result": [
-        "复读讲解，沿课次主线核对增补与前后文，检查例子、证据和读图说明。",
-        "再读最终版本，核查论断边界、统计口径、术语及引用。未发现待修正问题。"
+        "全文复读终稿，核对评测目标、编辑契约、图表对照与讲义主线，确认各类评测的分母及测试准入条件。",
+        "再次全文复读同一版本，核对连续维护、模拟器的两层搜索与指标量纲、自测和附录。§15.3 重试案例 10 项测试通过，未发现待改问题。"
       ],
       "remaining_issues": [],
       "limitations": [
@@ -1110,29 +1120,94 @@
       "latest_update_review": {
         "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "3fff9cfae1aef28ea56cb7dcdf27de208c4610f1789d37ee32eb39ce6049ae01",
-        "sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
-        "coverage": "§12.8 对照从测试清单生成可执行项目与从仓库提取辅助练习。按重试算例修正测试分类，执行 §15.3 的 10 项测试并核对原始、仅设默认值和正确补丁的四类输出。相同基座的三项迁移及 SWE-Play 库构建反例。",
+        "previous_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
+        "sha256": "65e5f2c90aa07547de7afa39af9cb35aabb9f9223457ddb32644347557ec9cff",
+        "coverage": "按讲义串联编辑协议、代码和多模态评测、从骨架或参考程序重建项目、测试生成、连续维护、模拟器搜索与规划。区分测试补丁可应用、触发故障、整组有效三种条件。核对独立和连续得分、规划指标的量纲与预算。",
         "sources_read": [
           {
             "path": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
             "sha256": "9f764df75b573499d090ed71d19a7b8bbfa01ad7059a440ca1af00111b480b51",
-            "scope": "34–36,47,70–72"
+            "scope": "讲义第 1–82 页，重点核对第 27、30、43、47、53、57–59、64–68、77–79 页。"
           },
           {
-            "path": "courses/11-768/6.CodingAgents/references/Training_Versatile_Coding_Agents_in_Synthetic_Environments.pdf",
-            "sha256": "3a37615a7bd5525570eada4ba48227a3ab7d437b052d3a34557319bccc84a856",
-            "scope": "3–5，图 2–3"
+            "path": "courses/11-768/6.CodingAgents/references/NoFunEval_Funny_How_Code_LMs_Falter_on_Requirements_Beyond_Functional_Correctness.pdf",
+            "sha256": "0f78b31bb40478cacc2ff1c9c221a78c17dd600d565bc7d201d91ad1f3bf2603",
+            "scope": "第 4–5 页，运行时间、重复测量与相似度代理。"
           },
           {
-            "path": "courses/11-768/6.CodingAgents/references/Hybrid-Gym_Training_Coding_Agents_to_Generalize_Across_Tasks.pdf",
-            "sha256": "d08bb65362eb4e6dd81390d05675fc245a946efe60d29f2f63517972cc1b41af",
-            "scope": "3–6，表 3–4"
+            "path": "courses/11-768/6.CodingAgents/references/019_DeepCoder.html",
+            "sha256": "c2520b073344578e91401b3b3cd4d77766b71edc27882ba9cbf2fe07d1071915",
+            "scope": "DeepCoder 的训练响应上限与评测时增加的预算。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/023_Aider_edit_formats.html",
+            "sha256": "0bc083499080922f2c1db6e63132d9d9ced66532594d4667b57dd15a1e464002",
+            "scope": "Search/Replace 的匹配要求。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/024_Aider_unified_diffs.html",
+            "sha256": "96c359f0d91a127021c6bfc2eeb2a7a1b3cb8d17dd8572701259238025a0d16b",
+            "scope": "89 道重构题、两种格式及评测设置。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf",
+            "sha256": "f7e8e1df64129742b8199a21a042734519a823a1dafd6f48f8f3ddcfb48ee296",
+            "scope": "第 3 页，补丁和回归测试判据。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Multi-SWE-bench_A_Multilingual_Benchmark_for_Issue_Resolving.pdf",
+            "sha256": "4de921d8d88a016762ad1680ec8f5b24381c8c69442e96a4265a50f1bce31d92",
+            "scope": "第 1 页，候选、筛选结果与训练材料的区别。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/031_SWE-bench_Multilingual.html",
+            "sha256": "ad1ba5d8921f8214b3084418c764f357a509e59537027d783f0de94b456b4654",
+            "scope": "SWE-bench Multilingual 的任务量和语言范围。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/034_Playwright_locators.html",
+            "sha256": "b91e1ecf4ceaa85005ce43c8594c819253e654fdd338cca6447d9a93b7b04bd1",
+            "scope": "Playwright 重绘后重新定位的条件。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/SWE-bench_Multimodal_Do_AI_Systems_Generalize_to_Visual_Software_Domains.pdf",
+            "sha256": "4fa09c3734547e8ba4a5288e7e8d9273d1136c70295e4f91ef3592df0ead2a71",
+            "scope": "第 8 页表 5，是否给图与是否含有新增信息的两种比较。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/VisualWebArena_Evaluating_Multimodal_Agents_on_Realistic_Visually_Grounded_Web_Tasks.pdf",
+            "sha256": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+            "scope": "第 5 页，视觉网页任务与评测环境。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Commit0_Library_Generation_from_Scratch.pdf",
+            "sha256": "8c25fd42b3c1dd817e39bce93c5bee072f43ecf92dead76493b9ca3c8a0e72c8",
+            "scope": "第 3、5、8–9 页，项目骨架和图 4 的依赖顺序消融。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/ProgramBench_Can_Language_Models_Rebuild_Programs_From_Scratch.pdf",
+            "sha256": "87c67873f06f48044ef3a1bcd5bed21be2c90d92090bfb3b73b6ca7b9b13781c",
+            "scope": "第 3–6 页，参考程序、表 2 和图 4 的通过阈值。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/SWT-Bench_Testing_and_Validating_Real-World_Bug-Fixes_with_Code_Agents.pdf",
+            "sha256": "b2cc900757e8f87f9f3d7c42e64470aa02c98b174bfc3b5b9cbf1684fc0ff044",
+            "scope": "第 4–8 页，§3.3 的整组判据、表 2 各列与分母。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf",
+            "sha256": "ab1a668e7b7ba89399867479caca568faa65e3464c20cbb2fd5d2dc894f0cc8c",
+            "scope": "第 8–13 页，图 3 和图 5 的快照评测及仓库内配对得分。"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf",
+            "sha256": "64c9d0504344661f3477eebd0d92e1290da36f173805cef2d79a571152bf67f2",
+            "scope": "第 5–6、8、10 页，图 2、式（1）至（3）及表 2 的预测和规划指标。"
           }
         ],
-        "reread_result": "复读范围和结论见本条 reread_result。",
+        "reread_result": "全文复读终稿，核对评测目标、编辑契约、图表对照与讲义主线，确认各类评测的分母及测试准入条件。再次全文复读同一版本，核对连续维护、模拟器的两层搜索与指标量纲、自测和附录。§15.3 重试案例 10 项测试通过，未发现待改问题。",
         "remaining_issues": [],
-        "limitations": "仅在所列范围重新回查原件，其他来源核查沿用此前记录。未复现模型或论文实验。",
+        "limitations": "部分讲义案例仅据讲义说明，未将其列为独立核过的论文。本轮按所列范围回查，其余来源沿用此前核查。未复现模型、GPU、在线 API 或论文实验。",
         "embedded_figures": [
           {
             "path": "courses/11-768/6.CodingAgents/figures/fim-training-and-inference.png",
@@ -1187,17 +1262,67 @@
             "source": "courses/11-768/6.CodingAgents/lecture-06-coding-agents.pdf",
             "pdf_page": 71,
             "sha256": "0c3e9fc1e6cebad4488bf6bd32c0ffbc94c9540d14624aa12f1b1ded94bd81c5"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/commit0-order.png",
+            "source": "courses/11-768/6.CodingAgents/references/Commit0_Library_Generation_from_Scratch.pdf",
+            "pdf_page": 8,
+            "sha256": "ee78e7e471361209f7a164c441fa98f60058e598e1f0d000f21452309562ebf9"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/gif-mcts-branches.png",
+            "source": "courses/11-768/6.CodingAgents/references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf",
+            "pdf_page": 5,
+            "sha256": "8e99e5861bc1594a5a58f94f2d7bc3bcf12f331b168eb42696a97ada58739917"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/gif-mcts-planning.png",
+            "source": "courses/11-768/6.CodingAgents/references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf",
+            "pdf_page": 8,
+            "sha256": "fec75dd2948fb6c4727f67e5bf3e13fa4932a9edc953e86c8bd27a3552061b39"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/milestone-repo-scores.png",
+            "source": "courses/11-768/6.CodingAgents/references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf",
+            "pdf_page": 12,
+            "sha256": "9e05b886d618b4c023544d8c03db7bb94444b2f258fdf8fa8a0c61829b862c50"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/milestone-snapshot.png",
+            "source": "courses/11-768/6.CodingAgents/references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf",
+            "pdf_page": 8,
+            "sha256": "031d89e018ff757cf54fade321ec4500c6e4365448c40cf0f60543dc1f7a693c"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/programbench-thresholds.png",
+            "source": "courses/11-768/6.CodingAgents/references/ProgramBench_Can_Language_Models_Rebuild_Programs_From_Scratch.pdf",
+            "pdf_page": 6,
+            "sha256": "5302a94abb4c81215d838f1cbe8b1f1e298297cadf66f5d3a650fa95943fe270"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/swe-multimodal-inputs.png",
+            "source": "courses/11-768/6.CodingAgents/references/SWE-bench_Multimodal_Do_AI_Systems_Generalize_to_Visual_Software_Domains.pdf",
+            "pdf_page": 8,
+            "sha256": "2f054b8efc3b0877539e1f7790432958637205399c84ac05d73aeacae45bd8f1"
+          },
+          {
+            "path": "courses/11-768/6.CodingAgents/figures/swtbench-test-validity.png",
+            "source": "courses/11-768/6.CodingAgents/references/SWT-Bench_Testing_and_Validating_Real-World_Bug-Fixes_with_Code_Agents.pdf",
+            "pdf_page": 8,
+            "sha256": "b836c61667057a0a280caade8bfeee45fdf7d6eadaa9fe734035caccb8db64f0"
           }
         ]
       },
       "prior_version": {
-        "reviewed_at": "2026-10-28",
-        "content_review_sha256": "daffe2f79f1f7f38d6dfb13c3e99ea682b5e9f16529bdfc17bb73e515cc2bebc",
-        "previous_sha256": "3fff9cfae1aef28ea56cb7dcdf27de208c4610f1789d37ee32eb39ce6049ae01",
-        "last_update_sha256": "3fff9cfae1aef28ea56cb7dcdf27de208c4610f1789d37ee32eb39ce6049ae01"
+        "reviewed_at": "2026-12-12",
+        "content_review_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
+        "previous_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15",
+        "last_update_sha256": "97ca6100983f01ece8f515aa25c0222dd6a0191d21850ade11298f89dab65b15"
       },
       "review_standard_version": "2026-12-03",
-      "content_review_status": "passed"
+      "content_review_status": "passed",
+      "reread_sha256": "65e5f2c90aa07547de7afa39af9cb35aabb9f9223457ddb32644347557ec9cff",
+      "final_full_rereads": 2
     },
     {
       "note": "courses/11-768/7.ComputerUseAgents/lecture-07-computer-use-agents-notes.md",
@@ -4462,10 +4587,10 @@
       "note": "courses/11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md",
       "lesson": 16,
       "status": "passed",
-      "final_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
+      "final_sha256": "409b4c335f293dad03f7deb2327f0e7565aa8ff7e2db4f5efd0669413e438c04",
       "reviewed_at": "2026-12-12",
-      "content_review_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
-      "coverage": "通读第 1–19 节、18 题自测及算例边界。按课表核对 5 篇指定阅读与 31 项参考的对应关系，复核 GDPval 两版图 11、盲评局限，核对 TAHI 两版题名、评分协议与会话统计，补入第 4.1 和 10 节原文链接。",
+      "content_review_sha256": "409b4c335f293dad03f7deb2327f0e7565aa8ff7e2db4f5efd0669413e438c04",
+      "coverage": "将 5 篇指定阅读、31 项参考及 4 项补充材料对应到正文，区分使用调查、任务覆盖、环境构建、独立完成与协作、人工接管、成本和工作体验。核对 TAHI 两版表值与正文、研究任务的时间分布和样本数。数学论文仅提供出处。复核 GDPval 盲评局限、人工与模拟评价的适用范围，以及 18 道自测与正文的一致性。",
       "sources_read": [
         {
           "path": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
@@ -4565,12 +4690,10 @@
         }
       ],
       "reread_result": [
-        "修正盲评措辞后完整复读。§3.1、§9 和自测对匿名处理及评审一致率的解释相符。",
-        "再次完整复读。两种 TAHI 题名、实验中的 40 道交互任务与 600 次会话、保留任务和自测答案口径一致。算例复跑的 6 项断言通过，输出与原执行记录一致。"
+        "全文复读终稿，复核基准覆盖、构念效度、个体和团队的评分、接管行为及对应图表。",
+        "再次全文复读同一版本，核对 TAHI 两版、两个数学项目、图 6 的两处图文冲突、工作体验和自测。教学算例 6 项断言通过，输出与记录一致，未发现待改问题。"
       ],
-      "remaining_issues": [
-        "TAHI 第 9 页表 1 中数据可视化权重组 69.0 到 81.1 的相对增幅与 §3.2 的 20.9% 不一致，正文未引用该增幅。"
-      ],
+      "remaining_issues": [],
       "limitations": [
         "论文按所列页段核查，未精读所有新归档原文。Canaries 现有归档为 2026 年 8 月版，仍未取得讲义所示的 2025 年历史版本。",
         "仅执行教学算术，未复现模型训练、人工评估、GPU、外部 API 或生产实验。"
@@ -4578,70 +4701,169 @@
       "latest_update_review": {
         "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "dd4eeee4fb45cd37cac1ff15d20d3f4d3a16b2e7ce2a19defa31d6b63556e0b2",
-        "sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
-        "coverage": "通读第 1–19 节、18 题自测及算例边界。按课表核对 5 篇指定阅读与 31 项参考的对应关系，复核 GDPval 两版图 11、盲评局限，核对 TAHI 两版题名、评分协议与会话统计，补入第 4.1 和 10 节原文链接。",
+        "previous_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
+        "sha256": "409b4c335f293dad03f7deb2327f0e7565aa8ff7e2db4f5efd0669413e438c04",
+        "coverage": "将 5 篇指定阅读、31 项参考及 4 项补充材料对应到正文，区分使用调查、任务覆盖、环境构建、独立完成与协作、人工接管、成本和工作体验。核对 TAHI 两版表值与正文、研究任务的时间分布和样本数。数学论文仅提供出处。",
         "sources_read": [
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
-            "pages": "1–62",
-            "scope": "逐页回查讲义文字，目视核对第 19、22、23、38、40–43、60 页。",
-            "sha256": "e07e9da87a97680981fca5b3ba766a7c620c83e8c1515fb75a798fe5812b79b1"
+            "sha256": "e07e9da87a97680981fca5b3ba766a7c620c83e8c1515fb75a798fe5812b79b1",
+            "scope": "讲义第 1–62 页，重点核对第 2、6、9–11、18–32、35、42、44–45、48–53、58 页。"
           },
           {
-            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf",
-            "pages": "1–6、8–9、13",
-            "scope": "职业与任务统计、专家评审及第 6 页脚注 2 的身份推断限制，图 11。",
-            "sha256": "37c7604bc9da68cd8d9345ad16938164fe985182ad723fcb09e9415f84dc25d4"
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/How_AI_is_transforming_work_at_Anthropic.html",
+            "sha256": "248adb3e96d41a83716a63af63e047443406373ca92d8f3426a2a3b4f4638efd",
+            "scope": "员工调查的样本和自报使用比例。"
           },
           {
-            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf",
-            "pages": "1–6、8–9、15",
-            "scope": "抽查 arXiv v1 的评审设置与图 11 分页。",
-            "sha256": "a04cca8451c486d871f8d2c6c57b8bc03b45daf1b5b0269146929bc8bf688dec"
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_AI_Ability_to_Complete_Long_Software_Tasks.html",
+            "sha256": "c6ee3b59332c720a1ab214665a211279989cce75346fe5206de9038018213bda",
+            "scope": "历史趋势和任务时间跨度。"
           },
           {
-            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
-            "pages": "2–4",
-            "scope": "操作轨迹与观察。",
-            "sha256": "fd1c1e7b4d467acf63fc743c3925c7ceb015e5b1625f62c22295c0b9e2d82a70"
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/GPT-6_Astra_A_new_generation_of_intelligence.html",
+            "sha256": "11e6872639738661f689d8f1dd2b98e938bf5553f7e7c5408148fdffc4ccea13",
+            "scope": "演示案例与归档网页更新日期。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/The_GenAI_Divide_State_of_AI_in_Business_2025.pdf",
+            "sha256": "dd5c5f53b9b013705c1b7377f75dd056955d3ff215c7076562c553ac8a55b68f",
+            "scope": "第 2、12–13 页，企业调查的范围和指标。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/O_NET_Database_at_O_NET_Resource_Center.html",
+            "sha256": "4b3d73ed9648d8f4edac65f3ebb636226169f35c326c084ab62e9d115ad0ce57",
+            "scope": "任务描述与评分分表。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/How_Well_Does_Agent_Development_Reflect_Real-World_Work.pdf",
+            "sha256": "3911d2d529c297fc8e00ab66a10b1f2a1084a8cade5e439849b648d56b7b6246",
+            "scope": "第 1、4–6 页，表 1 两类覆盖率的分母。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_what_Matters_Construct_Validity_in_Large_Language_Model_Benchmarks.pdf",
+            "sha256": "955941e3f27f584eb37f755290ffd6bf9c9db8efd0bd53a5d515c938addc9ced",
+            "scope": "第 1、5 页，图 3 的评审范围和读图方法。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/JobBench_Aligning_Agent_Work_With_Human_Will.pdf",
+            "sha256": "c89d5c36d5c7ceb23ec2b48279fc8a5581af52064059d57165be36cb69bfe48e",
+            "scope": "第 3、5 页，委托需求和基于并集的筛题规则。"
           },
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/BAGEL_Bootstrapping_Agents_by_Guiding_Exploration_with_Language.pdf",
-            "pages": "3",
-            "scope": "探索与指令标注示例。",
-            "sha256": "4682bf1b5aa9354be0415274a8f387bd990b7d94fad42e853f7097b37d589771"
+            "sha256": "4682bf1b5aa9354be0415274a8f387bd990b7d94fad42e853f7097b37d589771",
+            "scope": "第 3 页，指令反推与重放。"
           },
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/NNetNav_Unsupervised_Learning_of_Browser_Agents_Through_Environment_Interaction_in_the_Wild.pdf",
-            "pages": "1–3",
-            "scope": "探索后重标注。",
-            "sha256": "6e203ccd2b00202ec6abb808c8e71f2b440af731c1922099beeacf9936e24fa7"
+            "sha256": "6e203ccd2b00202ec6abb808c8e71f2b440af731c1922099beeacf9936e24fa7",
+            "scope": "第 3 页，环境探索和轨迹筛选。"
           },
           {
-            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
-            "pages": "3",
-            "scope": "按生成轨迹更新评估标准。",
-            "sha256": "2b8b2a83424b8f482c9710852a87e207ea99dfe0cb902a1f30cc16cd2af13824"
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/TheAgentCompany_Benchmarking_LLM_Agents_on_Consequential_Real_World_Tasks.pdf",
+            "sha256": "9574c7c5d4f1592dd1a0c9615cb3c2f8bd130f18b2c2cde4d0bbace4e80ef620",
+            "scope": "第 3–4 页，工作环境及任务验收。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Gym-Anything_Turn_Any_Software_into_an_Agent_Environment.pdf",
+            "sha256": "720c27b9c42d5059557f586753a6b029c77d45c87660e93e11eb3ea563167868",
+            "scope": "第 5–7 页，环境创建、独立审查与任务验证。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Terminal-Bench_Benchmarking_Agents_on_Hard_Realistic_Tasks_in_Command_Line_Interfaces.pdf",
+            "sha256": "4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "scope": "第 3 页，测试与参考解。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+            "sha256": "f9731b92bc3d29a2ea7b5f9cb46b48540c76bc3f84a57e0c48fc37ea73107f95",
+            "scope": "第 3–4 页，站点数据与复位。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CollabSkill_Evaluating_Human-Agent_Collaboration_On_Real-World_Tasks.pdf",
+            "sha256": "ae47c83fbe88fb05e60809f061f6f7e05ed87967db3b7a079254b3f6e80703cc",
+            "scope": "第 5、8–9 页，评分标准对照、图 2 和表 5 的个人与协作指标。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf",
+            "sha256": "f7e8e1df64129742b8199a21a042734519a823a1dafd6f48f8f3ddcfb48ee296",
+            "scope": "第 3 页，测试判据。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Position_Humans_are_Missing_from_AI_Coding_Agent_Research.pdf",
+            "sha256": "5b0ce4341a7a91aff5e9e461bc8dbf58ec5b9ca101b370b815adff8c943feb20",
+            "scope": "第 2 页图 1，补丁规模与人的审查负担。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Self-Preference_Bias_in_Rubric-Based_Evaluation_of_Large_Language_Models.pdf",
+            "sha256": "677edce3aa4e6de900358fbf46c2c899050df87b2e48b43a770b514f9d1a5371",
+            "scope": "第 3–6 页，误放率、表 1 的比值和置信区间。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+            "sha256": "66868036d5b4e988a8a899fa889d3666751d04d74243e15ba74d3bd399c8ceb3",
+            "scope": "138 道审计题的入选条件与比例分母。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/LiveCodeBench_Holistic_and_Contamination_Free_Evaluation_of_Large_Language_Models_for_Code.pdf",
+            "sha256": "a9bd3f7b96ac846ac53506e7b58197d9213919f18f402a27910dcf9fc948b427",
+            "scope": "第 3 页，时间划分与污染边界。"
           },
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Efficient_Test-Time_Adaptation_through_Human-AI_Interaction.pdf",
-            "pages": "1–9、13–14",
-            "scope": "TAHI v1 与 v2 全文文本比对，复核信号、适配和评分协议。",
-            "sha256": "ad19a223bd6d9f92758c536e10d6c64821f4b38e8c11a9bba8d5613a4c229675"
+            "sha256": "ad19a223bd6d9f92758c536e10d6c64821f4b38e8c11a9bba8d5613a4c229675",
+            "scope": "TAHI v1 第 9 页表 1 与 §3.2 的增幅。"
           },
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf",
-            "pages": "1–9、13–14",
-            "scope": "TAHI v2 题名、符号及实验分组，首次产物与最终标准、DPO 轨迹整理、同场景任务复用。",
-            "sha256": "ca0936d3cc688c1a68cefb0ada837a2791311938ed10c79c72b91e8c924ac19e"
+            "sha256": "ca0936d3cc688c1a68cefb0ada837a2791311938ed10c79c72b91e8c924ac19e",
+            "scope": "TAHI v2 第 8–9 页，实验条件、表 1 与 §3.2 的增幅。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CowPilot_A_Framework_for_Autonomous_and_Human-Agent_Collaborative_Web_Navigation.pdf",
+            "sha256": "670a9ee9c1982c60fc9a34da1a7b71ea39e4cb731396b975d709f4f6f1f58a28",
+            "scope": "第 3–6 页，接管流程、参与者及表 2。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Modeling_Distinct_Human_Interaction_in_Web_Agents.pdf",
+            "sha256": "f6ab73dbcf0972d3963302eeabaa959eb62767fed4d7857dea3d73b06ddc49cd",
+            "scope": "第 6–7 页，式（5）与图 3 的介入与交还行为。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/On_the_Navier_Stokes_Millennium_Prize_Problem.html",
+            "sha256": "b85ec28def9a23789c04cb5b01616c01e39e50dbd239f1c3e00708da596e9a30",
+            "scope": "Navier–Stokes 和 Euler 两个项目各自的并发及耗时描述。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Into_the_Unknown_Benchmarking_AI_agents_on_open_scientific_research_problems.pdf",
+            "sha256": "69baf9bc753f5f57de496d45a74faee9f3afaee13df50e7b8228db1a9aa769fb",
+            "scope": "第 1–2、6、8–10 页，表 3 的比较方向与区间。按图 6 两侧的矢量散点分别计数，核查图注、正文和耗时中位数。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenAgentSafety_A_Comprehensive_Framework_for_Evaluating_Real-World_AI_Agent_Safety.pdf",
+            "sha256": "8036bbdb56f8ef225d928e44c4448be5c71e8663ddb48169115a98e6056e0ee5",
+            "scope": "第 4 页，评估场景和工具范围。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/When_Benign_Inputs_Lead_to_Severe_Harms_Eliciting_Unsafe_Unintended_Behaviors_of_Computer-Use_Agents.pdf",
+            "sha256": "b4178cf1b74dcb71ed3777cb0cd6ea3b4bbd76f3b054a0ecb7a876ac80db60b2",
+            "scope": "第 7 页表 1，两种计数单位与压力测试条件。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Are_We_Automating_the_Joy_Out_of_Work_Designing_AI_to_Augment_Work_Not_Meaning.pdf",
+            "sha256": "1796326eb21fabbe518a5d921f2b9d85ac161c32bdcd546367fee3437100a8d1",
+            "scope": "第 7–10 页，图 3 的模拟评分与人工样本差异。"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Automation_and_New_Tasks_How_Technology_Displaces_and_Reinstates_Labor.pdf",
+            "sha256": "7757f77583c186dbbd0945e81e286fbb3ec35ed4e633ce65b2bb22f9f1bec490",
+            "scope": "第 2–3 页，替代效应与新任务。"
           }
         ],
-        "reread_result": "最终版本两次全文复读通过。具体核对范围、结论和限制见本条目。",
-        "remaining_issues": [
-          "TAHI 第 9 页表 1 中数据可视化权重组 69.0 到 81.1 的相对增幅与 §3.2 的 20.9% 不一致，正文未引用该增幅。"
-        ],
-        "limitations": "仅复核列出的来源及已有讲义图，未复现论文实验。",
+        "reread_result": "全文复读终稿，复核基准覆盖、构念效度、个体和团队的评分、接管行为及对应图表。再次全文复读同一版本，核对 TAHI 两版、两个数学项目、图 6 的两处图文冲突、工作体验和自测。教学算例 6 项断言通过，输出与记录一致，未发现待改问题。",
+        "remaining_issues": [],
+        "limitations": "原文 TAHI 的相对增幅与表值不合，Into the Unknown 的图注样本量和正文最短耗时与图不合。已在相应段落并列说明。未验证数学论文的证明。本轮按所列范围回查，其余来源沿用此前核查。未复现模型、GPU、在线 API 或论文实验。",
         "embedded_figures": [
           {
             "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/construct-validity-flow.png",
@@ -4678,9 +4900,61 @@
             "source": "courses/11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf",
             "pdf_page": 53,
             "sha256": "b6968603866ca693cdd2e1b652a50107be9594fcf8daa3d56068103c9764bcbf"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/collabskill-solo-and-team.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CollabSkill_Evaluating_Human-Agent_Collaboration_On_Real-World_Tasks.pdf",
+            "pdf_page": 9,
+            "sha256": "999bf901acbf5ca0e837fd384338670708e3d5879a55d9ef0ced1cd25e156053"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/cowpilot-interventions.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CowPilot_A_Framework_for_Autonomous_and_Human-Agent_Collaborative_Web_Navigation.pdf",
+            "pdf_page": 6,
+            "sha256": "df44c7a11f622b9edd354a58067b2530b7647656f0d0af058a8a4ea8dc6671e4"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/interaction-handback.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Modeling_Distinct_Human_Interaction_in_Web_Agents.pdf",
+            "pdf_page": 7,
+            "sha256": "5fa8ea085b9f0492ba10d69a1de88cf6d6957092bcd578ea5736ce95a6eb5f25"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/patch-size-verification.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Position_Humans_are_Missing_from_AI_Coding_Agent_Research.pdf",
+            "pdf_page": 2,
+            "sha256": "da30eb4b2fd178a2e95bb447b01cf6c49f240d5bc98bfa8bbe32616b88268033"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/research-time-and-results.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Into_the_Unknown_Benchmarking_AI_agents_on_open_scientific_research_problems.pdf",
+            "pdf_page": 9,
+            "sha256": "6b084f52178010660f1b733723792aacadc60a1716e9c89c853b0e2f9083b4a1"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/self-preference-intervals.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Self-Preference_Bias_in_Rubric-Based_Evaluation_of_Large_Language_Models.pdf",
+            "pdf_page": 6,
+            "sha256": "bcac7dc88bd72f689ec6bc1f1b2bdf1a8691eb9941d93d2b43872984df84b522"
+          },
+          {
+            "path": "courses/11-768/16.AgentsAndTheFutureOfWork/figures/tahi-solo-scores.png",
+            "source": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf",
+            "pdf_page": 9,
+            "sha256": "04bbbed0d06d5e58c20cc96845391cdf9478c7910b82604daae04b09470ed5c5"
           }
         ]
-      }
+      },
+      "prior_version": {
+        "reviewed_at": "2026-12-12",
+        "content_review_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
+        "previous_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f",
+        "last_update_sha256": "e5e3fda3e98ebe1188875627776e25e45ee141f3815ebaf8a7a9429e0547689f"
+      },
+      "review_standard_version": "2026-12-03",
+      "content_review_status": "passed",
+      "reread_sha256": "409b4c335f293dad03f7deb2327f0e7565aa8ff7e2db4f5efd0669413e438c04",
+      "final_full_rereads": 2
     },
     {
       "note": "courses/11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md",
@@ -4735,10 +5009,10 @@
       "note": "courses/11-768/18.MultiAgentInteraction/notes.zh-CN.md",
       "lesson": 18,
       "status": "passed",
-      "final_sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
-      "content_review_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
-      "reviewed_at": "2026-11-04T11:30:35.086260+08:00",
-      "coverage": "覆盖 44 页讲义三条问题链及 6 篇指定阅读中的相关机制；按当前标准逐处区分讲义直接内容、阅读延伸、教学推导、工程建议及未执行实验。补全递归上下文、VM/文件/Git 交接、通信资源与协议边界、两阶段训练、用户奖励、模拟器和涌现通信；核对模型/任务/预算/指标/公式；包含贯穿案例、选型、成本、故障诊断和 18 道自测。",
+      "final_sha256": "17d5cf7d8f0800595ed3b5f9f47f8c477a591453188131e04f16a85a0124a628",
+      "content_review_sha256": "17d5cf7d8f0800595ed3b5f9f47f8c477a591453188131e04f16a85a0124a628",
+      "reviewed_at": "2026-12-12",
+      "coverage": "覆盖 44 页讲义三条问题链及 6 篇指定阅读中的相关机制；按当前标准逐处区分讲义直接内容、阅读延伸、教学推导、工程建议及未执行实验。补全递归上下文、VM/文件/Git 交接、通信资源与协议边界、两阶段训练、用户奖励、模拟器和涌现通信；核对模型/任务/预算/指标/公式；包含贯穿案例、选型、成本、故障诊断和 18 道自测。补充部分可观测博弈的简化条件、角色提示与流程消融、训练及评测伙伴的交集、最佳检查点与最终表现、真人对照的任务范围。区分论文报告与可据此推断的结论。",
       "sources_read": [
         {
           "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
@@ -4914,10 +5188,10 @@
         "courses/11-768/18.MultiAgentInteraction/references/Relying_on_the_Unreliable_The_Impact_of_Language_Models_Reluctance_to_Express_Uncertainty.pdf": "564c49f55113804d97956e506fe7faa8cbb1288847eb30cc622ab4a65d658550",
         "courses/11-768/18.MultiAgentInteraction/references/Direct_Preference_Optimization_Your_Language_Model_is_Secretly_a_Reward_Model.pdf": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a"
       },
-      "source_binding_scope": "25 份原始材料的字节绑定不表示全部正文已逐页精读；本轮实际阅读和视觉核对范围以 sources_read 为准，其余辅助参考仅沿用归档和主讲义定位。",
+      "source_binding_scope": "25 份材料按文件校验值绑定。此前的阅读范围见 sources_read，本轮重点回查的原文和嵌图见 latest_update_review。",
       "reread_result": [
-        "所有正文修订完成后，对同一最终版本完整复读第一遍：核对讲义主线、公式符号、实验条件、来源与工程推导边界，未发现新的待修正问题。",
-        "保持文件字节不变，分段再次完整复读全部 686 行：复核教学流程、章节关系、算例、自测答案、引用与未执行实验声明，未发现新的待修正问题。"
+        "全文复读终稿，核对观察条件、角色提示与流程消融、训练和评测组、论文模型与实验设置。",
+        "再次全文复读同一版本，核对检查点选择与真人研究的来源差异、交接示例、配图和 18 道自测。教学程序输出与记录一致，未发现待改问题。"
       ],
       "remaining_issues": [],
       "limitations": [
@@ -4926,50 +5200,49 @@
         "SWEET-RL v1 式 (4) 与标准 DPO 的差异按归档 PDF 和 DPO 原论文交叉核对；没有逐行核查作者代码，也不声称已确认作者实现有误。",
         "教学案例、状态/权限/验收契约、成本模型和选型建议属于有依据的工程展开，仍须实际系统验证；结构校验不构成内容正确性的证明。"
       ],
-      "review_type": "Primary agent source/content review and two full final self-rereads; no independent-agent review claimed",
+      "review_type": "原文定向复查与独立全文复读两遍",
       "requirements_applied": [
         "AGENTS.md：中文课程讲解的通用标准",
         "AGENTS.md：11-768 与 2680 的中文讲解维护"
       ],
       "final_full_rereads": 2,
-      "reread_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
+      "reread_sha256": "17d5cf7d8f0800595ed3b5f9f47f8c477a591453188131e04f16a85a0124a628",
       "latest_update_review": {
-        "date": "2026-12-03",
+        "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
-        "sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
-        "coverage": "§7.2 可验证进展在不同状态版本间的采纳条件。嵌入 3 张正文所需的原图，逐图核对相关讲解。 反向扫描正文的明确读图与实验对照指引。 补入 2 处原图与页码。 补入 1 处原图与页码。",
+        "previous_sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
+        "sha256": "17d5cf7d8f0800595ed3b5f9f47f8c477a591453188131e04f16a85a0124a628",
+        "coverage": "补充部分可观测博弈的简化条件、角色提示与流程消融、训练及评测伙伴的交集、最佳检查点与最终表现、真人对照的任务范围。区分论文报告与可据此推断的结论。",
         "sources_read": [
           {
             "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
-            "pages": "25",
-            "scope": "目视核对该讲义原页。"
+            "sha256": "5da3102180a75b0c8ad6c849ef497e6cc165ebcd77b4428ce8a177de6ebdc93c",
+            "scope": "讲义第 1–44 页，重点回查第 5–6、31–32 页与对应原图。"
           },
           {
-            "path": "courses/11-768/18.MultiAgentInteraction/references/Effective_Strategies_for_Asynchronous_Software_Engineering_Agents.pdf",
-            "pages": "1",
-            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+            "path": "courses/11-768/18.MultiAgentInteraction/references/Multi-Agent_Reinforcement_Learning_Foundations_and_Modern_Approaches.pdf",
+            "sha256": "3117fd57185ab95ba081188dd549ce211649d47003b7ce5667a670d986a70bab",
+            "scope": "第 78–80 页 §3.4，联合动作与观察的条件依赖。"
           },
           {
-            "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
-            "pages": "25,31",
-            "scope": "按正文读图位置目视核对，并直接渲染原页或图表裁图。"
+            "path": "courses/11-768/18.MultiAgentInteraction/references/In-Context_Impersonation_Reveals_Large_Language_Models_Strengths_and_Biases.pdf",
+            "sha256": "bf4f83d6579cf96586a754a669cb763e6d8c89d0a4536be7a431d32b29575603",
+            "scope": "第 5–7 页图 3，角色提示与 MMLU 对照。"
           },
           {
-            "path": "courses/11-768/18.MultiAgentInteraction/lecture-18-multi-agent-systems.pdf",
-            "pages": "9,34",
-            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+            "path": "courses/11-768/18.MultiAgentInteraction/references/ChatDev_Communicative_Agents_for_Software_Development.pdf",
+            "sha256": "1cffa12eae0586ec7074fc660a90b4fe90e406e9c07f3a48819a899e4bf55fd1",
+            "scope": "第 5–7 页表 4，主动澄清、执行反馈和消融指标。"
           },
           {
-            "path": "courses/11-768/18.MultiAgentInteraction/references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf",
-            "pages": "2",
-            "scope": "由读图段落反查原图，核对主要曲线、坐标、图例及相邻读图说明。"
+            "path": "courses/11-768/18.MultiAgentInteraction/references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf",
+            "sha256": "5b8c0cb6ddf3e053f437ec9e753285c26f60cd49906bf0b87b9fae91933ff80c",
+            "scope": "第 1–10、24–25、29、33 页，表 1、表 3、检查点选择、评测组及真人任务范围。"
           }
         ],
-        "reread_result": "复读本次修订段落及邻近正文，核对例子与讲义、公式或原文对应关系。核对成品截图的可读区域、图例、实际页序及图文位置。",
+        "reread_result": "全文复读终稿，核对观察条件、角色提示与流程消融、训练和评测组、论文模型与实验设置。再次全文复读同一版本，核对检查点选择与真人研究的来源差异、交接示例、配图和 18 道自测。教学程序输出与记录一致，未发现待改问题。",
         "remaining_issues": [],
-        "limitations": "本轮核查上述主题和相邻正文；其他内容沿用历史审核范围。未执行模型、GPU、在线工具或论文实验。",
-        "before_embedding_sha256": "c8667551af6113f590807b5821576d334cb384998ec248533c386819b5267e4d",
+        "limitations": "模拟器论文正文与附录对检查点选择、真人任务范围的表述有出入，已列出各自出处，没有据此推定作者的实际操作。本轮按所列范围回查，其余来源沿用此前核查。未复现模型、GPU、在线 API 或论文实验。",
         "embedded_figures": [
           {
             "path": "courses/11-768/18.MultiAgentInteraction/figures/caid-manager-dag.png",
@@ -5006,9 +5279,35 @@
             "source": "courses/11-768/18.MultiAgentInteraction/references/LLM-Based_Multi-Agent_Blackboard_System_for_Information_Discovery_in_Data_Science.pdf",
             "pdf_page": 2,
             "sha256": "bc9d8dad315d00fece888529d4620aaafeb36f1984946768f36e09e100b90a72"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/chatdev-ablations.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/references/ChatDev_Communicative_Agents_for_Software_Development.pdf",
+            "pdf_page": 7,
+            "sha256": "e74246243600cd538bad6b21933fa9a33d195684877eb2a1fa8b92a378b9edb8"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/role-prompts-mmlu.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/references/In-Context_Impersonation_Reveals_Large_Language_Models_Strengths_and_Biases.pdf",
+            "pdf_page": 7,
+            "sha256": "1fc05f8b1ebdddd5b7b275a0d2bbe937fc2b71433f4460049a332fc480e92748"
+          },
+          {
+            "path": "courses/11-768/18.MultiAgentInteraction/figures/simulator-peak-scores.png",
+            "source": "courses/11-768/18.MultiAgentInteraction/references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf",
+            "pdf_page": 8,
+            "sha256": "d613f9f1806a450ed994766bec43fd8067990545485f4c3f8b26959aa5b0aeb4"
           }
         ]
-      }
+      },
+      "prior_version": {
+        "reviewed_at": "2026-11-04T11:30:35.086260+08:00",
+        "content_review_sha256": "c4c75f4bf4e270d5dda5580db41b02c722fede663201452761516d1deda370fc",
+        "previous_sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5",
+        "last_update_sha256": "5559cc68f2627b71bc98aef184eed9a5bb834b2365f66560b0b8549b93822df5"
+      },
+      "review_standard_version": "2026-12-03",
+      "content_review_status": "passed"
     },
     {
       "note": "courses/11-768/19.HumanAgentInteraction/notes.zh-CN.md",

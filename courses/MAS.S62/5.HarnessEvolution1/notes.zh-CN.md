@@ -30,7 +30,7 @@
 | L4 pp.22–24 | 从原始轨迹到反思经验 | Reflexion、ExpeL，区分反馈、经验和事实 |
 | L4 pp.25–31 | CLM 如何编辑上下文，为什么影响缓存 | CLM §3–5，区分零样本控制与参数学习 |
 | L4 pp.32–45 | 工具、程序技能与技能库如何积累 | CodeAct、AWM、ASI、PolySkill、Voyager；Toolformer/ToolLLM 与下周衔接 |
-| L4 pp.46–53 | 怎样优化整个 Harness | Meta-Harness §3–4、DGM §3、Continual Harness §3 |
+| L4 pp.46–53 | 怎样优化整个 Harness | Meta-Harness §3–4、DGM §3–4 与附录 A.3、C.2、Continual Harness §3 |
 | G pp.3–17 | 递归调用和局部分布内问题 | RLM §2 与图 2，解释外置输入、程序调用和组合 |
 | G pp.18–23 | 演示、研究方向与模型/Harness 协同设计 | 保留为研究观察，不将展示案例当统一对照实验 |
 | 课表额外阅读 | 怎样区分“会更新”和“会受益” | Harness Updating Is Not Harness Benefit §3–4；HarnessTax 的成本视角 |
@@ -470,9 +470,19 @@ MH §3 给出搜索数据与独立测试分离的一般流程，但 §4.3 的 Te
 
 DGM 维护不断增长的 Agent 档案，从档案选择父代，让它修改自己的代码，再用任务表现作经验检验。保留多样中间产物有助于探索不同改进路线；这与每次只接受当前最优版本的贪心更新不同。[DGM，§3，pp.4–6](../readings/papers/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=4)
 
-档案也有准入门槛：新 Agent 必须能编译并保留修改代码库的基本能力，才能继续作为父代；论文还使用分阶段任务评测控制搜索成本。它不是把所有损坏候选都加入库。外部的档案维护与父代选择循环在本工作中固定，不属于 Agent 可改写的自身代码；因此“自修改”并非所有层级都无限开放。[DGM，§3、§4.2，pp.4–6]
+**档案里谁更有机会成为父代？** 新 Agent 要能编译并保留修改代码库的能力。外层程序从档案中尚未满分的候选里抽样。设任务解决率为 $a$，已经产生、仍能修改代码的直接子代有 $n$ 个。论文先把解决率变换成 $s=1/(1+\exp[-10(a-0.5)])$，再用 $s/(1+n)$ 作权重，除以所有合格候选的权重之和就得到抽样概率。举个例子，两个候选同分，一个还没有可用子代，另一个已有三个，单次抽样时前者被选中的概率就是后者的四倍。Agent 可以改自己的工具和工作流，档案维护与这套抽样规则由外部程序固定。[DGM，§3，第 4–5 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=4) · [附录 C.2，式 1–7，第 28 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=28)
 
-它把“证明修改一定有益”放宽为实验检验，不能据此得到任意未来任务都改善的保证。多次在相同开发集上筛选候选会产生选择偏差；档案越大，越需要独立评测和搜索预算透明度。
+![DGM 图 2，80 轮中历史最佳 Agent 的任务解决率与两种消融](figures/dgm-p007-fig2.png)
+
+**如果不保留分支，会损失多少？** 先看左图。横轴是搜索轮次，纵轴是截至该轮最佳 Agent 的任务解决率。在 SWE-bench Verified 的评测子集上，80 轮后蓝线从 20% 升到 50%。绿线把负责修改代码的 Agent 固定为初始版本，最后为 39%。黄线每次只能从最近一个还有编辑能力的版本继续修改，最后为 23%。还可以只选当前最高分的父代，这个 Greedy 对照在附表中为 39.7%。最近能用的版本和历史最强版本可能是两份不同的代码。[DGM，§4.1–4.4，第 5–6 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=5) · [图 2，第 7 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7) · [表 1，第 25 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=25)
+
+右图使用 Polyglot 的 50 题子集，给 Agent 一次解题机会，评测期间看不到标准测试的反馈。蓝线从 14% 升至 38%。把初始和最佳 Agent 放到完整 Polyglot 上再测，结果分别为 14.2% 和 30.7%。换了题集，增幅就变了。右图黄线末值约为 18%，同版论文表 1 的对应项却写 14.0%，两处不一致，不能据此给出精确的消融差值。[DGM v3，第 6 页](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=6) · [图 2](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7) · [表 1](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=25)
+
+![DGM 图 3，SWE-bench 的档案树和最终最佳版本经历的两次分数回落](figures/dgm-p007-fig3.png)
+
+**历史最高分没有下降，怎么还能说有用的改动曾经退步？** 回到 SWE-bench，左边从星号沿连线向上追，找出最终最佳版本的祖先。右边深色线只连这一支，途中两次回落。蓝线记录全档案的历史最高分，自然不会下降。左图的节点外圈另标出评测题量，先用 10 题检查基本能力，再扩大到 60 题，强候选才有机会测到 200 题。各点的估计精度不同。图 3 右侧的起点约为 0.10，图 2 和正文给出的起点是 0.20。原文未交代这一差异，读谱系时只跟踪图 3 内部的变化。这里能确认最佳版本经历过分数较低的祖先，不能据此断言任何一次掉分都有利。[DGM，第 6–7 页，图 3](readings/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7)
+
+DGM 把“证明修改一定有益”放宽为实验检验，不能据此得到任意未来任务都改善的保证。多次在相同开发集上筛选候选会产生选择偏差；档案越大，越需要独立评测和搜索预算透明度。
 
 工程建议将档案中的**搜索候选**和真正对用户生效的**发布版本**分开。一个对探索有价值的父代，可以保留在档案中而不立即替换生产版本；这不妨碍它成为未来组合改进的起点。
 
@@ -720,7 +730,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 3. CLM 的上下文更短，为何可能增加服务器计算？
 4. RLM 与“加一个子 Agent 工具”最重要的差别是什么？
 5. 如果 evolver A 写出的技能对模型 B 有用，对模型 C 无用，应先检查什么？
-6. DGM 为什么保留暂时不是最优的候选？这是否意味着应该立即发布它们？
+6. DGM 的历史最佳分从未下降，为什么还要保留暂时落后的候选？这是否意味着应该立即发布它们？
 7. 某更新把开发集成功率提高了 8 个百分点，独立任务未改善，该怎么解释？
 8. 本文的可运行样例证明了哪些东西，没有证明哪些东西？
 9. Meta-Harness 的编码结果为什么不能直接作为独立新任务上的泛化证据？人工检查没有答案硬编码，是否足够？
@@ -734,7 +744,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 3. 后续 token 的 KV 状态依赖先前内容；改前缀后，后缀即使文本不变也可能要重算。重写状态还有输出和额外调用成本。SCR 选择保留后缀旧状态，因此也改变计算语义，不能当成无损重算。
 4. 长输入外置、程序化构造和递归调用、符号化中间结果是关键；仅多一个自然语言委托动作并不提供全部性质。
 5. 先分开内容适用性、发现/激活、加载后遵循和执行能力，不能直接断言技能质量差或模型 C 一定更弱。
-6. 多样中间状态可成为未来改进的起点；搜索档案与对用户生效版本承担不同角色。
+6. 历史最佳分只保留截至当前的最高值。沿最终优胜者的祖先看，分数有两次回落。一个候选可以继续产生有用的子代，发布它仍需另做独立评测。
 7. 可能开发集过拟合、任务分布不同、样本不足或新增退化；需要逐任务证据和受控对照，不能宣称普遍进化。
 8. 只验证版本、scope、候选状态和回滚规则；没有验证事实真实性、LLM经验生成、检索或业务收益。
 9. 该编码实验在同一组 89 个 TerminalBench-2 任务上搜索并评估；重复用反馈选择策略也可能适配这批任务，并不需要硬编码答案。人工检查排除一类显式泄漏，不能替代冻结候选后的独立任务评测。
@@ -762,7 +772,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 | CLM | [Context Language Models，27页](../readings/papers/Context_Language_Models.pdf)，[v1](https://arxiv.org/abs/2609.37725v1) | §3 的诊断任务、§4 的上下文编辑/训练/缓存、§5 的实验 |
 | RLM | [Recursive Language Models，43页](../readings/papers/Recursive_Language_Models.pdf)，[v3](https://arxiv.org/abs/2512.24601v3) | §2、算法1–2；外置输入与程序化递归 |
 | MH | [Meta-Harness，26页](../readings/papers/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf)，[v1](https://arxiv.org/abs/2603.28052v1) | §3–4，文件反馈、候选验证与多任务设置 |
-| DGM | [Darwin Gödel Machine，72页](../readings/papers/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf)，[v3](https://arxiv.org/abs/2505.22954v3) | §3，档案、父代选择和经验检验 |
+| DGM | [Darwin Gödel Machine，72页](../readings/papers/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf)，[v3](https://arxiv.org/abs/2505.22954v3) | §3–4、图 2–3、附录 A.3 表 1 和 C.2，父代抽样、分阶段评测、两种消融和贪心对照 |
 | CH | [Continual Harness，28页](../readings/papers/Continual_Harness_Online_Adaptation_for_Self-Improving_Foundation_Agents.pdf)，[v1](https://arxiv.org/abs/2605.09998v1) | §2–4，reset-free 内循环及共同训练 |
 | HB | [Harness Updating Is Not Harness Benefit，24页](../readings/papers/Harness_Updating_Is_Not_Harness_Benefit_Disentangling_Evolution_Capabilities_in_Self-Evolving_LLM_Agents.pdf)，[v1](https://arxiv.org/abs/2605.30621v1) | §3–4，交叉变化更新者/执行者、指标与失败机制 |
 | MG | [MemGPT，13页](references/MemGPT_Towards_LLMs_as_Operating_Systems.pdf)，[arXiv](https://arxiv.org/abs/2310.08560) | §2，层级存储与控制流 |

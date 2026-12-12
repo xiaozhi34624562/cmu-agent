@@ -187,17 +187,50 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 
 ### 4.4 先限制并发，再谈什么时候能从冲击中恢复
 
-**CONCUR 是批量任务的入口限流。** 当新会话持续进来，缓存开始因共享空间不足而循环逐出。更多任务虽然被启动，旧任务却要更长时间才能走完。在批量负载中观察命中和缓存压力，健康时小步增加准入窗口，明显恶化时快速收缩，把剩余任务先暂停在可恢复状态。讲义借用了 TCP 的增窗和退让思路。实施时既要分开统计新旧会话，也要防止短时波动频繁触发窗口震荡。一次减少并发是否奏效，要看整批完成时间及恢复段的重复预填充。[讲义，第 39 页](14_agent_serving.pdf#page=39) · [CONCUR，论文 §3–5](readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf)
+**CONCUR 管一批已交来的任务。** 设有一批修复任务，开始时每个对话都很短。到中段，几个 Agent 在等工具，其他 Agent 还在生成。两边的历史都已很长，放不下时就互相逐出。刚等到工具结果的 Agent 要重新计算自己的前缀，又挤掉别人的历史。批次快结束时，部分任务彻底退出，压力才会自然消退。CONCUR 让一部分 Agent 在生成和工具调用之间的边界暂停，保留执行进度，等有余量再允许它们发下一次请求。[讲义第 39 页](14_agent_serving.pdf#page=39) · [CONCUR，第 4 页图 3](readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf#page=4)
 
-**BASIN 讨论在线服务的持续退化。** 负载高峰让更多活跃历史同时占缓存，逐出使重算增加，完成速度变慢，活跃会话更久不退出。此时即使到达率回落，之前积累的会话也能继续挤压缓存。BASIN 为已接纳会话保留稳定优先级，按预测的峰值上下文占用做准入预算，超预算的流量在入口处理，同时利用空闲解码侧资源扩充缓存。它与 CONCUR 的批量处理目标不同，还要衡量拒绝或限流的人数、任务完成和恢复速度。[讲义，第 39–40 页](14_agent_serving.pdf#page=39) · [BASIN，论文 §3–5](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=3)
+讲义把控制器简化成健康时加一，否则按比例缩小。[论文第 6 页式 1 与实验配置](readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf#page=6)还有第三种选择，**维持窗口不动**。令 $W$ 是允许同时推进的 Agent 数，$U$ 是 KV 缓存使用率，$H$ 是命中率。每次收到一组反馈后，按论文实验参数更新窗口。
+
+| 本轮读到的状态 | 下轮窗口 | 当前 $W=16$ 时的教学例子 |
+|---|---|---|
+| $U<0.2$ | $W+2$ | 使用率 10%，增加到 18 |
+| $U>0.5$ 且 $H<0.2$ | $W/2$ | 使用率 90%，命中 10%，收缩到 8 |
+| 其他 | $W$ | 使用率同为 90%，命中 85%，保持 16 |
+
+高使用率可能说明缓存正被有效利用。若只要使用率高就收缩，就会在第三行白白放弃并发。反过来，刚开始的一批新任务没有旧历史可命中，单看低命中也可能误判。这里的阈值只对应论文设置。
+
+![CONCUR 与三种 SGLang 配置在不同批次和并行度下的离线整批时延](figures/concur-batch.png)
+
+读[第 7 页表 1](readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf#page=7)第一行。固定 Qwen3-32B、batch 256、8 张 H100 做 8 路张量并行。默认 SGLang 完成整批用 1480 秒。给并发请求设固定上限反而要 2049 秒，HiCache 用 976 秒，按 Agent 调窗口用 362 秒。$1480/362\approx4.09$ 描述整批处理同一批任务的加速。换成下半部 DeepSeek-V3 的 batch 32、16 路并行，按默认基线算只有 $1226/1018\approx1.20$ 倍。表 2 的 DeepSeek-V3 命中率来自 8 路并行，不能直接和表 1 的 16 路结果逐行配对。
+
+**BASIN 管持续到达的在线会话。** 离线批次最终会清空，在线服务却会持续接到新会话。一次高峰让更多活跃历史同时占缓存，逐出使重算增加，任务变慢，活跃会话更久不退出。即使到达率已经回落，之前积累的会话仍在挤压缓存。怎样区分看到了这种退化、提出了控制办法、验证了办法奏效这三件事？[讲义第 40 页](14_agent_serving.pdf#page=40) · [BASIN，论文第 3 页](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=3)
 
 ![BASIN 与基线在 10 分钟流量突增后的恢复对照](figures/lecture-p40-basin-surge.png)
 
-**读图。** 10 分钟流量突增结束后，上行的尾部长时间仍是退化状态。下行在入口处理过量会话，让已经进入系统的任务继续出清。讲义为现象示意，定量对照见论文图 4。[讲义，实际 PDF 第 40 页](14_agent_serving.pdf#page=40)
+**读图。** 10 分钟流量突增结束后，上行的尾部长时间仍是退化状态。下行在入口处理过量会话，让已经进入系统的任务继续出清。讲义是示意图。先看论文图 4 里原系统怎样陷入退化，再用论文图 12–13 检查干预效果。[讲义，实际 PDF 第 40 页](14_agent_serving.pdf#page=40)
 
 ![BASIN 论文中无突增及两档突增后的在线服务走势](figures/basin-p03-surge-experiment.png)
 
-**读图。** 四个分图依次看窗口内的 TTFT、前缀命中、每分钟完成调用数、按开始时间计算的会话减速比。灰色是第 15–25 分钟的突增窗口，曲线区分无突增、增加 33% 和增加 100%。基线到达率 3.3 会话/分钟，同一录制 trace 在 Qwen3.6-35B-A3B FP8、一个 P 和一个 D 实例上重放，每个实例配一张 H100 NVL。增加 100% 后，回到基线到达率，TTFT 中位数仍一度约为 60 s，命中由 0.95 降到 0.27。本图比较同一系统在不同突增下的轨迹，刻画持续退化，BASIN 策略本身与基线的比较见后面的 §7。[BASIN 论文图 4，实际 PDF 第 3 页](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=3)
+**读图。** 四个分图依次看窗口内的 TTFT、前缀命中、每分钟完成调用数、按开始时间计算的会话减速比。灰色是第 15–25 分钟的突增窗口，曲线区分无突增、增加 33% 和增加 100%。基线到达率 3.3 会话/分钟，同一录制 trace 在 Qwen3.6-35B-A3B FP8、一个 P 和一个 D 实例上重放，每个实例配一张 H100 NVL。增加 100% 后，回到基线到达率，TTFT 中位数仍一度约为 60 s，命中由 0.95 降到 0.27。这里对照的是同一系统的三档流量，还没有切换准入策略。[BASIN 论文图 4，实际 PDF 第 3 页](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=3)
+
+**先决定给谁留空间。** [论文第 8–9 页 §6.1–6.5](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=8)的完整控制器从任务文本、首轮提示长度等估计每个会话的峰值上下文。开启预算控制时，将驻留会话的预留量求和，队首会话能放下再接纳。会话保留自己的优先次序，减少互相反复抢占。命中率反馈调整总预算，空闲的解码侧显存可以借给前缀缓存，持续超载才需要拒绝部分等待会话。
+
+假设预算为 100k token，两个驻留会话当前只占 15k 和 20k，预计各自峰值为 40k 和 45k。新会话起步只要 5k，却可能长到 30k。只看当前量，$15+20+5=40$，可以放行。按峰值预留，$40+45+30=115$，它得先等。这是教学推导。若多个会话共享长前缀，或各自的峰值错开，直接相加又会偏保守。线上要同时检查空闲量、等待时间和拒绝数。
+
+**再确认机器上实际跑了哪套决策。** [第 9 页 §6.6](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=9)明确区分实现。实机原型按到达时间排序，用当前上下文做准入，支持借用空闲内存和过载拒绝。完整的峰值预测和按预测大小确定优先级在模拟器里评估。不能用实机结果声称上例中的峰值预测本身带来多少收益。
+
+![BASIN 与各基线在四种五倍突增场景中的有效吞吐和新会话首次等待](figures/basin-admission.png)
+
+[第 10 页图 12、§7.1](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=10)换到四张 H200，一个预填充实例加三个解码实例（1P3D）。每组都经历五倍到达率。前三组依次是 Terminal-Bench 默认场景、只用 GPU 缓存、工具耗时变为三倍，最后是 SWE-bench Pro。左图看每小时有多少会话完成且同时满足两条限制。
+
+* 含首次等待在内的总用时不超过低负载参考用时的 4 倍。参考用时按工具空档、调用开销、后缀预填充和单请求解码等校准成本计算。
+* 至少 95% 的解码步满足 50 ms 的 token 间隔目标。被拒绝或过载丢弃的会话计作失败。
+
+对照红色 BASIN 和绿色 Continuum，四组实机有效吞吐比为 1.20–1.70。右图用对数轴画新会话首次等待中位数，越低越好。前三个场景中 BASIN 均不超过 18 秒，最后一个场景为 68 秒。换工作负载后，性能目标是否仍能满足要单独判断。[第 11 页 §7.2](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=11)
+
+![H200 的五倍突增结束后，命中率与新会话等待时间沿不同路径恢复](figures/basin-recovery.png)
+
+[第 11 页图 13](readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf#page=11)按到达时间分成 5 分钟一组。灰带是第 15–35 分钟的五倍突增，持续 20 分钟，与前面的 10 分钟实验不同。先看左图，红线的命中率始终较高。再看右图，红线在高峰中也曾大幅上升，到约第 75 分钟才清完积压。一次高命中不能证明用户已经等得很短。比较策略时要标出突增何时结束、等待何时恢复，并把拒绝量并排报告。
 
 ## 5. 沙箱：任务的工作区要持续，执行环境可以变化
 
@@ -296,6 +329,7 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 4. **切哪个位置。** 两个会话共享系统提示。A 私有历史的一段原文被改了，两个历史的最后 4,000 token 字面相同。能否直接用 Penelope 的思想复用 A 修改前的后缀？
 5. **为什么高峰过后还是慢？** 新会话到达率已恢复，缓存持续低命中、重算增多、活跃会话数偏高。在准入时只盯平均请求数会漏掉什么？
 6. **有快照的沙箱能撤销什么？** 报表 Agent 在本地生成补丁，并通过外部系统提交了一条通知，随后测试失败。系统回滚工作区后，哪些可以恢复？
+7. **使用率 90%、命中率 85% 就要砍半并发吗？** 能否拿 BASIN 的实机增益说明预测下次峰值一定准确？
 
 **参考答案**
 
@@ -305,3 +339,4 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 4. 不能直接复用。后缀的 KV 在旧历史与原位置下得到，前文内容变了，后缀的内部状态也可能变。Penelope 的缺口恢复前提是原历史在需求中仍一致，改变历史需按新前缀重新判断。
 5. 平均到达率说明入口速度，活跃会话数和历史总量说明现在有多少会话状态要占缓存。重算延长退出时间，退出慢又进一步积压，准入应同时观察总历史占用、会话完成率和峰值预估。
 6. 工作区快照覆盖的补丁和文件内容可以回滚。若保存了相容的进程检查点，可恢复受支持的运行状态。外部通知需要调用前授权、幂等记录和外部服务自己的补偿动作，文件回滚不会撤回它。
+7. 在 CONCUR 的论文参数下保持窗口，因为收缩还要求命中率低于 20%。BASIN 的实机原型使用当前上下文。要分离预测器的贡献，需固定其余策略，对照当前量与预测量，并检查预测误差、新会话等待和被拒比例。

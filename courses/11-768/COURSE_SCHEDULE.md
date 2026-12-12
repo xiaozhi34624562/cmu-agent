@@ -23,7 +23,7 @@
 | 2026-10-20 | — | Frameworks 2: Orchestration and Monitoring | [15.OrchestrationAndMonitoring](15.OrchestrationAndMonitoring/SOURCES.md) | 讲义、中文讲解和 4 篇指定阅读已归档，补齐 Hugging Face 事件原文 | P4 |
 | 2026-10-22 | — | Safety 2: Observability and Monitoring | [17.ObservabilityAndMonitoring](17.ObservabilityAndMonitoring/SOURCES.md) | 指定阅读、[中文阅读导学](17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)和覆盖率算例已归档，尚无公开讲义 | P4 |
 | 2026-10-27 | — | Agents and the Future of Work | [16.AgentsAndTheFutureOfWork](16.AgentsAndTheFutureOfWork/SOURCES.md) | 62 页讲义、5 篇指定阅读、31 项参考和中文讲解已归档 | P4 |
-| 2026-10-29 | — | Interaction 1: Multi-Agent Interaction | [18.MultiAgentInteraction](18.MultiAgentInteraction/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P2 |
+| 2026-10-29 | — | Interaction 1: Multi-Agent Interaction | [18.MultiAgentInteraction](18.MultiAgentInteraction/SOURCES.md) | 44 页讲义、6 篇指定阅读、17 项参考与完整中文讲解已归档 | P2 |
 | 2026-11-03 | — | University holiday (no class) | 停课 | 停课；保留日历记录 | BREAK |
 | 2026-11-05 | — | Project hours | [project](project/SOURCES.md) | 公开项目要求已归档；活动安排见来源索引 | PROJECT |
 | 2026-11-10 | — | Interaction 2: Human-Agent Interaction | [19.HumanAgentInteraction](19.HumanAgentInteraction/SOURCES.md) | 89 页讲义、5 篇阅读和 10 项参考已归档；[完整中文讲解](19.HumanAgentInteraction/notes.zh-CN.md) | P4 |

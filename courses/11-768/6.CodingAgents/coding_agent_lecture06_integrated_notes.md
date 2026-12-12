@@ -1,6 +1,6 @@
 # Coding Agent：从代码生成到可靠的软件工程智能体
 
-## Lecture 06 与 24 份主要参考资料整合笔记
+## Lecture 06 综合讲解与原文导读
 
 **面向读者：**具备编程经验，希望深入理解与使用 Coding Agent 的 LLM 开发工程师。  
 **主讲义：**Graham Neubig，*Agents for Coding and Software Development*，[lecture-06-coding-agents.pdf](lecture-06-coding-agents.pdf)。  
@@ -49,8 +49,8 @@
 | 怎样根据失败反馈修复 | DrRepair、CodeRL | 诊断关联、修复训练、候选再生成与执行奖励 |
 | 怎样判断输出质量 | 语法生成、CodeBLEU、CodeBERTScore、HumanEval、EvalPlus | 语法约束、相似性代理、行为测试与测试充分性 |
 | 怎样利用更多推理计算 | Codex、AlphaCode、CodeRL | 采样、筛选、行为聚类、修复与候选选择 |
-| 怎样预测程序行为 | CodeExecutor；讲义中的 CWM 与 GIF-MCTS | 执行轨迹预测、规划辅助与模拟器 |
-| 怎样完成真实开发任务 | SWE-agent、Agentless、LocAgent、mini-SWE-agent；lecture-06 的后半部分 | 接口适配、控制流程、结构化定位与完整交付 |
+| 怎样预测程序行为 | CodeExecutor、CWM、GIF-MCTS | 执行轨迹预测、规划辅助与模拟器 |
+| 怎样完成真实开发任务 | SWE-agent、Agentless、LocAgent、mini-SWE-agent、Commit0、ProgramBench、SWT-Bench、SWE-Milestone | 定位与编辑、实现、测试生成和持续维护 |
 | 怎样构建可执行训练与候选验证 | SWE-Gym、R2E-Gym、SWE-smith | 真实任务、合成任务、轨迹学习与验证器 |
 
 这不是把所有参考资料都解释成“Agent 论文”。其中很多工作研究的是函数生成、填空、单文件编辑、评分或执行预测。它们为 Coding Agent 提供不同组件和研究思路，但**单项能力有效，不等于完整仓库开发已经可靠**。[L06，pp.2、18、81](#ref-l06)
@@ -571,6 +571,8 @@ sum(range(n + 1))
 n * (n + 1) // 2
 ```
 
+[NoFunEval 第 4–5 页](references/NoFunEval_Funny_How_Code_LMs_Falter_on_Requirements_Beyond_Functional_Correctness.pdf#page=4)解释了为什么同一张表里会出现计时与相似度两种证据。对能在统一环境运行的 Python 优化题，作者在测试用例上重复运行 25 次，比较修改版和目标代码的平均耗时。若原始改动涉及不同设备上的延迟或内存，很难重建每个运行环境，就用 DiffBLEU 比较改动与参考编辑的相似程度。后者即使拿高分，仍欠一次在目标设备上的测量。
+
 **工程推论：**性能优化需要代表性负载与计时；安全修复需要针对威胁与受保护行为的检查；可维护性还需要审查。不能用“补丁像参考修改”替代全部验收。
 
 ---
@@ -757,7 +759,7 @@ Qwen2.5-Coder 在 SFT 后做离线 DPO：对算法式、自包含代码使用执
 
 **读图。** 先分开 16K 到 32K 的训练切换与标星的 64K 评测结果。标星点只扩大评测时的输出预算。 [讲义，实际 PDF 第 30 页](lecture-06-coding-agents.pdf#page=30)
 
-讲义第 30 页的 16K→32K 表示 RL 期间的**响应 token 上限**；星号对应的 64K 是评估时增加推理预算，没有进一步 RL。它不是输入上下文从 16K 扩展到 64K 的证据。[L06，p.30](#ref-l06)
+讲义第 30 页的 16K→32K 表示 RL 期间的**响应 token 上限**；星号对应的 64K 是评估时增加推理预算，没有进一步 RL。它不是输入上下文从 16K 扩展到 64K 的证据。[L06，p.30](#ref-l06) [DeepCoder 的训练说明](references/019_DeepCoder.html)写明，作者选用 32K 阶段的最佳检查点做 64K 推理。比较星号和该检查点时，变化的是允许模型输出多长。
 
 读训练结果时，应分别检查：权重是否变化、训练数据是否增加、单次响应预算是否变大、是否生成更多候选，以及选择器是否变化。
 
@@ -926,7 +928,7 @@ LocAgent 的出发点是：报错位置与需要修改的位置，可能通过�
 
 这些差异来自讲义对不同编辑接口的比较。[L06，pp.41–42](#ref-l06)
 
-讲义第 43 页引用 Aider 的历史重构实验：89 个 Python 任务、特定 GPT-4 Turbo 版本下，Search/Replace 成功率为 20%，简化 unified diff 为 61%。这是特定模型、任务与工具实现的结果，不是“diff 永远优于 replace”的结论。[L06，p.43](#ref-l06)
+看[Aider 的编辑格式说明](references/023_Aider_edit_formats.html)，Search/Replace 要求模型先写出待匹配的旧片段，再给出替换内容。假如要把长方法搬出类，模型只写一句“这里保留原方法体”，工具就缺了真正要搬的代码。[Aider 的重构实验](references/024_Aider_unified_diffs.html)记录了这种省略。89 道 Python 重构题里，使用 gpt-4-1106-preview，改用简化 unified diff 后，出现这类注释的题数从 12 降至 4，总成功率从 20% 升至 61%。仅凭这 8 题的变化无法解释整个分差。比较接口时还要分别检查补丁解析、应用和行为验证。[讲义第 43 页](lecture-06-coding-agents.pdf#page=43)
 
 它与 FIM 形成同一条原则：**模型的能力通过一个具体表示与接口发挥出来，接口不是完全中性的包装。**
 
@@ -1048,7 +1050,7 @@ SWE-agent 将 ACI 定义为动作、反馈及交互历史组织的共同设计�
 
 **按同一题的前后两列排查。** 以默认重试次数修复为例，基线把显式 `0` 改成了 `3`，正确补丁保留 `0`，这条测试从失败变为通过（Fail→Pass）。显式 `None` 原本就返回 `3`，修复后仍应如此（Pass→Pass）。如果只改成 `config.get("retries", 3)`，虽然保住了零，遇到显式 `None` 却会原样返回 `None`。这条测试从通过变为失败（Pass→Fail），应打回补丁。两列要来自同一组测试和可比的运行环境。如果基线没跑到断言，只在装依赖时失败，应记录初始化失败，再恢复环境。否则比较的是构建状态，无法说明修复前后行为如何变化。[讲义第 47 页](lecture-06-coding-agents.pdf#page=47)
 
-相比补丁文本匹配，这更接近开发需求。但结论依然受测试范围约束，不能把它理解为形式化证明。
+[SWE-bench 第 3 页](references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf#page=3)按问题计分。补丁要能应用，相关测试要全部通过。一次修改即使修好十条目标测试，只要破坏了一条必须保留的行为，这一题就没有解决。反过来，通过也只覆盖测过的契约。
 
 工程评估还应分别记录环境启动失败、补丁应用失败、预算耗尽、任务逻辑失败与人工拒绝等状态。否则同一个“成功率”无法告诉你应该修模型、工具还是运行环境。
 
@@ -1157,6 +1159,8 @@ Harness = prompts + tools + agent loop + context management
 
 看到 Python 就默认执行某一条 pytest 命令，看到 JavaScript 就默认执行某一个脚本，都可能绕过项目真正的验证入口。
 
+[讲义第 53 页](lecture-06-coding-agents.pdf#page=53)的两个入口名字很像，分母不同。[Multi-SWE-bench 第 1 页](references/Multi-SWE-bench_A_Multilingual_Benchmark_for_Issue_Resolving.pdf#page=1)从 2,456 个候选中筛出覆盖 7 种语言的 1,632 题，另行发布的 4,723 条属于 Multi-SWE-RL 训练数据。[SWE-bench Multilingual](references/031_SWE-bench_Multilingual.html)则有来自 42 个仓库、9 种语言的 300 题。比较报告时先核对仓库、题集、执行环境与失败归类，再讨论跨语言能力。举例说，Java 工程没装对 JDK 导致测试未启动，和已执行断言却修错逻辑，应归入不同的失败类型。
+
 **工程推论：**模型的跨语言生成能力与环境适配能力应分别测试。能写某种语言的代码，不代表它知道这个仓库如何安装、构建和运行。
 
 ### 10.10 SWE-Gym、R2E-Gym 与 SWE-smith：数据工厂从哪里开始？
@@ -1228,11 +1232,15 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 
 **工程推论：**先允许 Agent 探索操作路径，再把重要路径固化成可重复检查，能够把一次性探索结果转化为长期验证资产。不要每次都重新依赖模型临场判断相同按钮和状态。
 
+把上述表单变成稳定复测时，[Playwright 的定位器文档](references/034_Playwright_locators.html)给了一个细节。鼠标悬停和点击之前，定位器会分别查找当前页面上符合条件的元素。即使悬停触发重绘，下一步也能重新找到同名按钮。工程上还要确认定位条件能唯一选中目标表单，提交后核对记录数和提示内容。重新找到按钮只解决了操作对象的问题。
+
 ### 11.3 Issue 带图片，不意味着评估规则是图片相似度
 
 讲义第 59 页明确提醒，输入包含图像，不代表正确性由图像相似度决定。[L06，p.59](#ref-l06)
 
-对 LLM 应用也是如此。页面显示“已完成”，不代表后台任务已完成；页面显示“结果已保存”，不代表保存的数据符合需求。这是教学迁移，不是讲义针对特定业务系统的测试结论。
+![有图与无图时的修复率，按图像内容和是否必需分组](figures/swe-multimodal-inputs.png)
+
+看[SWE-bench Multimodal 第 8 页表 5](references/SWE-bench_Multimodal_Do_AI_Systems_Generalize_to_Visual_Software_Domains.pdf#page=8)左半边。用 Claude 3.5 Sonnet 的 SWE-agent JS，在标注者认为图片含有文字以外信息的子集上，给图和去图的解决率分别为 13.0% 与 8.7%。只含文字信息的子集上，两种输入都是 23.1%。图片可能帮助定位错误，评分仍看补丁是否通过测试。对照[VisualWebArena 第 5 页](references/VisualWebArena_Evaluating_Multimodal_Agents_on_Realistic_Visually_Grounded_Web_Tasks.pdf#page=5)，若用户要求找到指定图片，验收器才有理由直接检查目标图像是否匹配。
 
 因此，前端 Agent 要把视觉观察与真实状态对应起来，而不是用一张看起来正常的截图证明全部行为正确。
 
@@ -1271,7 +1279,15 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 
 讲义第 66 页对照两种设定。Commit0 提供库骨架、文档与测试，要求一起实现多个函数；ProgramBench 提供参考可执行程序，通过输入—输出观察重建实现。[L06，p.66](#ref-l06)
 
-前者更接近“根据明确接口补齐系统”，后者更接近“根据可观察行为重建功能”。不同内部设计可能都成立，因此更不能要求文本逐字匹配参考源码。
+![Commit0 中 SDE-I 起草阶段改变上下文与生成顺序的对照](figures/commit0-order.png)
+
+**有骨架时，先实现依赖一定更好吗？** [Commit0 第 8–9 页图 4](references/Commit0_Library_Generation_from_Scratch.pdf#page=8)的第一根柱是 SDE-I 按依赖顺序起草，倒数第二根去掉顺序约束，改成随机顺序。按论文正文取整，平均单元测试通过率从约 17% 升到约 22%。作者观察到，先写错的依赖实现也会成为后面函数的上下文。比如解析器错误地把零改成默认值，调用方就可能照此再实现一层错误处理。可以先明确公共契约、验证底层实现，再让后续模块参考它。最后两句是教学推演。
+
+![ProgramBench 按整题通过和接近通过统计，并改变通过比例门槛](figures/programbench-thresholds.png)
+
+**只有参考程序时，先问什么？** [ProgramBench 第 4–6 页表 2、图 4](references/ProgramBench_Can_Language_Models_Rebuild_Programs_From_Scratch.pdf#page=4)允许从文档和帮助输出找参数，再运行参考程序观察结果。沿用重试案例，可以分别探测省略参数和传零，观察失败后是否再次调用。只测默认输入，两个实现可能给出同样的结果。
+
+右图横轴越向右，每题要过的测试比例越高，纵轴是达到门槛的程序数。主实验用 mini-SWE-agent，每次最多 1,000 步、6 小时。左表中 Claude Opus 4.7 在 200 题上有 3.0% 达到至少 95% 的测试通过率，但按全部通过且未被判作弊的完整标准，解决率是 0%。这与 Commit0 的单测平均值不能直接比较。
 
 这与 AlphaCode 的 one-of-many 和 EvalPlus 的行为验证共同说明：**实现形式可以多样，但交付必须落在可检查的契约上。**
 
@@ -1285,7 +1301,7 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 
 ### 12.5 测试生成：测试本身也要被验证
 
-讲义第 68 页的 SWT-Bench 图示给出清楚判据：目标测试应在有 bug 的版本失败，在修复版通过。[L06，p.68，图示](#ref-l06)
+[讲义第 68 页](lecture-06-coding-agents.pdf#page=68)把待评估的对象换成了 Agent 写的测试。按[SWT-Bench 第 4–5 页 §3.3](references/SWT-Bench_Testing_and_Validating_Real-World_Bug-Fixes_with_Code_Agents.pdf#page=4)，把同一组新测试分别用在错误版和参考修复版上。要判一题成功，**至少一条从失败变成通过，而且修复版上没有任何一条失败**。先看单条测试的结果。
 
 ```text
 错误版失败，修复版通过：识别了目标差异。
@@ -1293,7 +1309,11 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 错误版失败，修复版失败：测试可能不符合正确契约。
 ```
 
-这与 EvalPlus 的测试鉴别力思想一致。因此，“新增了很多测试”不是可靠成果指标；应进一步问它们捕获了什么错误、保护了哪些行为。
+如果一条测试检查显式零，另一条却错误地要求缺省配置也返回零，第一条会从失败变为通过，第二条仍失败。只看第一条会误判整组测试。执行前还要核对补丁能否应用、测试是否被发现，避免把环境启动失败当成复现。
+
+![SWT-Bench Lite 的补丁可应用率、整组成功率与单项状态变化](figures/swtbench-test-validity.png)
+
+[第 6–8 页表 2](references/SWT-Bench_Testing_and_Validating_Real-World_Bug-Fixes_with_Code_Agents.pdf#page=6)在 SWT-Bench Lite 上默认用 GPT-4。看 LIBRO 这一行，92.0% 的测试补丁能应用（W），15.2% 的题至少有一条 Fail→Pass，满足整组判据的题只占 14.1%（S）。LIBRO 从五个候选中用启发式选一个，表中 PASS@5 允许知道答案的选择器挑最好的，S 达到 20.3%。这段差距说明应把候选覆盖与实际选中分开衡量。
 
 ### 12.6 CI 修复：恢复检查，而不是绕过检查
 
@@ -1307,7 +1327,13 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 
 讲义第 67 页的持续任务图示，把任务依赖与持续演化的代码库放在同一过程中，而不是每次回到独立初始快照。[L06，p.67，SWE-Milestone 图示](#ref-l06)
 
-一个局部成功的补丁，可能增加重复逻辑、接口不一致或后续回归风险。这些问题在单次修复中不一定显现，却会在长期维护中积累。
+![SWE-Milestone 通过依赖图发放需求，在隔离快照里评估每次提交](figures/milestone-snapshot.png)
+
+沿[SWE-Milestone 第 8–10 页图 3](references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf#page=8)右侧走一轮。M1 和 M2 完成后，调度器解锁依赖它们的 M3。评测器在隔离容器里测试提交的快照，开发者继续在自己改过的代码上工作。把评测隔离起来不会清掉历史错误。左侧独立模式则给每个任务一份标准起点。若 M1 错把零当缺省，M3 实现“关闭重试”时就可能被前面的错误绊住。
+
+![按仓库对比独立任务的点与连续任务的柱形得分](figures/milestone-repo-scores.png)
+
+[第 12–13 页图 5](references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf#page=12)中，先在同一仓库内配对同色的点和柱。scikit-learn 上 Claude Sonnet 4.6 的独立得分为 93.2%，连续得分为 21.1%。这里的纵轴是综合分。按[第 10–11 页式（1）至（4）](references/SWE-Milestone_Evaluating_AI_Agents_on_Continuous_Software_Evolution.pdf#page=10)，假设一个里程碑有 4 条待修测试，修好 3 条，又破坏 1 条旧测试。召回率为 $3/4$，带加一平滑的精确率为 $(3+1)/(3+1+1)=4/5$。两者的调和平均为 $24/31$，约 77.4%，而这个里程碑仍未完全解决。论文先对每段演化中的里程碑取均值，再在演化段之间取平均。图中的差距提示要检查历史状态，不能据此认定每次失败都源于同一种技术债。
 
 **工程推论：**除了单次成功率，还应检查多轮变更后的旧测试、接口稳定性、人工审查成本，以及下一项需求需要多少返工。不要仅用一次完成的代码行数判断系统贡献。
 
@@ -1430,7 +1456,17 @@ $$
 路线 B：模型生成可执行模拟器，由模拟器计算环境变化。
 ```
 
-这里按讲义图示区分机制。[Code World Models](references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf) 是路线 B 的本地原文；目录未独立归档路线 A 的 FAIR CWM 原论文。本节未展开两者的额外训练指标，引用范围以讲义为限。前者的风险是预测不忠实，后者的风险是合成模拟器与真实环境不一致。
+路线 A 的 FAIR CWM 只按[讲义第 77 页](lecture-06-coding-agents.pdf#page=77)说明，目录没有单独收录这篇论文。路线 B 可以从[第 78 页](lecture-06-coding-agents.pdf#page=78)追到下面的搜索过程。
+
+![GIF-MCTS 搜索模拟器时的生成、修错和改进三类分支](figures/gif-mcts-branches.png)
+
+**这里有两次搜索，先搜程序，再用程序搜动作。** 按[GIF-MCTS 第 5–6 页图 2、式（1）和（2）](references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf#page=5)，给模拟器一个状态和动作，它要返回下一状态、奖励以及是否结束。对记录中的每次转移，三项各占三分之一，再对转移取平均。若模拟器每次都算对下一状态和奖励，偏偏在成功时忘了结束，平均分可能很高，规划器却会继续走下去。
+
+从图左上角沿右支走。Generate 从代码前缀生成完整候选，论文每次把续写的两行并入节点状态，余下部分一起运行。遇到运行错误，Fix 把程序和报错交回模型，最多连续尝试三次。红色 99%、66% 是让搜索仍愿意回到故障分支的临时值。修到可执行后，该节点实测为 62%。此时 Improve 选一条预测错误的转移，带着预期与实际结果修改整个程序。图中 100% 只说明拟合了已有轨迹。
+
+![相同调用预算下的模拟器预测准确率与规划的归一化回报](figures/gif-mcts-planning.png)
+
+看[第 8 页表 2 与式（3）](references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf#page=8)的离散动作列。CWMB 上同用 Llama 3 70B、50 次模型调用、三个随机种子，GIF-MCTS 与论文复现的 WorldCoder 平均准确率为 0.84 和 0.79，归一化回报为 0.76 和 0.60。归一化以随机策略的回报为 0，以同一规划器使用真实环境模型的回报为 1。准确率衡量轨迹拟合，回报衡量规划效果。两者都是无量纲的数，不能根据前者的变化直接推算后者的变化。[第 10 页](references/Generating_Code_World_Models_with_Large_Language_Models_Guided_by_Monte_Carlo_Tree_Search.pdf#page=10)提醒，少量关键奖励预测错误就可能让规划失去方向，且文中假设环境确定、状态可完整观察。
 
 ### 13.7 世界模型要用最终决策效果评价
 
@@ -1955,7 +1991,7 @@ delivery:
 <a id="appendix-b"></a>
 ## 附录 B：资料索引与原文阅读定位
 
-本索引保留归档文件名，并区分真实题名。正文中的引用均指向这些资料，页码采用本地归档 PDF 的物理页码。正文尚未展开其原文机制的工作列在 L06 下；目录中是否收录原文与本文是否完整整合该原文分别说明。
+编号 R01–R24 列出主要材料。各节追加使用的论文和归档网页在正文就近链接，页码按本地 PDF 的实际页序计算。
 
 <a id="ref-l06"></a>
 ### L06 — 主讲义
@@ -1965,7 +2001,7 @@ delivery:
 
 阅读定位：pp.1–6 三层能力与训练概览；pp.7–18 代码模型、FIM 和多种监督；pp.19–30 评估与执行奖励；pp.31–45 Agent 循环和工具；pp.46–54 任务评估与训练；pp.55–59 前端；pp.60–72 软件开发与维护；pp.73–79 行为预测；pp.80–82 总结。
 
-正文直接阅读并核对了 SWE-agent、Agentless、LocAgent、SWE-Gym、R2E-Gym、SWE-smith 的所引论文章节及 mini-SWE-agent 的本地官方概览快照，见 R18–R24。§12.8 另对照了 SWE-Playground 图 2–3 和 Hybrid-Gym 的任务构造、表 3–4。SWE-bench、Multi-SWE-bench、SWE-bench Multilingual、CodeScout、ViBench、Commit0、ProgramBench、SWE-Milestone、SWT-Bench、CWM 与 GIF-MCTS 等仍主要作为讲义线索保留。目录收录不等于正文已逐篇整合；原文核验不等于代码复现，本文也不提供最新排行榜结论。
+§10–11 对照 SWE-bench 及其多语言、多模态评测。§12 区分 Commit0、ProgramBench、SWT-Bench 和 SWE-Milestone 的评价单位，再读 SWE-Playground 与 Hybrid-Gym 的任务构造和迁移实验。§13 按 GIF-MCTS 原文拆解模拟器搜索与规划。CodeScout、ViBench 和 FAIR CWM 依据讲义第 64、65、77 页介绍，未单独取得这三篇原文。本文只在所引页段核对论文和网页，没有复现模型或排行榜。
 
 <a id="ref-r01"></a>
 ### R01 — OLMo

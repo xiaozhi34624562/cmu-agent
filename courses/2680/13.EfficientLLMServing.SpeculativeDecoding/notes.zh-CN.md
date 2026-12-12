@@ -200,7 +200,33 @@ ctx
 | 接受测试 | 放松接受阈值、typical acceptance | JSON 合法率可能没变化，类别比例和优先级错误是否漂移 |
 | 额外 judge | 一个轻量分类器对严格拒绝的 token 再作判断 | 错误接受是集中在常见类，还是系统性漏掉少数紧急工单 |
 
-Judge Decoding 学的是「这个拒绝对最终质量是否有害」，只能用训练及评测分布下的指标说明取舍。两篇 relaxed/lossy 阅读补充了放宽接受的不同机制和失败条件。看这些结果时，先核对基准、采样设置，再看统计质量有无漂移，最后观察自己任务的高成本错误。相比之下 MagicDec 的稀疏缓存只交给草稿，目标仍用完整路径作精确核验。区分谁使用近似比看方法名更重要。[Judge Decoding，§3–4](readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf) · [Revisiting Lossy Verification](readings/Revisiting_Lossy_Verification_in_Speculative_Decoding_Mechanisms_Trade-offs_and_Failure_Modes.pdf) · [Training-free Relaxed Decoding](readings/A_Practical_Investigation_of_Training-free_Relaxed_Speculative_Decoding.pdf)
+**多接纳一次，概率流到了哪里？** 回到第 2.1 节的三类工单。假设我们只允许目标概率最高的两类。目标模型在这两类中重采，账单与技术的比例为 $0.6:0.3=2:1$。改成只要草稿落在允许集合里就收，落在集合外就从草稿重新抽，比例会反过来变成 $0.3:0.6=1:2$。两种方法都拒绝了 `general`，最终的技术工单占比却从 $1/3$ 变成了 $2/3$。这是固定前缀下的教学算例。
+
+![相同允许集合下，截断目标采样与截断式草稿核验的输出分布](figures/lossy-truncation.png)
+
+[Revisiting Lossy Verification，实际第 5 页图 3、式 13](readings/Revisiting_Lossy_Verification_in_Speculative_Decoding_Mechanisms_Trade-offs_and_Failure_Modes.pdf#page=5)的两幅图都按目标概率从高到低排列词表。看绿色区域里的紫线。左边将目标 $p$ 在保留集合内归一化，右边在该文定义的截断验证下归一化的是草稿 $q$。还有一类方法允许目标与草稿共同决定输出。例如[第 4 页式 7–8](readings/Revisiting_Lossy_Verification_in_Speculative_Decoding_Mechanisms_Trade-offs_and_Failure_Modes.pdf#page=4)在两者之间插值，生成分布为 $\lambda p+(1-\lambda)q$。取 $\lambda=0.5$，三类工单的概率变成 $0.45,0.45,0.10$。因此做对照时，既要和原目标比，也要和采用相同截断规则的目标比，才能判断变化来自哪里。MagicDec 只给草稿使用稀疏缓存，仍用完整目标路径核验，和这里改变接受规则的做法不同。
+
+**给被拒的 token 第二次机会。** 目标模型为什么要读一遍自己原本不看好的候选 `technical`？因为“下一个词有多可能”和“看完这个词后，有没有迹象说明它错了”发生在两个相邻的位置。
+
+![Judge Decoding 用前一位置预测当前 token，用当前位置的隐藏状态判断当前 token](figures/judge-acceptance.png)
+
+先看[Judge Decoding 第 7 页图 5](readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf#page=7)右侧。最后一个已知位置 $s_L$ 的隐藏状态 $e_0$ 给出第一项候选的目标分布 $p_1$。候选 $c_1$ 也在同一次前向的输入里，读过它得到的 $e_1$ 能预测 $p_2$，还能接一个线性分类头，产生针对 $c_1$ 的判断 $j_1$。图左红字是人为喂入的错误，绿字是模型随后尝试的纠正。作者整理了 500 组问题、正确回答和错误回答，标出错误位置。冻结目标模型，在末层归一化之前的表示上训练分类头，训练时增加负例权重，避免把少量错误都当成可接受。[原文第 6–7 页 §4.1](readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf#page=6)
+
+核验时，标准接受掩码与分类器掩码逐位取逻辑或。论文用 sigmoid 得分大于 0.5 作为分类器的放行条件。假定标准判断是 $(1,0,0,1)$，分类器判断是 $(0,1,0,0)$，合并后是 $(1,1,0,1)$。前两个候选可以交付，第三个位置需要纠正，第四个依赖刚被拒绝的前缀，只能丢弃。若第二个被放行的恰好是错分的技术工单，合法 JSON 仍会进错队列。
+
+![两种目标规模在两套实现中的平均接受长度与加速，最右列为 gpt-fast 的生成吞吐](figures/judge-throughput.png)
+
+在[第 8 页表 1](readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf#page=8)只比较前两行。Llama 8B 草稿、70B 目标，两张 H100，batch 为 1。平均接受长度从 6.4 升到 18.8。最右列是 gpt-fast 的 8 位配置，输入和输出各 512 个 token，从 76.7 增至 141.8 tokens/s。由标准推测改为加判别头，吞吐比约为 $141.8/76.7=1.85$。表中 3 倍的分母是不用推测的普通解码。
+
+![8B 草稿搭配 70B 或 405B 目标时，不同核验方式在五项任务的得分](figures/judge-quality.png)
+
+再沿[第 9 页图 6](readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf#page=9)上排读绿色斜纹和蓝色两根柱。以 HumanEval 为例，Judge 为 79.3，70B 目标基准为 79.8，换到 ARC-Challenge 则同为 95。图注中 Judge 用 25 个草稿位置，标准推测用 10 个。多项成绩接近，仍然没有逐 token 的同分布保证。要在工单上用，应抽查被分类头单独放行的位置，按工单类别统计误放行和漏报紧急请求的代价。
+
+**一套放宽参数能直接换任务用吗？** CACTUS 针对本次实际提出的 token，在约束新分布与目标分布偏离程度的前提下，提高它的接受概率。这里的 $\alpha$ 是放宽预算，与第 3 节的接受率符号含义不同。[Training-free Relaxed Speculative Decoding，第 6 页式 6–7](readings/A_Practical_Investigation_of_Training-free_Relaxed_Speculative_Decoding.pdf#page=6)
+
+![同一组放宽设置在 AIME24 与 GPQA 上的长度调整后速度和任务得分变化](figures/relaxed-transfer.png)
+
+[该文第 12 页图 6](readings/A_Practical_Investigation_of_Training-free_Relaxed_Speculative_Decoding.pdf#page=12)固定 Qwen3.5 MTP 与 27B 目标、草稿长度 10、相对草稿成本 0.2。横轴是计入回答长度变化后的估计加速，纵轴是相对普通自回归的分数变化，单位为百分点。只看最左一格，从严格核验的方块沿两条曲线移动。作者指出即使放宽预算只取 0.1，AIME24 的损失也比 GPQA 大。各面板纵轴范围不同。实际部署先调严格核验的草稿长度，再对每类任务单独测放宽后的质量、输出长度和完成时间。
 
 ## 6．同一个算法，为什么会随并发翻转
 
@@ -227,6 +253,12 @@ TurboSpec 把它变成一个反馈循环。引擎用已观察的接受长度估�
 **读图。** 读完左边三个预测框，再看最后一框选择每步推进量与时间之比最高的长度。0 也是待比较候选。 [课程讲义，实际 PDF 第 67 页](12_llm_serving_spec_decoding.pdf#page=67)
 
 用 p.67 的「预测提交量 → 预测步长 → 选择核验长度」试一次。假设 A、B 两个请求可共用 6 个 query 位置，其中两个是普通前进一步，四个分给草稿。按第 3 节的简化模型，A 各步的条件接纳率为 0.9，B 为 0.2。若给 A 核验三枚、B 一枚，整步预计提交 $(1+0.9+0.81+0.729)+(1+0.2)=4.639$ 枚；若反过来，只有 $(1+0.9)+(1+0.2+0.04+0.008)=3.148$ 枚。两个方案若有相同的实测步长，前者有更高的单位时间提交量。若请求长度使两种排法的步长不同，就重新比较提交量除以时间。仍需遵循服务自己的等待时间或公平规则。这个数字例只说明选择方式。[讲义实际 PDF p.67](12_llm_serving_spec_decoding.pdf#page=67)
+
+**什么时候关掉？关掉就没有代价吗？** [讲义实际第 68 页](12_llm_serving_spec_decoding.pdf#page=68)画的是理想 H200 模型，8B 目标、1B 草稿、接受率 0.8，每多起草一步估计多花 0.52 ms。batch 不超过 16 时最优 $k$ 约 5，batch 为 64 时约 2，为 256 时选 0。曲线以普通解码为基线，图上的最优值可以随时选回基线。右侧另引 SmartSpec 轻载延迟最多缩短至约 $1/3.2$，这个数字与曲线的 goodput 峰值是两项比较。
+
+![TurboSpec 表 4 节选，单张 L40S 上 Vicuna-7B 随请求到达率变化的平均时延](figures/turbo-qps.png)
+
+[本地 TurboSpec v3 实际第 15 页表 1、4](readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf#page=15)改用单张 L40S、Llama-160M 草稿和 Vicuna-7B 目标，泊松到达，贪心解码。表中 QPS 是每秒到达请求数，与 batch 分开看。先看上半部 ShareGPT 的 1 QPS 行。普通解码 Org 为 2.63 秒，固定 $k=7$ 为 1.31 秒，动态方案 TS 为 1.34 秒。移到 16 QPS，同三列变成 13.73、33.40 和 13.62 秒。再读下半部 Sonnet 的 16 QPS，动态方案平均 74.03 秒，略慢于普通解码的 72.38 秒。**调度器能选 0，不保证整套系统永远不减速。** [论文第 15–16 页附录 A](readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf#page=16)还解释了周期性重新尝试草稿预填充的开销。压测要留一组彻底关闭草稿器的请求，才能看见这个差别。
 
 ## 7．长上下文与 MoE 改的是哪部分账
 
@@ -283,6 +315,8 @@ Cascade 给每个请求短时间试几个 $k$，根据输出推进量和额外�
    **参考答案** 权重读可由 batch 共用，长前缀的 K、V 访问仍重。一个核验步的多个查询可以利用同一请求的较长 KV，草稿只读定长稀疏 KV，便可能降低总成本。若用稀疏 KV 替代原目标的完整核验，条件分布也可能改变，需要重新定义质量和参照。
 6. 两家厂商说各自 5 倍和 16 倍，哪家更适合工单接口？  
    **参考答案** 先对齐对照组、模型、硬件、并发和度量。相同并发下离线吞吐倍数、相同交互阈值下可服务容量倍数和用户完整 JSON 时延的倍数三者不能互换。按工单长度桶与到达负载做 A/B，核对应用验收及端到端 SLO 后决定。
+7. 标准核验依次给出 $(1,0,1)$，Judge 依次给出 $(0,1,0)$。前三个草稿能否都收？能否用这次接受证明分类概率没有变？
+   **参考答案** 逐位取或后为 $(1,1,1)$，按此规则能收三项。第二项来自额外放行，可能使草稿高估的类别出现得更多。要对照原目标的分布与工单的实际分类损失。
 
 ## 阅读地图与版本
 

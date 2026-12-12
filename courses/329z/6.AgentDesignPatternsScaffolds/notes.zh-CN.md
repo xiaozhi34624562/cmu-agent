@@ -164,9 +164,21 @@ $\tau_k$ 是第 $k$ 次尝试轨迹，$r_k$ 是反馈，$e_k$ 是文字经验，
 
 因此，记忆更新需要保留触发条件、错误证据、建议动作和适用范围；高风险经验还应经过独立检查，再被未来任务选择。Reflexion 提供了文字反馈闭环，长期记忆的权限、版本、过期与冲突处理仍需额外设计。
 
+**保留最近一次轨迹就够了吗？**
+
+先看讲义中问两位作家有什么共同职业的例子。模型答“小说家、编剧”，环境只回了 0。反思时，模型怀疑自己多列了一项共同职业，下一轮改答“小说家”。环境只指出整题答错。把这次反思变成检查步骤，可以分别列出两人的职业再取交集。那如果只让模型重看上次的问答，效果会差多少？[讲义第 39 页右栏](slides/lecture06.pdf#page=39)
+
+![HotpotQA 上随尝试次数变化的累计解题比例，右图比较保留轨迹与额外生成反思](figures/lecture-06-p040-reflexion-memory.png)
+
+这里用的是 Reflexion 论文的 100 道 HotpotQA 题，和第 3.2 节 ReAct 原论文的实验分开读。先看左图蓝线。ReAct 可查 Wikipedia，环境按答案是否精确匹配返回成败，反思模块看不到标准答案。加上 Reflexion 后，从横轴 0 到 6，累计解出的比例约从 32% 升到 54%，浅灰色的 ReAct 基线保持在约 34%。红线的 CoT 没有同样的检索工具，曲线也更早结束。直接比较两条彩线的终点，会把工具差异和重试机会一起算进去。[讲义第 40 页](slides/lecture06.pdf#page=40) · [Reflexion §4.2，第 6–7 页](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf#page=6)
+
+右图才直接问反思比回看轨迹多带来什么。三组 CoT (GT) 都预先得到题目对应的证据段落，GT 指数据集提供的相关上下文。看横轴 4 处，只带上最近一次轨迹的情景记忆组（EPM，粉色虚线）约为 66%，再增加文字反思的紫线约为 74%，相差 **8 个百分点**。这是多次尝试累计解出的比例之差，不能当作单次作答的增益，图中也没有固定两组的总 token 开销。[Reflexion 图 4(a)、(c) 及消融说明，第 7 页](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf#page=7)
+
+回到会议任务，即使把上一轮的邮件和回复完整留下，模型仍可能把“提议”看成“确认”。要检验文字经验的价值，可以给两组相同的邮件、反馈和重试上限，只给其中一组追加“逐人检查明确确认的原文”。比较误判率，同时记录生成和读取这条经验的成本。
+
 ### 5.2 反思确实可能让系统变差
 
-Reflexion 论文在 MBPP Python 上没有超过其 GPT-4 基线，并分析了自生成测试的误判：错误实现可能通过不充分测试而提前停止，正确实现也可能被错误测试否定。[R3，§4.3，PDF pp.7—8]
+换到编程任务，Reflexion 论文表 1 中 MBPP Python 的 pass@1 为 77.1%，低于 GPT-4 基线的 80.1%。论文分析了自生成测试的误判。以通过全部内部测试的提交为分母，最终仍被判错的比例在 MBPP Python 上为 16.3%，在 HumanEval Python 上只有 1.4%。错误实现一旦通过不充分的测试，系统就可能提前停止。反过来，正确实现也可能被错误测试否定。[Reflexion §4.3，表 1 和表 2 下方分析，第 7–8 页](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf#page=7)
 
 这一反例比只记住 HumanEval 的高分更有工程价值。反思不能创造独立证据，它会把反馈放大；反馈错时，也可能把错误方向放大。改进评测应同时比较重试预算、反馈质量、记忆有无和记忆内容，而不是把“尝试次数更多”全部归因于反思机制。
 
@@ -182,9 +194,17 @@ CodeAct 使用可执行 Python 代码作为 Agent 与环境交互的一种统一
 
 设需要检查 30 封邮件中的会议候选，逐次生成 30 次相同 JSON 调用可能重复消耗模型轮次。代码可以让同一段循环处理列表，把大对象保留在解释器变量中，最后只向模型返回紧凑结果。优势来自控制与数据流表达，以及对现有软件库的复用；并不是 Python 字符串天然比 JSON 安全。
 
-CodeAct 论文区分简单原子工具调用与复杂多工具任务。后者的 M3ToolEval 包含 82 个任务，允许至多 10 轮交互，报告成功率和平均轮数；在这些条件下，代码动作对多个模型有优势，但并非所有模型都获益。[R4，§2.2—2.3，PDF pp.4—5]
+讲义让 Agent 比较在美国、日本、德国和印度购买同款手机的总价。逐次发 JSON 动作时，光算德国一项就要先查汇率和税率，再查本地价格，调用换算工具得到 $700 \times 1.1 \times (1+0.19)=916.30$ 美元，运费还没算。换用代码动作，模型一次写出循环，对每个国家都调用查汇率和税率、查价、换算、估运费、算总价这五个函数，再用 `min` 选出日本，含运费 904 美元。解释器执行了 20 次工具函数调用，模型却只需发出一段代码，再根据返回值作答。[讲义第 44–45 页](slides/lecture06.pdf#page=44)
 
-这些结果不能直接推广为“让任意模型自由执行代码都更好”。能力较弱的模型可能不能正确编程；跨语言或复杂依赖环境也可能增加失败。原论文的任务、工具集合和评分方式应与动作表示一起理解。
+![M3ToolEval 上三种动作格式的成功率与平均交互轮数，左图越高越好，右图越低越好](figures/lecture-06-p046-codeact-turns.png)
+
+论文在 M3ToolEval 的 82 道人工编制题上不给示范。每轮可以发出动作或提交答案，精确匹配标准答案即结束，最多 10 轮。右图的均值包括失败题，横轴从 5 开始，不能按条形长度计算节省比例。两图都看第一行的 `gpt-4-1106-preview`，从 JSON（粉色）换成代码（青色），成功率从 52.4% 升到 74.4%，平均交互从 7.6 轮降到 5.5 轮。按表中数值相减，成功率提高 22 个百分点，平均少 2.1 轮。[讲义第 46 页](slides/lecture06.pdf#page=46) · [CodeAct §2.3，第 4–5 页](readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf#page=4)
+
+![CodeAct 表 2 的单次工具调用正确率和表 3 的多工具任务成功率、平均交互轮数](figures/paper-p005-codeact-actions.png)
+
+复算时留意参照列。论文正文提到的 20.7 个百分点是用代码与文本比较，按表内文本的 7.7 轮计算应相差 2.2 轮，正文写的 2.1 轮与 JSON 列相符。上段两项都用 JSON 作对照。[CodeAct 表 2、3 及表下说明，第 5 页](readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf#page=5)
+
+原表还有两个反例。先固定模型换任务，左表 API-Bank Level 1 只要求生成一次调用，比较实际与预期的执行输出。这时同一模型的 JSON 正确率为 82.7%，代码为 76.7%，循环和中间变量已经帮不上忙。再固定多工具任务换模型，右表中讲义图未列出的 `claude-instant-1` 用 JSON 成功率为 31.7%，平均 8.6 轮，用代码为 20.7%，平均 8.8 轮。选择动作格式前，先把自己的单次查询和批量任务拆开测，再核算解释器与底层工具的费用。
 
 ### 6.1 代码执行能力扩大了什么边界
 
@@ -227,7 +247,7 @@ CodeAct 论文区分简单原子工具调用与复杂多工具任务。后者的
 | ReAct | 一条轨迹中的决策与行动组织 | 每次工具观察后 | 当前轨迹与工作状态 | 检索空转、重复行动、错误使用观察 |
 | Reflexion | 多次尝试间的文字经验 | 评价后反思，再给后续尝试 | 经验缓冲 / 外部记忆 | 错误归因、坏经验累积、反馈不可信 |
 | CodeAct | 动作表示与组合能力 | 代码输出、异常和环境返回 | 解释器变量及按需持久化 | 代码错误、越权、批量副作用 |
-| ReWOO / 依赖计划执行 | 规划和工具执行的安排 | 工具结果填入计划依赖，必要时重规划 | 计划、依赖结果与任务状态 | 错误计划扩散、动态变化未覆盖 |
+| ReWOO / 依赖计划执行 | 规划和工具执行的安排 | 工具结果填入计划依赖，LLMCompiler 还支持重规划 | 计划、依赖结果与任务状态 | 错误计划扩散、动态变化未覆盖 |
 | 固定 workflow | 可预期的步骤与分支 | 预定义 gate 或指定检查点 | 显式流程状态 | 对未覆盖情况不够灵活 |
 
 ReAct 可以把 CodeAct 作为动作表达，Reflexion 又可以在失败后为下一次 ReAct 尝试提供经验。因此三者是可组合维度，不能仅按名称选择一个“最强算法”。比较时要固定模型、工具、任务和预算，明确究竟改变了哪一个维度。
@@ -342,6 +362,8 @@ scaffold 可以提供计划、工具、记忆、检查点和恢复策略，但�
 8. 好的压缩摘要至少应保存哪些执行信息？
 9. 两个 worker 上下文独立，是否就不会修改冲突？
 10. 怎样证明新增 scaffold 的收益来自机制，而不是增加预算？
+11. HotpotQA 消融的 8 个百分点来自哪两组？为什么不能直接和第 5.1 节左图 ReAct 的终点比？
+12. 手机比价示例里，模型发出一次代码动作就只调用了一次工具吗？
 
 **答案**：
 
@@ -355,12 +377,14 @@ scaffold 可以提供计划、工具、记忆、检查点和恢复策略，但�
 8. 目标约束、已验证事实及来源、关键决策、未知项、已执行副作用、待确认版本、下一步和停止条件。
 9. 不能保证不冲突。共享文件、远端状态和凭据仍可能冲突，需要产物所有权、隔离或合并规则。
 10. 固定模型、工具、任务与预算，做模块消融；共同改变多个因素时只报告整套方案效果。
+11. 两组都拿到证据段落并保留最近一次轨迹，其中一组额外反思。左图 ReAct 需要自己检索，尝试范围也不同。
+12. 代码对四个国家各调用五个工具函数。模型交互轮数与底层调用次数需分别统计，费用和失败机会也要分开检查。
 
 ## 来源与验证边界
 
 - R1：[ReAct: Synergizing Reasoning and Acting in Language Models](readings/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf)，arXiv:2210.03629v3；机制见 §2，QA 对照及错误分析见 §3，交互任务见 §4。
 - R2：[Building Effective AI Agents](readings/Building_Effective_AI_Agents.html)，Anthropic，原文发布于2024-12-19；使用本地归档中的架构和模式章节，网页可能包含后续编辑，不把后加产品名称当作2024年事实。
-- R3：[Reflexion: Language Agents with Verbal Reinforcement Learning](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf)，arXiv:2303.11366v4；§3 机制，§4.3 测试误判和退化。
+- R3：[Reflexion: Language Agents with Verbal Reinforcement Learning](readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf)，arXiv:2303.11366v4；§3 机制，§4.2 HotpotQA 记忆消融，§4.3 测试误判和退化。
 - R4：[Executable Code Actions Elicit Better LLM Agents](readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf)，arXiv:2402.01030v4；§2 动作表示与实验，§3 轨迹数据及训练。
 - R5：[Context Engineering](readings/Context_Engineering.html)，LangChain，2025-07-02；Write、Select、Compress、Isolate 各节。
 - L6：[Agent Design Patterns and Scaffolds 主讲义](slides/lecture06.pdf)，86 页。STORM、Archon、ReWOO、LLMCompiler、观察遮蔽与 Pi 上下文按课堂材料说明。LLMCompiler 另回查其论文中的调度机制和所引用的实验对照。

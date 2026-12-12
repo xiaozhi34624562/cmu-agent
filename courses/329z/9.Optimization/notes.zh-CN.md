@@ -18,9 +18,9 @@
 | pp.23–63 | OPRO 与 MIPROv2 怎样提出和选择配置？ | 第 4–5 节；MIPRO 原文 §3–4 |
 | pp.64–69 | TextGrad 与 GEPA 怎样利用反馈？ | 第 5–7 节；GEPA §2–4 |
 | pp.70–79 | 教师轨迹怎样变为 SFT 数据？ | 第 8 节；目标 token 与示范偏差 |
-| pp.80–95 | 学生 rollout、奖励、PPO 与 GRPO | 第 9 节；DeepSeekMath §4 |
+| pp.80–95 | 学生 rollout、奖励、PPO 与 GRPO | 第 9 节，DeepSeekMath §4 与 DeepSeek-R1 v2 图 2、4 |
 | pp.96–104 | 为什么在学生实际状态上蒸馏？ | 第 10 节；讲义反向 KL 与 GKD 对照 |
-| pp.105–116 | DGM、Meta-Harness、autoresearch 改什么？ | 第 11 节；实验选择与发布边界 |
+| pp.105–116 | DGM、Meta-Harness、autoresearch 改什么？ | 第 11 节，DGM §3–4、附录 A.3、C.2–C.3 与发布边界 |
 | pp.117–125 | 上下文、权重与组合策略怎样选？ | 第 12–15 节；成本与独立验证 |
 
 讲义中的论文截图属于对应实验快照。GEPA 的 arXiv v2、MIPRO 论文的 arXiv v2 与 DeepSeekMath 的 arXiv v3 已回查原文高风险公式与条件；OPRO、TextGrad、DGM、GKD 复用仓库原归档，版本和校验值见 [REFERENCES.json](REFERENCES.json)。原论文的 MIPRO 名称、当前 DSPy 的 MIPROv2 名称，以及讲义的教学简写分开处理；第 100 页的反向 KL 示例不与 GKD 的其他散度设置混写。
@@ -121,7 +121,9 @@ OPRO 把优化问题、约束、历史候选和分数写入 meta-prompt，让 LL
 
 它易于接入仅提供 API 的模型，也适用于其他可以描述和评测的候选空间。不过，历史分数可能噪声很大，模型也可能偏向已经见到的表达模式。若只有整条流水线的一个分数，proposer 还需面对多模块信用分配问题。MIPRO 原文专门讨论把 OPRO 扩展到多阶段时的这些假设。[MIPRO，§4.2、§4.5，PDF pp.5–6](readings/Optimizing_Instructions_and_Demonstrations_for_Multi-Stage_Language_Model_Programs.pdf#page=5)
 
-讲义 p.3 的投票和 pp.24–25 的 OPRO 案例应读成“在某个 scorer 和任务上搜索过的表达”，而不是让所有请求加一句深呼吸。OPRO Table 1 把用于评测的 scorer 与用于提案的 optimizer model 分列；讲义开头的模型标题是简写，解释具体百分比时要回到原表的角色与设置。[OPRO，Table 1，PDF p.1](references/Large_Language_Models_as_Optimizers.pdf#page=1)；[L9，pp.3、24–25](slides/lecture09.pdf#page=24)
+![OPRO 表 1，固定作答模型，比较不同来源的提示在 GSM8K 上的零样本准确率](figures/lecture-09-p025-opro-scorer.png)
+
+回看[讲义第 3 页的投票](slides/lecture09.pdf#page=3)。标题写着 PaLM 2-L-IT，但要弄清谁在做题，先读上图表头。所有行都用预训练的 PaLM 2-L 作答，按 GSM8K 零样本测试准确率比较提示。左列写的是提示来源。A 用现成的“逐步思考”提示，得 71.8%。B 由 PaLM 2-L-IT 提出，含“深呼吸”的完整提示得 80.2%。C 由 GPT-4 提出，得 74.5%。所以 B 比 A 高 8.4 个百分点，比较的是两条完整提示，无法单独归因于“深呼吸”几个字，也不能据此给提案模型的解题能力排名。[讲义第 24–25 页](slides/lecture09.pdf#page=24) · [OPRO v3 表 1，第 1 页](references/Large_Language_Models_as_Optimizers.pdf#page=1)
 
 ### 5.2 TextGrad：用自然语言批评沿计算图传递修改建议
 
@@ -246,6 +248,16 @@ $$
 
 迁移到多轮工具轨迹还要检查两件事。首先，记录assistant生成的动作token与环境返回的观察token，后者作为后续决策的输入，却不作为策略采样动作计算policy loss；KL应在相应的模型动作位置计算。另行明确长度归一化使用动作token数还是整段长度，以及截断怎样处理未完成动作，避免无意中让工具返回长度改变样本权重；不同归一化是不同目标选择，不能只改mask却不检查分母。其次，记录组内奖励方差与全成功/全失败组比例：若大量任务全失败，仅扩大采样未必能提供区分信号，可能需要调整任务难度、初始化策略或反馈；零优势时KL等其他目标仍可能产生更新。这些是训练实现与诊断建议，不是声称原始数学实验已经包含这种Agent环境。[承接 L9，pp.81–93；第3课Search-R1提供观察token屏蔽的具体例子]
 
+### 9.3 DeepSeek-R1 的训练路线与 PPO 对照用了同一模型吗？
+
+![DeepSeek-R1 训练流程，紫色框是模型，横向箭头把采样数据送到下一阶段](figures/lecture-09-p094-r1-training.png)
+
+先找图中三处 V3 Base。左列从基础模型直接做 RL，用正确性和格式反馈得到 R1-Zero。它生成的推理样本经筛选和修订，进入中间一列的冷启动数据。中列从 V3 Base 做监督微调，再用规则和语言一致性奖励做 RL，得到 Dev-2。右列把 Dev-2 采样的推理数据与 V3 提供的非推理数据合在一起，从 V3 Base 再做一次监督微调，最后引入更多类型的问题和偏好奖励做 RL。横向箭头传递的是样本，不能把三列读成在同一份权重上一路连续更新。[讲义第 94 页](slides/lecture09.pdf#page=94) · [DeepSeek-R1 v2 图 2 与 §3，第 6–8 页](../../11-768/8.SupervisedFineTuning/references/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf#page=6)
+
+![MATH 上两种 GAE 参数下的 PPO 与 GRPO 随训练步数变化的准确率](figures/lecture-09-p095-ppo-grpo-math.png)
+
+第 95 页标题提到 DeepSeek-R1，原报告图 4 的说明却明确给出了这组曲线实际训练的 **DeepSeek-Coder-V2-Lite**，它是总参数 16B、每次激活 2.4B 的混合专家模型。横轴是训练步数，纵轴是 MATH 准确率。先看两条 PPO 曲线。广义优势估计（GAE）用 $\lambda$ 调节远期反馈在估计中的权重。从 0.95（深蓝）改到 1.0（浅蓝），准确率明显上移，在约 2,200 步时已接近 GRPO 的绿线。只看深蓝线会高估两种方法的差距。GRPO 省去了训练价值模型的开销，图上却没有两种方法的总 GPU 小时，也无法据此估计在完整 R1 上能提高多少。[讲义第 95 页](slides/lecture09.pdf#page=95) · [DeepSeek-R1 v2 图 3–4 及分析，第 15–16 页](../../11-768/8.SupervisedFineTuning/references/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf#page=15)
+
 ## 10. On-policy distillation：在学生真正会走到的状态上教学
 
 普通蒸馏可以让小模型学习教师的输出或概率分布，但学生在实际生成时会走到自己的前缀。若训练只看教师的完美轨迹，学生犯错后进入的状态可能没有得到教学，这就是训练与推理的分布不匹配。
@@ -292,7 +304,27 @@ $$
 
 在一次任务里反复改答案，说明进行了测试时搜索；把经验证的提示或工具代码发布为后续任务使用的版本，才改变了系统持久能力。是否可以叫 self-improvement，还需说清被修改对象、更新者、验证方法和泛化范围。是否构成严格意义的递归自我改进，更不能仅凭“有一个反思循环”判断。
 
-DGM 保存不同的编码 Agent 版本，采样候选、修改自身代码并用编码基准经验验证。其开放式归档允许保留暂时不是当前最优、但可能成为后续改进踏脚石的版本。它修改运行框架代码，不等于自动训练底座模型，也不是为每次修改给出数学正确性证明。原文对自修改组件的定义明确排除了外层开放探索过程；因此不能从该实验推出系统已经能够任意重写全部优化与验收机制。[DGM，§2–3](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=3)
+**DGM 为什么保留得分下降的版本？**
+
+Darwin Gödel Machine（DGM）从已归档的编码 Agent 中选一个父版本。一个单独的基础模型读它的评测日志，提出可改进的功能。父版本接到这个开发任务，动手修改自己的工具或工作流代码。通过编译且仍能编辑代码的新版本可以进入归档，供下一次选择。实验用实测表现判断改进，没有为每次修改给出数学证明。底座权重保持冻结，外层程序维护归档与选择父版本的规则也保持固定。[讲义第 107 页](slides/lecture09.pdf#page=107) · [DGM v3，§3，第 4–5 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=4) · [附录 C.2–C.3，第 28 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=28)
+
+具体怎么选？在尚未得满分的可用版本中，得分越高越有利，已经产生的可用子版本越多，被再选中的机会越小。把解题比例记为 $\alpha$，仍能编辑代码的子版本数记为 $n$。论文先算权重 $w=\frac{1}{1+\exp[-10(\alpha-0.5)]}\cdot\frac{1}{1+n}$，再除以所有候选的权重之和。若两个版本分数相同，一个已有 3 个可用子版本，另一个还没有，那么前者的抽样权重只有后者的四分之一。这样，预算也会分给较少探索的分支。[附录 C.2，式 1–7，第 28 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=28)
+
+![DGM 与两组消融在 SWE-bench 和 Polyglot 子集上的历次最佳得分](figures/lecture-09-p109-dgm-ablations.png)
+
+横轴是迭代次数，纵轴是截至当时的最高分。两项实验都用 Claude 3.5 Sonnet (New) 做修改，评测时左图沿用该模型，右图改用 o3-mini。看左图的 SWE-bench Verified 子集，80 次迭代后，完整 DGM 的蓝线从 20.0% 升到 50.0%。怎样理解另外两条线？可以逐一问清谁改、从哪里接着改。[讲义第 109 页](slides/lecture09.pdf#page=109) · [DGM §4.1–4.4，第 5–7 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=5)
+
+- 绿线把负责改代码的 Agent 固定为初始版本，仍允许它改进其他候选，最后达到 39.0%。
+- 黄线取消多分支归档，只从最新一个仍能编辑代码的版本继续自改，最后达到 23.0%。
+- 还有一种选择是始终从历史最高分版本出发。这个 Greedy 对照只列在表 1 中，得分为 39.7%。历史最佳与最新可用版本可能相隔很多代，不能把它与黄线合并。[DGM 表 1，第 25 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=25)
+
+右图 Polyglot 的蓝线在 50 题子集上从 14.0% 升到 38.0%。另取初始与最佳版本在全集上评测，结果是 14.2% 和 30.7%。这里用 pass@1，Agent 看不到标准测试反馈。**右图黄线有一处原文差异**，讲义和论文图 2 的终点约为 18%，同版表 1 却列为 14.0%。原文没有解释这处差异，不能据此给出相对黄线的唯一精确增益。[DGM 第 6 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=6) · [图 2，第 7 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7) · [表 1，第 25 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=25)
+
+![SWE-bench 上的分支树和得分曲线，深色线回溯最终最佳版本的祖先](figures/paper-p007-dgm-lineage.png)
+
+回到 SWE-bench，沿左图的粗线从根走到星号。节点内部颜色表示分数，外圈表示测了多少题。红圈表示在最初 10 题就没通过基本功能检查，不能继续当父版本。通过后再加 50 题，部分强候选进一步扩到 200 题。因此，同样跑 80 次迭代，并不保证评测花费相同。[讲义第 108 页](slides/lecture09.pdf#page=108) · [DGM §4.2，第 6 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=6)
+
+再看右图。浅蓝线是仍能编辑代码的各版本的平均分，蓝线是历史最高分，深色线才是最终最佳版本的祖先一路取得的分数。第 56 次迭代开始生成多个补丁并排序，沿这条分支看，得分从约 43% 降到 40%。下一代生成和排序时用上以往尝试的记录，达到 50%。如果一见退步就丢弃，便无法沿这条路径继续。这个例子支持给探索保留空间，不能由此断言每个退步版本都值得继续投入，更不能把进入归档当成获准上线。[DGM 图 3 与分析，第 7–8 页](references/Darwin_G%C3%B6del_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf#page=7)
 
 对于 autoresearch 一类自动实验循环，应逐项检查实际对象：修改的是训练超参数、模型代码、实验脚本，还是优化器自己的决策逻辑？预算由谁控制，实验结果由什么测量，失败版本是否可回滚？这些问题比一个“自进化”标签更有工程意义。
 
@@ -385,6 +417,14 @@ MIPRO 原文主要生成指令与示例候选，再用代理模型搜索组合�
 **11．Qwen3 表 21 能支持“训练整个学生模型只需 1,800 GPU 小时”吗？**
 
 只能确定在这份 8B 检查点上追加在策略蒸馏的开销。共同起点的构建成本没有列出，教师的取得成本也要另计。
+
+**12．DGM 的历史最高分停在 43% 时，为什么最终最佳版本的祖先能降到 40%？只从最新可用版本出发能重现贪心选择吗？**
+
+历史最高分保留此前纪录，祖先曲线只追踪一条分支，这条分支仍可从较低分继续修改。最新可用版本可能刚好退步，贪心策略会选历史最高分版本，两者不保证选中同一个父版本。
+
+**13．讲义第 3 页的 80.2% 和第 95 页的绿线分别由哪个模型取得？**
+
+80.2% 是预训练 PaLM 2-L 使用 PaLM 2-L-IT 提出的提示作答的准确率。绿线是 DeepSeek-Coder-V2-Lite 用 GRPO 训练时在 MATH 上的表现。解释数字前，应核对原表中模型的职责和图下的实验设置。
 
 ## 15. 本课的工程落点
 

@@ -79,6 +79,18 @@ MXFP4 的每 32 个 FP4 元素共享一个 8-bit E8M0 scale，按元素摊是 $4
 
 **HQQ 和 HIGGS 先改变误差的处理方式。** HQQ 的讲义版本先用组的 min-max 定 scale，再拟合 zero-point。它降低少数大重建误差对整体拟合的牵引，并用半二次分裂求解。HQQ+ 再为极低位宽加入低秩补偿，成本从纯权重压缩扩展到校准或训练。HIGGS 在分组内先做随机符号与 Hadamard 旋转，让集中在少量元素上的尖峰更分散，再用适合近似正态输入的标量或向量码本量化。权重可以离线旋转，推理时还要按实现对输入做对应变换。HIGGS 的权重误差和整网困惑度关系依赖论文给的误差区间，位宽继续压到极低时要重做验证。[讲义第 30–32 页](13_llm_serving_quantization.pdf#page=30) · [HQQ 作者说明](readings/Half-Quadratic_Quantization_of_Large_Machine_Learning_Models.html) · [HQQ+ 作者说明](readings/Towards_1-bit_Machine_Learning_Models.html) · [HIGGS，第 4–7 页](readings/Pushing_the_Limits_of_Large_Language_Model_Quantization_via_the_Linearity_Theorem.pdf#page=4)
 
+**每个权重只能选 4 个值，和 8 个权重一起选一个向量，有何不同？** [讲义第 24、31、62 页](13_llm_serving_quantization.pdf#page=24)还列出 QuIP#。若每个权重单独用 2 bit，8 个加起来是 16 bit，可以表示 $4^8=65536$ 种组合。向量量化也可以给 8 个权重共同一个 16 位索引，却能把 65536 个候选放到更常遇到的区域，不必在每个轴上都重复那四个取值。代价是一个权重不能再靠自己的两位独立解码。
+
+![QuIP# 先用随机 Hadamard 变换分散权重，再按向量选格点，最后微调](figures/quip-codebook.png)
+
+从左往右看[QuIP# 第 2 页图 2](readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf#page=2)。随机 Hadamard 变换把少数方向上的尖峰分散，使小组权重更接近球状分布。BlockLDLQ 在舍入下一组时计入前面各组的误差，组内用八维格点构成的 E8P 码本选向量。最后还可微调，不能把完整模型的质量变化全算到码本上。
+
+**大码本会不会挤掉节省的空间？** E8P 利用对称性。16 位中的 8 位选择基本向量的绝对值，7 位记录符号翻转，最后一个符号可由奇偶约束推回。剩下 1 位选择平移方向。这样只需查 $2^8=256$ 项的基本表，再做符号和平移运算。实际部署仍要测解码内核、分组和额外元数据。[QuIP#，实际第 5–6 页 §4.1–4.2](readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf#page=5)
+
+![相同位宽下多元高斯样本的逐元素均方误差，纵轴为对数刻度](figures/quip-gaussian.png)
+
+在[第 6 页图 3](readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf#page=6)固定横轴为 2 bit，比较黄色菱形和蓝色方块。黄色 E8 Padded 的均方误差更低。这里量化的是标准多元高斯样本，图能检验格点怎样利用位数，无法直接回答 70B 模型的困惑度或每秒生成量。若旋转后仍有少数方向主导误差，就要回到校准输入，估计这一组误差对线性层输出的影响。
+
 ### 4.1 GPTQ 让还没量化的邻居补偿已经发生的舍入
 
 设一行权重是 $(0.7,0.2)$，采样显示两个输入通道常一起变化。拿一次输入 $(1,1)$ 来看，原输出 0.9。码本只有 ${0,0.5,1}$。独立就近舍入后权重为 $(0.5,0)$，输出 0.5，差 $-0.4$。GPTQ 在第一个权重被锁到 0.5 后，根据同一批输入把丢掉的 0.2 分给尚未锁定的第二个权重。第二个权重从 0.2 变成 0.4，再被量成 0.5。最终输出 1.0，差 $+0.1$。补偿量是在读校准数据后决定的，若两个输入常反向或无关，调整方向和大小都会改变。[讲义第 33–36 页](13_llm_serving_quantization.pdf#page=33)
@@ -133,7 +145,37 @@ MXFP4 的每 32 个 FP4 元素共享一个 8-bit E8M0 scale，按元素摊是 $4
 
 - **QLoRA** 冻结量化到 4 bit 的底座，将反向梯度传给小的低秩适配器。它省的是微调时的模型和相关训练状态占用，乘法通常在反量化后的计算类型中进行。PV-Tuning 的低位补偿路线还交替调整连续量和离散码，额外花校准或优化预算。[QLoRA，第 3–5 页](readings/QLoRA_Efficient_Finetuning_of_Quantized_LLMs.pdf#page=3) · [PV-Tuning，第 3–6 页](readings/PV-Tuning_Beyond_Straight-Through_Estimation_for_Extreme_LLM_Compression.pdf#page=3)
 - **真低精度预训练** 要看前向、反向和梯度各自使用哪些格式、算子以及累加精度。DeepSeek-V3 把 FP8 GEMM 用在主要计算路径，同时留高精度的敏感操作。NVFP4 论文在一个 12B 的混合 Mamba–Transformer 上给出对照，通过两级尺度、随机旋转、随机舍入和保留敏感张量的精度控制数值风险。只在支持相应 kernel 的硬件上才有相应算力收益，通信、归一化和优化器状态还要单独记账。[DeepSeek-V3 技术报告，§3.3](readings/DeepSeek-V3_Technical_Report.pdf#page=14) · [NVFP4 预训练论文，第 1–5 页](readings/Pretraining_Large_Language_Models_with_NVFP4.pdf#page=1)
-- **更低位宽与剪枝** 出现在本课指定阅读的延伸组。BitNet b1.58 使用三值权重，$\log_2 3\approx1.585$ 描述单个符号的信息量，实际文件、对齐和张量支持另计。SparseGPT、Wanda、LLM-Pruner 分别展示层重建、权重和激活统计、结构化裁剪。只把参数置零时，普通密集 GEMM 仍会按旧矩阵形状做乘法。要验证服务提速，需看压缩表示和稀疏 kernel，或核实实际矩阵维度是否缩小，再在同质量约束下计时。[BitNet b1.58，摘要及第 2–4 页](readings/The_Era_of_1-bit_LLMs_All_Large_Language_Models_are_in_1.58_Bits.pdf#page=2) · [SparseGPT](readings/SparseGPT_Massive_Language_Models_Can_be_Accurately_Pruned_in_One-Shot.pdf#page=3) · [Wanda](readings/A_Simple_and_Effective_Pruning_Approach_for_Large_Language_Models.pdf#page=3) · [剪枝真实推理对照，第 2–6 页](readings/Beyond_FLOPs_Benchmarking_Real_Inference_Acceleration_of_LLM_Pruning_under_a_GEMM-Centric_Taxonomy.pdf#page=2)
+- **更低位宽与剪枝** 出现在本课指定阅读的延伸组。BitNet b1.58 使用三值权重，$\log_2 3\approx1.585$ 描述单个符号的信息量，实际文件、对齐和张量支持另计。SparseGPT 用层重建补偿剪掉的权重，Wanda 结合权重与输入激活统计选出要剪的元素。[LLM-Pruner，第 4 页](readings/LLM-Pruner_On_the_Structural_Pruning_of_Large_Language_Models.pdf#page=4)则把有依赖的结构放在一组里同时裁剪。例如删掉一层的输出通道时，下一层对应的输入列也要对齐。只把参数置零时，普通密集 GEMM 仍会按旧矩阵形状做乘法。要验证服务提速，需看压缩表示和稀疏 kernel，或核实实际矩阵维度是否缩小，再在同质量约束下计时。[BitNet b1.58，摘要及第 2–4 页](readings/The_Era_of_1-bit_LLMs_All_Large_Language_Models_are_in_1.58_Bits.pdf#page=2) · [SparseGPT](readings/SparseGPT_Massive_Language_Models_Can_be_Accurately_Pruned_in_One-Shot.pdf#page=3) · [Wanda](readings/A_Simple_and_Effective_Pruning_Approach_for_Large_Language_Models.pdf#page=3) · [剪枝真实推理对照，第 2–6 页](readings/Beyond_FLOPs_Benchmarking_Real_Inference_Acceleration_of_LLM_Pruning_under_a_GEMM-Centric_Taxonomy.pdf#page=2)
+
+### 6.1 短跑正常的 FP8，为什么练到后面突然发散？
+
+[讲义第 62 页](13_llm_serving_quantization.pdf#page=62)把 Smooth-SwiGLU 放在训练阶段预防离群值这一类。先看前馈网络里的一个通道。取两个投影 $a=x^\top w_1$、$b=x^\top w_2$，门控输出为 $z=a\,\mathrm{Swish}(b)=ab\,\sigma(b)$，其中 $\sigma$ 是 sigmoid。若两个权重方向逐渐一致，使同一输入同时把 $a,b$ 推到很大的正数，$\sigma(b)$ 接近 1。两个投影从 10 同时变成 20 时，乘积从约 100 增到约 400。若只有一个投影翻倍，乘积只增长约一倍。这个教学例子解释了为何要追踪两个分支的相关性。[Scaling FP8 training to trillion-token LLMs，第 4 页 §4](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=4)
+
+![Llama2 7B 长训练中的损失、单个离群通道的权重范数和两个分支的相关性](figures/smooth-outliers.png)
+
+沿[第 5 页图 2](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=5)左半边的时间轴读。横轴的 200 表示已处理 2000 亿个 token。下方同一通道里，绿色虚线对应右轴的相关系数，两条实线对应左轴的权重范数。在处理约 1250 亿至 2100 亿个 token 期间，权重越来越大，两个方向也越来越接近。上方 FP8 与 BF16 的损失起初重合，约 2000 亿 token 后逐渐分离。右上图的点也从早期的一团变成沿斜线分布。若量化尺度依赖前几步的数值范围，突发大值就可能超出当前表示范围。只测开头的几千步可能完全看不见这个问题。
+
+![把 SwiGLU 输出留在 BF16 的对照与原 FP8、BF16 训练曲线](figures/smooth-ablation.png)
+
+[第 6 页图 3](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=6)进一步改变一个关键位置。保留其他 FP8 路径，把 SwiGLU 输出、即下一个线性层的输入留在 BF16，绿线又能跟随蓝线继续下降。这比只看相关性更能定位故障。若自己的训练出现相似问题，可以从同一检查点恢复，在相同数据顺序下对照这一个精度开关，同时记录通道峰值和损失尖峰。
+
+![原 SwiGLU 与 Smooth-SwiGLU 对照，绿色是新增的通道缩放和逆缩放](figures/smooth-channel.png)
+
+在[第 7 页图 4、式 3](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=7)的右图，沿下方线性分支走。每个通道乘自己的正数 $s_i$，再和上方门值相乘，先把乘积控制到量化器能处理的范围。若只写出该处量化 $Q$，通道对下一层的贡献从 $w_{3,i}Q(z_i)$ 变成 $(w_{3,i}/s_i)Q(s_i z_i)$。逆缩放可以吸收到输出投影对应的权重中。若 $z_i=400$、$s_i=1/4$，量化器看到 100，投影权重相应乘 4。实数乘积相同，舍入和溢出的风险发生了变化。因此这里要削弱的是**量化点上的极端幅值**，无需假设训练会让两条权重向量停止对齐。
+
+![Smooth-SwiGLU 与 FP8 优化器组合的长程训练损失](figures/smooth-training.png)
+
+[第 9 页图 6](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=9)绿色曲线在原来失稳处继续下降，纵轴仍是训练损失。它同时用了 Smooth-SwiGLU 和 Adam 一、二阶矩的 FP8 量化。长训练采用 256 张 Intel Gaudi2，这幅图检验的是组合方案。
+
+![8 张 Gaudi2 的训练吞吐与收敛状态，最快一行标记为发散](figures/smooth-speed.png)
+
+[第 10 页表 3](readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf#page=10)换到 8 张 Gaudi2、微批大小 1 的性能测量。先读 Status，再比每秒样本数。原 FP8 的 17.34 最快却发散。保留 BF16 输出为 16.07，Smooth-SwiGLU 为 16.89，后者比前者约快 5.1%。表内 33.52% 的分母是 12.65 的 BF16 基准。这里测量训练样本吞吐，不能拿来预测解码速度。
+
+### 6.2 写着 NVFP4 的训练任务，哪些层保留更高精度？
+
+![Nemotron 3 Super 对线性层、注意力、Mamba 和网络末段使用的训练格式](figures/nem-layer-format.png)
+
+读[讲义第 24 页](13_llm_serving_quantization.pdf#page=24)列出的 [Nemotron 3 Super，第 8 页表 3](readings/Nemotron_3_Super_Open_Efficient_Mixture-of-Experts_Hybrid_Mamba-Transformer_Model_for_Agentic_Reasoning.pdf#page=8)，先看首行默认设置，再逐行找例外。大部分线性层使用 NVFP4，网络最后 15%、注意力投影和多 token 预测层等保留 BF16。Mamba 输出投影改用 MXFP8，作者在规模较小时观察到该处用 NVFP4 会频繁下溢。这里担心小数变成零，与上一节大值超出范围的排查方向不同。检查新模型时可按层记录本应非零的值转成零的比例，以及超出可表示范围的比例，再决定哪些矩阵值得牺牲一点速度保留精度。
 
 ## 7. 为什么压小权重之后，长上下文还会把显存吃光
 
@@ -196,16 +238,18 @@ I-quant 的非均匀码表把更多等级放到权重密集处。讲义用 IQ4_N
 | 最后只改 KV 格式 | 权重和调度保持同一配置，对比相同的长短输入与并发 | KV 峰值、残留区、长文定位和工具调用正确率 | K、V 分组轴、RoPE 顺序、scale 粒度、缓存内存是否真按目标格式驻留 |
 | 上线前回归 | 使用独立样本，对任务类和长度分桶 | 真实任务成功率、结构化输出合法率、成本与尾延迟 | 遇到短任务稳定而长任务退化，暂用较高精度 KV 并定位波动来源 |
 
-讲义最后把方法归到两类决策。若普通值分隔不够，考虑码本、学习舍入或低秩补偿。若少量极端值拉大整组步长，试局部 scale、高精度旁路、等价缩放或旋转。训练时可以从源头减少离群值，例如讲义列出的 Smooth-SwiGLU。权重、激活和 KV 在服务中的生命周期不同，先确认问题落在哪个张量，再决定把额外校准、算力或精度花在哪里。[讲义实际第 62–64 页](13_llm_serving_quantization.pdf#page=62)
+讲义最后把方法归到两类决策。若普通值分隔不够，考虑码本、学习舍入或低秩补偿。若少量极端值拉大整组步长，试局部 scale、高精度旁路、等价缩放或旋转。训练时还可以像 Smooth-SwiGLU 那样，在量化前缩小尖峰通道的幅值。权重、激活和 KV 在服务中的生命周期不同，先确认问题落在哪个张量，再决定把额外校准、算力或精度花在哪里。[讲义实际第 62–64 页](13_llm_serving_quantization.pdf#page=62)
 
 ## 10. 自测和参考答案
 
 1. 70B 的 W4 权重每组 128 个参数、每组一个 FP16 scale，仅这一项占多少空间？如果也有 16-bit zero-point，数量如何变？
 2. 在 $(0.7,0.2)$ 的讲义算例里，为什么 GPTQ 可以用第二个权重补第一个？如果校准输入总是反向，余下权重还应上调吗？
 3. SmoothQuant 为什么同时缩小激活、放大权重？当激活量化无收益，总延迟却增加时可以先查什么？
-4. 一条 Llama-3-70B 请求从 32 Ki tokens 增到 128 Ki tokens，BF16 KV 多用了多少 GiB？试把同一请求改为 FP8 KV，说出还缺哪两类数据才能给部署承诺。
+4. 一条 Llama-3-70B 请求从 32 Ki tokens 增到 128 Ki tokens，BF16 KV 多用了多少 GiB？试把同一请求改为 FP8 KV，说出还缺哪些数据才能给部署承诺。
 5. 把 10 ms 的一步改成 FP4，只有 6 ms 的 GEMM 达到理想 4 倍提速。若另外增加 0.8 ms 的缩放开销，整体提速多少？
 6. 低位权重量化后困惑度变化很小，复杂请求仍出错。如何判断是否量化导致？
+7. 一张 65536 项的八维码本给每个向量一个 16 位索引，每个权重平均几位？只看码本误差能判断服务提速吗？
+8. 表 3 中的 33.52% 能否解释成 Smooth-SwiGLU 相对把输出保留为 BF16 的提速？如何在长训练中定位差异？
 
 <details>
 <summary>参考答案</summary>
@@ -216,5 +260,7 @@ I-quant 的非均匀码表把更多等级放到权重密集处。讲义用 IQ4_N
 4. 32 Ki tokens 是 10 GiB，128 Ki tokens 是 40 GiB，多 30 GiB。换 FP8 后的理想 KV 是 20 GiB。需要量化后的实际内存开销和长上下文任务的质量数据，以及符合业务延迟要求的压力测试。
 5. 新时间 $4+6/4+0.8=6.3$ ms，所以端到端约 $10/6.3=1.59$ 倍。
 6. 固定原始模型、harness、解码设置与任务，拿同一输入对照。先按长短、结构化参数、多步工具链等分桶，定位第一处分歧，再只恢复一项精度，例如 KV，复跑同一组任务。平均困惑度用来发现分布变化，最终用任务证据判定影响。
+7. 索引部分是 $16/8=2$ 位。查表、恢复符号与平移、旋转、元数据和内核效率都可能改变实际速度，还要对照相同质量下的吞吐。
+8. 33.52% 对比的是全 BF16 基线。与仅将 SwiGLU 输出保留在 BF16 的方案相比是 $16.89/16.07-1\approx5.1\%$。固定优化器精度等设置，从同一检查点比较激活峰值、超出量化范围的次数和损失轨迹。
 
 </details>

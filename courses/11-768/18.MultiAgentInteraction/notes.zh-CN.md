@@ -56,6 +56,8 @@ $$
 
 $s_t$ 是环境状态，$a_t^i$ 是第 $i$ 个执行者的行动，$o_t^i$ 是其可见观察，$r_t^i$ 是其反馈。这个同步记号帮助理解共同影响，不要求所有真实系统同时行动；异步实现还需记录事件顺序。各方的观察和奖励也未必相同。
 
+对照[多智能体强化学习教材第 78–80 页 §3.4](references/Multi-Agent_Reinforcement_Learning_Foundations_and_Modern_Approaches.pdf#page=78)，部分可观测随机博弈允许观察还依赖上一步的联合动作。上式把产生观察所需的上下文概括进当前状态，省略了这一依赖。比如审查者只看得到最新报告，未必知道两人刚刚先后改了同一个数字。若要判断谁覆盖了谁，需要把提交顺序和版本也放入可读记录。
+
 后端类比：多个服务修改同一业务对象，谁先提交会影响别人读取什么。Agent 又多了一层语义决定：它可能根据刚读到的情况改变目标、解释或后续动作。
 
 ### 1.2 本课的三种用途不能混在一起
@@ -80,7 +82,15 @@ $s_t$ 是环境状态，$a_t^i$ 是第 $i$ 个执行者的行动，$o_t^i$ 是�
 
 讲义 [pp.5–6](lecture-18-multi-agent-systems.pdf#page=5) 从 role-based decomposition 讲到 ChatDev：设计、编码、代码审查、测试等阶段由相应角色对话，前一阶段的产物进入下一阶段。这里固定的是职责与交接流程，不能仅凭角色名称推断能力提高。
 
-把这张图用于工程设计时，可以要求角色对应可观察差别：需求维护者产出需求，设计者固定接口，执行者产生实现，验证者依据规则核验。这是由职责分解得到的工程建议。只在 system prompt 中写“你是资深专家”，没有改变信息、工具和检查依据，能力差异可能很小。
+![Vicuna-13B 在四类 MMLU 任务和若干子任务上的角色提示对照](figures/role-prompts-mmlu.png)
+
+**只改角色提示会怎样？** [In-Context Impersonation 第 5–7 页图 3](references/In-Context_Impersonation_Reveals_Large_Language_Models_Strengths_and_Biases.pdf#page=5)用 Vicuna-13B 做 MMLU 选择题，比较中性身份、其他领域专家、同领域其他专家和本题对应的专家。上排四个领域里，最后一类平均准确率都最高。再看下排的高中宏观经济学，几根柱都靠近随机猜测的虚线。这说明提示可以改变已有知识的使用方式，却不能保证每个子任务都受益。实验只有一个答题者，不能据它推断增加角色数量的收益。
+
+**交接流程又改变了什么？** 在[ChatDev 第 5–6 页](references/ChatDev_Communicative_Agents_for_Software_Development.pdf#page=5)的代码补全、审查和测试环节，接收指令的一方可以先反问，再根据澄清结果交付。假设测试人员说“空输入处理不对”，程序员可以追问“只含空格也算空吗”，再写拒绝全空格并保留正常姓名的测试。这样，两方传递的是能改变实现的条件。
+
+![ChatDev 各阶段截断、移除澄清和移除角色设置的消融](figures/chatdev-ablations.png)
+
+[第 7 页表 4](references/ChatDev_Communicative_Agents_for_Software_Development.pdf#page=7)采用 ChatGPT-3.5、温度 0.2 和 Python 3.11.4 执行反馈。先看 Executability 列，完整流程为 0.88，去掉主动澄清（CDH）为 0.84，去掉系统提示中的角色设定为 0.58。这是两次分别移除组件的实验。再比较补全后就停和跑到测试阶段，完整性从 0.625 降到 0.56，可执行性却从 0.74 升到 0.88。完整性在此只检查是否还留有占位代码，填完函数体不能保证软件跑得起来。
 
 以教学案例“解释三家公司利润变化”为例，把角色分为行业专家、财务专家和审查专家之前，先决定他们分别交付什么。若三个角色都读取同一段摘要并写一段看法，系统仍可能只有同一份信息的三次改写。
 
@@ -382,15 +392,15 @@ p.30 的对照图说明，仅优化任务成功，与加入上述交互奖励，
 
 教学案例：研究助手主动提醒“缺少上期可比说明”可能有用；不断打断用户、追问无关偏好则没有价值。实际奖励还要检查误触发、干扰、错误确定性与权限。用户一句“我喜欢简短回复”也不能被误用成可以删掉关键证据或限制条件。
 
-## 10. 模拟器坍缩：训练分数越来越高，真实协作却变差
+## 10. 模拟器坍缩与训练伙伴之外的泛化
 
 ### 10.1 固定模拟器会塑造策略所见的世界
 
-![固定模拟伙伴下训练奖励、留出伙伴奖励与策略熵的曲线](figures/fixed-simulator-collapse.png)
+![固定模拟伙伴下训练奖励、评测组奖励与策略熵的曲线](figures/fixed-simulator-collapse.png)
 
-**读图。** 同色的三条曲线共享一个训练设定。训练奖励上升时再看中间的留出曲线和右侧熵，检查策略是否只适应了训练伙伴。 [讲义，实际 PDF 第 31 页](lecture-18-multi-agent-systems.pdf#page=31)
+**读图。** 同色的三条曲线共享一个训练设定。训练奖励上升时再看中间的评测曲线和右侧熵，检查策略是否只适应了训练伙伴。 [讲义，实际 PDF 第 31 页](lecture-18-multi-agent-systems.pdf#page=31)
 
-讲义 [p.31](lecture-18-multi-agent-systems.pdf#page=31) 并排画出训练奖励、留出伙伴奖励和策略熵：训练分数上升，并不保证留出表现持续上升。参见 [Simulator Collapse pp.1–3](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=1)。
+讲义 [p.31](lecture-18-multi-agent-systems.pdf#page=31) 并排画出训练奖励、评测组奖励和策略熵：训练分数上升，并不保证评测表现持续上升。参见 [Simulator Collapse pp.1–3](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=1)。
 
 一个冻结的用户模型可能总是耐心配合、总用相似表达、总在固定问题之后泄露关键要求。训练中的 Agent 可以学会利用这种模式，减少自己的策略多样性，却未学会面对陌生用户。
 
@@ -401,9 +411,17 @@ p.30 的对照图说明，仅优化任务成功，与加入上述交互奖励，
 讲义 [p.32](lecture-18-multi-agent-systems.pdf#page=32) 与原文提出：
 
 - **Verbalized Sampling：**在每个模拟器回复回合生成带概率的多个候选，再从这个显式分布抽样。它改变模拟器的生成方式，不更新模拟器权重；这里的 inference-time 指训练 rollout 中的模拟器生成阶段，不是只在最后部署时打开一个开关。不能简单等同于把温度调高。
-- **Population Co-Training：**训练时让策略面对一组可更新的模拟器，减少只利用单一伙伴模式的机会。
+- **Population Co-Training：**训练时持续更新一个模拟器，将最近 5 个检查点放入队列，每次均匀抽取其中一个作为伙伴。这样能减少只利用单一版本的机会。
 
-两者都要用未参与优化的伙伴和真实用户评价。训练池增大不等于代表了所有用户，联合训练还可能形成新的共同捷径。来源中的最大改进数字不能离开基线、数据集和人类实验条件使用；本篇重点保留机制与诊断路径。
+![固定伙伴训练、显式抽样与联合训练在不同任务上的最佳检查点](figures/simulator-peak-scores.png)
+
+读[Simulator Collapse 第 8–9 页表 1 及 §4.1–4.2](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=8)，固定 Qwen3-4B-Instruct，沿 Retail 一列比较。单一模拟器训练的最佳成功率为 46.1%，显式生成候选再抽样为 55.5%，单个伙伴联合训练为 60.5%，从近期模拟器检查点池里轮换伙伴并联合训练为 62.2%。联合训练让策略和伙伴用同一条交互轨迹、各自的目标更新。论文对齐了策略的优化步数，额外更新模拟器仍会增加计算成本。
+
+**最佳检查点和训练末尾要分开看。** 单一模拟器训练的策略也能短暂超过 40.4% 的基线，随后回落。评测组里的六个模拟器，三个兼用于训练与评测，三个只用于评测。各方法实际接触的伙伴不同，例如单一冻结组只用 GPT-5-mini，固定轮换组才用三个。见[附录第 24–25 页表 5、7](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=24)。
+
+选择检查点的口径在原文中有出入。第 8 页 §4.1 说按整个评测组的平均分选择最佳检查点，[第 25 页附录 C.4](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=25)却说只用于评测的模型不参与选择。这里保留表 1 的报告值，无法据此确定哪些模型参与了挑选。要验证对陌生伙伴的泛化，可以事先固定一组只用于最终报告的伙伴。
+
+[第 10 页表 3](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=10)另做真人实验，每个实验条件有 40 位参与者。在 $\tau^2$-bench 上，单一模拟器训练与普通联合训练的任务平均得分分别是 0.43 和 0.70。[第 29 页附录 E](references/One_Frozen_Simulator_Is_Not_Enough_Simulator_Collapse_in_Multi-Agent_RL.pdf#page=29)说明它综合了动作匹配、数据库状态和信息传递，允许部分得分。正文称只用零售任务，附录却写了 15 个零售和 15 个航空场景轮流分配。因此这里不把该成绩归为纯零售结果，也不把它与表 1 的零售成功率直接相减。
 
 工程诊断：若训练奖励涨、留出下降、提问和行动类型越来越单一，应先检查模拟器与奖励，不要立即增加训练轮数。训练集与评测集应按要检验的泛化目标，在用户类型、伙伴模型、任务或时间上设置相应留出边界。
 

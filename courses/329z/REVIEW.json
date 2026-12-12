@@ -3,7 +3,7 @@
   "review_date": "2026-12-12",
   "current_review_standard_version": "2026-12-03",
   "standard": "以主讲义问题链组织完整中文教学，串联指定阅读与辅助参考；主讲义全文阅读，实际PDF页序，高风险数字/公式/版本复核；最终全文复读，逐篇绑定原文和最终笔记SHA-256。",
-  "scope": "17 篇完整讲解、2 篇录像导读。第 1、2、9、11、12、15、18 课补充关键机制、原图和实验条件后，复读各篇全文并重点回查改动涉及的讲义与原文。逐篇的 content_review_sha256 记录主讲义全文审核版本，本次复核范围和最终讲解哈希见 latest_update_review。其余课保留各自的内容审核范围与时间。",
+  "scope": "17 篇完整讲解、2 篇录像导读。第 1、2、6、9、11、12、15、18 课补充关键机制、原图和实验条件后，复读各篇全文并重点回查改动涉及的讲义与原文。逐篇的 content_review_sha256 记录主讲义全文审核版本，本次复核范围和最终讲解哈希见 latest_update_review。其余课保留各自的内容审核范围与时间。",
   "documents": [
     {
       "note": "courses/329z/1.IntroductionWhatAreAgenticSystems/notes.zh-CN.md",
@@ -615,7 +615,7 @@
       "note": "courses/329z/6.AgentDesignPatternsScaffolds/notes.zh-CN.md",
       "lesson": 6,
       "status": "passed",
-      "final_sha256": "3cbc897f9e9eba2beebb5b5fb063bc20a3b6df7e79ece76e687ca931553f80a3",
+      "final_sha256": "e2b0416b47d324382c1b31798007a1bfee72a6839c19bb03a7e85189b08be304",
       "reviewed_at": "2026-11-01T00:57:02.042943+00:00",
       "content_review_sha256": "ea314d9d1ffd74eef45355a68550f73d8e5aed1404b21ec3bc078abb4f9238e1",
       "coverage": "Passed: full source-led first review, complete post-edit second reading with further corrections, complete clean third reading. No remaining substantive issue found within declared source scope.",
@@ -649,34 +649,53 @@
       ],
       "review_type": "Primary agent source/content review; no new independent-agent review claimed",
       "latest_update_review": {
-        "date": "2026-12-03T11:11:27+08:00",
+        "date": "2026-12-12T09:58:23+08:00",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "ea314d9d1ffd74eef45355a68550f73d8e5aed1404b21ec3bc078abb4f9238e1",
-        "sha256": "3cbc897f9e9eba2beebb5b5fb063bc20a3b6df7e79ece76e687ca931553f80a3",
-        "coverage": "本轮局部复核。通览主讲义页主题，重点从 PDF pp.47–54 对照正文 §6.3。补充 ReWOO 的计划与执行边界、LLMCompiler 的依赖调度、流式执行、重规划触发与报告表的 ReAct 对照口径。用 Python 复算并行算例。未重新完成整课逐页语义审查。",
+        "previous_sha256": "3cbc897f9e9eba2beebb5b5fb063bc20a3b6df7e79ece76e687ca931553f80a3",
+        "sha256": "e2b0416b47d324382c1b31798007a1bfee72a6839c19bb03a7e85189b08be304",
+        "coverage": "通读讲义可提取的正文。§5–7 及自测 11–12 复核 Reflexion 的共同职业示例、HotpotQA 记忆消融、MBPP 内部测试误判，以及 CodeAct 的手机比价、多工具和单次调用对照。",
         "sources_read": [
           {
             "path": "courses/329z/6.AgentDesignPatternsScaffolds/slides/lecture06.pdf",
-            "scope": "通览页主题，核对实际 PDF pp.47–54 的计划、图调度与性能表。",
+            "scope": "实际 PDF 第 1–86 页可提取文字，重点第 37–46 页实验及第 47–54 页重规划边界。",
             "sha256": "a2eea4d443d8667bbfdbb972af52ff00f41d9769b8f3e41ab08c61016aa85133",
             "visually_checked_pdf_pages": [
-              51,
-              52
+              39,
+              40,
+              44,
+              45,
+              46
+            ]
+          },
+          {
+            "path": "courses/329z/6.AgentDesignPatternsScaffolds/readings/Reflexion_Language_Agents_with_Verbal_Reinforcement_Learning.pdf",
+            "scope": "v4 第 6–8 页 §4.2–4.3、图 4(a)(c)、表 1–2，重试、给定上下文、情景记忆与误判分母。",
+            "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+            "visually_checked_pdf_pages": [
+              7
+            ]
+          },
+          {
+            "path": "courses/329z/6.AgentDesignPatternsScaffolds/readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf",
+            "scope": "v4 第 4–5 页 §2.2–2.3、表 2–3，API-Bank Level 1、M3ToolEval 的停止条件、成功率与平均交互轮数。",
+            "sha256": "749a45e36cf89fc7e1b701a2a72f6609ce8d3697577ceb0fff5ce9339ce8539e",
+            "visually_checked_pdf_pages": [
+              5
             ]
           }
         ],
         "external_sources_read": [
           {
             "url": "https://arxiv.org/html/2312.04511v3",
-            "scope": "回查 §§3.1–3.4、4.2、5.1、5.3、Table 1、Appendix D。"
+            "scope": "沿用此前核查的 LLMCompiler §§3.1–3.4、4.2、5.1、5.3、Table 1、Appendix D，本次未重新访问。"
           }
         ],
-        "reread_result": "复读本轮修改及相邻正文，核对示例的因果步骤、引文位置和源材料的适用范围。",
+        "reread_result": "修订后两遍全文复读。核对贯穿案例、图注、前后文与自测，复算 8 个百分点、916.30 美元、20 次工具调用及代码相对 JSON 与文本的两组差值。确认正文已区分原论文行文与表列数值。未发现尚需修改的问题。",
         "remaining_issues": [],
         "figure_review": {
-          "date": "2026-12-03T11:38:39+08:00",
-          "scope": "从归档 PDF 渲染和裁剪正文所需的流程图、实验图或表格，目视核对表头、坐标、图例和示意结构。补充中文读图说明和原页链接。 第二遍补上正文点名的部分图表，并检查读图说明和原页。",
-          "previous_sha256": "9dcf87cce694164d73ea20bf36934200d53060c9dabdd538f5f68fa5b181a8d6",
+          "date": "2026-12-12T09:58:23+08:00",
+          "scope": "清单保留已有图的来源与哈希。逐张查看本次新增图的裁剪、坐标、图例、表头和流程箭头，核对中文解说与原件实际页码。",
+          "previous_sha256": "3cbc897f9e9eba2beebb5b5fb063bc20a3b6df7e79ece76e687ca931553f80a3",
           "figures": [
             {
               "path": "courses/329z/6.AgentDesignPatternsScaffolds/figures/lecture-06-p024-storm-composition.png",
@@ -719,6 +738,24 @@
               "source_pdf": "courses/329z/6.AgentDesignPatternsScaffolds/slides/lecture06.pdf",
               "pdf_page": 68,
               "sha256": "4009b9b2c6b2891b122a01ce8da6a65c5a7569115fe89ba75451dea4daaa54e8"
+            },
+            {
+              "path": "courses/329z/6.AgentDesignPatternsScaffolds/figures/lecture-06-p040-reflexion-memory.png",
+              "source_pdf": "courses/329z/6.AgentDesignPatternsScaffolds/slides/lecture06.pdf",
+              "pdf_page": 40,
+              "sha256": "a40fe5032d4d34e8b842d1f3d8539d7d41c13fd3ff8575c4076c1bd3ef20baca"
+            },
+            {
+              "path": "courses/329z/6.AgentDesignPatternsScaffolds/figures/lecture-06-p046-codeact-turns.png",
+              "source_pdf": "courses/329z/6.AgentDesignPatternsScaffolds/slides/lecture06.pdf",
+              "pdf_page": 46,
+              "sha256": "34ae0cb93067eb69c42e2bce0a5580d631c2b55b20be4c2d1919eb927a57c3d5"
+            },
+            {
+              "path": "courses/329z/6.AgentDesignPatternsScaffolds/figures/paper-p005-codeact-actions.png",
+              "source_pdf": "courses/329z/6.AgentDesignPatternsScaffolds/readings/Executable_Code_Actions_Elicit_Better_LLM_Agents.pdf",
+              "pdf_page": 5,
+              "sha256": "93f674825d7edab16ebd8a4e158f904e81a6002d9a83ec48ed6199516e10fc3d"
             }
           ]
         }
@@ -924,7 +961,7 @@
       "note": "courses/329z/9.Optimization/notes.zh-CN.md",
       "lesson": 9,
       "status": "passed",
-      "final_sha256": "402499e5394d0e0ccf9478b7f99f7e0d93ee33ddb703c0e5bca4a16f73652eea",
+      "final_sha256": "af5c6f8963343f18d76fa6d53628e9febc412373a35af7938bcfef0bfee25652",
       "reviewed_at": "2026-11-01T00:57:02.042943+00:00",
       "content_review_sha256": "bae084e5c3b8bb716671230b9009f60f041ecb815fb5bf0a30e59ee50300ae73",
       "coverage": "Passed: full source-led first review, complete post-edit second reading with further corrections, complete clean third reading. No remaining substantive issue found within declared source scope.",
@@ -954,7 +991,8 @@
         "courses/329z/9.Optimization/references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf": "a81c71fa0cd15506642092790d854347f030c29ee1d6aa643b55aa51348e6869",
         "courses/329z/9.Optimization/references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf": "13ff4abe0c7ad4a7dd3b4876d19a8bf940e39e70dabbf06065aa774a6c3457de",
         "courses/329z/9.Optimization/references/Qwen3_Technical_Report.pdf": "84a5e2b1fa04bb774bf12ae606d1e6d9dd2147ed2ebe78a4cfeb91ba380ffdd5",
-        "courses/11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf": "0ce7e6e5fe8e3d68c3cc134f97ff89e50ce0f484a9d5442279838e299433981a"
+        "courses/11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf": "0ce7e6e5fe8e3d68c3cc134f97ff89e50ce0f484a9d5442279838e299433981a",
+        "courses/11-768/8.SupervisedFineTuning/references/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4"
       },
       "source_binding_scope": "累计绑定的来源版本；本次内容审核实际阅读范围以 sources_read 为准，不表示所有绑定原文均重新全文阅读。",
       "reread_result": "Passed: full source-led first review, complete post-edit second reading with further corrections, complete clean third reading. No remaining substantive issue found within declared source scope.",
@@ -966,20 +1004,28 @@
       ],
       "review_type": "Primary agent source/content review; no new independent-agent review claimed",
       "latest_update_review": {
-        "date": "2026-12-12T09:28:38+08:00",
+        "date": "2026-12-12T09:58:23+08:00",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "a742506c106e5c4a65008dc68928ffbd74682ec18fa3e40658c5eaa4e004ee10",
-        "sha256": "402499e5394d0e0ccf9478b7f99f7e0d93ee33ddb703c0e5bca4a16f73652eea",
-        "coverage": "§10.2、§13.2 和自测 11 复核 Qwen3 的后训练路径、共同起点、追加成本及两张学习曲线的横纵轴。",
+        "previous_sha256": "402499e5394d0e0ccf9478b7f99f7e0d93ee33ddb703c0e5bca4a16f73652eea",
+        "sha256": "af5c6f8963343f18d76fa6d53628e9febc412373a35af7938bcfef0bfee25652",
+        "coverage": "通读讲义可提取的正文。复核 §5.1 的 OPRO 模型分工、§9.3 的训练流程与 PPO 对照、§11 的 DGM 父代选择及分支消融、自测 12–13。同日还检查了 §10.2、§13.2 和自测 11 的 Qwen3 蒸馏成本及学习曲线。",
         "sources_read": [
           {
             "path": "courses/329z/9.Optimization/slides/lecture09.pdf",
-            "scope": "复核讲义实际 PDF 第 101、102、103、119、120 页的原图及条件。",
+            "scope": "第 1–125 页可提取文字。重点核查第 3、24–25、94–95、107–109 页原图，同日还核对了第 101–103、119–120 页。",
             "sha256": "f2e56f94091f79d314f1e1650a30fc1c15f55059777fafdfa80bb5ba7f4b8606",
             "visually_checked_pdf_pages": [
+              3,
+              24,
+              25,
+              94,
+              95,
               101,
               102,
               103,
+              107,
+              108,
+              109,
               119,
               120
             ]
@@ -998,14 +1044,33 @@
             "path": "courses/11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf",
             "scope": "v1 图 1、脚注，第 2 页，七任务平均、子集与框架。",
             "sha256": "0ce7e6e5fe8e3d68c3cc134f97ff89e50ce0f484a9d5442279838e299433981a"
+          },
+          {
+            "path": "courses/329z/9.Optimization/references/Large_Language_Models_as_Optimizers.pdf",
+            "scope": "OPRO v3 实际第 1 页表 1，GSM8K 零样本准确率和作答、提案模型的分工。",
+            "sha256": "61c8493c964f6d4436f69ae63ff52d3a91540708e9387615f3a8f034bab081c0"
+          },
+          {
+            "path": "courses/11-768/8.SupervisedFineTuning/references/DeepSeek-R1_Incentivizing_Reasoning_Capability_in_LLMs_via_Reinforcement_Learning.pdf",
+            "scope": "复用 CMU 第 8 课 DeepSeek-R1 v2（86 页）。核对第 1、6–8、15–16 页的版本、图 2 流程、图 3–4 及 MATH 实验的实际模型与 GAE 参数。",
+            "sha256": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4"
+          },
+          {
+            "path": "courses/329z/9.Optimization/references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf",
+            "scope": "DGM v3 第 4–8、24–26、28 页。§3–4、图 2–3、表 1、附录 C.2–C.3，核对三种基线、两种题集、分支与抽样口径。",
+            "sha256": "13ff4abe0c7ad4a7dd3b4876d19a8bf940e39e70dabbf06065aa774a6c3457de",
+            "visually_checked_pdf_pages": [
+              7,
+              25
+            ]
           }
         ],
-        "reread_result": "完成修订后两遍全文复读，检查前后文、示例、图注、适用边界与自测。区分 GPU 小时、任务运行次数与 SFT 轨迹数，复算 AIME、GPQA 和训练阶段成本的差异。未发现尚需修改的问题。",
+        "reread_result": "修订后两遍全文复读。核对图文、上下文与自测，复算 OPRO 8.4 个百分点、DGM 等分父版本权重比和分阶段题量。核对 MIT 第 5 课相同来源的口径。Polyglot 一条消融曲线的终点与同版表 1 不符，已并列注明，未据此推算精确差值。未发现尚需修改的问题。",
         "remaining_issues": [],
         "figure_review": {
-          "date": "2026-12-12T09:28:38+08:00",
-          "scope": "清单保留现有图片的绑定。本次逐张查看新增图的裁剪、坐标轴、图例与标注，复核图注指向的实际页码。",
-          "previous_sha256": "a742506c106e5c4a65008dc68928ffbd74682ec18fa3e40658c5eaa4e004ee10",
+          "date": "2026-12-12T09:58:23+08:00",
+          "scope": "清单保留已有图的来源与哈希。逐张查看本次新增图的裁剪、坐标、图例、表头和流程箭头，核对中文解说与原件实际页码。",
+          "previous_sha256": "402499e5394d0e0ccf9478b7f99f7e0d93ee33ddb703c0e5bca4a16f73652eea",
           "figures": [
             {
               "path": "courses/329z/9.Optimization/figures/lecture-09-p018-prompt-order-results.png",
@@ -1066,6 +1131,36 @@
               "source_pdf": "courses/329z/9.Optimization/slides/lecture09.pdf",
               "pdf_page": 120,
               "sha256": "d8cb9a17ee5968dbbb350197b1f21e9501139e3f3c0e56c546772915c999be00"
+            },
+            {
+              "path": "courses/329z/9.Optimization/figures/lecture-09-p109-dgm-ablations.png",
+              "source_pdf": "courses/329z/9.Optimization/slides/lecture09.pdf",
+              "pdf_page": 109,
+              "sha256": "56b36896e2bee0b46eb7927648bb2fcd84018aff2ebf80ee633dd35d037ab79a"
+            },
+            {
+              "path": "courses/329z/9.Optimization/figures/paper-p007-dgm-lineage.png",
+              "source_pdf": "courses/329z/9.Optimization/references/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf",
+              "pdf_page": 7,
+              "sha256": "27eab6d10bee91b617ea15143de694c81a24e1a5f28aaf2e280c7a483c8d1b39"
+            },
+            {
+              "path": "courses/329z/9.Optimization/figures/lecture-09-p025-opro-scorer.png",
+              "source_pdf": "courses/329z/9.Optimization/slides/lecture09.pdf",
+              "pdf_page": 25,
+              "sha256": "1b8e8701fb47c6d71c2194f3cc1911bced7cbdbd8b8b30e8d3274a9ebd626a7f"
+            },
+            {
+              "path": "courses/329z/9.Optimization/figures/lecture-09-p094-r1-training.png",
+              "source_pdf": "courses/329z/9.Optimization/slides/lecture09.pdf",
+              "pdf_page": 94,
+              "sha256": "eafb41101cd2d637236ca544893ab60e8a55892e53fd82aae3d1e1475fc2ae85"
+            },
+            {
+              "path": "courses/329z/9.Optimization/figures/lecture-09-p095-ppo-grpo-math.png",
+              "source_pdf": "courses/329z/9.Optimization/slides/lecture09.pdf",
+              "pdf_page": 95,
+              "sha256": "9680325ba1c086ace3013c36c2fe21d667e6fc4737a2d0948b0813a248341251"
             }
           ]
         },

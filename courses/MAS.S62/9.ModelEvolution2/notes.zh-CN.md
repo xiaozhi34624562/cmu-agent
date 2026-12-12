@@ -607,7 +607,35 @@ Table 3 中去掉重复惩罚或难度过滤都会影响结果，提示任务分
 - **Self-Challenging Language Model Agents** 让 Challenger 先在已有工具环境中亲自尝试，再提交指令、检查函数、示范解和应被拒绝的常见失败方案。四项一起测试更容易发现“题目看起来合理但无法执行”或“检查认不出错误”的候选。训练所学的是已有环境中的多步行动，这一思路接到第 11 周的可执行训练环境。[论文 §4.1–4.2、图 1](readings/Self-Challenging_Language_Model_Agents.pdf#page=4)
 - **Goedel-Code-Prover** 讨论已经形式化的程序验证怎样从完整目标分出子引理，再由证明器逐一确认。它补足的是验证与搜索环节，具体训练设置和推理预算见第 12.4 节。[论文 §2–5](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf#page=2)
 
-同页其他参考扩展了环境接口和持久状态。STP 把 Lean 猜想和证明交替纳入训练，由证明内核提供可检查的信号。Skill Self-Play 中技能控制器维护技能库。对应资料见文末。第 42 页接着问，求解失败能表示难度，却怎样区分真正有用和只碰巧卡住 solver 的题？
+**同样是自博弈，究竟和谁比较？** 讲义第 41 页中，AZR 的 50.4 与 AceCoder-Rule 的 44.3 都取 Coder 行，两者相差 6.1 分，训练数据和流程也不同。R-Zero 的 49.93 对 45.01 则把 Qwen3-4B 的求解者都拿去训练，只让对照组用未训练的出题者。这 4.92 分与前文相对未训练基座的 7.36 分回答不同问题。[课堂第 41 页](slides/lec7%20-%20self%20play.pdf#page=41) · [AZR，第 9 页](readings/Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf#page=9) · [R-Zero，表 1，第 5 页](readings/R-Zero_Self-Evolving_Reasoning_LLM_from_Zero_Data.pdf#page=5)
+
+![Language Self-Play 图 3，在 AlpacaEval 的五个子集与总体上比较训练顺序](figures/lsp-p008-fig3.png)
+
+看右端 OVERALL 一组。实验用 Llama-3.2-3B-Instruct 作起点，评测时让 Llama-4-Maverick 比较各模型与原始基座的回答。先比较不使用训练题库的两种方案。去掉质量奖励的 LSP-Zero 胜率为 32.0%，加上它的 LSP 为 36.4%。再看有 Alpaca 训练数据时的对照。只做 RL 得到 38.8%，先 LSP 再做 RL 的浅蓝柱达到 39.5%。讲义说的 0.7 个百分点是叠加训练相对只做 RL 的差距。换到 Vicuna 一组，浅蓝柱只有 26.2%，还低于只做 RL 的 32.5%。因此不能把总体均值的差距读成所有任务都更适合先自博弈。[LSP，图 3 与 §5.1，第 8–9 页](readings/Language_Self-Play_For_Data-Free_Training.pdf#page=8)
+
+**示范解都能通过，为什么还要准备失败方案？** 看 Self-Challenging Agents（SCA）把任务写成代码的做法，论文称之为 Code-as-Task（CaT）。假设用户要换货，检查函数却只看原商品是否已退回。正确换货能过，只退不换也能过。再加一条“只退不换应失败”的用例，才暴露出检查函数没有验证换货这一步。这是按原文零售例子作的教学推演。[SCA，第 4 页，图 2](readings/Self-Challenging_Language_Model_Agents.pdf#page=4) · [第 8 页，人工标注](readings/Self-Challenging_Language_Model_Agents.pdf#page=8)
+
+![SCA 图 4，四种生成方案的任务通过率与人工复查的轨迹类别](figures/sca-p008-fig4.png)
+
+先看各图标题下的括号，分母是各方案生成的候选任务。只要求检查代码能运行，图 b 留下 47.7%。加上示范解必须通过，图 c 留下 9.5%。再要求失败方案都被拒绝，图 d 留下 5.2%。然后看柱高，分母已换成每种方案各自通过筛选后抽查的 50 条 Retail 轨迹。TP、TN 是判对的成功和失败。FP 表示没满足要求却得了奖励，FN 包括题目本身做不到却给了零分的情况。[SCA，§5.3，第 7–8 页，图 4](readings/Self-Challenging_Language_Model_Agents.pdf#page=8)
+
+从 b 到 c，FN 减少了，FP 反而急剧增加。过于宽松的检查器很容易放行示范解，也就更容易通过这道筛选。到 d，抽查中没再看到 FP，仍有 FN。例如只说“把我最近的一笔订单退掉”，缺了判断是哪一笔订单的信息。反例能查出验收条件太松，解决指令缺失还需要澄清或改题。
+
+**解题轨迹由谁提供？** 表 1 两组都用固定的 Llama-3.1-8B-Instruct 出题，各生成 800 道合成任务、收集 1.2 万条离线轨迹。自改进组由 8B 自己尝试，按检查结果保留成功轨迹做拒绝微调。蒸馏组让 8B 学习 70B 的全部示范轨迹，连失败的也保留。作者在初步实验中发现，强教师出错后的反思也可能对学生有用。四个环境的平均 pass@1 从 8B 零样本的 12.0% 到自改进的 23.5%，蒸馏组达到 32.2%。前者提升 11.5 个百分点，后者额外用到了强教师。每个环境的 pass@1 按四次独立试验求平均，表里的 pass@4 才度量四次中至少成功一次。[SCA，第 5 页，§4.3](readings/Self-Challenging_Language_Model_Agents.pdf#page=5) · [第 6 页，§5.2 与表 1](readings/Self-Challenging_Language_Model_Agents.pdf#page=6)
+
+讲义这里写的提升却是 10.6 个百分点。回到表 1 的 Self-Improve 两行，PAE 直接看接口文档等初始信息出题，再让同一模型读解题轨迹、判断成败。它也用合成任务训练 8B，平均 pass@1 为 12.9%。所以 $23.5-12.9=10.6$。要判断换一套出题和验证流程有多少帮助，这个参照比完全不训练的基座更合适。[课堂第 41 页](slides/lec7%20-%20self%20play.pdf#page=41) · [SCA，表 1，第 6 页](readings/Self-Challenging_Language_Model_Agents.pdf#page=6)
+
+#### 12.3.5 出题者下一轮记住什么
+
+**STP 留下哪些猜想？** 从已经证明的定理抽出一条用过的引理，生成新猜想，再让证明器尝试多次。训练猜想生成器时，要求至少有一份正确证明用到这条引理，经验通过率在 $(0,1/4]$。比如试 8 次，成功 1 次或 2 次才满足难度条件。研究者还去掉一部分陈述很长、证明却很短的题，并重新加权保持多样性。训练证明器时则从最近三轮中取正确证明，对应题目的通过率要低于一半。两个角色学的对象不同，门槛也不同。[STP v4，第 5–6 页](references/STP_Self-play_LLM_Theorem_Provers_with_Iterative_Conjecturing_and_Proving.pdf#page=5)
+
+![STP 图 2，在 LeanWorkbook 训练集上累计证明过的命题比例](figures/stp-p003-fig2.png)
+
+横轴数生成过的证明，纵轴数训练集中曾经成功证明过的命题占比。同一道题成功十次也只计一道。红线延伸到约 2.41 亿份证明时，累计比例为 28.5%。讲义第 41 页列的是 26.3%，与本地 v4 的数字不一致，来源没有说明差异原因。两份材料提到的 13.2% 来自此前工作，图中的蓝线是作者另跑的专家迭代对照。要评估新题单次答对的机会，还得另外测留出集 pass@1。[课堂第 41 页](slides/lec7%20-%20self%20play.pdf#page=41) · [STP，图 2 与正文，第 3 页](references/STP_Self-play_LLM_Theorem_Provers_with_Iterative_Conjecturing_and_Proving.pdf#page=3) · [实验设置，第 7 页](references/STP_Self-play_LLM_Theorem_Provers_with_Iterative_Conjecturing_and_Proving.pdf#page=7)
+
+**Skill Self-Play 保留出题技能。** 一路按已有技能出题，另一路自由探索。先查题目是否合法，再按求解成功率离一半有多近排序，两路各选一部分给求解者训练。无效任务的失败轨迹用来修订技能，总是出简单题的技能会被移出活跃库，探索中找到的好题则用来归纳新技能。[Skill-SP，第 4–6 页，式 2、算法 1](references/Skill_Self-Play_Pushing_the_Frontier_of_LLM_Capability_with_Co-Evolving_Skills.pdf#page=4)
+
+工具调用实验按 avg@8 报告。看 Qwen3-4B-Instruct 行，基座、无技能引导的自博弈和 Skill-SP 的总分依次为 60.2、64.1、66.7。相对基座多了 6.5 分，相对也做自博弈的对照只多了 2.6 分。讲义的 2.8–6.5 分取 Qwen 和 Granite 各自的基座作参照。下一步就要问，除了把难度维持在合适的区间，怎样直接测出学生从这些题学到了多少？[课堂第 41–42 页](slides/lec7%20-%20self%20play.pdf#page=41) · [Skill-SP，表 1，第 7 页](references/Skill_Self-Play_Pushing_the_Frontier_of_LLM_Capability_with_Co-Evolving_Skills.pdf#page=7)
 
 ### 12.4 协作式自博弈：把“难”改成“学了有用”
 
@@ -745,6 +773,7 @@ python3 examples/learning_signals.py
 12. 同一批 100 条候选经独立验收后发现有 30 条正确。过滤器接受了 24 条正确候选和 7 条错误候选。通过率、精度和召回率分别是多少？
 13. 两组自博弈题集命中率一样，怎样判断哪批更值得放进训练？
 14. 同题 best-of-16 提升后，怎样判断这个收益确实已写进权重？
+15. SCA 的完整筛选只留下 5.2%，能据此说解题成功率只有 5.2% 吗？为什么还要查失败方案？
 
 **参考答案：**
 
@@ -762,6 +791,7 @@ python3 examples/learning_signals.py
 12. 通过率 31%，精度约 77.4%，正确候选召回率 80%。看通过率一个数字无法判断数据是否更干净。
 13. 同一起点与训练预算下分别更新学生，对独立的开发题测进步，再做最终留出核验。否则只知道两个集合当时同样难。
 14. 比较原模型单次、原模型 best-of-16 和更新后单次的真实正确率。用独立题目和同一验收标准判断单次是否获益，并保留跨题表现和实际计算开销。
+15. 5.2% 衡量出题者生成的任务有多少能通过筛选。示范解能通过只说明检查器接受了一个正确结果，还需用“只退不换”等反例检验它是否会放过错误结果。
 
 ## 来源与阅读路径
 
@@ -774,7 +804,7 @@ python3 examples/learning_signals.py
 | [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](readings/Absolute_Zero_Reinforced_Self-play_Reasoning_with_Zero_Data.pdf) | v3；正文 pp.1–14，算法/执行检查/提示及失败实验见 pp.23–28、34、41–46、51–52 |
 | [R-Zero: Self-Evolving Reasoning LLM from Zero Data](readings/R-Zero_Self-Evolving_Reasoning_LLM_from_Zero_Data.pdf) | v4；正文 pp.1–10，附录 pp.14–21；机制、评估协议与多轮退化；保留数字冲突说明 |
 | [Propose, Solve, Verify: Self-Play Through Formal Verification](readings/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf) | v1；正文 pp.1–8，附录 pp.12–16；RFT、规范检查、验证的正确性边界 |
-| [Language Self-Play For Data-Free Training](readings/Language_Self-Play_For_Data-Free_Training.pdf) | v3；§2–3，竞争式偏好反馈与退化题目 |
+| [Language Self-Play For Data-Free Training](readings/Language_Self-Play_For_Data-Free_Training.pdf) | v3；§2–3 和 §5.1，竞争式偏好反馈、退化题目及单用与叠加训练对照 |
 | [Self-Challenging Language Model Agents](readings/Self-Challenging_Language_Model_Agents.pdf) | v1；§3–5，探索工具环境及检查任务，区分蒸馏与自改进设置 |
 | [Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification](readings/Goedel-Code-Prover_Hierarchical_Proof_Search_for_Open_State-of-the-Art_Code_Verification.pdf) | v3；§2–5、附录 H.4，分解、补全及推理预算 |
 | [Proximal Policy Optimization Algorithms](references/Proximal_Policy_Optimization_Algorithms.pdf) | v2，pp.2–5；概率比与 clipped surrogate |

@@ -6,7 +6,7 @@
 
 | 日期 | 官方Week | 当前题目 | 稳定目录 | 材料状态 | 阶段 |
 |---|---|---|---|---|---|
-| 2026-09-09 | 1 | Course introduction | [1.CourseIntroduction](1.CourseIntroduction/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P0 |
+| 2026-09-09 | 1 | Course introduction | [1.CourseIntroduction](1.CourseIntroduction/SOURCES.md) | 公开讲义与中文讲解已归档，含重试默认值的回归测试案例 | P0 |
 | 2026-09-16 | 2 | Context evolution 1 | [2.ContextEvolution1](2.ContextEvolution1/SOURCES.md) | 主讲、嘉宾讲义和 TextGrad 教程已归档，[中文讲解](2.ContextEvolution1/notes.zh-CN.md)含 ACE 客服与故障分析案例 | P5 |
 | 2026-09-23 | 3 | Context evolution 2 | [3.ContextEvolution2](3.ContextEvolution2/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P5 |
 | 2026-09-30 | 4 | Project proposal presentations | [4.ProjectProposalPresentations](4.ProjectProposalPresentations/SOURCES.md) | 项目活动；按官方要求另排个人里程碑 | PROJECT |

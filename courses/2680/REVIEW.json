@@ -3,7 +3,7 @@
   "review_date": "2026-12-12",
   "current_review_standard_version": "2026-12-03",
   "standard": "按《中文课程讲解怎么写》从课程原材料核对难点、图表、机制、证据与技术边界，记录逐篇实际审核范围及最终文件校验值。",
-  "scope": "17 个有公开讲义或正式论文讨论材料的课次，18 篇中文讲解。第 9、16 课均按官方讨论分组讲解。第 16 课核对四组 13 篇原文。第 3 课 Codex 图 A9 和第 17 课 Agentix、LPC、Ambar 的修订与证据范围见各篇记录。",
+  "scope": "17 个有公开讲义或正式论文讨论材料的课次，18 篇中文讲解。第 9、16 课均按官方讨论分组讲解。第 16 课核对四组 13 篇原文。第 3 课 Codex、第 7 课 SWE-bench 审计、第 13 课放宽核验与负载、第 15 课码本和低精度训练、第 17 课调度、准入与沙箱的核查范围见各篇记录。",
   "documents": [
     {
       "note": "courses/2680/1.CourseOverviewAndLogistics/notes.zh-CN.md",
@@ -1203,27 +1203,28 @@
       "note": "courses/2680/7.AgentDesignIV.AgentEvaluation/Agent_Eval_Lecture07_Integrated_Notes.md",
       "lesson": 7,
       "status": "passed",
-      "final_sha256": "1a809f47ca995b62892766da4b90218ed8a07c1aaf944f949e79294a9944f3fc",
-      "reviewed_at": "2026-10-28",
-      "content_review_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
+      "final_sha256": "13c3f64e22be73e15fd862c67ae25686b8506c8b279c01493e145c0843ef8faa",
+      "reviewed_at": "2026-12-12",
+      "content_review_sha256": "13c3f64e22be73e15fd862c67ae25686b8506c8b279c01493e145c0843ef8faa",
       "coverage": {
         "lecture": "37页全文核对，组件与端到端目标、评估循环、GAIA/BFCL/WebArena/OSWorld/SWE/τ/Terminal/AgentCompany、泄漏与作弊、开发工作流、可靠性、饱和与成本Pareto均覆盖。",
         "mechanisms": "通过评估对象→任务/判分→pass与一致性→可靠性多维→horizon→作弊/有效性→可观测与策略执行→落地协议形成完整问题链；各论文版本、子集、基线和分母保持分离。",
-        "implementation": "数据/任务/环境/模型/harness/grader版本冻结，重复运行、轨迹字段、校准、配对分层bootstrap、零事故上界、故障分诊和回归门禁均可用于工程设计。"
+        "implementation": "数据/任务/环境/模型/harness/grader版本冻结，重复运行、轨迹字段、校准、配对分层bootstrap、零事故上界、故障分诊和回归门禁均可用于工程设计。",
+        "readings": "14 项指定阅读各计一次，S14 审计结果仅限 138 个选定任务。"
       },
       "sources_read": [
         {
           "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md",
-          "sha256": "04db5c02704e5371abd5c0ccaf4822a1ccb9c4b70944958933910bfcd7055dc0",
+          "sha256": "75ea313db9d1444f8b9b0551dcfa68df6d7261d4e99a12225dda2459b1313e9a",
           "version": "本地索引",
-          "range": "全文，正文阅读前",
+          "range": "核对本课讲义与阅读路径。",
           "visually_inspected_pdf_pages": []
         },
         {
           "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/REFERENCES.json",
-          "sha256": "a19f7e2fbdfa0394e271148276b2501851f7c116cf1c0439880810009e4ce7f4",
+          "sha256": "92c22bdcff00b0a7120755040a018a2169220beb5a9f42f39586b3a86eb020ef",
           "version": "本地补充索引",
-          "range": "全文，正文阅读前；本课无README",
+          "range": "确认审计原文与指定阅读共用同一归档。",
           "visually_inspected_pdf_pages": []
         },
         {
@@ -1361,100 +1362,125 @@
         {
           "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
           "version": "2026-02-23",
-          "range": "在线正文相关lines40–76；138个选定任务、人工复核、59.4%缺陷、类型比例与污染讨论；未声称全文或本地下载"
+          "range": "Too narrow and too wide tests，复核选样、人工复核、三类占比与 pylint 的 get_annotation 例子。",
+          "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+          "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d"
+        },
+        {
+          "path": "courses/2680/site/readings.html",
+          "sha256": "9bba675c831796dfa52c6668ceb9554b3be34fe5eb88a40d01f29d9ef1f97d3a",
+          "scope": "9 月 30 日分组的 14 项指定阅读，核对审计条目。"
         }
       ],
       "reread_result": [
-        "全文实际完成，问题链、术语前置、演算、来源版本与案例/自测相互一致，无新实质问题。",
-        "全文实际完成，问题链、术语前置、演算、来源版本与案例/自测相互一致，无新实质问题。"
+        "修订后完整复读第 1–2065 行，检查正文、图表、计算、来源与自测答案，未发现待修正的实质问题。",
+        "自测 1、6 及附录 A、C、D 与正文的误差公式、样本分母和来源一致。核对附录 B 与原脚本，重新运行指标示例，结果与 RUN.json 一致。"
       ],
       "remaining_issues": [],
       "limitations": [
-        "主讲义全文已读；辅助来源仅声明列出的实际阅读范围，未冒充全部附录。",
-        "24张关键PDF页渲染目视；讲义饱和榜单作为历史教学图，未独立重建外部榜单。",
-        "Dapper/Firecracker仅归档摘要页；OpenAI 审计在内容审核时在线查阅，2026-12-12 补存原网页。",
-        "只实际运行确定性指标教学代码；未复现模型/GPU/API/各benchmark实验。",
-        "原始资料及课程根记录未改；未运行整理同步。"
+        "Dapper、Firecracker 仅用本地摘要页。S14 使用本地审计原文。讲义历史榜单未独立复建。",
+        "只运行确定性指标示例，未复现模型、GPU、API 或基准实验。"
       ],
       "latest_update_review": {
-        "date": "2026-12-03",
+        "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
-        "sha256": "24f2bee8bc6da07b5fbd758117905b257e6d305614aaf1ca2baecdd1df2faf60",
-        "coverage": "§9.1 写出从澄清到纠正、约束保留及外部状态的多轮评分例。 同一终稿在相关段落内嵌 7 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "previous_sha256": "1a809f47ca995b62892766da4b90218ed8a07c1aaf944f949e79294a9944f3fc",
+        "sha256": "13c3f64e22be73e15fd862c67ae25686b8506c8b279c01493e145c0843ef8faa",
+        "coverage": "按指定阅读页统一 S14 本地审计来源，补充筛选、独立评审、错例分类与样本限制。明确逐题平均和裁判误差的两个方向。",
         "sources_read": [
           {
             "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md",
-            "sha256": "04db5c02704e5371abd5c0ccaf4822a1ccb9c4b70944958933910bfcd7055dc0",
-            "scope": "核对本次使用的主材料与阅读入口。"
+            "sha256": "75ea313db9d1444f8b9b0551dcfa68df6d7261d4e99a12225dda2459b1313e9a",
+            "scope": "核对本课讲义与阅读路径。"
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/REFERENCES.json",
+            "sha256": "92c22bdcff00b0a7120755040a018a2169220beb5a9f42f39586b3a86eb020ef",
+            "scope": "确认审计原文与指定阅读共用同一归档。"
+          },
+          {
+            "path": "courses/2680/site/readings.html",
+            "sha256": "9bba675c831796dfa52c6668ceb9554b3be34fe5eb88a40d01f29d9ef1f97d3a",
+            "scope": "9 月 30 日分组的 14 项指定阅读，核对审计条目。"
           },
           {
             "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
             "sha256": "87f1c93e4711985ff4624de14b297beb118ed9f429523b455a3d1acb8fe515b8",
-            "scope": "实际 PDF pp.19、27–30。核对终态评分、用户澄清、修改与跨轮保留。",
-            "visually_checked_pdf_pages": [
-              19,
-              27,
-              30
-            ]
+            "scope": "第 17–19、25–26、31 页。补丁验收、重复运行、泄漏、结果与过程的度量。"
           },
           {
-            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/tau-bench_A_Benchmark_for_Tool-Agent-User_Interaction_in_Real-World_Domains.pdf",
-            "sha256": "0ce66a1763d698c61bb311c3c874bf593d1e9a5bfff11bb35f6f72b981f6da56",
-            "scope": "实际 PDF p.9，模拟用户的能力与任务标注限制。"
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+            "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
+            "scope": "Too narrow and too wide tests，复核选样、人工复核、三类占比与 pylint 的 get_annotation 例子。"
           }
         ],
-        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "reread_result": [
+          "自测 1、6 及附录 A、C、D 与正文的误差公式、样本分母和来源一致。核对附录 B 与原脚本，重新运行指标示例，结果与 RUN.json 一致。"
+        ],
         "remaining_issues": [],
         "limitations": [
-          "教学评分例未运行模拟用户、模型或外部服务。",
-          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+          "Dapper、Firecracker 仅用本地摘要页。S14 使用本地审计原文。讲义历史榜单未独立复建。",
+          "只运行确定性指标示例，未复现模型、GPU、API 或基准实验。"
         ],
-        "before_embedding_sha256": "c7e7259d3e828c7d156b079a014648388392781408be9dd1d60d93957e121569",
-        "embedded_figures": {
-          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
-          "sources_read": [
-            {
-              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
-              "sha256": "87f1c93e4711985ff4624de14b297beb118ed9f429523b455a3d1acb8fe515b8",
-              "visually_checked_pdf_pages": [
-                11,
-                19,
-                23,
-                25,
-                30
-              ]
-            },
-            {
-              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf",
-              "sha256": "6bee07172c55c1146fdc8a14e0a4839854f7b4be36616729fda3ee6d519a698b",
-              "visually_checked_pdf_pages": [
-                3
-              ]
-            },
-            {
-              "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/AI_Agents_That_Matter.pdf",
-              "sha256": "1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
-              "visually_checked_pdf_pages": [
-                4
-              ]
-            }
-          ],
-          "figure_count": 7,
-          "remaining_issues": [],
-          "reread_result": [
-            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
-          ],
-          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
+        "embedded_figures": [
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/lecture-p11-benchmark-evaluation-loop.png",
+            "sha256": "a86a012e6cc457416311136bf6a46dc30de1368f3880ffc463fccf937b20e309",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "pdf_page": 11
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/lecture-p23-benchmark-observation-action-grading.png",
+            "sha256": "afc775a2fe883ea64f2d6f493c896c6d9655454d038b85300af8c3575380101c",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "pdf_page": 23
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/lecture-p19-tau-bench-end-state-and-consistency.png",
+            "sha256": "5a4244f98a72ead797d0d7de6de3986a0a78bc467899367f1638d1f1503ef592",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "pdf_page": 19
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/abc-p03-agentic-benchmark-validity.png",
+            "sha256": "7edcda2b7ac22b69730b42a2f44d1e0b53e1694ad407292c345e0a17364561cd",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf",
+            "pdf_page": 3
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/matter-p04-agent-benchmark-accuracy-cost.png",
+            "sha256": "09aafb90114778950407d05d03f443746dcd9be4105bd89812d93f48aa8c28b9",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/AI_Agents_That_Matter.pdf",
+            "pdf_page": 4
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/lecture-p25-evaluation-leakage-layers.png",
+            "sha256": "14cc5265d34f2134e50d2d6bc97402274173a71e226cf48a99ed12e779397fae",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "pdf_page": 25
+          },
+          {
+            "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/figures/lecture-p30-interactive-evaluation-checkpoints.png",
+            "sha256": "55dc80e20eb493a2860ce2cab045823db6bec0032d43aacd67e31e6687b28ee4",
+            "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/7_agent_design_4.pdf",
+            "pdf_page": 30
+          }
+        ]
+      },
+      "prior_version": {
+        "reviewed_at": "2026-10-28",
+        "content_review_sha256": "14cf12d24ddfd74b7c13cde9c8faf3b880f0c91abf84237b0b40a91515c88de5",
+        "previous_sha256": "1a809f47ca995b62892766da4b90218ed8a07c1aaf944f949e79294a9944f3fc",
+        "source_link_maintenance": {
+          "date": "2026-12-12",
+          "previous_sha256": "24f2bee8bc6da07b5fbd758117905b257e6d305614aaf1ca2baecdd1df2faf60",
+          "scope": "仅更新附录阅读入口及获取状态。讲解内容与审核范围沿用原版本。",
+          "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+          "source_sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d"
         }
       },
-      "source_link_maintenance": {
-        "date": "2026-12-12",
-        "previous_sha256": "24f2bee8bc6da07b5fbd758117905b257e6d305614aaf1ca2baecdd1df2faf60",
-        "scope": "仅更新附录阅读入口及获取状态。讲解内容与审核范围沿用原版本。",
-        "source": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
-        "source_sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d"
-      }
+      "review_standard_version": "2026-12-03",
+      "content_review_status": "passed"
     },
     {
       "note": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md",
@@ -3062,10 +3088,10 @@
       "note": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md",
       "lesson": 13,
       "status": "passed",
-      "final_sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83",
-      "content_review_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
-      "reviewed_at": "2026-11-20T10:13:31+08:00",
-      "coverage": "78/78 physical slide pages mapped; nine teaching sections, six self-tests, one Java/LLM ticket JSON scenario, 46 assigned readings inventoried and linked to roles, nine supplementary primary-source entries.",
+      "final_sha256": "9fe5e81f723814508f71aebe76a372a7306a2bf9a03fd08bb3b59f0f12c9cfee",
+      "content_review_sha256": "9fe5e81f723814508f71aebe76a372a7306a2bf9a03fd08bb3b59f0f12c9cfee",
+      "reviewed_at": "2026-12-12",
+      "coverage": "78 页讲义映射至 9 节正文，7 道自测，13 张讲义图与 6 张论文图表。以工单分类解释精确采样、草稿生成、树核验、放宽后的代价及负载控制。阅读地图列出 46 个指定阅读入口，另有 9 项补充来源。",
       "sources_read": [
         {
           "title": "LLM Serving: Speculative Decoding",
@@ -3096,7 +3122,7 @@
           "title": "CS2680 Nov 11 Course reading notes",
           "path": "courses/2680/site/readings/nov-11.html",
           "url": "https://cs2680.com/readings/nov-11.html",
-          "sha256": "1e7d1f9d673053e0541d55f4655fadb23caeee4afe30579b9404e0bada20e868",
+          "sha256": "ecca70eba700b5befed6bd78dd6b8f089c188246e58cab16809e75e7749b0040",
           "role": "course_reference",
           "read_status": "checked reading inventory, classification and AI-generated summary disclaimer",
           "contribution": "Links and groupings only. Claims grounded in the materials themselves."
@@ -3455,7 +3481,7 @@
           "role": "assigned_reading",
           "contribution": "用小分类器评判拒绝项对下游质量的影响",
           "pages": 21,
-          "sections": "Mechanisms and evaluation of quality, scope of relaxed checks",
+          "sections": "Mechanisms and evaluation of quality, scope of relaxed checks。第 6–9 页，图 5–6、表 1。样本、隐藏状态、阈值、接受长度、吞吐与任务得分。",
           "read_status": "selected body sections and evidence checked"
         },
         {
@@ -3467,7 +3493,7 @@
           "role": "assigned_reading",
           "contribution": "放宽策略的结构、失败模式与分布偏移",
           "pages": 27,
-          "sections": "Relaxed mechanisms and failure analysis",
+          "sections": "Relaxed mechanisms and failure analysis。第 3–6 页，式 7–8、13 与图 3。截断目标与截断草稿的归一化和分布偏移。",
           "read_status": "selected body sections and evidence checked"
         },
         {
@@ -3479,7 +3505,7 @@
           "role": "assigned_reading",
           "contribution": "训练外放宽规则的速度/质量对照",
           "pages": 29,
-          "sections": "Acceptance policies and throughput-quality comparisons",
+          "sections": "Acceptance policies and throughput-quality comparisons。第 6–10、12 页，式 6–7 与图 6。放宽预算、回答长度修正和两任务对照。",
           "read_status": "selected body sections and evidence checked"
         },
         {
@@ -3502,7 +3528,7 @@
           "role": "assigned_reading",
           "contribution": "当前本地 v3 为 TurboSpec，读调度控制与核验代价",
           "pages": 16,
-          "sections": "v3 abstract and §3–5: predicted accepted length and batched step cost",
+          "sections": "v3 abstract and §3–5: predicted accepted length and batched step cost。v3 第 15–16 页附录 A，表 1、4 的设备、到达率、各基线时延与重新试探的开销。",
           "read_status": "selected body sections and evidence checked"
         },
         {
@@ -3754,38 +3780,21 @@
           "scope": "已通过官方 API 核对 RFC 正文、worked examples 和 Appendix A。此文是提案，部署时需对照实际 vLLM 版本。",
           "read_status": "source content or targeted sections checked online",
           "version": "Public GitHub issue, updated 2026-11-13T18:01:58Z"
+        },
+        {
+          "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md",
+          "sha256": "2a9c9f1e61bac684afa9cd60a8988c97121e34a406b1ecc34b5073dcdad71dc9",
+          "scope": "核对本课讲义与阅读路径。"
         }
       ],
       "reread_result": [
-        {
-          "pass": "full teaching reread and source check",
-          "coverage": "Complete initial 286-line note, three consecutive chunks including references and answers.",
-          "findings_fixed": [
-            "Added first-use prerequisites for logits, top-p, HBM, dropout, SLO and FLOP units.",
-            "Expanded classical rejection sampling bridge, distinguished accepted probability from fallback probability.",
-            "Qualified DFlash block-width vs new drafts, and path-dependent verification gating.",
-            "Moved previous-lecture references to batching/paging and separated consumed KV from committed token.",
-            "Verified DSpark/MTP reported effects and hardware-specific outcomes, marked implementation plans and CPU demonstration separately."
-          ]
-        },
-        {
-          "pass": "full technical reread with source rechecks",
-          "coverage": "Complete revised note in contiguous reads, physical-page references, self-tests and all reading-map items.",
-          "findings_fixed": [
-            "Corrected SpecInfer §4.3 and Algorithm 2, EAGLE-2 §3–4, and Meta Fig. 1 and copy labels.",
-            "Referenced DeepSeek-V3 §5.4.3 and DSpark §5.4 rather than treating throughput as generic.",
-            "Distinguished T5 three separate draft budgets at temperature 1 and corrected q support in the arithmetic."
-          ],
-          "conclusion": "No outstanding technical or teaching issue identified within the stated resource scope; 183 local links including 40 PDF page links checked, four supplemental archive hashes match; deterministic CPU example rerun matched.",
-          "sha256_after": "487212f55d64b73ea2612b4e150a84832448c2abf97b4df82182ecc30f062c53"
-        }
+        "修订后完整复读第 1–374 行，检查正文、图表、计算、来源与自测答案，未发现待修正的实质问题。",
+        "核对截断后 1/3 与 2/3、逐位取或后首拒即停、吞吐比 1.85 及高负载减速反例。重新运行精确抽样与理想带宽脚本，输出与 RESULTS.json 一致。"
       ],
       "remaining_issues": [],
       "limitations": [
-        "No LLM, GPU, kernel, or production serving experiment was run. The CPU check uses exact rationals and a weights-only timing model.",
-        "Noncentral readings were inspected for pertinence rather than all appendices or experiment reproduction. Historical von Neumann paper and DeepSeek-V3 hardware article are online-only.",
-        "Vendor results remain specific to the cited configurations and current-run coverage does not extend to a capstone assignment or Harvard Class 11/18.",
-        "vLLM #64099 是公开 RFC，所述指标须按部署版本核对。个别线上材料已核读，未另存原件。"
+        "仅运行 CPU 教学脚本与算例。未复现模型、GPU、生产服务或论文性能实验。",
+        "扩展阅读按论点选读。部分补充来源仅在线核对，厂商结果限于归档配置，vLLM #64099 为公开提案。"
       ],
       "examples": {
         "script": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/examples/speculative_sampling.py",
@@ -3796,98 +3805,207 @@
         "run_at": "2026-11-20T01:56:08.947901+00:00",
         "scope": "CPU only: exact one- and two-token probability enumeration, wrong-fallback counterexample, and idealized weights-only H200 roofline output rates."
       },
-      "final_cross_review": {
-        "sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
-        "scope": "完整286行交叉复读，按连贯范围覆盖基础、概率、推理链、实验、自测和阅读地图。全文复读后最后两处锚点和计数措辞按最终哈希再次核对。",
-        "result": "校对精确采样、KV 状态、MagicDec Table 2、EAGLE-4 第 9 页和 vLLM RFC 的同步/异步案例，未发现剩余阻断项。",
-        "revision_checked": "回查 MagicDec Table 2 并区分 SnapKV 峰值和 StreamingLLM。取得 EAGLE-4 正式 PDF 和 vLLM RFC 正文，明确并发与指标边界。"
-      },
       "latest_update_review": {
-        "date": "2026-12-03",
+        "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
-        "sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83",
-        "coverage": "§2.1 将工单接纳和补差例移到公式前，比较按剩余分布补采与误用目标分布的输出；§6 补两个请求共享核验预算；§9 自测第 1 题改成两类都需要补概率。 同一终稿在相关段落内嵌 13 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "previous_sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83",
+        "sha256": "9fe5e81f723814508f71aebe76a372a7306a2bf9a03fd08bb3b59f0f12c9cfee",
+        "coverage": "§5.3 由工单条件分布引入截断与插值、Judge 训练和逐位核验、CACTUS 的跨任务质量代价。§6 从理想回退到 L40S 实测。新增 6 张论文图表和第 7 道自测。",
         "sources_read": [
           {
             "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md",
             "sha256": "2a9c9f1e61bac684afa9cd60a8988c97121e34a406b1ecc34b5073dcdad71dc9",
-            "scope": "核对本次使用的主材料与阅读入口。"
+            "scope": "核对本课讲义与阅读路径。"
+          },
+          {
+            "path": "courses/2680/site/readings/nov-11.html",
+            "sha256": "ecca70eba700b5befed6bd78dd6b8f089c188246e58cab16809e75e7749b0040",
+            "scope": "核对 46 个阅读入口与本课分组，含 fal 的正文链接。"
           },
           {
             "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
             "sha256": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
-            "scope": "实际 PDF pp.8–14、63、66–70。核对传统拒绝采样图、接纳/补差概率堆叠图、单步 KV 及在线核验预算。",
+            "scope": "第 55–61、68、77 页。放宽核验的五种位置、H200 估算与轻载延迟的口径。"
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Revisiting_Lossy_Verification_in_Speculative_Decoding_Mechanisms_Trade-offs_and_Failure_Modes.pdf",
+            "sha256": "684468872eb77959f1c8c0164503854f352d0f49904e842d7a893b753d7034bd",
+            "scope": "第 3–6 页，式 7–8、13 与图 3。截断目标与截断草稿的归一化和分布偏移。",
             "visually_checked_pdf_pages": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf",
+            "sha256": "3e83b2ef3c9c1cbb3e26b097aea5bfd4768dd993bbeeeda25797ad32a3faec0d",
+            "scope": "第 6–9 页，图 5–6、表 1。样本、隐藏状态、阈值、接受长度、吞吐与任务得分。",
+            "visually_checked_pdf_pages": [
+              7,
               8,
-              10,
-              11,
-              12,
-              13,
-              14,
-              63,
-              67,
-              70
+              9
+            ]
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/A_Practical_Investigation_of_Training-free_Relaxed_Speculative_Decoding.pdf",
+            "sha256": "9634e681a8844ae34f8506214eb9d1fef7f930f753414b9e8dc6c177c52a9b79",
+            "scope": "第 6–10、12 页，式 6–7 与图 6。放宽预算、回答长度修正和两任务对照。",
+            "visually_checked_pdf_pages": [
+              12
             ]
           },
           {
             "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf",
             "sha256": "14cd5f20c6afea8f4dc285ded2167986d23e3aa8a0403d22bc54c216a69af336",
-            "scope": "实际 PDF p.2，核对使用历史接纳反馈、估计整批良好吞吐的主旨。"
-          },
-          {
-            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Fast_Inference_from_Transformers_via_Speculative_Decoding.pdf",
-            "sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
-            "scope": "实际 PDF pp.3、11。核对 Algorithm 1、附录 A.1 的精确性及 A.2 与传统拒绝采样的区别。"
+            "scope": "v3 第 15–16 页附录 A，表 1、4 的设备、到达率、各基线时延与重新试探的开销。",
+            "visually_checked_pdf_pages": [
+              15,
+              16
+            ]
           }
         ],
-        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "reread_result": [
+          "核对截断后 1/3 与 2/3、逐位取或后首拒即停、吞吐比 1.85 及高负载减速反例。重新运行精确抽样与理想带宽脚本，输出与 RESULTS.json 一致。"
+        ],
         "remaining_issues": [],
         "limitations": [
-          "原 CPU 教学例与归档输出一致；复算新例的核验期望及自测条件概率，未运行调度器或模型。",
-          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+          "仅运行 CPU 教学脚本与算例。未复现模型、GPU、生产服务或论文性能实验。",
+          "扩展阅读按论点选读。部分补充来源仅在线核对，厂商结果限于归档配置，vLLM #64099 为公开提案。"
         ],
-        "before_embedding_sha256": "0309436d6bf06e22d14224a0364ebad7f07cdd239bd305942e09b9d4ac7dcd39",
-        "embedded_figures": {
-          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
-          "sources_read": [
-            {
-              "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
-              "sha256": "6a653a2cc8453678c5a11254334f2ee81b3210d53e6eb51c527cb398aa859593",
-              "visually_checked_pdf_pages": [
-                6,
-                11,
-                12,
-                14,
-                31,
-                38,
-                50,
-                54,
-                63,
-                64,
-                67,
-                70,
-                73
-              ]
-            }
-          ],
-          "figure_count": 13,
-          "remaining_issues": [],
-          "reread_result": [
-            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
-          ],
-          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
-        }
-      }
+        "embedded_figures": [
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p06-draft-target-verification-cycle.png",
+            "sha256": "0609a326eb9805cf726558156acdf2baf8c74f6de0262b5e81495adfdb58d802",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 6
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p11-sampling-leftover-distribution.png",
+            "sha256": "834ec7d709cb4d74cd2b96670cbf614da4225dd194ffbf30890599b5842e1f83",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 11
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p12-accept-plus-resample-probability.png",
+            "sha256": "9dcd035fa67bac22ce9822a833474536b64cffa6f8fe205dd9e627d3ed7726ad",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 12
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p14-verification-roofline-curve.png",
+            "sha256": "bc0a7696b526132a16e208cfc47763f504ba480a2a60f41ce6bb46701545c4ef",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 14
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p31-eagle-confidence-tree.png",
+            "sha256": "6759547da497ecb4ecc8f7bad4ad307f8ab75440e91d0657753cec871cc293df",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 31
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p38-mtp-causal-token-flow.png",
+            "sha256": "5c7d5c2aed16f014d0fa706f0c732c3b9f456bb4b5d87ee720fdf36e8fed6fd3",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 38
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p50-tree-attention-mask.png",
+            "sha256": "7eff08c71ec075e49a9e4c13ee74741e5fc2b447a3f9fa195ca98d97e8167ed9",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 50
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p54-tree-hardware-budget.png",
+            "sha256": "4130c5dbd4a397304eb646d31b270a605aea700ffdc3eac616bc44bff59650d7",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 54
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p63-engine-step-kv-commit.png",
+            "sha256": "f6788e33790574423b45d85e7084e9e0d674f16b4f257d7f602dc633da0b6d96",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 63
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lossy-truncation.png",
+            "sha256": "8998d31156679fe859308e3cce16f8c8cdbd00d7ed4e84b48f735b25435732a3",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Revisiting_Lossy_Verification_in_Speculative_Decoding_Mechanisms_Trade-offs_and_Failure_Modes.pdf",
+            "pdf_page": 5
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/judge-acceptance.png",
+            "sha256": "8f8cc91f1c0ed7b6575a1e4b4459a800b2812d7406d3a56da35b833eebf944e9",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf",
+            "pdf_page": 7
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/judge-throughput.png",
+            "sha256": "c041b7e3bd4d5e11a0678664d43d4acb8eee5815b3f3ddeead320b08f78d7c8f",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf",
+            "pdf_page": 8
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/judge-quality.png",
+            "sha256": "4212b3dc34fce87dc5c053ceb0284f86a3f32229de5145af0b29cda12238dfc2",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/Judge_Decoding_Faster_Speculative_Sampling_Requires_Going_Beyond_Model_Alignment.pdf",
+            "pdf_page": 9
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/relaxed-transfer.png",
+            "sha256": "efbb38730d4ba4b6b0a405bae6734f18aa30563a995250593da794cc5cdc7e5b",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/A_Practical_Investigation_of_Training-free_Relaxed_Speculative_Decoding.pdf",
+            "pdf_page": 12
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p64-batch-and-verifier-cost.png",
+            "sha256": "109dd9a5cfa9575c9e62b8b3f606a2db04f195fc1f533797b5000977d1cb74ca",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 64
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p67-turbospec-goodput-feedback.png",
+            "sha256": "7f3fd3090e685447eb1edb82d4f53b44fef0ef63290eb5f43ac880538a867b2e",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 67
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/turbo-qps.png",
+            "sha256": "06615cefc51300ee08fbc8b9f2f89c3afbfa5c94d8148ff8a671dfad84c561a7",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/readings/TurboSpec_Closed-loop_Speculation_Control_System_for_Optimizing_LLM_Serving_Goodput.pdf",
+            "pdf_page": 15
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p70-weight-vs-kv-sharing.png",
+            "sha256": "c41def70e7bcc255a7bdbaca35ccc752c2a06f63ba9564be119190d20c2c493f",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 70
+          },
+          {
+            "path": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/figures/lecture-p73-moe-verify-expert-union.png",
+            "sha256": "94a05c9a1be7aa18e6fe2d926f4ca738e828d98883cb660866cf5bd7a4f638a6",
+            "source": "courses/2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf",
+            "pdf_page": 73
+          }
+        ]
+      },
+      "prior_version": {
+        "reviewed_at": "2026-11-20T10:13:31+08:00",
+        "content_review_sha256": "29cfcf05815268ab178afa2efbb1b0cd62eb968c82d5fa8ec89908ebf58702da",
+        "previous_sha256": "3501bad3aa68566233c1842a4a73108d436cf39af7235bc90f64dd186c683e83"
+      },
+      "review_standard_version": "2026-12-03",
+      "content_review_status": "passed"
     },
     {
       "note": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md",
       "lesson": 15,
       "status": "passed",
-      "reviewed_at": "2026-12-09",
-      "content_review_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
-      "final_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
-      "coverage": "从 70B 模型部署出发，贯穿数值格式、scale 开销、逐组误差、PTQ/QAT/低精度预训练、权重/激活/KV 量化、GGUF 格式与实际推理瓶颈。核对 64 页教师讲义与 20 张原图。",
+      "reviewed_at": "2026-12-12",
+      "content_review_sha256": "2bffe44b50336e66be82491186e537de12d663b44ce440a34ef21e1fb3a9fdb0",
+      "final_sha256": "2bffe44b50336e66be82491186e537de12d663b44ce440a34ef21e1fb3a9fdb0",
+      "coverage": "从 70B 模型部署出发，贯穿数值格式、scale 开销、逐组误差、PTQ/QAT/低精度预训练、权重/激活/KV 量化、GGUF 格式与实际推理瓶颈。核对 64 页教师讲义，正文包含 20 张讲义图、8 张论文图表及 8 道自测。",
       "sources_read": [
         {
           "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
@@ -3997,9 +4115,54 @@
           "sha256": "933ffb352fcac4745e6991b623bf23109bfa63c18df4390d7346ca1558dea8fa",
           "role": "reference",
           "scope": "模型容器格式规范"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md",
+          "sha256": "8be618307967321cb59d6222916b3a294c6f0ff3eb76b0709aac1488df801f37",
+          "scope": "核对本课讲义与阅读路径。"
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf",
+          "sha256": "2a5c4c103ba31f4a889344d95059c40e96841761e725500829f00b5a16c3d825",
+          "scope": "第 2、5–6 页，图 2–3 与 §4.1–4.2。旋转、BlockLDLQ、E8P 的编码和高斯误差。",
+          "visually_checked_pdf_pages": [
+            2,
+            6
+          ]
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "sha256": "6a7a8ac27d74a322a4c984fd06721c6f9722abe4e1d6195afeb8baf0349a648c",
+          "scope": "第 4–7、9–10 页，图 2–4、6，式 3、表 3。分支对齐、BF16 消融、长训练与吞吐条件。",
+          "visually_checked_pdf_pages": [
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Nemotron_3_Super_Open_Efficient_Mixture-of-Experts_Hybrid_Mamba-Transformer_Model_for_Agentic_Reasoning.pdf",
+          "sha256": "fa7e8a9a1a8f9f716e38e46170371d4bc67c3f6d1ac3e4857c574e911f0e107f",
+          "scope": "第 8 页表 3 及其说明。区分 NVFP4、BF16、MXFP8 的适用矩阵和下溢。",
+          "visually_checked_pdf_pages": [
+            8
+          ]
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/LLM-Pruner_On_the_Structural_Pruning_of_Large_Language_Models.pdf",
+          "sha256": "8b2292dddcaa88f3801acf4d91f7aa276f2affc141215f5990a1af02984ce514",
+          "scope": "第 4、8 页。结构依赖与成组剪枝，区分置零和改变矩阵形状。",
+          "visually_checked_pdf_pages": [
+            8
+          ]
         }
       ],
-      "reread_result": "对照讲义次序复读全文，复核正文用到的图表、数字、适用条件、PDF 页序与文中区分的推导。",
+      "reread_result": [
+        "修订后完整复读第 1–266 行，检查正文、图表、计算、来源与自测答案，未发现待修正的实质问题。",
+        "核对 16 位共享索引、通道缩放和逆缩放、收敛状态与两个吞吐分母。5.1% 和 33.52% 分别相对保留 SwiGLU 输出精度与全 BF16。"
+      ],
       "embedded_figures": [
         {
           "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p007-decode-bandwidth-ceiling.png",
@@ -4044,6 +4207,18 @@
           "pdf_page": 29
         },
         {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/quip-codebook.png",
+          "sha256": "212adf757a244ff3b77f3c09d25467c4a49c0dbd2b0301332a08a706d6b64d38",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf",
+          "pdf_page": 2
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/quip-gaussian.png",
+          "sha256": "2d7aaab3b82bf4be749c6daa19628b11d345443c702939403ca01f2ab7a5e8c9",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf",
+          "pdf_page": 6
+        },
+        {
           "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p035-gptq-compensation.png",
           "sha256": "4abdbb86d41cf25ec73a80b9a0201eaebdee7d2c4c695169d60cc109a7dabfec",
           "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
@@ -4078,6 +4253,42 @@
           "sha256": "42ffb83b5664e9b55e7f6cc8008170645363c4189e809b484530922835e89f78",
           "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
           "pdf_page": 47
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/smooth-outliers.png",
+          "sha256": "81a3055f7dac1e1be6822c94f8f8c458d5041515cebaa397f9246c1f6fb807e8",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "pdf_page": 5
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/smooth-ablation.png",
+          "sha256": "db69526ffffc68eb387d1663881387d926bd6e1de411460844a861b71ada3198",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "pdf_page": 6
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/smooth-channel.png",
+          "sha256": "3ea33a76cbd407a4c589b2a7b490e1c3af2fc8d30716118a25029f355eb127d2",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "pdf_page": 7
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/smooth-training.png",
+          "sha256": "d343af3dc3eaab1637433e3acab00b4a05b7050a7117365b3b02817c793e4b21",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "pdf_page": 9
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/smooth-speed.png",
+          "sha256": "8fcbc186cf0b0d00298215c3f3cdf2aa6f6b558d2385d0792055d26237a51cbb",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+          "pdf_page": 10
+        },
+        {
+          "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/nem-layer-format.png",
+          "sha256": "bf6c30fee54ac10aa6ac7769d0806b54911bcb4c54f3d7f04874c3ba7a532d06",
+          "source": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Nemotron_3_Super_Open_Efficient_Mixture-of-Experts_Hybrid_Mamba-Transformer_Model_for_Agentic_Reasoning.pdf",
+          "pdf_page": 8
         },
         {
           "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/figures/lecture-p049-kv-cache-memory.png",
@@ -4122,11 +4333,86 @@
           "pdf_page": 61
         }
       ],
-      "examples": "用 Python 核对权重位宽、带宽上限、KV 容量、Hadamard 变换、K-quant 打包和 Amdahl 定律。",
+      "examples": "用 Python 核对权重位宽、带宽上限、KV 容量、Hadamard 变换、K-quant 打包和 Amdahl 定律。 本次复算 E8P 索引位数、通道缩放与训练吞吐两组比值。",
       "remaining_issues": [],
       "limitations": [
         "部署压测为验证方案。未执行 GPU 推理、模型训练或论文实验。官网扩展阅读按关键结论回查。"
-      ]
+      ],
+      "prior_version": {
+        "reviewed_at": "2026-12-09",
+        "content_review_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
+        "previous_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f"
+      },
+      "review_standard_version": "2026-12-03",
+      "content_review_status": "passed",
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "1939a0a314e137da149bf9a8b86ca892f072b7fa38bbf8c2833a37303a893d0f",
+        "sha256": "2bffe44b50336e66be82491186e537de12d663b44ce440a34ef21e1fb3a9fdb0",
+        "coverage": "§4 补 QuIP# 八维码本、索引拆分和高斯对照。§6 补结构剪枝、Smooth-SwiGLU 的失稳、消融、等价缩放、长程训练及 Nemotron 3 Super 的混合格式。新增 8 张论文图表和两道自测。",
+        "sources_read": [
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md",
+            "sha256": "8be618307967321cb59d6222916b3a294c6f0ff3eb76b0709aac1488df801f37",
+            "scope": "核对本课讲义与阅读路径。"
+          },
+          {
+            "path": "courses/2680/site/readings/nov-30.html",
+            "sha256": "01c4174eea4e1b05e277f39872490394a895f01e083cebe687a66e871d807026",
+            "scope": "核对量化、预训练和剪枝阅读入口。"
+          },
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/13_llm_serving_quantization.pdf",
+            "sha256": "8b9f1b944279e2b2eda6d31d64b5993f8cf359671cc58e6e39e65bee1e531110",
+            "scope": "第 24、31、62 页。码本、Hadamard 变换与在训练中控制离群值。"
+          },
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/QuIPSharp_Even_Better_LLM_Quantization_with_Hadamard_Incoherence_and_Lattice_Codebooks.pdf",
+            "sha256": "2a5c4c103ba31f4a889344d95059c40e96841761e725500829f00b5a16c3d825",
+            "scope": "第 2、5–6 页，图 2–3 与 §4.1–4.2。旋转、BlockLDLQ、E8P 的编码和高斯误差。",
+            "visually_checked_pdf_pages": [
+              2,
+              6
+            ]
+          },
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Scaling_FP8_training_to_trillion-token_LLMs.pdf",
+            "sha256": "6a7a8ac27d74a322a4c984fd06721c6f9722abe4e1d6195afeb8baf0349a648c",
+            "scope": "第 4–7、9–10 页，图 2–4、6，式 3、表 3。分支对齐、BF16 消融、长训练与吞吐条件。",
+            "visually_checked_pdf_pages": [
+              5,
+              6,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/Nemotron_3_Super_Open_Efficient_Mixture-of-Experts_Hybrid_Mamba-Transformer_Model_for_Agentic_Reasoning.pdf",
+            "sha256": "fa7e8a9a1a8f9f716e38e46170371d4bc67c3f6d1ac3e4857c574e911f0e107f",
+            "scope": "第 8 页表 3 及其说明。区分 NVFP4、BF16、MXFP8 的适用矩阵和下溢。",
+            "visually_checked_pdf_pages": [
+              8
+            ]
+          },
+          {
+            "path": "courses/2680/15.EfficientLLMServing.PruningAndQuantization/readings/LLM-Pruner_On_the_Structural_Pruning_of_Large_Language_Models.pdf",
+            "sha256": "8b2292dddcaa88f3801acf4d91f7aa276f2affc141215f5990a1af02984ce514",
+            "scope": "第 4、8 页。结构依赖与成组剪枝，区分置零和改变矩阵形状。",
+            "visually_checked_pdf_pages": [
+              8
+            ]
+          }
+        ],
+        "reread_result": [
+          "核对 16 位共享索引、通道缩放和逆缩放、收敛状态与两个吞吐分母。5.1% 和 33.52% 分别相对保留 SwiGLU 输出精度与全 BF16。"
+        ],
+        "remaining_issues": [],
+        "limitations": [
+          "部署压测为验证方案。未执行 GPU 推理、模型训练或论文实验。官网扩展阅读按关键结论回查。"
+        ]
+      }
     },
     {
       "note": "courses/2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md",
@@ -4413,9 +4699,9 @@
       "lesson": 17,
       "status": "passed",
       "reviewed_at": "2026-12-12",
-      "content_review_sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9",
-      "final_sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9",
-      "coverage": "按物理页序通读 59 页主讲义。结合报表 Agent 的执行链讲解多轮负载、路由与模型选择、程序级调度、KV 前缀复用、逐出和准入、沙箱的启动/内存/状态恢复，覆盖讲义结尾的系统取舍。23 张讲义截图与 8 张论文图在相应段落就近说明。",
+      "content_review_sha256": "9cfdb5a4c2fe91028fc20a5a7d6523738ac0b3fce0c0297df40d945198121b99",
+      "final_sha256": "9cfdb5a4c2fe91028fc20a5a7d6523738ac0b3fce0c0297df40d945198121b99",
+      "coverage": "按物理页序通读 59 页主讲义。结合报表 Agent 的执行链讲解多轮负载、路由与模型选择、程序级调度、KV 前缀复用、逐出和准入、沙箱的启动/内存/状态恢复，覆盖讲义结尾的系统取舍。23 张讲义截图与 11 张论文图表在相应段落就近说明。",
       "sources_read": [
         {
           "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
@@ -4458,7 +4744,7 @@
           "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
           "sha256": "d89291608cf74d5126f4f0c94d28b2880aa0faccd1f96cbdcc980bab779eff97",
           "role": "reference",
-          "scope": "正文具体引用的 PDF 定位页：7"
+          "scope": "第 7、11–12 页。累计服务量与关键路径，图 12、脚注 4 和 §6.3 的程序级延迟与吞吐分母。"
         },
         {
           "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Parrot_Efficient_Serving_of_LLM-based_Applications_with_Semantic_Variable.pdf",
@@ -4482,7 +4768,7 @@
           "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
           "sha256": "0caf1b00b2aaff4bdb479e72addf019b69dae1547f93f01c7b45224de216ccd6",
           "role": "reference",
-          "scope": "正文具体引用的 PDF 定位页：3"
+          "scope": "第 3、7–12 页，图 4、12–13，§6–7。准入实现差异、负载、有效吞吐、等待和恢复时间。"
         },
         {
           "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/TenonAgent_Virtualizing_Execution_Residency_for_Memory-Oversubscribed_LLM_Agents.pdf",
@@ -4501,13 +4787,39 @@
           "sha256": "7cd62636bf4bf9ae3bb34925ae705459d0f95a71cb6b1bbae9fcfdbac5056b4c",
           "role": "reference",
           "scope": "正文具体引用的 PDF 定位页：7"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+          "sha256": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
+          "scope": "4–9，§3–4、图 4、6、7"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
+          "sha256": "8241b46c3087c306771c0ee625ca21a44d68d31b800d31bbed485c2aa14bebae",
+          "scope": "9–10，图 20–22"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md",
+          "sha256": "3d81bcbe1d52d5d4daedb084e481e983175b331a4e680c457fdbb345fd36c009",
+          "scope": "核对本课讲义与阅读路径。"
+        },
+        {
+          "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf",
+          "sha256": "d156f16d1d3fbf0a8aa72288cd423a41e8e9189ce268ee09e2ca3b2591a58378",
+          "scope": "第 4、6–7 页，图 3、式 1、表 1–2。窗口阈值、保持分支、批次耗时与并行度。",
+          "visually_checked_pdf_pages": [
+            1,
+            4,
+            6,
+            7
+          ]
         }
       ],
       "reread_result": [
-        "复读讲解，沿课次主线核对增补与前后文，检查例子、证据和读图说明。",
-        "再读最终版本，核查论断边界、统计口径、术语及引用。未发现待修正问题。"
+        "修订后完整复读第 1–342 行，检查正文、图表、计算、来源与自测答案，未发现待修正的实质问题。",
+        "核对窗口 18/8/16、两组加速的独立分母及峰值预算。分别解释 H100 的 10 分钟流量冲击和 H200 的 20 分钟实验，未把模拟器的预测收益归给实机。"
       ],
-      "examples": "用排队与重算时间比较副本，用升级比例计算模型路由成本，并核对共享、写时复制和完整任务时间的推导。 增补 Agentix 分母与 LPC 衰减手算。",
+      "examples": "用排队与重算时间比较副本，用升级比例计算模型路由成本，并核对共享、写时复制和完整任务时间的推导。 增补 Agentix 分母与 LPC 衰减手算。 复算 CONCUR 的窗口与加速比、BASIN 的准入预算。",
       "remaining_issues": [],
       "limitations": [
         "课堂与论文中的结果有特定工作负载和硬件条件，本次未复现 GPU 集群、模型推理或沙箱性能实验。官网列出的全部扩展阅读保留索引，正文按论点选读；Ayo 会议正文链接受限，DeltaBox 的版本区别见正文。"
@@ -4519,40 +4831,70 @@
           "status": "正式版访问返回 403；已在来源索引注明作者的 Teola 早期版本。"
         }
       ],
-      "reading_review_scope": "逐论点核对 Preble、DualMap、Llumnix、SMetric、LMetric §1、5–6、PPD §4–6，Agentix §3–5 和附录、Parrot §3–5、Pythia、ThunderAgent、PASTE；核对 InferCept、Continuum、KVFlow、RR-Evict、Penelope、CONCUR、BASIN 的方法和部分对照，以及 SpecBox、Readie、TenonAgent、Ambar、YoloFS、Crab、DeltaBox、BunshinRL。 增补实验与指标的逐项核查范围见 latest_update_review。",
+      "reading_review_scope": "逐论点核对 Preble、DualMap、Llumnix、SMetric、LMetric §1、5–6、PPD §4–6，Agentix §3–5 和附录、Parrot §3–5、Pythia、ThunderAgent、PASTE；核对 InferCept、Continuum、KVFlow、RR-Evict、Penelope、CONCUR、BASIN 的方法和部分对照，以及 SpecBox、Readie、TenonAgent、Ambar、YoloFS、Crab、DeltaBox、BunshinRL。 另核对 Agentix 第 11–12 页、LPC 第 4–9 页、Ambar 第 9–10 页。CONCUR 与 BASIN 具体对照见 latest_update_review。",
       "prior_version": {
-        "reviewed_at": "2026-12-09",
-        "content_review_sha256": "a49484b248a9ecc62441a80c72fc86f873b54806efbe8713fb0ee26f09328b43",
-        "previous_sha256": "a49484b248a9ecc62441a80c72fc86f873b54806efbe8713fb0ee26f09328b43"
+        "reviewed_at": "2026-12-12",
+        "content_review_sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9",
+        "previous_sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9"
       },
       "review_standard_version": "2026-12-03",
       "content_review_status": "passed",
       "latest_update_review": {
         "date": "2026-12-12",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "a49484b248a9ecc62441a80c72fc86f873b54806efbe8713fb0ee26f09328b43",
-        "sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9",
-        "coverage": "§3.1、§4.3 和沙箱部分核对 Agentix 归一化时延与混合负载基线，LPC 续轮概率、衰减和预填充微基准，Ambar 回放条件、容量与 P99。",
+        "previous_sha256": "dd87d1a0a488e114cff5c5f8039815e6e1e6ca6f7bc3b56585fc2a496134e6d9",
+        "sha256": "9cfdb5a4c2fe91028fc20a5a7d6523738ac0b3fce0c0297df40d945198121b99",
+        "coverage": "§4.4 补 CONCUR 三分支和离线对照，区分 BASIN 的退化复现、峰值估计、实机原型与模拟。新增 3 张论文图表和第 7 道自测。",
         "sources_read": [
           {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
-            "sha256": "d89291608cf74d5126f4f0c94d28b2880aa0faccd1f96cbdcc980bab779eff97",
-            "scope": "11–12，图 12、脚注 4 和 §6.3"
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md",
+            "sha256": "3d81bcbe1d52d5d4daedb084e481e983175b331a4e680c457fdbb345fd36c009",
+            "scope": "核对本课讲义与阅读路径。"
           },
           {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
-            "sha256": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
-            "scope": "4–9，§3–4、图 4、6、7"
+            "path": "courses/2680/site/readings/dec-02.html",
+            "sha256": "3a8936eea6537d570a1ac5f22173115973302108bb690676e35b6b8c7d436797",
+            "scope": "核对会话准入和缓存压力阅读入口。"
           },
           {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
-            "sha256": "8241b46c3087c306771c0ee625ca21a44d68d31b800d31bbed485c2aa14bebae",
-            "scope": "9–10，图 20–22"
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
+            "sha256": "cfa305d465240bb273641f9f59418459110d321d1aa8ce4f35ec7637a72cdfd2",
+            "scope": "第 39–40 页。课堂简化控制器和流量冲击示意。",
+            "visually_checked_pdf_pages": [
+              39,
+              40
+            ]
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf",
+            "sha256": "d156f16d1d3fbf0a8aa72288cd423a41e8e9189ce268ee09e2ca3b2591a58378",
+            "scope": "第 4、6–7 页，图 3、式 1、表 1–2。窗口阈值、保持分支、批次耗时与并行度。",
+            "visually_checked_pdf_pages": [
+              1,
+              4,
+              6,
+              7
+            ]
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+            "sha256": "0caf1b00b2aaff4bdb479e72addf019b69dae1547f93f01c7b45224de216ccd6",
+            "scope": "第 3、7–12 页，图 4、12–13，§6–7。准入实现差异、负载、有效吞吐、等待和恢复时间。",
+            "visually_checked_pdf_pages": [
+              9,
+              10,
+              11,
+              12
+            ]
           }
         ],
-        "reread_result": "复读范围和结论见本条 reread_result。",
+        "reread_result": [
+          "核对窗口 18/8/16、两组加速的独立分母及峰值预算。分别解释 H100 的 10 分钟流量冲击和 H200 的 20 分钟实验，未把模拟器的预测收益归给实机。"
+        ],
         "remaining_issues": [],
-        "limitations": "仅在所列范围重新回查原件，其他来源核查沿用此前记录。未复现模型或论文实验。",
+        "limitations": [
+          "课堂与论文中的结果有特定工作负载和硬件条件，本次未复现 GPU 集群、模型推理或沙箱性能实验。官网列出的全部扩展阅读保留索引，正文按论点选读；Ayo 会议正文链接受限，DeltaBox 的版本区别见正文。"
+        ],
         "embedded_figures": [
           {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p05-turn-decisions.png",
@@ -4609,6 +4951,12 @@
             "pdf_page": 23
           },
           {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/agentix-program-latency.png",
+            "sha256": "021e1ff3e770affbe7ced45b6983ca7b464ad4c6f62e5725d3f6393397d8478b",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
+            "pdf_page": 11
+          },
+          {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p25-parrot-variable.png",
             "sha256": "1254d31af7a81de1050f9e939e6cf2dbd7c94c939cbc488f8f780efe028f0190",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
@@ -4639,6 +4987,18 @@
             "pdf_page": 35
           },
           {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lpc-cache-capacity.png",
+            "sha256": "f7981046c1fc8775e967cb878b1d4f7bf90641c50224eb37b73f5926108a1697",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+            "pdf_page": 8
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lpc-throughput.png",
+            "sha256": "a83ddcddb3021b9ef55266f229efabbc56be8a7fcc737c89ceaeff59a638666a",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+            "pdf_page": 9
+          },
+          {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p37-round-robin-eviction.png",
             "sha256": "6a98bb38e1bb858b290c90dcb1ba4d351928f028af658d9a49b80ef30a505cf4",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
@@ -4651,6 +5011,12 @@
             "pdf_page": 38
           },
           {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/concur-batch.png",
+            "sha256": "118944a30fb572ddc3e3fd6ab5e71cfe7b30024b9bc4b743d1637f35c5fafeb6",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/CONCUR_High-Throughput_Agentic_Batch_Inference_of_LLM_via_Congestion-Based_Concurrency_Control.pdf",
+            "pdf_page": 7
+          },
+          {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p40-basin-surge.png",
             "sha256": "74c5e094632bacd73e5c1d3522c435056b5d26a5f320b33dd20c5516340e1561",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
@@ -4661,6 +5027,18 @@
             "sha256": "671d6621962677140a5f4d3331ee17d1ac4463d6a91cb1947e767eaf46519dbb",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
             "pdf_page": 3
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/basin-admission.png",
+            "sha256": "15041214c1d89f46cee593431ab7f31b3dd790ae612353e59bcaa5d68bba57fa",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+            "pdf_page": 10
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/basin-recovery.png",
+            "sha256": "03a9433f27a1c79948b2106f86024330d340351bf99b3c38d26d595d444074fe",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/When_Cache_Pressure_Becomes_a_Trap_Metastability_in_Agent_Serving.pdf",
+            "pdf_page": 11
           },
           {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p43-sandbox-residency.png",
@@ -4693,6 +5071,18 @@
             "pdf_page": 49
           },
           {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/ambar-agent-density.png",
+            "sha256": "54e8faf30c50bb5bdc223ae7f6a957b69f23b98a872aeee155bb6f5d71eab157",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
+            "pdf_page": 9
+          },
+          {
+            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/ambar-tail-time.png",
+            "sha256": "b899e55cc4a9e818190da90a748c7d424cc62169dc6b6135cd0ac26ba83a02a5",
+            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
+            "pdf_page": 10
+          },
+          {
             "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lecture-p50-yolofs-staging.png",
             "sha256": "790f1595588abef24dab65609ded467052e3a30448279f5e31ccf1376617ee13",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
@@ -4709,36 +5099,6 @@
             "sha256": "6cc68ad1d86909597d5f141f0e5f6bfa21b2864a815f5b016cbc9aaacbe9bf9a",
             "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/14_agent_serving.pdf",
             "pdf_page": 53
-          },
-          {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/agentix-program-latency.png",
-            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf",
-            "pdf_page": 11,
-            "sha256": "021e1ff3e770affbe7ced45b6983ca7b464ad4c6f62e5725d3f6393397d8478b"
-          },
-          {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/ambar-agent-density.png",
-            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
-            "pdf_page": 9,
-            "sha256": "54e8faf30c50bb5bdc223ae7f6a957b69f23b98a872aeee155bb6f5d71eab157"
-          },
-          {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/ambar-tail-time.png",
-            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf",
-            "pdf_page": 10,
-            "sha256": "b899e55cc4a9e818190da90a748c7d424cc62169dc6b6135cd0ac26ba83a02a5"
-          },
-          {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lpc-cache-capacity.png",
-            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
-            "pdf_page": 8,
-            "sha256": "f7981046c1fc8775e967cb878b1d4f7bf90641c50224eb37b73f5926108a1697"
-          },
-          {
-            "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/figures/lpc-throughput.png",
-            "source": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
-            "pdf_page": 9,
-            "sha256": "a83ddcddb3021b9ef55266f229efabbc56be8a7fcc737c89ceaeff59a638666a"
           }
         ]
       }
