@@ -1,5 +1,5 @@
-# Guest Lecture
+# Lessons in Building a Coding Agent
 
-日期：2026-11-24。嘉宾已安排，具体题目和讲义尚未公开；目录按日期定位，内容待核实。
+2026-11-24，Sasha Rush。官网已公布题目和嘉宾，尚未提供讲义或阅读材料。
 
 [来源与材料状态](SOURCES.md)

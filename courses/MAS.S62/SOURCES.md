@@ -1,6 +1,6 @@
 # MAS.S62 全部来源
 
-- 同步日期：2026-12-02
+- 同步日期：2026-12-12
 - 本学期官网：https://mit-mi.github.io/how2ai-course/fall2026/
 - 下载状态及 SHA256 见 [manifest.json](manifest.json)；HTTP 200 的登录/验证页面不计为阅读正文。
 - [完整课表](COURSE_SCHEDULE.md)可能更新于此归档；新发布但未取得的资料入口保留在逐周 SOURCES.md。
@@ -142,7 +142,8 @@
 
 - [Tutorial — RL and Self-Distillation in Practice](site/versions/a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38/lec6%20-%20rl%20in%20practice.pdf)：SHA256 `a9f58ecf4b22164b10315fa24f4f06aa8f955799b167c56b9f26e1fd81342d38`；The original W7 guide cited this 15-page edition; the current tutorial belongs to W9。
 - [Official syllabus (pdf)](site/versions/204f9edde27ed5ee5b2a4001df78ad07d41cd273c6ae3a6dd57e171b3badbdb9/ai4ai-syllabus.pdf)：SHA256 `204f9edde27ed5ee5b2a4001df78ad07d41cd273c6ae3a6dd57e171b3badbdb9`；Superseded official source retained for provenance。
-- [Official syllabus (pdf)](site/versions/c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725/ai4ai-syllabus.pdf)：SHA256 `c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725`；Previous Google Docs PDF export retained; current m160 export has identical extracted text and all five page renders to this m159 export, so no substantive content change was observed.。
+- [Official syllabus (pdf)](site/versions/c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725/ai4ai-syllabus.pdf)：SHA256 `c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725`；Google Docs 导出器版本从 m159 更新到 m160，5 页文字和逐页渲染均一致。
+- [Official syllabus (pdf)](site/versions/47a16850c66b5da58a3af67a60e88bd26c0bcfefbb61a12dc6167ff200ba6414/ai4ai-syllabus.pdf)：SHA256 `47a16850c66b5da58a3af67a60e88bd26c0bcfefbb61a12dc6167ff200ba6414`；Google Docs 导出器版本从 m160 更新到 m161，仅此一字节变化。5 页文字、链接和逐页渲染均一致。
 - [Official syllabus (txt)](site/versions/62a0e9c97669b007ab74ccd9b440c92846b821445420965b0e0c602790a210ee/ai4ai-syllabus.txt)：SHA256 `62a0e9c97669b007ab74ccd9b440c92846b821445420965b0e0c602790a210ee`；Superseded official source retained for provenance。
 
 ## 逐课补充来源

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "command": "python3 examples/kv_budget.py",
+  "working_directory": "16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures",
+  "python": "3.11.10",
+  "scope": "Python 标准库。理论 KV 字节数、注意力计算量、环形缓存索引与分块 softmax 反例。未测硬件吞吐或复现模型实验。",
+  "sha256": "d9073798dbf3857dfe6e4fb681c92e2ddad905903e0ff0350e76f980a4fd10e7",
+  "exit_code": 0,
+  "output": {
+    "costs": {
+      "MHA": {
+        "resident_bytes": 17179869184,
+        "read_bytes_per_step": 17179869184,
+        "attention_flops_per_step": 17179869184
+      },
+      "GQA8": {
+        "resident_bytes": 4294967296,
+        "read_bytes_per_step": 4294967296,
+        "attention_flops_per_step": 17179869184
+      },
+      "GQA8_CLA2": {
+        "resident_bytes": 2147483648,
+        "read_bytes_per_step": 4294967296,
+        "attention_flops_per_step": 17179869184
+      },
+      "GQA8_window4096": {
+        "resident_bytes": 536870912,
+        "read_bytes_per_step": 536870912,
+        "attention_flops_per_step": 2147483648
+      },
+      "GQA8_select2048": {
+        "resident_bytes": 4294967296,
+        "read_bytes_per_step": 268435456,
+        "attention_flops_per_step": 1073741824
+      }
+    },
+    "ring": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "joint_softmax": 3.0,
+    "mean_of_blocks": 4.5
+  }
+}

@@ -13,4 +13,6 @@
 
 目录数包含有材料、待更新、MIT 项目展示周与保留的 Harvard 历史占位，不等于已公开讲义数量。全部课程位于本目录；缺少正文的课次和计划作业提供 SOURCES.md/README.md 明确状态。
 
-[当前目录映射](COURSE_LAYOUT.json) · [12/9 核对来源](syllabus-snapshots/2026-12-09/README.md)
+两节论文讨论课直接沿官方阅读与讨论任务学习，分别为 [Harvard 第 9 课的安全与自演化](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md)和 [Harvard 第 16 课的 KV 缓存与模型架构](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)。[CMU 第 17 课](11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)与 [MIT 第 12 周](MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md)已有阅读导学，主讲义仍待公开。
+
+[当前目录映射](COURSE_LAYOUT.json) · [12/12 核对来源](syllabus-snapshots/2026-12-12/README.md)

@@ -154,7 +154,9 @@ def verify(course: str, allow_deferred_notes: bool = False) -> dict:
         errors.append(f"Guide missing from review: {path.relative_to(ROOT)}")
     published = []
     for lesson in lessons:
-        if list(lesson.glob("*.pdf")) or (course == "2680" and lesson.name.startswith("9.")):
+        # Both Harvard paper discussions have assigned readings but no slide PDF.
+        paper_discussion = course == "2680" and lesson.name.startswith(("9.", "16."))
+        if list(lesson.glob("*.pdf")) or paper_discussion:
             published.append(lesson.name)
             if not any(p.parent == lesson.resolve() for p in indexed):
                 if allow_deferred_notes and lesson.name in deferred:

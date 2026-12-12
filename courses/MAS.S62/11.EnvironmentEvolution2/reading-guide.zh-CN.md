@@ -1,6 +1,6 @@
 # 第 12 周：环境演化（二）——世界怎样变化，结果怎样评分
 
-官方大纲把 **Environment evolution 2** 排在 **2026-11-25**。截至 2026-12-02，公开课表的讲义链接仍为占位，本导学根据该主题的七篇指定阅读编写。所有页码都指各 PDF 从 1 开始的实际页序。[课次来源](SOURCES.md) · [课表冲突记录](../SCHEDULE_OVERRIDES.json)
+官方大纲把 **Environment evolution 2** 排在 **2026-11-25**。截至 2026-12-12，公开课表的讲义链接仍为占位，本导学根据该主题的七篇指定阅读编写。所有页码都指各 PDF 从 1 开始的实际页序。[课次来源](SOURCES.md) · [课表冲突记录](../SCHEDULE_OVERRIDES.json)
 
 [第 11 周](../10.EnvironmentEvolution1/notes.zh-CN.md)把环境理解为能够接收 Agent 尝试、观察结果并给出反馈的系统。本周拆开两个容易混在一起的设计问题。第一，Agent 执行动作后，谁决定发生什么？答案可以是数据库代码、人写模拟器或学得的模型。第二，任务结束时，谁决定结果是否符合要求？答案可以是测试、人工量表或模型裁判。状态变化准确，仍可能评错一份开放式回答。评分标准写得细，也无法弥补状态变化不符合真实系统。
 
@@ -58,9 +58,17 @@ Genie 的训练视频没有记录手柄按键，玩家后来怎么能操控画�
 
 ## 3. 当答案好坏含有判断，评分标准能怎样变化
 
-**Rubrics as Rewards（RaR）论文 §2–4。** 开放式问题可以列出每题的评分项，写清裁判能观察的证据、优先级和常见错误。该论文比较逐条评判再加权汇总的显式方式，与把整套 rubric 交给模型给整体分的隐式方式。逐条评分便于追踪具体分差，聚合权重需要核定。整体评分能利用条目之间的关联，诊断时更依赖裁判说明。论文以 Qwen2.5-7B 做 GRPO，对照直接 Likert、带参考答案但没有 rubric 的 Likert、预设通用条目和逐题生成条目。论文在医疗与科学两组训练数据上分别比较，且 HealthBench 使用医生编写的评价条目。训练领域、裁判与评测协议限定了这些结果的适用范围。[RaR，式 1–3、§4.3–4.5](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=3)
+**Rubrics as Rewards（RaR）论文 §2–4。** 开放式问题可以列出每题的评分项，写清裁判能观察的证据、优先级和常见错误。这份评分标准就叫 rubric。显式评分逐项判定是否满足，按权重计算通过比例。隐式评分把条目和重要程度一起交给模型，让它用 1 到 10 的 Likert 量表打一个整体分，再归一化为奖励。前者容易追踪分差，后者能利用条目之间的关联，诊断时更依赖裁判说明。[RaR，式 1–2，第 3 页](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=3)
 
-**DR Tulu 论文 §2–5。** RLER 为每道训练题维护评分项缓冲区。先从独立检索结果生成一组持久条目；训练时结合一组回答和搜索轨迹补充正向发现与常见错误。对同组候选逐条评分，从活动条目中移除无区分度者，再按标准差保留前 $K$ 条，控制裁判成本。持久条目继续保留。训练还加入格式、搜索和引用反馈。缓冲区改变的是任务的奖励信号，Agent 权重通过在线 RL 更新，搜索工具负责检索证据。论文的跨模型比较应按数据集和预算理解，例如图 1 的查询成本来自 ScholarQA-CSv2，纵轴则用多个长文评测聚合分数。[DR Tulu，图 2、表 1](readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf#page=3) · [算法 1](readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf#page=18)
+**教学算例。** 一份退款解释说对了净额，却没有给出可核查的账本事件。假设两项分别为必需和重要，照论文的权重，显式奖励是 $(1.0×1+0.7×0)/(1.0+0.7)≈0.59$。隐式裁判可能认为没有证据就无法相信净额，给整份解释低分。后一种判断要看裁判实际输出。论文在医疗和科学两个领域分别用 Qwen2.5-7B 做 GRPO 训练，比较直接打分、看参考答案打分、使用通用条目和逐题生成条目。[RaR，§4.1–4.5，第 4–5 页](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=4)
+
+![RaR 图 2 对比不同训练奖励下的 HealthBench 总分、分项表现和 GPQA-Diamond 准确率](figures/rar-p006.png)
+
+**固定一张通用评分表会怎样？** 左图每组彩柱表示五个维度，读总分要找横虚线。直接给回答打分（Direct-Likert）得到 25.5%，加入参考答案后为 28.9%。用“信息正确”“表述简洁”等通用条目等权评分，反而只有 12.5%。再看这组蓝柱，沟通质量得分接近 60%，单看这根柱子会把整体优劣读反。逐题生成条目后，显式加权和隐式整体打分分别为 29.7% 和 31.2%。这里比较的是用不同奖励训练出的模型在 HealthBench 上的表现，训练时由 GPT-4o-mini 给每题采样的 16 个回答打分，评测另用医生制定的条目。[RaR，图 2，第 6 页](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=6) · [训练和评测设置，第 4–5 页](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=4)
+
+右图换成科学选择题，纵轴是 10 次运行的平均准确率，误差线表示 95% 置信区间。带参考答案直接评分、逐题显式和逐题隐式三组分别为 36.5%、36.9%、37.6%。后两组均值只差 0.7 个百分点，不能凭柱高认定隐式方法总是更好。通用条目与逐题显式条目之间还同时改变了权重，若想单独判断“针对题目写条目”有多大作用，可以再加一组逐题生成、等权汇总的对照。这是实验设计建议。[RaR，§4.4–5，第 5–6 页](readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf#page=5)
+
+**DR Tulu 论文 §2–5。** 逐题写好一套条目后，如果训练中出现新的错误，如何修订这道题的评分标准？RLER 为每道训练题维护评分项缓冲区。先从独立检索结果生成一组持久条目；训练时结合一组回答和搜索轨迹补充正向发现与常见错误。对同组候选逐条评分，从活动条目中移除无区分度者，再按标准差保留前 $K$ 条，控制裁判成本。持久条目继续保留。训练还加入格式、搜索和引用反馈。缓冲区改变的是任务的奖励信号，Agent 权重通过在线 RL 更新，搜索工具负责检索证据。论文的跨模型比较应按数据集和预算理解，例如图 1 的查询成本来自 ScholarQA-CSv2，纵轴则用多个长文评测聚合分数。[DR Tulu，图 2、表 1](readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf#page=3) · [算法 1](readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf#page=18)
 
 ![DR Tulu 的动态评分项与训练反馈](figures/drt-p003.png)
 
@@ -84,5 +92,6 @@ Genie 的训练视频没有记录手柄按键，玩家后来怎么能操控画�
 3. **视频里看起来正确，可以用来直接给长程策略定分吗？** 先测动作确实改变对应对象，接着检查多步关键状态能否保持。用于评价策略时还要在原环境或独立验证器复核。
 4. **为什么 DR Tulu 的某个条目零方差，还可能有保留价值？** 对当前这组答案它无法形成相对更新信号，长期输出仍可能需要满足该要求。持久条目、准入规则和独立评测可以保留这个约束。
 5. **训练分数升了，两项对照怎样告诉你是环境还是裁判带来的？** 固定裁判比较不同训练环境，再固定环境比较不同训练裁判。最终由同一外部环境和固定评分协议比较求解表现，才能察看两种因素各自和同时变化的结果。
+6. **RaR 的通用条目组沟通质量很高，为什么不能据此判断模型整体更好？** 这只是一个维度。图 2 左侧的横虚线给出总分，该组只有 12.5%，低于直接打分组的 25.5%。还应检查任务专属要求有没有进入训练奖励。
 
 七篇原文版本与本地文件见[课次来源](SOURCES.md)。导学中的订单案例和对照均为教学推导，未运行模型、服务或论文实验。

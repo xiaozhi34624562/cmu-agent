@@ -39,3 +39,5 @@
 - [WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models](references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf) — saved；https://arxiv.org/abs/2401.13919
   - 版本边界：复用仓库归档正文，实验条件以对应章节为准
   - 复用已有归档：courses/11-768/7.ComputerUseAgents/references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf；不记为本次新下载。
+- [Autonomous Evaluation and Refinement of Digital Agents](references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf) — saved；https://nlp.cs.berkeley.edu/pubs/Pan-Zhang-Tomlin-Zhou-Levine-Suhr_2024_Autonomous_paper.pdf
+  - 版本边界：COLM 2024，作者页面存档版。表 1 的两行是 WebArena、Android，iOS 的策略实验见表 2。

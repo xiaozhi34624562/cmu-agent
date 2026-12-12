@@ -2,27 +2,28 @@
 
 - [官方课程](https://www.cmu-agents.com/) · [官方课表](https://www.cmu-agents.com/#/schedule) · [官方作业](https://www.cmu-agents.com/#/assignments)。
 - [课程入口](README.md) · [完整课表与待更新目录](COURSE_SCHEDULE.md) · [官方大纲来源](../syllabus-snapshots/2026-11-26/README.md)。
-- 课表及材料核对日期为 2026-12-02。各课 SOURCES.md 保留官方 URL、取得状态及版本边界，补充来源见 REFERENCES.json。
+- [2026 年 12 月 12 日核对依据](../syllabus-snapshots/2026-12-12/README.md)。各课 SOURCES.md 和 REFERENCES.json 记录原始链接、取得方式与文件版本。
 
 ## 当前归档与材料状态
 
-- 2026-12-02 核对官网课表与 21 份已有讲义，均与归档一致。[作业 2](assignment/assignment-2/SOURCES.md) 补齐一处上游部署配置修订。作业 1 与 3 的归档版本与上游一致。
+[官网课表](../syllabus-snapshots/2026-11-26/cmu/schedule.json)与 21 份讲义保持不变。第 17、23 课尚未公开讲义。此次补充了以下原文和示例。
 
-- 2026-11-26 归档 11/19 [How to Trust Your AI Agents](22.GuestLecture20261119/SOURCES.md)（Karthik Narasimhan）的 25 页官方讲义、指定阅读与参考入口，以及[完整中文讲解](22.GuestLecture20261119/notes.zh-CN.md)。11/24 **Lessons in Building a Coding Agent**（Sasha Rush）仍待公开讲义。
-- 2026-11-20 补齐 [Human-Agent Interaction](19.HumanAgentInteraction/SOURCES.md) 的 89 页讲义、5 篇指定阅读和 10 项参考，以及 [Tree Search](21.TreeSearch/SOURCES.md) 的 100 页讲义、6 篇指定阅读和 20 项参考。41 项正文全部保存，32 项本轮下载、9 项复用既有归档并保留原路径与版本；讲义与论文原始字节保留。
-- 新增 [人机交互中文讲解](19.HumanAgentInteraction/notes.zh-CN.md) 和 [树搜索中文讲解](21.TreeSearch/notes.zh-CN.md)。实际来源和全文复读范围见 [REVIEW.json](REVIEW.json)。
-- [研究项目](project/SOURCES.md)已同步当前原文：报告 2026-12-04 23:59 截止，可用最多 3 天 late days，最迟 12/7 23:59，之后不接受；Project Hours/Poster 不可 late days。官网未注明该截止字段的时区。
+| 课次 | 资料与使用说明 |
+|---|---|
+| [3 · 长上下文](3.LongContext/SOURCES.md) | Qwen3.8-Flash-Next 的中文文章和 28 页技术报告。旧网页框架仍保留。 |
+| [11 · 进阶强化学习](11.AdvancedRLAlgorithms/SOURCES.md) | SWE-bench Verified 的发布说明、后续审计和讲义第 46 页的辅助奖励案例原文。 |
+| [13 · Agent 安全](13.AgentSafety/SOURCES.md) | 讲义指定提交的 OpenShell 架构文档。 |
+| [14 · OpenHands](14.OpenHands/SOURCES.md#sdk-examples) | 9 个讲义链接的 SDK 示例、两份仓库 README、Software Factory 原文与 Claude Code 演示 GIF。 |
+| [15 · 编排与监控](15.OrchestrationAndMonitoring/SOURCES.md) | 补齐 OpenAI 的 Hugging Face 事件原文。Fujitsu 演讲链接仍不可用。 |
+| [16 · Agents and the Future of Work](16.AgentsAndTheFutureOfWork/SOURCES.md) | 按课表补齐 5 篇指定阅读、31 项参考，另保留 4 项补充材料。[中文讲解](16.AgentsAndTheFutureOfWork/notes.zh-CN.md)列出 GDPval 和 TAHI 的版本差异。 |
+| [17 · 可观测性与监控](17.ObservabilityAndMonitoring/SOURCES.md) | 取得 OpenAI 指定文章正文。[中文导学](17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)用离线算例区分事件覆盖与条件召回，尚无公开讲义。 |
+| [23 · Coding Agent 嘉宾课](23.GuestLecture20261124/SOURCES.md) | 已公布 Sasha Rush 的分享题目，尚无课件或阅读链接。 |
 
-- 2026-11-13 重新取得官网当前 18 份主讲义：既有 Lecture 1–15、10/27 嘉宾课和 Lecture 18 共 17 份与本地归档逐字节一致；新增 Lecture 20，31 页。原讲义来源与哈希见各课索引，新资料记录在对应 MATERIALS.json/REFERENCES.json。旧讲解内容审核记录不因资料同步而更新。
-- 10 月 27 日嘉宾课 [Agents and the Future of Work](16.AgentsAndTheFutureOfWork/SOURCES.md) 已取得：Zora Wang，62 页，封面为 AI Agents for Human Work。本地目录号 16 不代表官方 Lecture 编号。
-- [作业 3](assignment/assignment-3/SOURCES.md) 按固定提交 88d1b1f 归档 59 个原始文件，保留 starter code、数据、测试和部署说明；代码版本见作业 SNAPSHOT.json。
-- 10 月 29 日 [Multi-Agent Interaction](18.MultiAgentInteraction/SOURCES.md) 已取得：Saujas Vaduguru，44 页；6 篇指定阅读与 17 项参考正文已归档，提供完整中文讲解及确定性教学实验。
-- 11 月 12 日 [Reranking and Critic Models](20.RerankingAndCriticModels/SOURCES.md) 已取得 31 页官方讲义（封面 Search over Trajectories，Daniel Fried）、4 篇指定阅读及 23 项参考：24 份论文 PDF、1 份文档正文和 2 个固定提交的代码/README 文件。[完整中文讲解](20.RerankingAndCriticModels/notes.zh-CN.md)已完成，实际阅读范围、全文复读结论及示例执行边界见 [REVIEW.json](REVIEW.json)。
-- [研究项目指南](project/SOURCES.md) 已按当前官网同步：2–4 人，Project Hours 5%、Poster 15%、Report 30%；完整英文原文、报告格式和状态见项目入口。
-- [10/22 Observability and Monitoring](17.ObservabilityAndMonitoring/SOURCES.md) 仍无公开 slides；官方指定安全文章的归档获取限制见课次索引。最新待公开课次见 [COURSE_SCHEDULE.md](COURSE_SCHEDULE.md)。
-- 本轮按用户要求不处理录像：不新增整理、下载或审核视频/字幕。历史视频入口保留原状。动态演示、受限网页和失效链接以各课 SOURCES.md 的状态为准。11/13 的既有材料哈希核验不代表本轮重新检查全部历史文件，也不代表所有外部论文都已追踪最新版本。
+[作业 1](assignment/assignment-1/README.md)、[作业 2](assignment/assignment-2/SOURCES.md)、[作业 3](assignment/assignment-3/SOURCES.md)的上游文件逐一比对一致。提交分别为 [67498d8](https://github.com/cmu-agents/assignment-1/tree/67498d87e36f7b45a2a4ce82d65d1139fb6a51c0)（46 个文件）、[f609e76](https://github.com/cmu-agents/assignment-2/tree/f609e76d2efd302b4b8babee06c5592899010b8b)（289 个文件）和 [88d1b1f](https://github.com/cmu-agents/assignment-3/tree/88d1b1fa2aea58938d6d251847ce5559c4ac6558)（59 个文件）。学生待实现的部分原样保留。
 
-官方 PDF 与上游作业保留原始字节。原文题名、数字或链接问题在中文说明中解释，校正不覆盖原件。
+[研究项目指南](project/SOURCES.md)含分组、海报与研究报告要求。报告 12/4 23:59 截止，最多可用 3 天 late days 至 12/7 23:59。官网未注明时区。
+
+讲义和已有参考原件保留原始字节。录像仅保留入口。外站动态演示、受限网页和失效链接见各课来源索引。此次未逐篇追踪所有外部论文的最新修订。
 
 ## 校验与学习边界
 

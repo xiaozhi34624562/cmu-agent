@@ -4,7 +4,7 @@
 
 > 核心问题：一个会写代码、会调用工具的模型，怎样才能在真实环境中持续工作、接受干预、从故障中恢复，并交付能够验证的结果？
 
-> **全文复审：**2026-10-26。讲义、论文和网页均按本课固定归档解释；SDK API示意未调用模型服务。
+> 讲义、论文和网页均按本课固定归档解释。SDK API 示意未调用模型服务。版本与复核范围见[审核记录](../REVIEW.json)。
 
 ## 阅读说明
 
@@ -29,7 +29,7 @@
 | 人机协作与部署 | [第十章：用户投入、界面与监督](#chapter-10) |
 | 可重复交付与学习 | [第十一章：自动化与 Software Factory](#chapter-11) · [第十二章：SkillRefiner](#chapter-12) |
 | 工程综合 | [第十三章：完整案例](#chapter-13) · [第十四章：失败诊断与核心认识](#chapter-14) |
-| 附录 | [A：代码与模板](#appendix-a) · [B：实验计划](#appendix-b) · [C：概念速查](#appendix-c) · [D：证据边界](#appendix-d) · [E：资料索引](#appendix-e) |
+| 附录 | [A：代码与模板](#appendix-a) · [B：实验计划](#appendix-b) · [C：概念速查](#appendix-c) · [D：证据边界](#appendix-d) · [E：资料索引](#appendix-e) · [F：讲义覆盖、自测与离线运行](#appendix-f) |
 
 
 <a id="chapter-01"></a>
@@ -1013,7 +1013,11 @@ Agent 在边界内探索与执行
 
 这不是所有步骤写死，也不是把所有控制都交给模型。
 
-### 11.3 四篇资料怎样汇合到交付流程？
+**如果审核通过后又合入了别人的改动呢？** [Software Factory 操作说明的四项自动化及观察记录](references/docs/openhands/usage/use-cases/software-factory.mdx)把流程拆开。分拣者明确验收条件与依赖，开发者提交 PR，审查者取出该 PR 当前提交，运行测试并记录对应的审核结果。最后的 watchdog 按规则检查分支和验收状态，这一步不启动 Agent。即使审查者有写入审核结果的权限，也没有直接推送代码的权限。
+
+把它放回分页案例。审查者对提交 A 确认了末页数据不丢。另一个 PR 先改了返回顺序，原分支同步后指向 B。即使分页代码一行没动，旧的验证也只覆盖 A。此时要在 B 上重新检查顺序和末页条数。原文 “Start and Observe” 记录了一次演示中六个 PR 先后合并，分支过期、更新后重新等待对应验收。六个完成案例只能说明流程在这次演示中跑通，不能用作生产合并成功率。
+
+### 11.3 怎样把这些方法用到同一次交付里？
 
 | 交付问题 | 可借鉴的来源 |
 |---|---|
@@ -1365,6 +1369,16 @@ HumanEval 与 SWE-bench 把交付锚定到外部行为；SWE-agent 与 CodeAct �
 
 <a id="appendix-a"></a>
 ## 附录 A　SDK 教学示例与任务模板
+
+### 从三个故障回到 SDK 源码
+
+下面按[讲义第 14–28 页的示例索引](SOURCES.md#sdk-examples)查阅固定提交 `69e26889401f`。这是对示例代码的静态阅读。以下问题分别检查会话记录、上下文和执行权限，排查时要先确定丢的是哪一种状态。
+
+1. **重启后记得创建过文件，打开时文件却不在。** [持久化示例](references/software-agent-sdk/examples/01_standalone_sdk/10_persistence.py)先要求写 `FACTS.txt`，再要求删除。它销毁 Python 会话对象，用同一个 `conversation_id` 和 `persistence_dir` 重新构造，追问曾经创建了什么。即使回答了文件名，仍不能由此推断文件当前存在。先核对会话 ID 和存储位置，再在对应工作区读取实际状态。直接重跑整个脚本会重新生成 UUID。
+2. **会话能恢复，早期约束却没出现在最近一轮输入。** [压缩示例](references/software-agent-sdk/examples/01_standalone_sdk/14_context_condenser.py)围绕算术、阶乘、质数、公约数和测试连续发消息。该示例注释将 `max_size=10` 和 `keep_first=2` 解释为超过十个事件时压缩，保留最前面两个事件。这里的单位是事件。排查时把历史事件、压缩后实际传给模型的内容和最新测试文件逐项对齐。压缩器使用单独的 `usage_id`，可以把摘要成本和主调用分开核算。该脚本再次构造会话时没有像上一个示例那样显式传入相同 ID，不能单凭打印的恢复提示证明重连了原会话。
+3. **用户已拒绝操作，为什么 Agent 还会继续运行？** [确认示例的 `run_until_finished`](references/software-agent-sdk/examples/01_standalone_sdk/04_confirmation_mode_example.py)读到待确认状态后，从事件中取未匹配的动作。找不到动作就报错。若用户拒绝，调用 `reject_pending_actions` 并回到循环，让模型有机会改提案或结束。若用户同意，继续 `run()`。排查时应查原动作的结果事件，不能把下一轮推理当成被拒动作已执行。
+
+**自测。** 同一个任务委派给两个子 Agent，它们是否自动拥有父 Agent 的工具？[委派示例](references/software-agent-sdk/examples/01_standalone_sdk/25_agent_delegation.py)把住宿和活动规划分别注册为两个 Agent，子 Agent 的 `tools` 列表为空，父 Agent 配置任务工具。读到委派关系还需逐个检查工具配置和工作空间。以上脚本可能调用外部服务或改变工作目录，未把它们当作本课分页契约的离线测试。
 
 ### A.1 最小调用骨架
 
@@ -1731,6 +1745,8 @@ SWE-bench 原始版、Lite、Verified、Multimodal 不是同一评测；Versa �
 **全文结语：**模型提出下一步，工具连接真实世界，运行系统维护事实与边界，验证决定是否交付，人类掌握需要承担责任的决策，经验改进下一次的工作方法。OpenHands 这一讲的价值，正是把这些责任连接为同一个系统。
 
 
+<a id="appendix-f"></a>
+
 ## 附录 F　44页讲义覆盖、自测与离线运行
 
 本课讲义44页已逐页全文检查，核心截图/图表页3、6、27、34、38、40、42、43已渲染复核。演示页说明了用户界面与工作流形态，不具有隐藏工具链或成功率的独立验证力。
@@ -1748,7 +1764,7 @@ SWE-bench 原始版、Lite、Verified、Multimodal 不是同一评测；Versa �
 | 9 | Early coding agents | 第1、3—4章 |
 | 10 | Benchmark progress | 第1、5—7章 |
 | 11 | Deployment | 第1、5—7章 |
-| 12 | The OpenHands | 第5—6章 |
+| 12 | The OpenHands Software Agent SDK | 第5—6章 |
 | 13 | Batteries included, but flexible | 第5—6章 |
 | 14 | Model and tools | 第5—6章 |
 | 15 | Conversation | 第5—6章 |
@@ -1757,15 +1773,15 @@ SWE-bench 原始版、Lite、Verified、Multimodal 不是同一评测；Versa �
 | 18 | Context management | §6.1—6.4 |
 | 19 | Remote execution | 第7章 |
 | 20 | Action confirmation | 第7章 |
-| 21 | Single Agent vs. | 第8章 |
+| 21 | Single Agent vs. Multi-agent | 第8章 |
 | 22 | Specialized roles | 第8章 |
 | 23 | A single-agent baseline | 第8章 |
 | 24 | General-purpose tools | 第8章 |
 | 25 | Skills | 第8章 |
-| 26 | MCP tools | 第8章 |
+| 26 | MCP tools | §5.9、§8.12 |
 | 27 | Generalist problem solving | 第9章 |
 | 28 | Division of labor | §8.13—8.14 |
-| 29 | Agent Hosting | 第10章 |
+| 29 | Agent Hosting and Interface | 第10章 |
 | 30 | Local and cloud execution | 第10章 |
 | 31 | Interface choices | 第10章 |
 | 32 | IDE | 第10章 |
@@ -1773,7 +1789,7 @@ SWE-bench 原始版、Lite、Verified、Multimodal 不是同一评测；Versa �
 | 34 | Human effort and oversight | 第10章 |
 | 35 | CLI | 第10章 |
 | 36 | Integrations | 第10章 |
-| 37 | Automations for | 第11章 |
+| 37 | Automations for Software Development | 第11章 |
 | 38 | Automation dashboard | 第11章 |
 | 39 | An automation run | 第11章 |
 | 40 | Automation demo | 第11章 |
@@ -1799,6 +1815,8 @@ SWE-bench 原始版、Lite、Verified、Multimodal 不是同一评测；Versa �
 
 ### F.2 实际运行的可控示例
 
-[examples/pagination_contract.py](examples/pagination_contract.py)只使用Python标准库，以自造页数据验证“先收集本页，再判断终止”。2026-10-26运行结果：6个分页契约通过（空结果、单页、不满末页、整末页、额外空终止页、停止后不继续读取），并证明故意错误的旧顺序会遗漏末页；另通过pass@3=8/15、100token×10步累计5500输入token、总成本10/验收4=2.5的算式检查。数据和根因是教学假设，不是仓库实际下载器问题。示例未导入SDK、调用模型/网络、修改外部系统或重跑论文基准；不能证明真实模型能自主诊断，也不覆盖网络重试、游标过期或真实API语义。
+[examples/pagination_contract.py](examples/pagination_contract.py) 仅使用 Python 标准库，在合成数据上验证“先收集本页，再判断终止”。2026-12-12 重跑时，六项契约全部通过，覆盖空结果、单页、不满末页、整末页、额外空终止页和停止后不继续读取。故意颠倒判断和收集的顺序，测试就能检出末页遗漏。
+
+脚本还核对了三个算例。10 个候选中有 2 个通过，pass@3 为 $8/15$。每步追加 100 个 token，10 步累计输入 $100\times(1+2+\cdots+10)=5500$ 个 token。总成本为 10，验收通过 4 项，平均每项成本为 $10/4=2.5$。分页任务和根因均为教学假设。示例没有调用 SDK、模型或网络服务，不能证明真实模型能自主诊断，也未测试网络重试、游标过期或真实 API 的行为。
 
 运行：`python3 courses/11-768/14.OpenHands/examples/pagination_contract.py`（仓库根目录）。附录A的SDK骨架仍未在模型服务中执行；实际使用需选定依赖与隔离环境。

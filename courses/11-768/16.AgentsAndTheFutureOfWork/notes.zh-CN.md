@@ -73,11 +73,13 @@
 
 ### 3.1 GDPval：经济价值任务与专家交付比较
 
+**版本提示**　本文 GDPval 页码沿用 OpenAI 发布版。官网指定的 arXiv v1 同样有 29 页，但分页不同。例如按职业列出胜率的图 11 在 [OpenAI 版第 13 页](references/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf#page=13)，对应 [arXiv 版第 15 页](readings/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf#page=15)。
+
 [讲义第 19、38 页](2026-10-27-zora-wang.pdf#page=19)使用 GDPval 说明职业任务及开放交付的评价。[原论文第 1–5 页](references/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf#page=1)介绍 **9 个行业、44 个职业、1,320 个任务**，公开的 gold 子集为 **220 个任务**。这些数对应不同层级，不能写成“220 个职业”或“公开了全部 1,320 个任务”。
 
 任务由领域专家设计，要求处理真实工作形态的输入与交付物，例如表格、演示文稿和文档。行业和职业的选择考虑经济规模、薪酬与数字化任务等条件，因此比只看代码题更接近多种知识工作；但仍不是从全球所有工作中均匀随机采样。专家平均约 14 年经验描述的是构建/评估所依赖的专业背景，不代表每个任务都要求 14 年才能完成。
 
-主要 gold 结果采用盲化的专家成对比较：评审者不知道哪份来自人或模型，按任务要求比较产物。一个模型更常被偏好，意味着在这种任务、产物和评审协议中相对表现较好；它不是二元的“所有真实约束都满足”，更不是职业已经被替代。任务过程中的沟通、实时组织知识和后续责任，未必被一个静态交付物完全覆盖。
+主要 gold 结果来自专家对两份未标明作者的交付物所做的比较。研究者清除了文件名中的模型标识，保留了原有风格和内容，专家仍可能推断出来源。[OpenAI 版第 6 页脚注 2](references/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf#page=6) 说明了这项盲评的局限。模型更常被选中，说明在给定任务和评审协议下，专家更偏好它的交付物。仅凭偏好结果，无法判断交付物是否满足全部工作约束，也无法推断职业替代程度。任务过程中的沟通、实时组织知识和后续责任，未必被一个静态交付物完全覆盖。
 
 工程启示是保留足够真实的输入和产物，并使用懂领域的人判断重要语义。对于研报审阅，应拿同一组来源和相同交付要求比较人工、Agent 与协作流程，不能让一组拿到整理好的表格，另一组从扫描 PDF 开始，再把差异全部归因于模型。
 
@@ -127,7 +129,7 @@ RLI 更强调端到端产物是否达到专业交付水平。[原论文第 6 页
 
 讲义中的 BAGEL、NNetNav 则代表通过环境探索、轨迹重标注等方式构造任务的思路。可复现的动作序列与可执行检查，有助于过滤不可执行或明显错误的数据；但“能够验证生成任务”不等于“生成任务代表真实工作”。若探索器偏好容易到达的页面和能自动验证的操作，训练集会围绕这些便利条件集中。
 
-这些具体系统在本节仅按讲义介绍，没有归档或独立复读其研究全文，也不据此引用规模、胜率或训练增益。工程上可将合成压力样本与真实任务样本并用：前者定位机制弱点，后者检验目标工作分布；按来源分层报告，防止容易生成的数据挤掉真正重要但难收集的任务。
+本节沿讲义介绍这些系统，方法细节可对照 [OpenCUA 第 2–4 页](references/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf#page=2)、[BAGEL 第 3 页](references/BAGEL_Bootstrapping_Agents_by_Guiding_Exploration_with_Language.pdf#page=3)和 [NNetNav 第 1–3 页](references/NNetNav_Unsupervised_Learning_of_Browser_Agents_Through_Environment_Interaction_in_the_Wild.pdf#page=1)。工程上可将合成压力样本与真实任务样本并用：前者定位机制弱点，后者检验目标工作分布；按来源分层报告，防止容易生成的数据挤掉真正重要但难收集的任务。
 
 ## 5. 环境不是附属配置，它会改变被测能力
 
@@ -247,7 +249,7 @@ $$
 
 ## 10. 训练时演化标准，评估时冻结对照
 
-[讲义第 40–43 页](2026-10-27-zora-wang.pdf#page=40) 的演化 rubric 思路解决一个真实问题：固定奖励可能很快被模型学会，后来出现的复杂失败得不到区分。比较多条 rollout、分析人的修改和拒绝理由，可以产生新的学习信号。例如，模型已经学会给出页码，但研究员反复指出“把环比写成同比”，这一交互能提示增加“比较基期正确”的标准。此处是讲义所述研究方向，未取得的独立研究原文不被用来支持具体增益。
+[讲义第 40–43 页](2026-10-27-zora-wang.pdf#page=40) 的演化 rubric 思路解决一个真实问题：固定奖励可能很快被模型学会，后来出现的复杂失败得不到区分。比较多条 rollout、分析人的修改和拒绝理由，可以产生新的学习信号。例如，模型已经学会给出页码，但研究员反复指出“把环比写成同比”，这一交互能提示增加“比较基期正确”的标准。讲义第 40 页的生成式标准可对照 [DR Tulu 第 3 页](references/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf#page=3)，第 41、43 页的人机交互标准见下文 TAHI。
 
 标准会变，并不等于一次评估可以随时改答案。工程上应隔离三个集合：训练任务与其可演化 rubric，开发集与人工校准材料，以及冻结的保留评估集。一次实验记录为 $(\theta_t,R_t,D_{\mathrm{train}},D_{\mathrm{dev}},D_{\mathrm{test}},E)$：$\theta_t$ 是被测模型或策略版本，$R_t$ 是训练时标准版本，三个 $D$ 是不同用途的数据，$E$ 是工具、权限与运行预算等环境配置。对比改进时，保留集、评审协议与预算先固定，使分数变化有可解释的分母。
 
@@ -256,6 +258,8 @@ $$
 冻结评估也允许治理版本升级。例如保留集发现歧义或泄漏，可以废弃受影响项并发布新版本；但要留下原因，重新跑需要比较的模型，不能把旧模型的旧分数和新模型的新分数直接画在同一条“进步曲线”。[讲义第 44–45 页](2026-10-27-zora-wang.pdf#page=44) 对成本、漂移、污染与饱和的讨论，提示我们维护任务的新鲜度和可追溯性；它不能仅凭一张批评截图证明某个 benchmark 的所有结果都无效。
 
 ### 10.1 TAHI：从人的修改学到什么，状态更新在哪里
+
+**版本提示**　课表沿用 [v1 的题名 Human-AI Interaction](references/Efficient_Test-Time_Adaptation_through_Human-AI_Interaction.pdf#page=1)。2026 年 11 月 13 日修订的 [v2](readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf#page=1) 将题名中的 Human-AI 改为 Human-Agent。下文页码沿用 v1，评分和轨迹整理步骤也可对照 [v2 第 6–7 页](readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf#page=6)。
 
 [讲义第 41、43 页](2026-10-27-zora-wang.pdf#page=41)中的人机交互标准演化，可以结合 [Efficient Test-Time Adaptation through Human-AI Interaction 第 2–6 页](references/Efficient_Test-Time_Adaptation_through_Human-AI_Interaction.pdf#page=2)理解。这里的 test-time adaptation 不只指在当前回答里多思考，而是随着一位用户完成多次任务，利用之前的交互调整后续 Agent。
 
@@ -271,7 +275,7 @@ TAHI 收集四类信号：对计划的改动、对交付文件的直接编辑、
 
 **特别注意论文的评分协议。** 作者用当前任务中 Agent 首次独立生成的产物，与这一任务交互结束后的最终 rubric 对照评分；首次产物的 Agent 只学过之前任务的反馈。最终 rubric 是事后形成的测量工具，帮助捕捉最初没有写完整的人的标准。这与“整篇实验的 rubric 始终不变”不同，也与“允许 Agent 先看到当前任务最终答案再作答”不同。本文上一节建议的冻结外部保留评估，是工程上另设的公平比较手段，不应冒充论文原协议。
 
-归档 v1 的研究覆盖 **30 名专家、600 个任务会话**，聚焦写作和视觉创作；每位参与者完成 20 个任务。不能因出现跨任务或跨用户收益，就推出可迁移到任意专业、组织和高风险领域。至少需要区分同一人的新任务、新人的相似任务和全新领域三类泛化。
+[两版相同的实验设置](readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf#page=8)覆盖 **30 名参与者、600 个任务会话**。论文摘要写作和 HTML 数据可视化各有 15 人，每人完成所在场景的 20 个任务。同一场景下的参与者会遇到相同的题目，因此这 600 次会话只涉及 40 道不同的交互任务。不能因出现跨任务或跨用户收益，就推出可迁移到任意专业、组织和高风险领域。至少需要区分同一人的新任务、新人的相似任务和全新领域三类泛化。
 
 对于研报案例，用户纠正“缺少合并范围说明”可能形成一条可复用检查技能；要求“这次只给三条最重要意见”更可能是当前任务偏好。归纳时必须保留证据与范围，不能把一次性偏好永久化，也不能把用户对草稿的事实错误当成可信知识直接学习。每次升级用保留任务检查已知能力是否退化，记录学习成本、人工负担和回滚点。
 

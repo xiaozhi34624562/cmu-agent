@@ -11,7 +11,7 @@
 1. **一行对应一讲或一份作业。** 先沿“主讲义”确定本讲的问题，再配合“中文讲解”逐段学习；“全部资料”包含指定 readings、references、嘉宾和其他学习材料，按讲义主线穿插阅读。四门课的所有内容均保留。
 2. **遇到作业行就做作业。** 按正式原题完成必做要求，不等四门课全部看完才开始；同一时间只推进一项主要编码作业。
 3. **遇到“回访”只补本行明确的章节/目标。** 本讲所有部分、指定阅读与相应练习完成后，才标记整讲完成；不是把同一讲重新从头看一遍。
-4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** 12/9 核对后新增 Harvard 两讲与 Stanford 一讲，见第 75、76 与 53 步。MIT W7 已复核旧版教程的引用，W9 使用现行版。版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
+4. **遇到“待讲义/待题目”保留待回访状态，继续下一条前置已满足的任务。** 第 47 步已有阅读导学，讲义仍待公开。第 49、74 步为论文讨论课，按讨论要求和分组阅读学习。第 51 步已列齐 5 篇指定阅读和 31 项参考资料。MIT W7 已复核旧版教程的引用，W9 使用现行版。版本与获取限制见各课来源索引。未来课次的学习重点是规划，发布后按正文修订。
 
 你当前的掌握程度和每周投入时间尚未测量，所以这里给出明确顺序和验收，不编造完成日期或已学进度。
 
@@ -138,11 +138,11 @@
 |---|---|---|---|
 | <a id="step-45"></a>45 | CMU 15 · Orchestration & Monitoring | [中文讲解](11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring-complete-guide.md) · [主讲义](11-768/15.OrchestrationAndMonitoring/lecture-15-orchestration-and-monitoring.pdf) · [全部资料](11-768/15.OrchestrationAndMonitoring/SOURCES.md) | 连接工作流、状态持久化、评测、观测和行为监控。 |
 | <a id="step-46"></a>46 | Stanford 05 · Frameworks & Orchestration **（回访）** | [讲解定位](329z/5.FrameworksOrchestration/notes.zh-CN.md#8-durable-orchestration让业务流程跨故障继续推进) · [主讲义](329z/5.FrameworksOrchestration/slides/lecture05.pdf) · [全部资料](329z/5.FrameworksOrchestration/SOURCES.md) | **回访 §8–13，并对照 §7**：持久执行、重试/取消/版本升级、harness 成本与框架选型。 |
-| <a id="step-47"></a>47 | CMU 17 · Observability & Monitoring（10/22） | [全部资料](11-768/17.ObservabilityAndMonitoring/SOURCES.md) · **待讲义/分享材料** | 待讲义；将正式可观测性课补到已有 trace、指标与告警设计中。 |
+| <a id="step-47"></a>47 | CMU 17 · Observability & Monitoring（10/22） | [阅读导学](11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md) · [指定阅读](11-768/17.ObservabilityAndMonitoring/readings/Securing_our_frontier_model_training_environment.html) · [全部资料](11-768/17.ObservabilityAndMonitoring/SOURCES.md) · **待讲义** | 先区分环境隔离和行为监控，列出判断动作是否发生所需的观测证据。 |
 | <a id="step-48"></a>48 | CMU 13 · Agent Safety | [中文讲解](11-768/13.AgentSafety/lecture-13-agent-safety-study-guide.md) · [主讲义](11-768/13.AgentSafety/lecture-13-agent-safety.pdf) · [全部资料](11-768/13.AgentSafety/SOURCES.md) | 明确威胁模型、沙箱、最小权限、监控和评测的边界。 |
 | <a id="step-49"></a>49 | Harvard 09 · Agent Safety / Self-evolving Harness 讨论（后续 [第 64 步](#step-64)） | [讲解定位](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md#1-先定义系统状态与授权而不是先背攻击名称) · [全部资料](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/SOURCES.md) · **论文讨论，无教师讲义** | **本次读 §0–8、§17、§19–21 的安全部分**；按官方分组阅读安全论文，不等不存在的教师讲义。 |
 | <a id="step-50"></a>50 | Stanford 17 · Agent Safety & Guardrails | [中文讲解](329z/17.AgentSafetyGuardrails/notes.zh-CN.md) · [主讲义](329z/17.AgentSafetyGuardrails/slides/lecture17.pdf) · [全部资料](329z/17.AgentSafetyGuardrails/SOURCES.md) | 结合隐私与注入风险，检查授权、沙箱、人工审批和可审计性。 |
-| <a id="step-51"></a>51 | CMU 16 · Agents and the Future of Work（10/27） | [中文讲解](11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md) · [主讲义](11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf) · [全部资料](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | 理解自动化与增强的不同评价；用真实工作任务和人类交付要求定义价值。 |
+| <a id="step-51"></a>51 | CMU 16 · Agents and the Future of Work（10/27） | [中文讲解](11-768/16.AgentsAndTheFutureOfWork/notes.zh-CN.md) · [主讲义](11-768/16.AgentsAndTheFutureOfWork/2026-10-27-zora-wang.pdf) · [5 篇指定阅读与 31 项参考](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | 理解自动化与增强的不同评价；用真实工作任务和人类交付要求定义价值。 |
 | <a id="step-52"></a>52 | CMU 19 · Human-Agent Interaction（11/10） | [89页讲义](11-768/19.HumanAgentInteraction/2026-11-10-valerie-chen.pdf) · [全部资料](11-768/19.HumanAgentInteraction/SOURCES.md) · [完整中文讲解](11-768/19.HumanAgentInteraction/notes.zh-CN.md) | 讲义与阅读已归档；按正式内容学习人工接管、反馈与人机协作。 |
 | <a id="step-53"></a>53 | Stanford 19 · Proactive Agents | [中文讲解](329z/19.ProactiveAgents/notes.zh-CN.md) · [资料](329z/19.ProactiveAgents/SOURCES.md) | 读用户建模与下一步动作预测的实验，再用打断成本判断系统应何时等待、建议或行动。 |
 
@@ -192,7 +192,7 @@
 | <a id="step-71"></a>71 | **Harvard HW4 · Mads-Serve** | [原题](2680/site/assignments/assignment4.html) · [作业讲义](2680/assignment/assignment-4/assignment4.pdf) · [starter](2680/assignment/assignment-4/SOURCES.md) | 完成原题的服务实现与实验，先留下端到端基线。后续课程未有讲义时，按已公开 handout 推进其允许的部分。 |
 | <a id="step-72"></a>72 | Harvard 13 · Speculative Decoding | [78页讲义](2680/13.EfficientLLMServing.SpeculativeDecoding/12_llm_serving_spec_decoding.pdf) · [全部资料](2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) · [完整中文讲解](2680/13.EfficientLLMServing.SpeculativeDecoding/notes.zh-CN.md) | 理解 speculative decoding 的适用条件，测量端到端收益。 |
 | <a id="step-73"></a>73 | Harvard · 调度与前缀缓存专题 | [中文讲解](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) · [原第 14 课阅读](2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md) | 先读 12/2 讲义中的工作流调度与前缀缓存，再在第 76 步串起请求全程。 |
-| <a id="step-74"></a>74 | Harvard 16 · KV Cache & Model Architectures | [全部资料](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) · **待讲义/分享材料** | 待讲义；分析 KV cache 优化与模型架构对容量和性能的影响。 |
+| <a id="step-74"></a>74 | Harvard 16 · KV Cache & Model Architectures | [完整中文讲解](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md) · [13 篇阅读与讨论要求](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) | 区分每个 token 的缓存占用、每步读取量和注意力运算量，举例说明压缩缓存后解码未必加速。 |
 | <a id="step-75"></a>75 | Harvard 15 · Quantization | [中文讲解](2680/15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md) · [资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | 手算一次量化误差，再解释权重、激活与 KV cache 降位宽各自解决什么瓶颈。 |
 | <a id="step-76"></a>76 | Harvard 17 · Systems for agents | [中文讲解](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md) · [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | 沿同一次任务跟踪路由、排队、缓存与沙箱恢复，比较模型单步延迟与任务总时长。 |
 | <a id="step-77"></a>77 | Harvard 20 · Why Infrastructure Sets the Pace of AI | [全部资料](2680/20.GuestLectureWhyInfrastructureSetsThePaceOfAI/SOURCES.md) · **待讲义/分享材料** | 待嘉宾材料；用前面的测量理解基础设施为什么约束可实现的 AI 产品。 |
@@ -303,6 +303,6 @@
 - 每讲以 lecture slides 决定主线，readings 补机制与证据，references 补背景与实现；讨论课按正式阅读要求组织。每个“全部资料”入口都保留未取得材料的状态。
 - 一个阶段可以“可执行部分完成，仍有待回访项”。后续讲义未发布时，继续前置已满足的任务；不把占位、阅读过概要或下载文件记成学会。
 - 同 URL 正文修订时保留来源版本，复查受影响的讲解、页码和作业约束；日期变更只调整课表，知识依赖有变化才重排步骤。
-- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[12/9 核对来源](syllabus-snapshots/2026-12-09/README.md)。
+- 内容公开后更新当前步骤、材料链接和 [课表覆盖表](SYLLABUS-COVERAGE.zh-CN.md)，不新增一份平行 roadmap。完整课表映射和官网证据可查阅 [COURSE_LAYOUT.json](COURSE_LAYOUT.json)、[12/12 核对来源](syllabus-snapshots/2026-12-12/README.md)。
 
 学到 Senior 所需的证据包括：能运行、能解释失败、能做设计取舍、能在变化的任务中检验边界，并让他人理解和复现。课程项目提供练习场，真实运行维护和协作继续检验这些能力。

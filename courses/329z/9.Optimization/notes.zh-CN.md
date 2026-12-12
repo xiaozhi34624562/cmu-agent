@@ -189,7 +189,7 @@ SFT 适合有稳定且可信示范的情况，例如反复违反输出 schema、
 
 pp.74–79 用 OpenThoughts-Agent 与 FireAct 展示“教师在环境中完成任务 → 筛选轨迹 → 学生后训练”的路线。FireAct 例子包含不同推理/行动模式，让模型在推理时选择；它不是只把一篇标准最终答案反复喂给学生。[L9，pp.74–79](slides/lecture09.pdf#page=74)
 
-这些案例支持在各自条件下使用高质量任务轨迹的价值；教师更强、任务更丰富、训练样本更多和具体训练方法都可能贡献收益。本文未取得并重跑这些实验，因此不把讲义中的跨模型条形图改写成对任意小模型的收益保证。
+这些案例支持在各自条件下使用高质量任务轨迹的价值；教师更强、任务更丰富、训练样本更多和具体训练方法都可能贡献收益。本文未重跑这些实验，因此不把讲义中的跨模型条形图改写成对任意小模型的收益保证。
 
 ## 9. GRPO：用同一任务的相对结果更新权重
 
@@ -270,11 +270,21 @@ $$
 
 自回归分解把序列对数概率差展开为各 token 的和。它解释了为什么教师在学生实际到达的前缀上评分；却不等于“对随机采样所得的一个标量按普通确定性函数求导即可得到完整训练算法”，采样分布与梯度估计仍需相应实现。[L9，pp.97–100](slides/lecture09.pdf#page=100)
 
-补充的 GKD 原文允许前向 KL、反向 KL、JSD 以及固定数据与学生采样的混合，提供更一般的分布不匹配视角。讲义 p.103 的结果截图标注来自 Qwen3 技术报告，经博客引用，不是 GKD 的原始 T5 实验。这里保留这种来源差异，不把“on-policy 优于 RL”提升为所有任务、模型和训练预算上的定理。[GKD，§3.1，PDF pp.3–4](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf#page=4)；[L9，pp.101–103](slides/lecture09.pdf#page=103)
+补充的 GKD 原文允许前向 KL、反向 KL、JSD 以及固定数据与学生采样的混合，提供更一般的分布不匹配视角。[GKD，§3.1，PDF pp.3–4](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf#page=4)
+
+### 10.2 教师已经训练好，学生下一步怎么学？
+
+![Qwen3 旗舰模型的四阶段后训练与轻量模型的蒸馏路径](figures/lecture-09-p102-qwen3-posttraining.png)
+
+沿上排看 Qwen3 的旗舰模型如何经历长推理链冷启动、推理强化学习、思考模式融合和通用强化学习。沿跨过虚线的箭头看教师把能力传给下排学生。学生从自己的基础模型出发，走的是另一条训练路径。[讲义实际 PDF 第 102 页](slides/lecture09.pdf#page=102) · [Qwen3 技术报告图 1，第 9 页](references/Qwen3_Technical_Report.pdf#page=9)
+
+先让学生模仿教师在思考与非思考两种模式下的回答，这一步叫离策略蒸馏。接着将同类问题交给学生自己作答。假如学生先写出一个教师示范里没有的中间式，教师就根据这个前缀给出下一步的分布，训练时让学生的预测向它靠拢。这一步叫在策略蒸馏。报告说明了用 KL 对齐预测分布，没有在这段说明里指定上一节的反向 KL 是唯一实现。[Qwen3，§4.5，第 12 页](references/Qwen3_Technical_Report.pdf#page=12)
 
 ![课程引用的 Qwen3 蒸馏结果对照表](figures/lecture-09-p103-on-policy-distillation-comparison.png)
 
-同一行读 AIME、GPQA 与 GPU 小时。第一行的训练成本未列出。这个对照来自 Qwen3 技术报告。 [讲义实际 PDF 第 103 页](slides/lecture09.pdf#page=103)
+第一行是共同起点。带加号的两行分别从同一个离策略蒸馏后的 Qwen3-8B 检查点继续训练。报告只用数学和代码相关查询做这次对照。比较两条分支，AIME 2024 从 RL 的 67.6% 到在策略蒸馏的 74.4%，GPQA-Diamond 从 61.3% 到 63.3%，分别相差 6.8 和 2.0 个百分点。原表括号内另报的 AIME 成绩是 pass@64，讲义只摘了括号外的值。[讲义实际 PDF 第 103 页](slides/lecture09.pdf#page=103) · [Qwen3，§4.7，第 20–21 页，表 21](references/Qwen3_Technical_Report.pdf#page=20)
+
+再看最右列。两条分支分别用了 17,920 和 1,800 GPU 小时，后者约为前者的十分之一。表中没有给出第一行的训练成本，也无法从中得出从零取得教师模型的费用。团队若已有适用教师，这个比较能帮助选择学生的下一步训练方法。若必须自己训练教师，估算总成本还要把前面的投入算进去。这是 Qwen3 的对照，不能套用到 GKD 的 T5 实验。[表 21，第 21 页](references/Qwen3_Technical_Report.pdf#page=21)
 
 ## 11. Agent 作为优化器：什么时候算系统在自我改进
 
@@ -324,7 +334,21 @@ DGM 保存不同的编码 Agent 版本，采样候选、修改自身代码并用
 
 讲义 p.118 展示先优化提示、再优化权重、再调整提示的一种组合。逻辑上，提示改变会改变可采集的训练轨迹；权重改变又会改变哪个提示有效。因此各阶段不是固定可加的收益。可以把“prompt → weights → prompt”作为候选流程，与只做其中一步、相同总预算的流程比较，不能把它当作永远最优顺序。[L9，pp.118–122](slides/lecture09.pdf#page=118)
 
-当仅有 API、需要频繁适配、环境交互昂贵时，上下文优化往往更容易开始；当较小模型难以遵循长指令、已有可信教师且流量足够大，或者 prompt 膨胀成为瓶颈时，权重优化更值得评估。它们是讲义的选型条件，最终仍由你的独立测试、维护能力与总成本决定。
+### 13.2 同样是横轴上的“一次”，两张图分别数了什么？
+
+![GEPA、MIPROv2 和 GRPO 随 rollout 次数变化的表现](figures/lecture-09-p119-gepa-budget.png)
+
+先看右图 IFBench。曲线上的点是验证表现，星号是测试表现，分别用左轴和右轴读。右图橙线总体上升，橙色星号仍低于蓝色星号。验证分数提高不保证最后在测试集领先。[讲义实际 PDF 第 119 页](slides/lecture09.pdf#page=119) · [GEPA 图 1，第 1 页](readings/GEPA_Reflective_Prompt_Evolution_Can_Outperform_Reinforcement_Learning.pdf#page=1)
+
+在 Qwen3 8B 上，GEPA 搜索到这个提示时用了 678 次任务运行，IFBench 测试得分 38.61%，GRPO 用 24,000 次得到 35.88%。论文表 1 另列 GEPA 包含合并的总预算 3,593 次，不能把首次找到该提示的时点当成整次搜索的开销。换到同表的 AIME 2025，GEPA 为 32.00%，GRPO 为 38.00%。先问目标任务是否能靠改写指令解决，再看每次运行还带来多少模型和工具费用。[GEPA 表 1，第 8 页](readings/GEPA_Reflective_Prompt_Evolution_Can_Outperform_Reinforcement_Learning.pdf#page=8)
+
+![OpenThoughts-Agent 的 SFT 样本量与不同任务的准确率](figures/lecture-09-p120-ot-agent-sft-scaling.png)
+
+这次横轴是监督微调数据集的大小，按对数间隔标出。跟着红线看 OT-Agent 的 Qwen3-32B，从 316 增到 1,000 条，左图 SWE-bench Verified 子集的准确率上升，中图 Terminal-Bench 2.0 却先下降。扩大到 10 万条时，两项都高于起点。右图汇总七项基准，平均数会掩盖中间的回落。[讲义实际 PDF 第 120 页](slides/lecture09.pdf#page=120) · [OpenThoughts-Agent v1 图 1 与脚注，第 2 页](../../11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf#page=2)
+
+左图只用 100 道题。紫色 SERA 曲线还区分运行框架，且数据最多约 4.7 万条。比较方法要先固定模型、测试子集与框架。一次任务运行可能失败，也可能生成多条候选，筛选之后能进入训练的样本数还会变化。不能拿上一张图的 678 次运行直接除以这张图的 10 万条样本来估算省了多少钱。
+
+当仅有 API、需要频繁适配、环境交互昂贵时，上下文优化往往更容易开始。当较小模型难以遵循长指令、已有可信教师且流量足够大，或者 prompt 膨胀成为瓶颈时，权重优化更值得评估。最终仍由独立测试、维护能力与总成本决定。[讲义实际 PDF 第 121–122 页](slides/lecture09.pdf#page=121)
 
 ## 14. 自测与参考答案
 
@@ -357,6 +381,10 @@ MIPRO 原文主要生成指令与示例候选，再用代理模型搜索组合�
 
 **10．什么证据才能支持自动更新确实有收益？**  
 固定输入、工具、验收和预算，对照父版本，在未参与提案的数据上取得可重复改进，同时检查回归、成本和权限；保存最终候选与全部版本证据。
+
+**11．Qwen3 表 21 能支持“训练整个学生模型只需 1,800 GPU 小时”吗？**
+
+只能确定在这份 8B 检查点上追加在策略蒸馏的开销。共同起点的构建成本没有列出，教师的取得成本也要另计。
 
 ## 15. 本课的工程落点
 

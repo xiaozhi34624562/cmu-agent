@@ -1,5 +1,5 @@
 # Safety 2: Observability and Monitoring
 
-2026-10-22，Eric Wallace。官网仍未提供 slides。已补齐官方安全文章阅读入口；本地正文归档因 HTTP 403 未取得，获取限制见来源索引。本轮暂缓中文讲解。
+2026-10-22，Eric Wallace。可先读官网指定的 [Securing our frontier model training environment](readings/Securing_our_frontier_model_training_environment.html)。本课讲义尚未公开。[中文阅读导学](reading-guide.zh-CN.md)结合报表任务解释如何核查采集、判定和处置证据。
 
 [来源与材料状态](SOURCES.md)

@@ -1,22 +1,23 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-12",
   "purpose": "Use explicit official syllabus closure/date plan while retaining conflicting official HTML verbatim. This is a documented source-priority decision, not an upstream correction.",
   "authority": {
     "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=pdf",
     "path": "site/syllabus/ai4ai-syllabus.pdf",
-    "sha256": "47a16850c66b5da58a3af67a60e88bd26c0bcfefbb61a12dc6167ff200ba6414",
+    "sha256": "770c702946f43f8f31470d6fa43ef2dfb8a6d27e25e6ebfe7d0fd033746a3f17",
     "pages": [
       2
     ],
     "content_comparison": {
-      "previous_sha256": "c31e74cd0d8616d579ac60f34f361f2660fb70bb52814fe56642b9de96de9725",
+      "previous_sha256": "47a16850c66b5da58a3af67a60e88bd26c0bcfefbb61a12dc6167ff200ba6414",
       "text_equal": true,
       "all_5_page_renders_equal": true,
-      "change": "PDF producer m159 to m160 only; no substantive content change observed",
-      "checked_at": "2026-11-20"
+      "links_equal": true,
+      "change": "Only the Google Docs PDF producer number changed from m160 to m161 (one byte).",
+      "checked_at": "2026-12-12"
     },
-    "rechecked_at": "2026-12-02"
+    "rechecked_at": "2026-12-12"
   },
   "conflicting_source": {
     "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
@@ -29,8 +30,8 @@
       "Syllabus merges four Future topics at W14 Dec9"
     ],
     "semantic_sha256": "91518fea4728c5c4e834b5c89f996bfe20248854a5362f16741bf83dc46eed23",
-    "rechecked_at": "2026-12-02",
-    "change_scope": "HTML W7 drops one assigned paper; W9 adds three assigned papers. The HTML still shows Environment evolution 1 and 2 one week earlier than the unchanged syllabus, but adds a guest PDF and five readings for Environment evolution 1 and seven readings for Environment evolution 2. Materials are filed by topic under syllabus Weeks 11 and 12."
+    "rechecked_at": "2026-12-12",
+    "change_scope": "The HTML is unchanged since 2026-12-02. It still places both Environment evolution topics one week earlier than the syllabus. The syllabus assigns them to Weeks 11 and 12 and combines all four Future topics in Week 14."
   },
   "directory_policy": "Stable topic folders do not equal current official Week numbers. Existing directories are retained; W10 no-class is a schedule-only row.",
   "weeks": {
@@ -83,8 +84,8 @@
     {
       "title": "MIT Registrar 2026-2027 key dates",
       "url": "https://registrar.mit.edu/calendar/current-key-dates",
-      "scope": "Root agent verified November 11, 2026 Veterans Day holiday; supports the syllabus no-class row, not the subsequent course-topic assignments",
-      "checked_at": "2026-11-13"
+      "scope": "The MIT Registrar lists November 11, 2026 as a Veterans Day holiday. The course syllabus supplies the subsequent topic dates.",
+      "checked_at": "2026-12-12"
     }
   ]
 }

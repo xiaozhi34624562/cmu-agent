@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-12",
   "timezone": "Asia/Shanghai",
   "scope": "完整公开日历；phase/local_path/status 为规划与本地核对字段，不是官方学习顺序",
   "phases": {
@@ -731,7 +731,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 Qwen3.8-Flash-Next 原文和技术报告",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -1668,7 +1668,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义已归档，中文讲解补入合成训练任务、迁移对照和回归测试案例",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -2583,7 +2583,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 3 篇 OpenAI 参考文章",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -2901,7 +2901,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 OpenShell 架构文档",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -3103,7 +3103,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 9 个 SDK 示例及相关文档和演示",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -3408,7 +3408,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义、中文讲解和 4 篇指定阅读已归档，补齐 Hugging Face 事件原文",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -3445,7 +3445,7 @@
           }
         ]
       },
-      "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
+      "material_status": "指定阅读、中文阅读导学和覆盖率算例已归档，尚无公开讲义",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -3774,7 +3774,7 @@
           }
         ]
       },
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "62 页讲义、5 篇指定阅读、31 项参考和中文讲解已归档",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -5200,7 +5200,7 @@
         "Claude Code agent teams ; Software is changing (again) ; Research acceleration: The view inside OpenAI ; more reading →",
         ""
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 OpenAI 研究进展调查",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 3
     },
@@ -5391,7 +5391,7 @@
         "Agent evaluation and benchmarks",
         "Assignment 2 due Sun Oct 4, 11:59pm"
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "讲义和中文讲解已归档，补齐 SWE-bench Verified 审计原文",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 5
     },
@@ -5839,7 +5839,7 @@
         "MQA ; GQA ; MLA ; NSA ; Mamba ; more reading →",
         ""
       ],
-      "material_status": "官网尚无公开讲义正文；已有阅读与获取状态见来源索引",
+      "material_status": "论文讨论课，13 篇阅读及完整中文讲解已归档，无教师讲义 PDF",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 12
     },
@@ -6022,7 +6022,7 @@
         "Preble ; LMetric ; SMetric ; FreeInference Agentic Dataset ; Parrot ; Agentix ; When Fancy Eviction Fails ; more reading →",
         ""
       ],
-      "material_status": "59 页 Agent 服务系统讲义与中文讲解已归档",
+      "material_status": "59 页讲义和中文讲解已归档，76 项阅读中 75 项有正文或资料页，含 LPC 正式版",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 14
     },
@@ -6138,7 +6138,7 @@
         "Week 2 Context evolution 1 [slides 1] [tutorial] [slides 2] Prompt optimization Memory, tools, knowledge",
         "Large Language Models Are Human-Level Prompt Engineers TextGrad: Automatic \"Differentiation\" via Text DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines Reflexion: Language Agents with Verbal Reinforcement Learning Evolving Prompts In-Context: An Open-ended, Self-replicating Perspective GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory"
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "主讲、嘉宾讲义和 TextGrad 教程已归档，中文讲解含 ACE 客服与故障分析案例",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 2,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
@@ -6283,7 +6283,7 @@
         "Week 5 Harness evolution 1 [slides 1] [slides 2] Harness components Agent memory Harness evolution",
         "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents Recursive Language Models Context Language Models MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-horizon Agents Reflexion: Language Agents with Verbal Reinforcement Learning Meta-Harness: End-to-End Optimization of Model Harnesses Continual Harness: Online Adaptation for Self-Improving Foundation Agents HarnessTax: How Much Does the Harness Matter for Coding Agents? Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents"
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "主讲与嘉宾讲义已归档，中文讲解含 Meta-Harness 三项实验和轨迹消融",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 5,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/"
@@ -6526,7 +6526,7 @@
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
       "references": [],
-      "website_schedule_evidence": "mit/schedule.json"
+      "website_schedule_evidence": "../2026-12-02/mit/schedule.json"
     },
     {
       "course": "MIT MAS.S62",
@@ -6577,7 +6577,7 @@
       "week": 11,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
-      "website_schedule_evidence": "mit/schedule.json",
+      "website_schedule_evidence": "../2026-12-02/mit/schedule.json",
       "material_source_website_week": 10
     },
     {
@@ -6637,7 +6637,7 @@
       "week": 12,
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
-      "website_schedule_evidence": "mit/schedule.json",
+      "website_schedule_evidence": "../2026-12-02/mit/schedule.json",
       "material_source_website_week": 11,
       "study_guide": "courses/MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md"
     },
@@ -6694,7 +6694,7 @@
       "source_schedule": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
       "schedule_resolution": "采用官方大纲的明确周次安排；11/11停课另由MIT Registrar校历支持；官网HTML仍保留原始冲突记录",
       "description": "AI for scientific discovery; multimodal agents; embodied harnesses; safe evolution",
-      "website_schedule_evidence": "mit/schedule.json"
+      "website_schedule_evidence": "../2026-12-02/mit/schedule.json"
     },
     {
       "course": "Stanford CS329Z",
@@ -6732,7 +6732,7 @@
       ],
       "local_path": "courses/329z/1.IntroductionWhatAreAgenticSystems",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "1",
         "Wed Sep 23",
@@ -6778,7 +6778,7 @@
       ],
       "local_path": "courses/329z/2.LLMsForBuilders",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "2",
         "Mon Sep 28",
@@ -6824,7 +6824,7 @@
       ],
       "local_path": "courses/329z/3.RetrievalAugmentedGenerationRAG",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "2",
         "Wed Sep 30",
@@ -6870,7 +6870,7 @@
       ],
       "local_path": "courses/329z/4.ToolUseFunctionCalling",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "3",
         "Mon Oct 5",
@@ -6920,7 +6920,7 @@
       ],
       "local_path": "courses/329z/5.FrameworksOrchestration",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "3",
         "Wed Oct 7",
@@ -6976,7 +6976,7 @@
       ],
       "local_path": "courses/329z/6.AgentDesignPatternsScaffolds",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "4",
         "Mon Oct 12",
@@ -7022,7 +7022,7 @@
       ],
       "local_path": "courses/329z/7.AgentMemoryArchitectures",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "4",
         "Wed Oct 14",
@@ -7068,7 +7068,7 @@
       ],
       "local_path": "courses/329z/8.MultiAgentSystems",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "5",
         "Mon Oct 19",
@@ -7114,7 +7114,7 @@
       ],
       "local_path": "courses/329z/9.Optimization",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "5",
         "Wed Oct 21",
@@ -7155,7 +7155,7 @@
       ],
       "local_path": "courses/329z/10.GuestLectureTerminalBench",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "6",
         "Mon Oct 26",
@@ -7196,7 +7196,7 @@
       ],
       "local_path": "courses/329z/11.WhatDataDoAgentsNeed",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "6",
         "Wed Oct 28",
@@ -7242,7 +7242,7 @@
       ],
       "local_path": "courses/329z/12.DataSelectionQuality",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "7",
         "Mon Nov 2",
@@ -7288,7 +7288,7 @@
       ],
       "local_path": "courses/329z/13.EvaluationFundamentalsBenchmarkDesign",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "7",
         "Wed Nov 4",
@@ -7314,7 +7314,7 @@
       "readings": [],
       "local_path": "courses/329z/14.FiresideChatWithAndrewNg",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "8",
         "Mon Nov 9",
@@ -7366,7 +7366,7 @@
       ],
       "local_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "8",
         "Wed Nov 11",
@@ -7398,7 +7398,7 @@
       ],
       "local_path": "courses/329z/16.GuestLectureSWEBench",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "9",
         "Mon Nov 16",
@@ -7460,7 +7460,7 @@
       ],
       "local_path": "courses/329z/17.AgentSafetyGuardrails",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "9",
         "Wed Nov 18",
@@ -7481,7 +7481,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "10",
         "Mon Nov 23",
@@ -7502,7 +7502,7 @@
       "readings": [],
       "local_path": null,
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "10",
         "Wed Nov 25",
@@ -7553,7 +7553,7 @@
       ],
       "local_path": "courses/329z/18.CodingSoftwareAgents",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "11",
         "Mon Nov 30",
@@ -7599,7 +7599,7 @@
       ],
       "local_path": "courses/329z/19.ProactiveAgents",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "11",
         "Wed Dec 2",
@@ -7620,7 +7620,7 @@
       "readings": [],
       "local_path": "courses/329z/project",
       "source": "https://cs329z.stanford.edu/index.html",
-      "evidence": "stanford/index.html",
+      "evidence": "../2026-12-09/stanford/index.html",
       "raw_cells": [
         "—",
         "Wed Dec 9",
@@ -7632,8 +7632,8 @@
       "description": "3:30–6:30 p.m. Pacific Time; location TBA"
     }
   ],
-  "layout_updated_at": "2026-12-09",
-  "source_snapshot": "courses/syllabus-snapshots/2026-12-09/README.md",
+  "layout_updated_at": "2026-12-12",
+  "source_snapshot": "courses/syllabus-snapshots/2026-12-12/README.md",
   "legacy_items": [
     {
       "local_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching",
@@ -7658,10 +7658,10 @@
     "courses/MAS.S62/assignment/assignment-4"
   ],
   "course_checked_at": {
-    "CMU 11-768": "2026-12-09",
-    "Harvard CS2680": "2026-12-09",
-    "MIT MAS.S62": "2026-12-09",
-    "Stanford CS329Z": "2026-12-09"
+    "CMU 11-768": "2026-12-12",
+    "Harvard CS2680": "2026-12-12",
+    "MIT MAS.S62": "2026-12-12",
+    "Stanford CS329Z": "2026-12-12"
   },
   "homework_uncertainties": [
     {

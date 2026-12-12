@@ -46,10 +46,10 @@
 - [DAPO](references/DAPO_An_Open-Source_LLM_Reinforcement_Learning_System_at_Scale.pdf)
   - Source: https://arxiv.org/abs/2503.14476
 
-- Introducing SWE-bench Verified (not downloaded; source returned HTTP 403)
+- [Introducing SWE-bench Verified](references/Introducing_SWE-bench_Verified.html)（2024-08-13）
   - Source: https://openai.com/index/introducing-swe-bench-verified/
 
-- Why we no longer evaluate SWE-bench Verified (not downloaded; source returned HTTP 403)
+- [Why SWE-bench Verified no longer measures frontier coding capabilities](references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)（2026-02-23，官网课表标签为 Why we no longer evaluate SWE-bench Verified）
   - Source: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
 
 - [SABER (τ-bench audit)](references/SABER_Small_Actions_Big_Errors_-_Safeguarding_Mutating_Steps_in_LLM_Agents.pdf)
@@ -75,7 +75,7 @@
 - [OpenAI: calculator hacking and production evaluations](references/020_OpenAI_calculator_hacking_and_production_evaluations.html)
   - Source: https://alignment.openai.com/prod-evals/
 
-- Where the goblins came from (not downloaded; source returned HTTP 403)
+- [Where the goblins came from](references/Where_the_goblins_came_from.html)（2026-04-29）
   - Source: https://openai.com/index/where-the-goblins-came-from/
 
 - [Distilling the Knowledge in a Neural Network](references/Distilling_the_Knowledge_in_a_Neural_Network.pdf)
@@ -98,5 +98,5 @@
 ## 讲解补充的一手参考
 
 - [Curriculum Learning，ICML 2009 正确原文](references/Curriculum_Learning.pdf) — [官方来源](https://icml.cc/2009/papers/119.pdf)
-- 获取状态与校验值：[REFERENCES.json](REFERENCES.json)。
+- [REFERENCES.json](REFERENCES.json) 记录 ICML 论文与 2026-12-12 补齐的三篇 OpenAI 官网参考文章。网页保存原始 HTML，图片等资源可能需联网。
 <!-- END LOCAL LEARNING -->

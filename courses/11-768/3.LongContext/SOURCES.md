@@ -65,9 +65,10 @@
 - [YaRN](references/YaRN_Efficient_Context_Window_Extension_of_Large_Language_Models.pdf)
   - Source: https://arxiv.org/abs/2309.00071
 
-- [Qwen3.8-Flash-Next（网页壳归档，未取得正文）](references/016_Qwen3.html)
+- [Qwen3.8-Flash-Next：全新架构，迈向极致性价比](references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html)
   - Source: https://qwen.ai/blog?id=qwen3.8-flash-next
-  - Status: 本地 HTML 只有页面壳；不能作为已获取的模型说明正文。
+  - 2026-08-26 发布。2026-12-12 取得官网加载的中文文章 HTML，核对了正文和表格。图片、公式渲染及样式可能需联网。[旧页面框架](references/016_Qwen3.html)保留原样。
+  - 文章所附[技术报告（28 页）](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf)为补充材料。[原件](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/a2d8b7b6ebc9500b13725877f2cefacae5e72e25/tech_report.pdf)与网页版本见 [REFERENCES.json](REFERENCES.json)。
 
 - [GLM-5](references/GLM-5_from_Vibe_Coding_to_Agentic_Engineering.pdf)
   - Source: https://arxiv.org/abs/2602.15763

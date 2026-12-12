@@ -1,0 +1,25 @@
+[
+  {
+    "title": "OpenShell — Architecture",
+    "url": "https://github.com/NVIDIA/OpenShell/blob/ec49209da25be39840742df29b64ec694d159c2f/docs/about/architecture.mdx",
+    "path": "references/OpenShell/docs/about/architecture.mdx",
+    "role": "reference",
+    "material_type": "mdx",
+    "status": "saved",
+    "version": "Pinned by the lecture",
+    "commit": "ec49209da25be39840742df29b64ec694d159c2f",
+    "git_blob_sha": "58629883964600ac23047de8b00d933049bc4226",
+    "original_filename": "architecture.mdx",
+    "download_url": "https://raw.githubusercontent.com/NVIDIA/OpenShell/ec49209da25be39840742df29b64ec694d159c2f/docs/about/architecture.mdx",
+    "final_url": "https://raw.githubusercontent.com/NVIDIA/OpenShell/ec49209da25be39840742df29b64ec694d159c2f/docs/about/architecture.mdx",
+    "http_status": 200,
+    "bytes": 13001,
+    "sha256": "811b91601d97e10c08809a0e835ba9c0ffb6e80f17b83ee4ebdc6df5a969d185",
+    "retrieved_at": "2026-12-12T08:22:11+08:00",
+    "content_type": "text/plain; charset=utf-8",
+    "lecture_pages": [
+      21,
+      29
+    ]
+  }
+]

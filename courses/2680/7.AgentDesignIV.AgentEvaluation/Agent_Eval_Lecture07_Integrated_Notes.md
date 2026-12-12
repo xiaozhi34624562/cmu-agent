@@ -2044,7 +2044,7 @@ if __name__ == "__main__":
 <a id="source-s14"></a>
 #### S14 — SWE-bench Verified 审计补充材料
 
-标题：*Why SWE-bench Verified no longer measures frontier coding capabilities*。OpenAI，页面日期 2026-02-23。来自 [SOURCES.md](SOURCES.md) 的在线阅读项；2026-10-26 重新核对原页面正文；本地下载返回403，未保存验证页。本文只在裁判有效性部分使用其样本范围与测试设计问题，不把文章的供应商或产品判断当成普遍结论。
+标题：*Why SWE-bench Verified no longer measures frontier coding capabilities*。OpenAI，页面日期 2026-02-23。[本地网页](readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)对应 [SOURCES.md](SOURCES.md) 中的审计阅读项。本文只在裁判有效性部分使用其样本范围与测试设计问题，不把文章的供应商或产品判断当成普遍结论。
 
 原始地址：[原始来源](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
 

@@ -41,3 +41,5 @@
   - 复用已有归档：MAS.S62/readings/papers/Darwin_Gödel_Machine_Open-Ended_Evolution_of_Self-Improving_Agents.pdf；不记为本次新下载。
 - [On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf) — saved；https://arxiv.org/abs/2306.13649
   - 复用已有归档：MAS.S62/7.ModelEvolution1/references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf；不记为本次新下载。
+- [Qwen3 Technical Report](references/Qwen3_Technical_Report.pdf) — saved；https://arxiv.org/abs/2505.09388v1
+  - 版本边界：arXiv:2505.09388v1，§§4.5、4.7 与表 21。

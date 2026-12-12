@@ -1,21 +1,13 @@
 # Safety 2: Observability and Monitoring
 
-- 课程：CMU 11-768；官方条目标识 CMU-9b。
-- 官网日期：2026-10-22；讲者 Eric Wallace；学习阶段 P4。
-- 状态核对日期：2026-11-20（Asia/Shanghai）。
-- [官方课表](https://www.cmu-agents.com/#/schedule) · [本轮课表原件](../../syllabus-snapshots/2026-11-20/cmu/schedule.json) · [完整本地课表](../COURSE_SCHEDULE.md)。
+CMU 11-768 于 2026 年 10 月 22 日安排 Eric Wallace 主讲，官网编号 9b，对应[学习路线第 47 步](../../ROADMAP.zh-CN.md#step-47)。2026 年 12 月 12 日核对[官网课表](https://www.cmu-agents.com/#/schedule)和[存档字段](../../syllabus-snapshots/2026-11-26/cmu/schedule.json)，该讲列出一篇指定阅读，尚无讲义链接。
 
-## 公开材料状态
+## 指定阅读
 
-官网仍未列出本讲 slides 链接，没有取得主讲义，不以文章替代讲义或编造课程正文。本轮按用户要求暂缓中文讲解。
+[Securing our frontier model training environment](readings/Securing_our_frontier_model_training_environment.html) · [OpenAI 原文](https://openai.com/index/securing-our-frontier-model-training-environment/)
 
-## 官方指定 Reading
+文章标注发布日期为 2026 年 10 月 23 日，晚于课表日期一天。2026 年 12 月 12 日保存原始 HTML，核对了标题、发布日期、正文各节和结尾。文章中的[逻辑沙箱原图](references/securing-our-frontier-model-training-environment-diagram-desktop-light.png)已单独归档，动态图表、网页样式和交互可能需要联网。文件路径、字节数和 SHA-256 见 [REFERENCES.json](REFERENCES.json)。
 
-- **Securing our frontier model training environment**，OpenAI，网页标注发布日期 2026-10-23。
-- Source: https://openai.com/index/securing-our-frontier-model-training-environment/
-- 2026-11-13 已补齐既有课表中的阅读入口，并通过网络阅读工具确认公开正文。当时直接归档请求（含官方本地化 URL 和带查询参数的同站入口）均返回 **HTTP 403**，因此**尚未保存可校验的本地文章正文**；未将验证页计作已取得材料。
-- [REFERENCES.json](REFERENCES.json) 保留角色、来源、实际尝试与获取限制，状态为 `download_failed`。该阅读入口在 2026-11-04 官网快照中已存在，属于 11/13 补齐的旧索引，不是 11 月新增课次。
+阅读时可以把文中的隔离措施和监控信号分开记录，再对照[第 15 课的工作流与监控](../15.OrchestrationAndMonitoring/SOURCES.md)，思考哪些证据足以说明某个动作已经发生。[中文阅读导学](reading-guide.zh-CN.md)和[可运行算例](examples/coverage.py)区分事件覆盖率、告警精确率和端到端召回率。完整课程讲解待主讲义公开后补充。
 
-取得正式 slides 后再核实标题、页码和版本。当前来源状态不表示讲义、中文讲解或作业已经完成。
-
-2026-11-20 再次核对官网：仍无 slides，指定文章入口未变；本轮未重新取得该文章正文，原获取限制继续保留。
+[完整课表](../COURSE_SCHEDULE.md) · [本次核对来源](../../syllabus-snapshots/2026-12-12/README.md)

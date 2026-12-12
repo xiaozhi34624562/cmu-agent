@@ -17,11 +17,12 @@
 - [OpenHands Software Agent SDK report](references/The_OpenHands_Software_Agent_SDK_A_Composable_and_Extensible_Foundation_for_Production_Agents.pdf)
   - Source: https://arxiv.org/abs/2511.03690v1
 
-- OpenHands SDK source and examples (not downloaded after repeated connection resets)
+- [OpenHands Software Agent SDK](references/software-agent-sdk/README.md) · [讲义中的 9 个示例](#sdk-examples)
   - Source: https://github.com/OpenHands/software-agent-sdk/tree/69e26889401fe69157fff536e6a69049e6644cb3
 
-- OpenHands repository (not downloaded after repeated connection resets)
+- [OpenHands repository — Agent Canvas README](references/OpenHands/README.md)
   - Source: https://github.com/OpenHands/OpenHands
+  - 官网给出仓库入口，未指定提交。这里保存同步时主分支的 README（`7ff6819a0cb4`），不据此判断授课当天的功能。
 
 - [HumanEval](references/Evaluating_Large_Language_Models_Trained_on_Code.pdf)
   - Source: https://arxiv.org/abs/2107.03374
@@ -62,17 +63,35 @@
 - [VS Code with Copilot: agent quickstart](references/016_VS_Code_with_Copilot_agent_quickstart.html)
   - Source: https://code.visualstudio.com/docs/agents/quickstart
 
-- Claude Code terminal demo (not downloaded after repeated connection resets)
+- [Claude Code terminal demo](references/claude-code/demo.gif) · [讲义第 35 页](lecture-14-openhands.pdf#page=35)
   - Source: https://github.com/anthropics/claude-code/blob/71cdddec623889d38af14b7a489670a03186f659/demo.gif
+  - 指定提交的 GIF 原件，11,002,760 字节。
 
 - [GitHub Copilot coding agent](references/018_GitHub_Copilot_coding_agent.html)
   - Source: https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/
 
-- OpenHands software-factory example (not downloaded after repeated connection resets)
+- [Software Factory](references/docs/openhands/usage/use-cases/software-factory.mdx) · [讲义第 41 页](lecture-14-openhands.pdf#page=41)
   - Source: https://github.com/OpenHands/docs/pull/797
+  - 保存 PR #797 合并提交 `ee6033f9f8d8` 中的 MDX 原文。演示与插图见[上游文档](https://github.com/OpenHands/docs/blob/ee6033f9f8d8251d50f913d0929521f68923d6a3/openhands/usage/use-cases/software-factory.mdx)。
 
 - [SkillRefiner: offline skill refinement](references/020_SkillRefiner_offline_skill_refinement.html)
   - Source: https://www.alphaxiv.org/abs/2610.skillrefiner-offline-skill-refinement
+
+## SDK examples
+
+下表按实际 PDF 页序列出讲义直接链接的源文件。SDK README 和示例均来自提交 `69e26889401f`，保留上游相对目录。第 30 页链接到远程服务示例目录，其中第 19 页点名的文件已单独收录。这里只归档选定文件，未安装 SDK 或运行模型、Docker 和外部服务。两份 README、示例、GIF 与 Software Factory 原文的完整提交、来源和 SHA-256 见 [REFERENCES.json](REFERENCES.json)。
+
+| 讲义页 | 主题 | 原文件 |
+|---|---|---|
+| [14–15](lecture-14-openhands.pdf#page=14) | 模型、工具与会话 | [01_hello_world.py](references/software-agent-sdk/examples/01_standalone_sdk/01_hello_world.py) |
+| [16](lecture-14-openhands.pdf#page=16) | 自定义工具 | [02_custom_tools.py](references/software-agent-sdk/examples/01_standalone_sdk/02_custom_tools.py) |
+| [17](lecture-14-openhands.pdf#page=17) | 会话持久化 | [10_persistence.py](references/software-agent-sdk/examples/01_standalone_sdk/10_persistence.py) |
+| [18](lecture-14-openhands.pdf#page=18) | 上下文压缩 | [14_context_condenser.py](references/software-agent-sdk/examples/01_standalone_sdk/14_context_condenser.py) |
+| [19](lecture-14-openhands.pdf#page=19) | 远程执行 | [02_convo_with_docker_sandboxed_server.py](references/software-agent-sdk/examples/02_remote_agent_server/02_convo_with_docker_sandboxed_server.py) |
+| [20](lecture-14-openhands.pdf#page=20) | 动作确认 | [04_confirmation_mode_example.py](references/software-agent-sdk/examples/01_standalone_sdk/04_confirmation_mode_example.py) |
+| [25](lecture-14-openhands.pdf#page=25) | 技能激活 | [03_activate_skill.py](references/software-agent-sdk/examples/01_standalone_sdk/03_activate_skill.py) |
+| [26](lecture-14-openhands.pdf#page=26) | MCP 工具 | [07_mcp_integration.py](references/software-agent-sdk/examples/01_standalone_sdk/07_mcp_integration.py) |
+| [28](lecture-14-openhands.pdf#page=28) | 任务委派 | [25_agent_delegation.py](references/software-agent-sdk/examples/01_standalone_sdk/25_agent_delegation.py) |
 
 <!-- BEGIN LOCAL LEARNING -->
 ## 中文学习讲解

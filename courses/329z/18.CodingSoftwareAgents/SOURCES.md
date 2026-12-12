@@ -41,3 +41,5 @@
 - [Evaluating Large Language Models Trained on Code](references/Evaluating_Large_Language_Models_Trained_on_Code.pdf) — saved；https://arxiv.org/abs/2107.03374
   - 版本边界：复用仓库归档正文，HumanEval 设置见 §2
   - 复用已有归档：courses/11-768/6.CodingAgents/references/Evaluating_Large_Language_Models_Trained_on_Code.pdf；不记为本次新下载。
+- [SWE-Search: Enhancing Software Agents with Monte Carlo Tree Search and Iterative Refinement](references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf) — saved；https://proceedings.iclr.cc/paper_files/paper/2025/file/a1e6783e4d739196cad3336f12d402bf-Paper-Conference.pdf
+  - 版本边界：ICLR 2025 会议版，§§3–4 与附录 I、J，讲义标注的是 2024 年预印本。

@@ -26,3 +26,5 @@
 ## 中文讲解与补充参考
 
 - [完整中文讲解](notes.zh-CN.md)
+- [The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason](references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf) — saved；https://arxiv.org/abs/2506.12286v4
+  - 版本边界：arXiv:2506.12286v4，§§3–4.1。外部仓库的概述与图 8 有出入，笔记按同图同模型读数。

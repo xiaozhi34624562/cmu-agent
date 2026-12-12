@@ -33,7 +33,7 @@ from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1] / "tools"))
-from material_names import material_filename, registered_material
+from material_names import material_filename, registered_material, url_key
 
 BASE = "https://cs2680.com/"
 HOST = "cs2680.com"
@@ -44,6 +44,7 @@ VENDOR = {
     "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js": ROOT / "site/vendor/bootstrap.bundle.min.js",
 }
 ALTERNATE_READINGS = {
+    "https://openreview.net/forum?id=Vj48eXaQDM": "https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf",
     "https://doi.org/10.1145/3600006.3613147": "https://www.cs.cmu.edu/~rvinayak/papers/s3-fifo-sosp-2023-fifo-queues-are-all-you-need-for-cache-eviction.pdf",
     "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
     "https://docs.nvidia.com/cuda/cuda-c-programming-guide/": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Programming_Guide.pdf",
@@ -195,11 +196,13 @@ def reading_destination(url: str, title: str | None = None) -> Path | None:
     parsed = urlparse(url)
     if parsed.netloc in {"www.youtube.com", "youtube.com", "youtu.be"}:
         return None
-    arxiv = re.search(r"/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:\.pdf)?$", parsed.path)
-    if parsed.netloc == "arxiv.org" and arxiv:
+    if url_key(url).startswith("arxiv:"):
         if not title:
             raise ValueError(f"A paper title is required for a new reading: {url}")
-        return ROOT / "readings" / "papers" / material_filename(title, url, ".pdf")
+        dest = ROOT / "readings" / "papers" / material_filename(title, url, ".pdf")
+        if url_key(url, include_version=True) != url_key(url) and registered_material(source=dest):
+            raise ValueError(f"Check the archived PDF version before reusing {dest.name} for {url}")
+        return dest
     if parsed.path.lower().endswith(".pdf"):
         name = material_filename(title or Path(unquote(parsed.path)).stem, url, ".pdf")
         return ROOT / "readings" / "papers" / name
@@ -251,10 +254,9 @@ def download_readings(readings: dict[str, list[str]]) -> tuple[dict[str, Path], 
             print("REUSED READING", original.relative_to(ROOT.parents[1]), dest.relative_to(ROOT))
             return url, dest, None
         download_url = ALTERNATE_READINGS.get(url, url)
-        if urlparse(url).netloc == "arxiv.org":
-            match = re.search(r"(\d{4}\.\d{4,5})", url)
-            if match:
-                download_url = f"https://arxiv.org/pdf/{match.group(1)}"
+        key = url_key(url, include_version=True)
+        if key.startswith("arxiv:"):
+            download_url = "https://arxiv.org/pdf/" + key.removeprefix("arxiv:")
         try:
             content_type, size = write_response(download_url, dest)
             with dest.open("rb") as content:
@@ -332,6 +334,15 @@ def write_sources(mirrored: dict[str, Path], readings: dict[str, list[str]], sav
         "- `readings/` 保存可获取的外部论文 PDF 和网页快照；视频保留原始链接。",
         "- 原始网页内容、PDF 和作业代码均未翻译或修改；网页仅调整了站内链接。",
         "",
+    ]
+    # Keep the manually maintained lesson/reading status above generated tables.
+    sources = ROOT / "SOURCES.md"
+    if sources.exists():
+        previous = sources.read_text(encoding="utf-8")
+        status = re.search(r"^## 当前材料状态\n.*?(?=^## |\Z)", previous, re.M | re.S)
+        if status:
+            lines += [status[0].rstrip(), ""]
+    lines += [
         "## 课程网站",
         "",
         "| 本地文件 | 原始链接 |",
@@ -388,7 +399,7 @@ def write_sources(mirrored: dict[str, Path], readings: dict[str, list[str]], sav
     else:
         for url, error in sorted(site_failures + reading_failures):
             lines.append(f"- {url} — {error.replace(chr(10), ' ')[:180]}")
-    (ROOT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sources.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_checksums() -> None:

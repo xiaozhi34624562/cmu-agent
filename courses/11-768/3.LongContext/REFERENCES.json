@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Qwen3.8-Flash-Next：全新架构，迈向极致性价比",
+    "url": "https://qwen.ai/blog?id=qwen3.8-flash-next",
+    "role": "reference",
+    "material_type": "article_html",
+    "publication_date": "2026-08-26",
+    "download_url": "https://qwen.ai/api/v2/article/?language=zh-CN&path=qwen3.8-flash-next&type=qwen_ai",
+    "acquisition_note": "取官网公开文章响应中的 data.content，按 UTF-8 保存原始 HTML。已与浏览器渲染的标题、全部 57 个正文段落和 3 张表的 217 个数据单元格比对。图片、脚本和样式仍引用外部资源。",
+    "previous_shell": "references/016_Qwen3.html",
+    "path": "references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 140311,
+    "sha256": "d55db09122da525ff6aeb4b33185474f66ee8b2bc657e2d9e7420c923fa3617f"
+  },
+  {
+    "title": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+    "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf",
+    "role": "supplementary",
+    "material_type": "paper_pdf",
+    "original_filename": "tech_report.pdf",
+    "download_url": "https://raw.githubusercontent.com/QwenLM/Qwen3.8-Flash-Next/a2d8b7b6ebc9500b13725877f2cefacae5e72e25/tech_report.pdf",
+    "commit": "a2d8b7b6ebc9500b13725877f2cefacae5e72e25",
+    "version": "2026-08-26",
+    "pages": 28,
+    "path": "references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 2366146,
+    "sha256": "04f263446d74a35cb7cea368574e0c561f3b05c133be2c777ac884404063655d"
+  }
+]

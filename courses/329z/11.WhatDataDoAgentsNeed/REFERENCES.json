@@ -1,0 +1,14 @@
+[
+  {
+    "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+    "url": "https://arxiv.org/abs/2506.12286v4",
+    "path": "references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf",
+    "status": "saved",
+    "sha256": "9316b486df6019393c6e2a566a773acf82799d0135e7621dd1b9ca3d6252936c",
+    "pages": 11,
+    "bytes": 2341152,
+    "retrieved_at": "2026-12-12",
+    "version_note": "arXiv:2506.12286v4，§§3–4.1。外部仓库的概述与图 8 有出入，笔记按同图同模型读数。",
+    "download_url": "https://arxiv.org/pdf/2506.12286"
+  }
+]

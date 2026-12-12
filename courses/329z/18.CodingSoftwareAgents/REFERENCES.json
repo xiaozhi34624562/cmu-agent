@@ -15,5 +15,16 @@
     "sha256": "ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
     "version_note": "复用仓库归档正文，HumanEval 设置见 §2",
     "reused_from": "courses/11-768/6.CodingAgents/references/Evaluating_Large_Language_Models_Trained_on_Code.pdf"
+  },
+  {
+    "title": "SWE-Search: Enhancing Software Agents with Monte Carlo Tree Search and Iterative Refinement",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/a1e6783e4d739196cad3336f12d402bf-Paper-Conference.pdf",
+    "path": "references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf",
+    "status": "saved",
+    "sha256": "9a4946f6d431c33a1e21211a5ade4ef3638c78be1e22e683bb1736f5970d68cb",
+    "pages": 31,
+    "bytes": 1754642,
+    "retrieved_at": "2026-12-12",
+    "version_note": "ICLR 2025 会议版，§§3–4 与附录 I、J，讲义标注的是 2024 年预印本。"
   }
 ]

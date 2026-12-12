@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "command": "python3 courses/11-768/17.ObservabilityAndMonitoring/examples/coverage.py",
+  "python": "3.11.10",
+  "source_sha256": "60f98153d880321042f2ce0a6fcab9759badfd8e059e9b6d88cabce191890af1",
+  "exit_code": 0,
+  "output": "coverage, covered recall, end-to-end recall, precision\n90% 75% 60% 75%",
+  "scope": "合成运行 ID，按运行去重，四个分母及空集边界。无模型、网络或外部服务。"
+}

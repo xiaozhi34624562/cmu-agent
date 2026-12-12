@@ -17,12 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = Path(__file__).with_name("MATERIAL_RENAMES.json")
 
 
-def url_key(url: str) -> str:
+def url_key(url: str, *, include_version: bool = False) -> str:
     parsed = urlparse(url)
     if parsed.netloc.lower() in {"arxiv.org", "www.arxiv.org"}:
-        match = re.fullmatch(r"/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?", parsed.path)
+        match = re.fullmatch(r"/(?:abs|pdf)/(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?/?", parsed.path)
         if match:
-            return "arxiv:" + match[1]
+            version = match[2] if include_version and match[2] else ""
+            return "arxiv:" + match[1] + version
     return parsed.netloc.lower() + unquote(parsed.path).rstrip("/") + ("?" + parsed.query if parsed.query else "")
 
 
@@ -33,17 +34,24 @@ def catalog_indexes() -> tuple[dict, dict]:
         for key in ("old_path", "path"):
             by_path[str((ROOT / entry[key]).resolve())] = entry
         for url in entry["urls"]:
-            key = url_key(url)
+            key = url_key(url, include_version=True)
             previous = by_url.get(key)
             if previous and Path(previous["path"]).name != Path(entry["path"]).name:
                 raise ValueError(f"Ambiguous material URL in {CATALOG}: {url}")
             by_url[key] = entry
+    # A pinned paper can be the only registered copy. An explicit unversioned
+    # entry takes precedence when a later edition has a different title.
+    for key, entry in list(by_url.items()):
+        if key.startswith("arxiv:"):
+            by_url.setdefault(re.sub(r"v\d+$", "", key), entry)
     return by_url, by_path
 
 
 def registered_material(url: str = "", source: Path | None = None) -> dict | None:
     by_url, by_path = catalog_indexes()
-    return (by_path.get(str(source.resolve())) if source else None) or by_url.get(url_key(url))
+    # An unknown explicit revision must never resolve to another edition.
+    local = by_path.get(str(source.resolve())) if source else None
+    return local or by_url.get(url_key(url, include_version=True))
 
 
 def title_filename(title: str, extension: str) -> str:

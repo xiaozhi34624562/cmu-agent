@@ -665,5 +665,43 @@
     "archive_path": "readings/papers/BunshinRL_Whole-Workspace_Forking_for_Agentic_Reinforcement_Learning_Rollouts.pdf",
     "sha256": "7cd62636bf4bf9ae3bb34925ae705459d0f95a71cb6b1bbae9fcfdbac5056b4c",
     "acquired_on": "2026-12-09"
+  },
+  "https://openai.com/index/research-acceleration-view-inside-openai/": {
+    "title": "Research acceleration: The view inside OpenAI",
+    "official_index_title": "Research acceleration: The view inside OpenAI",
+    "official_index_title_source": "https://cs2680.com/readings.html#sep-14",
+    "status": "saved",
+    "archive_path": "readings/web/Research_acceleration_The_view_inside_OpenAI.html",
+    "sha256": "8e543e6895a1a61f5578feca422fc24754f08ebc1d085c9335f48c4b3af41c10",
+    "acquired_on": "2026-12-12",
+    "version": "OpenAI, 2026-09-06",
+    "source_url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+    "title_verified_against": "Title checked against the H1 of the complete OpenAI article."
+  },
+  "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified": {
+    "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+    "official_index_title": "SWE-bench Verified audit",
+    "official_index_title_source": "https://cs2680.com/readings.html#sep-30",
+    "status": "saved",
+    "archive_path": "readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+    "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
+    "acquired_on": "2026-12-12",
+    "version": "OpenAI, 2026-02-23",
+    "source_url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "title_verified_against": "Title checked against the H1 of the complete OpenAI article."
+  },
+  "https://openreview.net/forum?id=Vj48eXaQDM": {
+    "title": "Learned Prefix Caching for Efficient LLM Inference",
+    "official_index_title": "LPC",
+    "official_index_title_source": "https://cs2680.com/readings.html#dec-02",
+    "status": "saved",
+    "archive_path": "readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+    "sha256": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
+    "acquired_on": "2026-12-12",
+    "version": "NeurIPS 2025, proceedings, DOI 10.52202/085713-1526",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf",
+    "title_verified_against": "PDF title and authors checked on page 1 of the official NeurIPS proceedings.",
+    "page_count": 23,
+    "version_note": "OpenReview 课程链接返回浏览器验证页。归档 NeurIPS 2025 论文集正式 PDF，历史验证页不计入正文。"
   }
 }

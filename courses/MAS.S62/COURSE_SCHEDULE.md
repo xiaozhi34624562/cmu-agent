@@ -1,16 +1,16 @@
 # MIT MAS.S62：完整课表与目录
 
-核对日期：2026-12-02。目录编号保持稳定，授课顺序与官方Week单独记录。原始来源与采用规则见[本轮来源](../syllabus-snapshots/2026-12-02/README.md)。
+2026 年 12 月 12 日核对了[官网课表](site/schedule/index.html)和[官方大纲第 2 页](site/syllabus/ai4ai-syllabus.pdf#page=2)。13 份讲义和教程 PDF 与归档逐字节一致。大纲 PDF 仅变更导出器版本，课表和作业安排未变。
 
-11/11按官方大纲与MIT校历为停课；Environment 1/2安排11/18、11/25。目录10/11分别对应当前Week11/12，旧目录12.FutureTopics并入Week14；原官网HTML冲突保留于[SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。
+[MIT 校历](https://registrar.mit.edu/calendar/current-key-dates)与大纲均列明 11 月 11 日停课。按大纲，Environment evolution 1、2 分别安排在 11 月 18 日和 25 日，对应 Week 11、12，保留目录 10、11。旧目录 12.FutureTopics 的主题已并入 Week 14。网页与大纲的差异见 [SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。
 
 | 日期 | 官方Week | 当前题目 | 稳定目录 | 材料状态 | 阶段 |
 |---|---|---|---|---|---|
 | 2026-09-09 | 1 | Course introduction | [1.CourseIntroduction](1.CourseIntroduction/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P0 |
-| 2026-09-16 | 2 | Context evolution 1 | [2.ContextEvolution1](2.ContextEvolution1/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P5 |
+| 2026-09-16 | 2 | Context evolution 1 | [2.ContextEvolution1](2.ContextEvolution1/SOURCES.md) | 主讲、嘉宾讲义和 TextGrad 教程已归档，[中文讲解](2.ContextEvolution1/notes.zh-CN.md)含 ACE 客服与故障分析案例 | P5 |
 | 2026-09-23 | 3 | Context evolution 2 | [3.ContextEvolution2](3.ContextEvolution2/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P5 |
 | 2026-09-30 | 4 | Project proposal presentations | [4.ProjectProposalPresentations](4.ProjectProposalPresentations/SOURCES.md) | 项目活动；按官方要求另排个人里程碑 | PROJECT |
-| 2026-10-07 | 5 | Harness evolution 1 | [5.HarnessEvolution1](5.HarnessEvolution1/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P5 |
+| 2026-10-07 | 5 | Harness evolution 1 | [5.HarnessEvolution1](5.HarnessEvolution1/SOURCES.md) | 主讲与嘉宾讲义已归档，[中文讲解](5.HarnessEvolution1/notes.zh-CN.md)含 Meta-Harness 三项实验和轨迹消融 | P5 |
 | 2026-10-14 | 6 | Harness evolution 2 | [6.HarnessEvolution2](6.HarnessEvolution2/SOURCES.md) | 公开讲义已归档；既有中文讲解保持原版 | P5 |
 | 2026-10-21 | 7 | Model evolution 1 | [7.ModelEvolution1](7.ModelEvolution1/SOURCES.md) | 主讲与嘉宾讲义、10 篇当前指定阅读及修订后的中文讲解已归档，15 页旧教程保留历史页码，[中文讲解](7.ModelEvolution1/notes.zh-CN.md) | P7 |
 | 2026-10-28 | 8 | Project midterm presentations | [8.ProjectMidtermPresentations](8.ProjectMidtermPresentations/SOURCES.md) | 项目活动；按官方要求另排个人里程碑 | PROJECT |

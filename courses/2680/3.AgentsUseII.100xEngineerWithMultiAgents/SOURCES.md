@@ -23,7 +23,7 @@
   - Source: https://code.claude.com/docs/en/workflows
 - [Building a C compiler with a team of parallel Claudes](readings/Building_a_C_compiler_with_a_team_of_parallel_Claudes.html)
   - Source: https://www.anthropic.com/engineering/building-c-compiler
-- Research acceleration: The view inside OpenAI — [online source](https://openai.com/index/research-acceleration-view-inside-openai/)
+- [Research acceleration: The view inside OpenAI](readings/Research_acceleration_The_view_inside_OpenAI.html)
   - Source: https://openai.com/index/research-acceleration-view-inside-openai/
 - [The Shift to Agentic AI](readings/The_Shift_to_Agentic_AI_Evidence_from_Codex.pdf)
   - Source: https://arxiv.org/abs/2606.26959

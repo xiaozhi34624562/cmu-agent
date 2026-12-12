@@ -30,7 +30,7 @@
 | L4 pp.22–24 | 从原始轨迹到反思经验 | Reflexion、ExpeL，区分反馈、经验和事实 |
 | L4 pp.25–31 | CLM 如何编辑上下文，为什么影响缓存 | CLM §3–5，区分零样本控制与参数学习 |
 | L4 pp.32–45 | 工具、程序技能与技能库如何积累 | CodeAct、AWM、ASI、PolySkill、Voyager；Toolformer/ToolLLM 与下周衔接 |
-| L4 pp.46–53 | 怎样优化整个 Harness | Meta-Harness §3、DGM §3、Continual Harness §3 |
+| L4 pp.46–53 | 怎样优化整个 Harness | Meta-Harness §3–4、DGM §3、Continual Harness §3 |
 | G pp.3–17 | 递归调用和局部分布内问题 | RLM §2 与图 2，解释外置输入、程序调用和组合 |
 | G pp.18–23 | 演示、研究方向与模型/Harness 协同设计 | 保留为研究观察，不将展示案例当统一对照实验 |
 | 课表额外阅读 | 怎样区分“会更新”和“会受益” | Harness Updating Is Not Harness Benefit §3–4；HarnessTax 的成本视角 |
@@ -232,7 +232,7 @@ L4 p.17 区分直接提示与用奖励训练；论文的主要 MEM1 结果则来
 
 ![MEM1 的峰值 token 数与答对子问题的数量](figures/lecture-p018.png)
 
-柱子读左轴，表示峰值 token 数。折线读右轴，表示答对几个子问题。两者共用的横轴是一个任务包含几个目标。[主讲义，第 18 页](slides/lec4%20-%20harness.pdf#page=18)
+柱子读左轴，表示峰值 token 数。折线读右轴，表示平均答对几个子问题。沿紫色的 MEM1 看，目标从 2 个增至 16 个时，表 1 给出的峰值约从 640 增到 1,040 token，答对数从 0.709 增到 1.97。它用不到两倍的峰值上下文处理了八倍的目标，代价是按目标数折算的答对比例从约 35% 降到约 12%。[主讲义，第 18 页](slides/lec4%20-%20harness.pdf#page=18) · [MEM1，图 4 与表 1，第 8 页](readings/MEM1_Learning_to_Synergize_Memory_and_Reasoning_for_Efficient_Long-Horizon_Agents.pdf#page=8)
 
 理解这一对照只需先掌握三点。Base 指预训练基座，instruct 指进一步做过指令训练的模型，二者不能仅因参数规模相同就视为相同起点。奖励是整次任务的成绩；优势（advantage）衡量动作相对预期表现的好坏，用来决定增加还是降低这类动作的概率。PPO 是一种策略更新方法，通过限制新旧策略的概率变化来抑制过大的单次更新；它并不是直接监督“标准摘要应该怎么写”。这些概念解释了为什么最后答题的反馈有机会改变前面保留状态的行为，也解释了为什么错误奖励会教会错误的压缩习惯。
 
@@ -316,17 +316,17 @@ CLM 把活动上下文暴露为文件，让模型使用代码或命令编辑；�
 
 ![CLM 基础设置的评测结果](figures/lecture-p028.png)
 
-左图把准确率对着计算量读，右表按各个数学优化任务自己的指标读，两边的数字衡量不同的东西。[主讲义，第 28 页](slides/lec4%20-%20harness.pdf#page=28)
+左图用 Qwen3.6-27B，限制 32K 上下文、100 回合，没有在这些任务上再训练。越靠左计算越少，越向上准确率越高。看 TBLite 子图，CLM 相对摘要方案把准确率从 67.0% 提高到 73.7%，按前缀复用计的计算量为后者的 91%。右表换用 Claude 4.6 Sonnet，比的是最多 100 次计分尝试或 5 小时内的最好结果。加入子 Agent 后，圆堆积指标从 2.618 升到 2.636，方向有利。最右列要求越小越好，0.38094 变成 0.38109 反而略差。[主讲义，第 28 页](slides/lec4%20-%20harness.pdf#page=28) · [CLM，图 5 与表 1，第 7 页](readings/Context_Language_Models.pdf#page=7)
 
 ![上下文指令如何改变压缩和备份行为](figures/lecture-p029.png)
 
-从左到右分别看上下文长度阈值、子问题边界和写盘备份，每幅图判断一种具体行为。[主讲义，第 29 页](slides/lec4%20-%20harness.pdf#page=29)
+仅在提示里加一句话，模型会不会改变管理上下文的时机？左图指令阈值从 16k 改到 32k，首次压缩的位置从 16.0k 移到 30.9k。中图改成按子问题边界压缩，边界附近两回合内的压缩比例从 0.40 升到 0.88。右图要求压缩前先备份，完整备份的占比从 0 升到 0.68，另有 0.09 是部分备份。即便模型能响应指令，需要保证可恢复时也不能仅依赖这句提示。[主讲义，第 29 页](slides/lec4%20-%20harness.pdf#page=29) · [CLM，§5.2、图 7，第 8–9 页](readings/Context_Language_Models.pdf#page=8)
 
 因此，读图先确定横轴计量、模型、任务、预算和结果聚合方式，再判断方法在这些设置下的取舍。某个点位于更优的质量/成本区域，也不保证在你的任务上保持同一关系。
 
 ![CLM 训练后的评测结果](figures/lecture-p030.png)
 
-比较同一任务下各组，训练条件和比较对象决定了可以归因的范围。[主讲义，第 30 页](slides/lec4%20-%20harness.pdf#page=30)
+第 30 页左侧在 KV Store 上演化文字策略，橙色标出最后留下的候选。两幅小图的横轴分别是计算量和美元，不能把坐标直接相减。右表才是参数训练。Qwen3.5-9B 在 OpenResearcher 上训练后，到留出的 BrowseComp-Plus 评测。CLM 从 28.8% 升至 42.5%，摘要方案从 34.7% 升至 42.1%。若只看 CLM 自己的 13.7 个百分点增幅，容易漏掉训练后两者准确率只差 0.4 个百分点。比较相近准确率下的成本，每题分别为 1.34 和 2.19 PFLOPs，这是推理计算量，训练费用另计。[主讲义，第 30 页](slides/lec4%20-%20harness.pdf#page=30) · [CLM，图 8 与表 2，第 9 页](readings/Context_Language_Models.pdf#page=9)
 
 ## 7. 工具与技能：行动空间本身也可以积累
 
@@ -376,7 +376,7 @@ Voyager 将自动课程、可执行技能库和交互式程序修正组合在 Mi
 
 ![Voyager 随探索轮数解锁的物品](figures/lecture-p045.png)
 
-在相同的横轴位置比较各条曲线。物品图标标出技术树里程碑，纵轴是发现的不同物品数。[主讲义，第 45 页](slides/lec4%20-%20harness.pdf#page=45)
+横轴是提示迭代次数，纵轴是发现的不同物品数。对照橙色完整版本与蓝色去掉技能库的版本，到 160 轮时，完整版本发现了 63 种物品，蓝线还在 40 以下。再看橙线上标出的钻石工具。论文表 1 记录的三次探索只有一次达到该里程碑。表 2 另做迁移试验，清空背包、进入新世界，明确给出制作钻石镐的目标，完整版本在 50 轮限额内三次都成功。自由探索时会不会抵达某处，和给定目标后能不能完成，衡量的是不同能力。[主讲义，第 45 页](slides/lec4%20-%20harness.pdf#page=45) · [Voyager，表 1–2，第 7–8 页](../readings/papers/VOYAGER_An_Open-Ended_Embodied_Agent_with_Large_Language_Models.pdf#page=7)
 
 它提示我们：当现有任务无法产生新能力的练习机会时，可以主动选择任务来积累技能。但课程生成器也会引入分布选择偏差。若 Agent 只选择容易成功的任务，技能数量增长并不意味着解决真实业务任务的能力增长。应同时报告课程探索覆盖和预先定义目标任务的迁移表现。
 
@@ -434,9 +434,35 @@ Meta-Harness 让 proposer 读取保存于文件系统中的候选代码、执行
 
 第 46 页的“约 10M token 反馈”应理解为所研究最大设置中，一次评估可生成的诊断材料规模，不是要求每次把 10M token 全放进 proposer 输入。文件系统的作用是保留可追溯历史并支持选择性读取。工程上仍需记录 proposer 实际读了多少、花了多少，以及这些成本是否抵得上候选收益。[MH，Table 1、pp.2–3](../readings/papers/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=2)
 
-论文在在线文本分类、数学推理和 Coding Agent 等设置中报告结果；各设置的任务、底座模型、搜索预算和指标不同。跨任务结果说明搜索机制具有适用范围，但不能当作一个统一“Meta-Harness 提升率”。[MH，§4，pp.6–9](../readings/papers/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=6)
+#### 在线文本分类中，保留原始轨迹值不值得？
 
-**编码结果有一个必须单列的评测边界。**MH §3 给出搜索数据与独立测试分离的一般流程，但 §4.3 的 TerminalBench-2 实验明确在同一组 89 个任务上搜索并评估，定位为 harness discovery。它可以表明搜索在这批任务上找到了高分程序，不能当成“从未反馈过的新任务”泛化成绩。分类和数学实验的独立测试结果，应与这一编码设置分别理解。[MH，§3、pp.4–5；§4.1–4.3、pp.6–9](../readings/papers/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=8)
+![在线分类搜索中各方法截至当前的最好准确率](figures/lecture-p048.png)
+
+先看横轴。每评估一个候选 Harness 就往右走一步。红线记录到这一步为止在**搜索集**上出现过的最好准确率，所以它会停在平台上，后续候选即使退步也不会把曲线拉低。作者固定提案模型和候选评估预算，Meta-Harness 每轮提两个候选，20 轮共 40 个。终点的最好成绩为 56.7%，TTT-Discover 和 OpenEvolve 分别为 45.6% 和 43.3%。图中没有每次提案的耗时，不能按横轴直接推算墙钟加速。[主讲义，第 48 页](slides/lec4%20-%20harness.pdf#page=48) · [MH，第 6–7 页，表 4](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=6)
+
+![在线分类中改变提案者可查信息的消融，表 3](figures/mh-p007.png)
+
+表 3 中三组都能看到候选代码和分数。第一组止于此，第二组另有模型摘要，第三组能查原始执行轨迹。沿 Median 列读，候选准确率中位数依次是 34.6%、34.9%、50.0%。再看 Best Acc，前两组最好的候选也只有 41.3% 和 38.7%，都低于第三组的中位数。在这项实验中，单给摘要没能保留原始记录的诊断价值。实验没有测出每一条轨迹的价值，也无法保证换一种摘要器仍有同样差距。[MH，表 3，第 7 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=7)
+
+**教学例子。** 两个候选都把一条投诉分错。只读“类别判断失败”，提案者可能继续改分类提示。查轨迹才发现，一个候选根本没检索到对应类别的示例，另一个找到了，但拼装上下文时截掉了标签。下一轮就可以分别改召回条件和截断位置，用相同输入验证这两个猜想。
+
+选定程序后，再看保留到最后才用的**测试集**。三个分类数据集上，Meta-Harness 的平均准确率为 48.6%，平均额外输入为 11.4 千 token，ACE 对应为 40.9% 和 50.8 千 token。这个比较同时看到了准确率和推理输入成本，外层搜索的费用还须另计。[MH，表 2，第 6 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=6)
+
+#### 检索策略换一个求解模型还能用吗？
+
+![同一数学检索策略在五个模型上的单次求解表现](figures/lecture-p049.png)
+
+论文用 GPT-OSS-20B 在 250 道搜索题上选出一套检索程序，底层仍用 BM25 词项检索。再让它服务于原模型和另外四个模型，在 200 道未见题上每题采样三次，取单次成功率的平均值。三次里只对一次时，该题贡献 $1/3$，按“至少一次答对”计才会得 1。[主讲义，第 49 页](slides/lec4%20-%20harness.pdf#page=49) · [MH，§4.2、表 6，第 8 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=8)
+
+沿最右列比较，无检索、固定 BM25、搜索出的检索程序分别为 34.1%、37.5%、38.8%。相对无检索多 4.7 个百分点，相对同一检索底座多 1.3 个百分点。再看 Gem-3F 一列，46.3% 略低于固定 BM25 的 46.6%。因此五个模型都超过无检索基线，换成已有的强检索方案作对照时，就要逐列判断。论文表 6 还列出讲义省略的稠密检索基线，取五条示例时平均为 38.1%。[MH，表 6，第 8 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=8)
+
+#### 编码榜单能回答什么问题？
+
+![TerminalBench-2 上按底座模型分列的通过率](figures/lecture-p050.png)
+
+固定左表的 Opus 4.6，Meta-Harness 通过率 76.4%，Terminus-KIRA 为 74.7%。论文表 7 另列了讲义未展示的 ForgeCode 榜单值 81.8%，作者注明仅凭公开代码未能复现。右表换成 Haiku 4.5，Meta-Harness 为 37.6%，Goose 为 35.5%。这些是各自底座下的榜单比较，左右表相减会混入模型差异。[主讲义，第 50 页](slides/lec4%20-%20harness.pdf#page=50) · [MH，表 7，第 9 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=9)
+
+MH §3 给出搜索数据与独立测试分离的一般流程，但 §4.3 的 TerminalBench-2 实验明确在同一组 89 个任务上搜索并评估，定位为 harness discovery。它可以表明搜索在这批任务上找到了高分程序，不能当成“从未反馈过的新任务”泛化成绩。分类和数学实验的独立测试结果，应与这一编码设置分别理解。[MH，§3，第 4–5 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=4) · [§4.3，第 9 页](readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf#page=9)
 
 原因不要求程序显式背答案：即使没有硬编码任务答案，反复依据同一组测试反馈挑选策略，也可能逐渐适配这组任务的特殊性。论文做了正则和人工检查以排查明显的泄漏或答案硬编码，但这种检查不能把同一任务集变成独立测试集。工程采用时，应在搜索结束后冻结程序，用搜索过程未获得反馈的新任务再测，才能回答收益是否迁移。
 
@@ -699,6 +725,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 8. 本文的可运行样例证明了哪些东西，没有证明哪些东西？
 9. Meta-Harness 的编码结果为什么不能直接作为独立新任务上的泛化证据？人工检查没有答案硬编码，是否足够？
 10. 同组只有一条成功轨迹时，CLM 的效率优势如何处理？一条很便宜的失败轨迹会获得效率奖励吗？
+11. 看到分类曲线从未下降，能否断定新候选都更好？想知道轨迹是否有用，该读哪组对照？
 
 ### 参考答案
 
@@ -712,6 +739,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 8. 只验证版本、scope、候选状态和回滚规则；没有验证事实真实性、LLM经验生成、检索或业务收益。
 9. 该编码实验在同一组 89 个 TerminalBench-2 任务上搜索并评估；重复用反馈选择策略也可能适配这批任务，并不需要硬编码答案。人工检查排除一类显式泄漏，不能替代冻结候选后的独立任务评测。
 10. 不足两条成功轨迹时整组效率优势为 0；失败轨迹的效率项始终为 0，仍由任务结果项约束。这样避免只因早早失败、花费很少而获得效率奖励。
+11. 曲线只保留截至当前的最高分。看表 3 三种提案输入下候选的中位数和最好成绩，能判断轨迹访问在该搜索中的作用。看所选程序在独立测试集的效果则要用表 2。
 
 ## 17. 本课总结与跨课联系
 
@@ -746,7 +774,7 @@ python3 courses/MAS.S62/5.HarnessEvolution1/examples/versioned_memory.py
 | AWM | [Agent Workflow Memory](references/Agent_Workflow_Memory.pdf)，[arXiv](https://arxiv.org/abs/2409.07429) | §2–3，工作流诱导与使用 |
 | ASI | [Inducing Programmatic Skills](references/Inducing_Programmatic_Skills_for_Agentic_Tasks.pdf)，[arXiv](https://arxiv.org/abs/2504.06821) | §2–3，程序技能与验证 |
 | PS | [PolySkill](references/PolySkill_Learning_Generalizable_Skills_Through_Polymorphic_Abstraction.pdf)，[arXiv](https://arxiv.org/abs/2510.15863) | §3–4，抽象接口与环境实现分离 |
-| V | [Voyager，42页](../readings/papers/VOYAGER_An_Open-Ended_Embodied_Agent_with_Large_Language_Models.pdf)，[v2](https://arxiv.org/abs/2305.16291v2) | §2，自动课程、技能库和执行反馈 |
+| V | [Voyager，42页](../readings/papers/VOYAGER_An_Open-Ended_Embodied_Agent_with_Large_Language_Models.pdf)，[v2](https://arxiv.org/abs/2305.16291v2) | §2–3，自动课程、技能库、探索和未见任务评测 |
 
 ### 附录 B｜术语速查
 

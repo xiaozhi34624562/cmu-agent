@@ -30,5 +30,18 @@
     "path": "references/027_LangGraph_Functional_API_overview.html",
     "title": "027_LangGraph_Functional_API_overview",
     "status": "saved"
+  },
+  {
+    "title": "The Hugging Face incident and the road ahead",
+    "official_label": "OpenAI: Hugging Face incident and the road ahead",
+    "role": "reference",
+    "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+    "material_type": "article_html",
+    "publication_date": "2026-08-26",
+    "path": "references/The_Hugging_Face_incident_and_the_road_ahead.html",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 1031944,
+    "sha256": "1dd008015f6d52e4c5692770f4e35130c10f4a9db534e79e5e2ba52e2b1f6720"
   }
 ]

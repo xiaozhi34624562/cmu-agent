@@ -1,0 +1,2 @@
+# Some papers begin with a long ASCII header. Preserve the archived PDF bytes.
+*.pdf binary

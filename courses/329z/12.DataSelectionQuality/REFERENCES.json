@@ -22,5 +22,17 @@
     "status": "saved",
     "sha256": "30a8833163949c0b10fad3c75a90077dfd8bb00b9ca9ca6fcb473fe69f522e29",
     "version_note": "arXiv:2605.15040v3，讲义引用论文，非官网指定阅读。"
+  },
+  {
+    "title": "CodeMidas: Scaling Agentic Coding RL Environments from Code Itself",
+    "url": "https://arxiv.org/abs/2609.22068v1",
+    "path": "references/CodeMidas_Scaling_Agentic_Coding_RL_Environments_from_Code_Itself.pdf",
+    "status": "saved",
+    "sha256": "4410d814a207002f58c8f2c1073121c2c292f8659ca09a8020bceeedc50e91ba",
+    "pages": 15,
+    "bytes": 557460,
+    "retrieved_at": "2026-12-12",
+    "version_note": "arXiv:2609.22068v1，§§3–5.1 与图 8。",
+    "download_url": "https://arxiv.org/pdf/2609.22068v1"
   }
 ]

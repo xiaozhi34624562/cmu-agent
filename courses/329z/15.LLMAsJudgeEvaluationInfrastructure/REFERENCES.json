@@ -30,5 +30,16 @@
     "sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
     "version_note": "复用仓库归档正文，实验条件以对应章节为准",
     "reused_from": "courses/11-768/7.ComputerUseAgents/references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf"
+  },
+  {
+    "title": "Autonomous Evaluation and Refinement of Digital Agents",
+    "url": "https://nlp.cs.berkeley.edu/pubs/Pan-Zhang-Tomlin-Zhou-Levine-Suhr_2024_Autonomous_paper.pdf",
+    "path": "references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf",
+    "status": "saved",
+    "sha256": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d",
+    "pages": 35,
+    "bytes": 13688312,
+    "retrieved_at": "2026-12-12",
+    "version_note": "COLM 2024，作者页面存档版。表 1 的两行是 WebArena、Android，iOS 的策略实验见表 2。"
   }
 ]

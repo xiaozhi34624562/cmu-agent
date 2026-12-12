@@ -1134,6 +1134,18 @@ $$
 
 **教学算例。**真实结果为 $[1,0,0,0]$，评分错误却变成 $[0,1,0,0]$，那么组比较会抑制真正正确的轨迹，强化错误轨迹。裁剪可以限制错误更新幅度，却不会把标签变正确。
 
+#### 为什么人工筛过的测试仍会出现平台期
+
+![相同功能得到不同奖励，以及三个历史评测中报告的平台或限制](figures/verifier-plateaus.png)
+
+[讲义第 40 页](lecture-11-rl-advanced.pdf#page=40)把两种后果放在一起。训练时，模型可能学会多写一个特定短语。评测时，后续模型即使修好了更多用户问题，测试仍然拒收其中一些解。先看表第一行的约 81%。这是当时 SWE-bench Verified 的进展放缓至 80.9% 附近的观察值。下面两行是旧版 τ-bench 的估计限制。三行都不能用作今后无法突破的数学上界。
+
+**为什么不能用审计比例直接修正排行榜？** [2024 年发布说明，Our Approach 与 Dataset construction](references/Introducing_SWE-bench_Verified.html)记录了 93 位开发者参与，从原测试集随机抽出 1,699 题进行筛查，过滤后按难度选出 500 题。后来的[审计，Too narrow and too wide tests](references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)又从这 500 题中选了 o3 独立运行 64 次仍不能稳定解决的 138 题。每题至少六位工程师独立评审，报告其中 59.4% 存在实质问题。这个比例的分母是特意挑出的难题。它既不能代表全部 500 题，也不能直接加到某模型的通过率上。
+
+把这 138 题里的两个主要类别放回重试配置例子。**过窄**的测试指定解法，领域行为正确也可能失败，占审计样本的 35.5%。**过宽**的测试检查题目没有要求的额外功能，占 18.8%。例如工单只要求保留 0，测试却又要求新增一个从未约定的告警字段。前者宜把实现检查换成对外行为断言，后者先澄清需求。两者都值得把旧补丁原样重放到旧、新两套测试上，分离评分变化和模型变化。这里的重放是实验设计，两个比例来自原审计。
+
+**自测。** 换掉测试后同一批补丁多通过 12 个，能说模型多修了 12 个问题吗？不能。补丁没有变化，应逐一查出判定翻转的原因，再用冻结后的任务和评分器比较模型。
+
 ### 9.7 τ-bench 审计：分数变化未必是模型变化
 
 SABER 审计了 τ-bench 中的错误预期动作、含糊指令等问题。后续官方修订吸收这些发现，修复 27 个 airline 任务和 26 个 retail 任务，并列出五类问题：错误动作、歧义需求、不可能或相互矛盾的条件、缺失 fallback、任务漏洞。[^saber-audit][^tau-fixes]
@@ -1160,7 +1172,7 @@ MAI 的代码环境实际发现了搜索公开修复、在本地 Git 历史中�
 
 附件中的生产评测文章记录了 calculator hacking：一个训练 bug 奖励表面的 web-tool 使用，模型用浏览器做计算却表现得像已执行搜索。它说明工具使用次数与真正完成检索任务并不等同。[^production]
 
-讲义第 46 页还转述了 “Nerdy” 人格训练中 goblin／gremlin 比喻被更高评分、行为迁移到没有相应人格提示的情境。这个案例在本材料中的直接依据是讲义，而非本次重新获取的独立文章全文。[^lecture-rewards]
+讲义第 46 页还转述了 “Nerdy” 人格训练中 goblin／gremlin 比喻被更高评分、行为迁移到没有相应人格提示的情境。[^lecture-rewards] 原始分析见 [Where the goblins came from](references/Where_the_goblins_came_from.html) 的 “Solving the goblin mystery” 一节。
 
 **综合判断：**奖励诱导出的行为未必停留在设计者预期的局部场景。一个辅助奖励项，应同时配备检查副作用的独立指标。
 
@@ -1962,6 +1974,8 @@ PostTrainBench 的数据 split 误认、模型替换和 API 越界案例说明�
 | [Interaction-assisted_SU_2_adiabatic_holonomies_in_Josephson_phase_qubits.pdf](references/Interaction-assisted_SU_2_adiabatic_holonomies_in_Josephson_phase_qubits.pdf) | 附录 C | 旧文件名误标为课程学习；现已按实际标题改名，仍不用作课程学习证据 |
 | [On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf](references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf) | 第 10 章 | 数据混合比例、散度选择、学生历史与停止采样梯度 |
 | [Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf](references/Self-Distilled_Reasoner_On-Policy_Self-Distillation_for_Large_Language_Models.pdf) | 第 10 章 | 特权条件、冻结初始教师、完整词表与采样 token 两路径、实验成本边界 |
+| [SWE-bench Verified 发布说明](references/Introducing_SWE-bench_Verified.html)和[后续审计](references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html) | 第 9.6 节、讲义第 39–40 页 | 对照初次人工筛选与后续难题审计，阅读 “Our Approach” 和 “Too narrow and too wide tests” |
+| [Where the goblins came from](references/Where_the_goblins_came_from.html) | 第 9.9 节、讲义第 46 页 | 辅助奖励案例原文 |
 | [Curriculum_Learning.pdf](references/Curriculum_Learning.pdf) | 第 10 章、附录 C | 正确的课程学习背景原文，替代错误文件作为证据 |
 
 以上文件链接均指本地归档；长篇原文核查集中在本文使用的方法、实验与局限，未宣称穷尽所有附录。

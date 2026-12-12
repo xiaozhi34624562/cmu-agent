@@ -91,11 +91,17 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 
 ### 3.1 Agentix 用已获得的服务做排序，Pythia 用剩余工作做排序
 
-**Agentix。** 长任务每一轮产生新请求。如果每次都重新按请求计数，已经用了大量 GPU 的程序下一轮仍像一个新来的小请求。PLAS 将串行程序已经获得的模型服务时间累积起来，新来的短任务从较低的累计值开始，通常优先。分叉后直接把所有线程的 GPU 服务相加会惩罚并行。ATLAS 沿调用依赖累计已获得的模型服务，在合流等结构取已获服务关键路径上的最大值。实现用多级反馈队列按服务量分桶。工程上还应跟踪等待过久的程序，处理持续有新任务到达时的公平性。论文在相同程序时延下与 vLLM 等对照报告 4–15 倍的程序吞吐，口径是应用程序完成量。[讲义，第 23 页](14_agent_serving.pdf#page=23) · [Agentix，论文 §4–5](references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf#page=7)
+**Agentix。** 长任务每一轮产生新请求。如果每次都重新按请求计数，已经用了大量 GPU 的程序下一轮仍像一个新来的小请求。PLAS 将串行程序已经获得的模型服务时间累积起来，新来的短任务从较低的累计值开始，通常优先。分叉后直接把所有线程的 GPU 服务相加会惩罚并行。ATLAS 沿调用依赖累计已获得的模型服务，在合流等结构取已获服务关键路径上的最大值。实现用多级反馈队列按服务量分桶。工程上还应跟踪等待过久的程序，处理持续有新任务到达时的公平性。[讲义，第 23 页](14_agent_serving.pdf#page=23) · [Agentix，论文 §4–5](references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf#page=7)
 
 ![Agentix 按程序已获得的服务量重新排队](figures/lecture-p23-agentix-order.png)
 
 **读图。** 关注 A 的第六次调用、B 的第四次调用和 C 的第一次调用。按单请求，三者都是新条目。按同一程序已经得到的服务，C 得到提前处理的机会。图中调用轮数用于标识，原文排名使用服务时间，而非简单数调用次数。[讲义，实际 PDF 第 23 页](14_agent_serving.pdf#page=23)
+
+**如何读“吞吐最高 15 倍”？** 先定纵轴。[Agentix 第 11 页 §6.2 和脚注 4](references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf#page=11)先对每个程序算响应时间除以生成 token 数，再在程序之间取平均，单位为秒/token。多线程时用关键路径响应时间除以所有线程生成的 token 总数。假设程序 A 用 10 秒生成 100 个 token，程序 B 有两支并行线程，关键路径 20 秒，合计生成 200 个 token。两者都是 0.1 秒/token，用户等待整项任务的时间却相差一倍。这是教学算例。
+
+![四类工作负载和三组模型与 GPU 配置下的到达率和程序级每 token 时延](figures/agentix-program-latency.png)
+
+固定[第 11 页图 12](references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf#page=11)的一格，例如左下角的混合负载、Llama 3.1 8B、单 GPU。沿同一时延水平向右看，曲线更靠右表示能承受更高的程序到达率。这里混合的是 ShareGPT、BFCL 和 LATS，按程序等比例抽样。[第 12 页 §6.3](references/Agentix_An_Efficient_Serving_Engine_for_LLM_Agents_as_General_Programs.pdf#page=12)给出的混合负载吞吐增益上限，相对 vLLM 为 15 倍，相对启用分块预填充、前缀缓存和多步调度的 vLLM-opt 为 5 倍，相对 MLFQ 为 5.5 倍。这些峰值有各自的对照，不能用来推算线上任务会提速 15 倍。面向用户的验收还要单独看整项任务的尾延迟。
 
 **教学算例。** A 已沿一条链完成 160 ms 模型服务，再等下一轮。B 先花 20 ms 规划，随后两支分别花 50 和 90 ms，二者都要完成才合流。B 的最长已获服务路径为 $20+\max(50,90)=110$ ms，若把两支相加会变成 160 ms。刚进来的 C 目前是 0 ms。这三个数用于解释调度信号，不代表余下时间。新来的 C 也可能是长任务，运行一段时间之后会降到更低优先级。
 
@@ -152,6 +158,18 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 ### 4.3 逐谁、逐多少、逐哪一段是三个问题
 
 **When Fancy Eviction Fails 先检验复杂策略。** 作者在两个组织的生产 trace 上回放 14 类逐出策略，覆盖超过 200 亿 token。活动会话经常按一定节奏返回，最近使用时间本身有预测力。把 Web 缓存的流行度策略直接搬过来，收益往往有限。仍有三个针对性的改进空间。很少重用的条目应更早退出，重建很便宜的块可优先释放，会话长度偏斜时逐出单位要与缓存规模匹配。离线最优策略通常知道未来，本段的在线系统没有这类信息。讲义以此为 LRU 设定合理的强基线。[讲义，第 36 页](14_agent_serving.pdf#page=36) · [When Fancy Eviction Fails，论文 §3–6](readings/When_Fancy_Eviction_Fails_Rethinking_Cache_Replacement_For_LLM_Prefix_Reuse.pdf)
+
+**如果时间相近，能从对话内容推断谁还会回来吗？** [Learned Prefix Caching（LPC），NeurIPS 正式版第 4–6 页](readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf#page=4)使用当前与此前最多四轮的用户提示等特征，冻结文本嵌入模型，只训练小型分类器预测会话是否继续。完成一轮后，空闲块进入按概率排序的最小堆。新请求命中就移回活动 KV，空间不足就从堆顶回收。多个会话共享前缀时，最后一个用户即将离开，其他用户却可能马上回来。先用旧记录算出该块衰减到当前时刻的概率，再与新会话此刻的概率取较大值，并更新最近访问时间。[论文第 6 页 §3.5](readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf#page=6)
+
+**手算一次。** 令初始概率为 $p$，间隔为 $t$ 秒，取论文中的衰减率 $0.01$ 每秒。先算 $d=\exp(-0.01t)$，再算 $p_t=pd/(pd+1-p)$。A 的 $p=0.8$，100 秒后仍约为 0.60。B 刚完成一轮，$p=0.3$。若两个块都空闲且互不共享，LRU 先逐出 A，LPC 先逐出 B。若 A 等了 300 秒而 B 仍是新近请求，A 只剩约 0.17，选择就会翻转。这一设计让错误的高分也能随时间消退。
+
+![LPC 与 LRU 在三种对话数据上达到相同命中率需要的缓存容量](figures/lpc-cache-capacity.png)
+
+在[第 8 页图 4](readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf#page=8)右图，从约 30% 命中率水平向右看，LPC 曲线较早达到目标。论文正文估计，Chatbot-Arena 上 LPC 需要约 85K token 容量，LRU 需要约 150K。图中只画了离散容量下的测量点，这两个估计值不能当作直接测出的精确阈值。实验按预测器开销从 LPC 的缓存预算扣除了 1 GB。这里衡量的是相同命中率下能省多少容量，尚未回答用户等待多久。
+
+![左图用预填充微基准看命中率和吞吐，右图比较命中和未命中的首 token 时延](figures/lpc-throughput.png)
+
+[第 9 页图 6–7](readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf#page=9)换了实验。左侧用 1,000 token 上下文加 50 token 新提示模拟独立预填充服务。横轴命中率从 35% 到 42%，纵轴吞吐从 10.01 到 11.11 请求/秒。右侧在同一组上下文长度、同一新提示长度下比较橙蓝两柱，命中后新提示仍需计算。不能把左边的吞吐变化直接换算为整个 Agent 的完成时间。若把对话预测器用于长时间等待工具的任务，先在同一条请求序列上与 LRU 回放比较，检查长等待后又返回的会话是否被系统性低估。
 
 **RR-Evict 将回收分给多个空闲会话。** 假设 A–D 各有四块私有历史，显存必须释放四块。传统 LRU 在图示中一次拿走 A 的四块，A 返回要重算全段。RR-Evict 各从尾巴拿一块，保留每个会话的连续前缀，若四个都回来各补一块。论文实现示例中的回收粒度是 1,024 token，并将已结束会话的私有缓存优先释放。看 p95/p99 或各会话重算量。假如最终只有 A 回来，逐出的分布与其余会话马上全部回来时会产生不同总成本。[讲义，第 37 页](14_agent_serving.pdf#page=37) · [RR-Evict，论文 §3、§5](readings/RR-Evict_Fine-Grained_Prefix_Cache_Eviction_beyond_LRU_for_Agentic_LLM_Serving.pdf)
 
@@ -215,11 +233,21 @@ Harvard CS2680 · 2026-12-02 · Juncheng Yang。官网课题为 *Systems for age
 
 **读图。** 上方的身份与工作区一直存在。下方缓存标为 warm 后仍可能被释放，下一次工具到来再重建。虚线间隔说明可在工具之间移除驻留，工程上先确保该边界满足重建条件。[讲义，实际 PDF 第 48 页](14_agent_serving.pdf#page=48)
 
-**Ambar 让状态还在，只把暂时用不到的页搬到别处。** 执行中的页尽量保持在本地 DRAM。短空档可能适合压缩或较近内存层，等用户的长空档才容许较慢层。系统对压缩、搬运和恢复做性能 profiling，从 Agent 所处阶段估计可用空档，提前恢复即将使用的热页。假设预计稍后 3 s 起新的测试，回收与恢复合起来分别需要 0.7 s 的近层方案、4 s 的较慢方案，在这组数字下先考虑近层。量恢复 p95 并留工作负载余量，否则过于乐观的恢复时间会直接延长工具调用。论文实验使用了特定环境与卸载方案，在提高服务器可承载 Agent 的同时报告了任务耗时上升，容量收益会带来恢复代价。[讲义，第 49 页](14_agent_serving.pdf#page=49) · [Ambar，论文 §4–6](readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf)
+**Ambar 让状态还在，只把暂时用不到的页搬到别处。** 执行中的页尽量保持在本地 DRAM。短空档可能适合压缩或较近内存层，等用户的长空档才容许较慢层。系统对压缩、搬运和恢复做性能 profiling，从 Agent 所处阶段估计可用空档，提前恢复即将使用的热页。举个假设的例子，下一次测试预计在 3 秒后启动。把页迁到近层再恢复共需 0.7 秒，换到较慢的层则需 4 秒。前者还有 2.3 秒余量，后者可能让测试多等 1 秒。实际选型时还要测恢复耗时的第 95 百分位，为负载波动留余量。[讲义，第 49 页](14_agent_serving.pdf#page=49) · [Ambar，论文 §4–6](readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf)
 
 ![Ambar 的 Agent 阶段与内存分层对应](figures/lecture-p49-ambar-tiers.png)
 
 **读图。** 从上往下预计空档变长。工具运行时需快速取页，等模型时只适合能较快恢复的层，等待人的空档才可能覆盖慢层成本。分层决策要同时关注回收和恢复。[讲义，实际 PDF 第 49 页](14_agent_serving.pdf#page=49)
+
+**可接纳多少，最慢的一批要等多久？** [Ambar 第 9 页 §5](readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf#page=9)在回放时固定模型的回复和推理耗时，工具仍在各自沙箱执行。到达与空闲间隔来自生产轨迹，模型回复来自基准运行。主机有 128 GB 本地 DRAM、128 GB CXL 内存和 NVMe SSD，IAA 压缩使用实测参数模拟。基线为每个沙箱在整个生命周期保留内存。
+
+![同一服务器在两类任务下接纳的 Agent 数](figures/ambar-agent-density.png)
+
+先看[第 9 页图 20](readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf#page=9)两组的首尾两根柱。基线只能接纳 163 个，Ambar 接纳了到达序列中的全部 965 个。965 是这批实验提供的数量，图上无法读出再来一个是否仍能接纳。
+
+![两种工作负载的任务完成时间第 99 百分位，左右纵轴刻度不同](figures/ambar-tail-time.png)
+
+再看[第 10 页图 22](readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf#page=10)。在各自面板内对照同一对柱子。SWE-agent 的 P99 任务时间增加 6.3%，DABStep 没有增加。工具开始前能否及时恢复需要的页会影响等待时间。迁移到自己的系统时，先联合记录工具空档长度、恢复完成时间和下一次访问时间，查清哪些恢复落在了关键路径上。
 
 ### 5.4 检查点分别保护文件、运行状态和多条分支
 

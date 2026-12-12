@@ -228,7 +228,17 @@ issue 可以成为任务，修复前提交可以成为初始环境，后续改�
 
 ### 10.2 记忆与污染：题目熟悉不等于任务能力
 
-如果评测任务、修复提交、答案或近重复问题进入训练，模型可能凭记忆完成公开题目，却无法处理新仓库、新公司或新时间段。讲义 pp.66–67 用软件任务的记忆问题提出这个担忧；这里不采用未独立核验原研究的命中率数字。
+如果评测任务、修复提交、答案或近重复问题进入训练，模型可能凭记忆完成公开题目，却无法处理新仓库、新公司或新时间段。怎样把“熟悉目录结构”和“能修好代码”分开观察？Liang 等只提供仓库名和工单描述，不提供可浏览的代码树，让模型预测应该改的文件路径。命中参考补丁涉及的任一条完整路径就算对。这个指标只考定位，没检查补丁行为。[The SWE-Bench Illusion v4，§§3.3–3.5，第 5 页](references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf#page=5)
+
+![从仓库名和工单预测文件路径，比较同一模型在不同题集的准确率](figures/lecture-11-p066-issue-path-accuracy.png)
+
+固定每组最右边的深红色柱子看 OpenAI o3。在 SWE-bench Verified 上命中率为 76%，换到 Outside-Repo Tasks 为 55%。讲义概述写外部仓库最高 53%，论文第 6 页文字也说低于 53%，但两份材料的原图中该组最高柱为 Claude 4 Opus 的 56%。这里按图例逐柱读数，不能把 53% 当成原图的上限。[讲义实际 PDF 第 66 页](slides/lecture11.pdf#page=66) · [论文 §4.1、图 8，第 6–7 页](references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf#page=6)
+
+![去掉工单中带有明显路径或导入语句的样本后，文件定位准确率仍有差距](figures/paper-p008-swe-bench-filtered.png)
+
+工单的错误堆栈本身就可能暴露答案。作者用启发式规则剔除含显式路径或导入语句的题，Verified 从 500 题剩 365 题，外部仓库从 245 题剩 182 题。再读相同两根深红柱，o3 分别为 70% 和 47%。去掉明显线索后仍有差距，但题目难度、项目结构与模型熟悉程度同时变化，仅凭差距无法证明某个样本在训练集中出现过。[论文表 2 与图 9，实际 PDF 第 7–8 页](references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf#page=7)
+
+第 67 页的另一种检查是给工单线索，看模型能否回忆出题面和修复细节。OpenAI 的原文还讨论了测试要求过窄或过宽的问题。讲义页脚标作 2025，所链接的文章发表于 2026 年 2 月 23 日。记忆风险与测试失真都能影响解决率，应分别调查。[讲义第 67 页](slides/lecture11.pdf#page=67) · [OpenAI，Contamination 与 Discussion](../../11-768/11.AdvancedRLAlgorithms/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)
 
 对企业数据，仅按随机行拆分经常不够。一次问题的十种改写、一份年报的多种解析副本、同一事故的多次重试，可能被拆到训练和测试两边。要按共享来源或相关任务形成组，再在组之间拆分；对于面向未来的业务，还应加入时间隔离。
 
@@ -244,11 +254,11 @@ issue 可以成为任务，修复前提交可以成为初始环境，后续改�
 
 ![OpenThoughts-Agent 的训练过程中出现回落](figures/lecture-11-p073-rl-training-collapse.png)
 
-横轴是墙钟时间。用蓝线读训练过程的回报，再找另行标出的基线和训练后检查点的评测结果。 [讲义实际 PDF 第 73 页](slides/lecture11.pdf#page=73)
+横轴是实际经过的时间，蓝线是每四小时内训练采样的平均奖励。它先从约 0.47 升到约 0.51，随后一度跌至约 0.14。末段超时比例约 80%，对话轮数与思考 token 同时上升。右侧方块和菱形则在留出的 SWE-bench Verified 任务上测量，训练前约 0.19，用下跌前选出的检查点约 0.33。不能把右侧菱形当成训练曲线自然恢复的证据。[讲义实际 PDF 第 73 页](slides/lecture11.pdf#page=73) · [OpenThoughts-Agent 表 22、图 6，第 31–32 页](../../11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf#page=31)
 
 ![最强模型和最有用教师数据的区别](figures/lecture-11-p074-teacher-data-comparison.png)
 
-先看受训学生的评测列，再找教师各自产生的数据。结果属于课件所用的数据和训练设置。 [讲义实际 PDF 第 74 页](slides/lecture11.pdf#page=74)
+每行写的是教师名，分数属于用该教师轨迹微调后的学生。论文在这组消融中每种策略生成一万条轨迹，对 Qwen3-8B 做全参数监督微调，用相同的 Terminus-2 框架评测，每题运行三次。看 Terminal-Bench 2.0 一列，量化 GLM 4.7 教出的学生得 8.61%，GPT-5.3-Codex 教出的学生为 3.75%，差 4.86 个百分点。再看最右两列，原始均分最高的是 Kimi K2.5 组，按标准化均分排序则是量化 GLM 4.7 组。选教师前应先确定目标场景和汇总方式。[讲义实际 PDF 第 74 页](slides/lecture11.pdf#page=74) · [OpenThoughts-Agent 训练与评测设置，第 4–5 页](../../11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf#page=4) · [表 6，第 7 页](../../11-768/8.SupervisedFineTuning/references/OpenThoughts-Agent_Data_Recipes_for_Agentic_Models.pdf#page=7)
 
 需要观察的是训练分布、学生能力、示范难度、过滤标准、奖励与停止策略之间的匹配。教师的答案可以很强，但步骤超出学生可模仿范围；高分轨迹也可能太长、依赖特定工具或在某个漏洞上成功。教师选择应由学生训练后在独立任务上的表现验证，而不是只看教师自己原来的分数。
 

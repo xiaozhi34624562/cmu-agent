@@ -5,7 +5,7 @@
 
 ## Slides
 
-- 本节为论文讨论课；截至 2026-11-20，课程主页未提供该课的公开讲义 PDF 下载链接。阅读论文列在下方，不能当作教师讲义。
+- 本节为论文讨论课；截至 2026-12-12，课程主页未提供该课的公开讲义 PDF 下载链接。阅读论文列在下方，不能当作教师讲义。
 
 ## Readings
 
@@ -35,6 +35,14 @@
   - Source: https://arxiv.org/abs/2606.19348
 - [sparse frontier](readings/The_Sparse_Frontier_Sparse_Attention_Trade-offs_in_Transformer_LLMs.pdf)
   - Source: https://arxiv.org/abs/2504.17768
+
+## Local study notes
+
+本地中文讲解按官网的阅读分组和讨论要求组织，原文见上方 Readings。
+
+- [notes.zh-CN.md](notes.zh-CN.md)
+- [RUN.json](examples/RUN.json)
+- [kv_budget.py](examples/kv_budget.py)
 
 ## References
 

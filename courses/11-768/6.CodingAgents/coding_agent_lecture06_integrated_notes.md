@@ -1046,7 +1046,7 @@ SWE-agent 将 ACI 定义为动作、反馈及交互历史组织的共同设计�
 
 讲义第 47 页区分：**Fail→Pass**，原来失败的目标行为恢复；**Pass→Pass**，原来正常的行为被保留。[L06，p.47](#ref-l06)
 
-**按同一题的前后两列排查。** 以默认重试次数修复为例，基线的显式 `None` 断言失败，补丁后通过，是 Fail→Pass。显式 `0` 本来要被保留，如果补丁后变成默认值 3，就出现 Pass→Fail，这份补丁应打回。两列要来自同一组测试和可比的运行环境。如果基线没跑到断言，只在装依赖时失败，应记录初始化失败，再恢复环境。否则比较的是构建状态，无法说明修复前后行为如何变化。[讲义第 47 页](lecture-06-coding-agents.pdf#page=47)
+**按同一题的前后两列排查。** 以默认重试次数修复为例，基线把显式 `0` 改成了 `3`，正确补丁保留 `0`，这条测试从失败变为通过（Fail→Pass）。显式 `None` 原本就返回 `3`，修复后仍应如此（Pass→Pass）。如果只改成 `config.get("retries", 3)`，虽然保住了零，遇到显式 `None` 却会原样返回 `None`。这条测试从通过变为失败（Pass→Fail），应打回补丁。两列要来自同一组测试和可比的运行环境。如果基线没跑到断言，只在装依赖时失败，应记录初始化失败，再恢复环境。否则比较的是构建状态，无法说明修复前后行为如何变化。[讲义第 47 页](lecture-06-coding-agents.pdf#page=47)
 
 相比补丁文本匹配，这更接近开发需求。但结论依然受测试范围约束，不能把它理解为形式化证明。
 
@@ -1315,9 +1315,23 @@ R2E-Gym 区分两类验证器：执行式验证器利用测试结果；非执行
 
 讲义第 70–72 页讨论代码定位、依赖搜索、函数实现和 bug 测试等技能，如何通过 SFT 或 RL 支持新仓库任务，并强调比较时的推理预算。[L06，pp.70–72](#ref-l06)
 
-第 71 页的 SWE-Playground 流程图包含项目与任务提案、仓库搭建、测试与实现等步骤，用于生成开发练习；第 72 页展示 Hybrid-Gym 在修复、测试生成与库构建任务上的选定结果。[L06，pp.71–72，图示](#ref-l06)
+**第一条路，从能验收的开发任务倒推练习。** 假设让 Agent 写一个文件系统模拟器。只给一句“实现块设备”，它可能交出能初始化的类，却没有处理块大小为零的输入。要用这些轨迹教会下一个模型，就要先决定怎样辨别哪条轨迹值得学。
 
-对应原文 [SWE-Playground](references/Training_Versatile_Coding_Agents_in_Synthetic_Environments.pdf) 与 [Hybrid-Gym](references/Hybrid-Gym_Training_Coding_Agents_to_Generalize_Across_Tasks.pdf) 已在目录归档；本节仍仅解释讲义选取的图示，不声称已完整核验两篇原文或复现训练。应保留两个边界：不同任务的 success 定义不一定相同；中间技能改善还需要回到最终任务中验证。
+![合成项目从提案到测试、实现及专项练习的六个阶段](figures/swe-playground-pipeline.png)
+
+沿着[讲义第 71 页](lecture-06-coding-agents.pdf#page=71)上排从左向右、下排从右向左看。SWE-Playground 先提出项目，拆到一次代码变更能承担的任务，列出验收清单，搭好带函数桩的仓库。对块设备，清单可以要求拒绝零块大小，写一个块也不能改变相邻块。接着生成单元测试，再让实现者根据测试反馈修订代码。验收前，系统把仓库里的测试换回生成阶段的原版，再运行一遍，防止实现者通过改测试拿分。原版测试本身漏掉的要求仍然可能被忽略。[论文第 5 页 §3.5](references/Training_Versatile_Coding_Agents_in_Synthetic_Environments.pdf#page=5)
+
+流程还可以转为专项练习，例如向正确实现注入缺陷，检查新测试能否区分两个版本。[论文第 4 页图 2、第 5 页图 3](references/Training_Versatile_Coding_Agents_in_Synthetic_Environments.pdf#page=4)
+
+**自测。** 如果清单完全漏掉相邻块，生成的实现和测试都默认只有一个块，全部通过说明什么？它只证明实现符合已执行的断言。可另外保留一组未参与生成的跨块用例，查清是需求遗漏、断言缺失，还是实现破坏了原有行为。
+
+**第二条路，保留跨任务共用的动作，降低练习环境成本。** Hybrid-Gym 从已有仓库构造函数定位、问题定位、依赖搜索和函数生成任务。以边界检查为例，可以先让模型从调用处查找影响块大小的函数，再定位要改的文件，最后补函数。这样反复练习搜索和编辑，不必为每个练习都启动整个文件系统服务。表 3 的 4,470 条轨迹来自 762 个仓库，共用两种 Docker 镜像。该表的成本列只算生成轨迹时的环境搭建费用，训练及模型推理还需另计。[Hybrid-Gym 第 3–5 页，§2 和表 3](references/Hybrid-Gym_Training_Coding_Agents_to_Generalize_Across_Tasks.pdf#page=3)
+
+![相同 32B 基座下，修复、测试生成和库构建三项任务分别对照](figures/hybrid-gym-transfer.png)
+
+**读图。** 在[讲义第 72 页](lecture-06-coding-agents.pdf#page=72)逐行读蓝、红两条。Qwen2.5Coder-32B 基座与 Hybrid-Gym 训练后的解决率，修复为 7.00% 与 32.40%，生成测试为 9.01% 与 16.86%，库构建为 8.34% 与 13.45%。三项分别提升 25.40、7.85、5.11 个百分点。每一行的成功判据不同，不能按柱长判定哪个任务更容易。
+
+换一个基线，结论就收窄了。[原论文第 6 页表 4](references/Hybrid-Gym_Training_Coding_Agents_to_Generalize_Across_Tasks.pdf#page=6)的 SWE-Play 32B 在 Commit-0 Lite 得 13.95%，高于 Hybrid-Gym 的 13.45%。表中支持的是辅助技能能迁移到这些开发任务。数据规模、训练内容和环境都在变化，无法只凭这个比较确定哪一种练习贡献最大。做内部评估时可按仓库划分训练和验收集，固定工具和推理预算，分别跟踪定位到正确文件、补丁成功、测试能检出缺陷三个结果。
 
 ### 12.9 不要把整个开发过程缩成写代码时间
 
@@ -1951,7 +1965,7 @@ delivery:
 
 阅读定位：pp.1–6 三层能力与训练概览；pp.7–18 代码模型、FIM 和多种监督；pp.19–30 评估与执行奖励；pp.31–45 Agent 循环和工具；pp.46–54 任务评估与训练；pp.55–59 前端；pp.60–72 软件开发与维护；pp.73–79 行为预测；pp.80–82 总结。
 
-正文直接阅读并核对了 SWE-agent、Agentless、LocAgent、SWE-Gym、R2E-Gym、SWE-smith 的所引论文章节及 mini-SWE-agent 的本地官方概览快照，见 R18–R24。SWE-bench、Multi-SWE-bench、SWE-bench Multilingual、CodeScout、ViBench、Commit0、ProgramBench、SWE-Milestone、SWT-Bench、SWE-Playground、Hybrid-Gym、CWM 与 GIF-MCTS 等仍主要作为讲义线索保留。目录收录不等于正文已逐篇整合；原文核验不等于代码复现，本文也不提供最新排行榜结论。
+正文直接阅读并核对了 SWE-agent、Agentless、LocAgent、SWE-Gym、R2E-Gym、SWE-smith 的所引论文章节及 mini-SWE-agent 的本地官方概览快照，见 R18–R24。§12.8 另对照了 SWE-Playground 图 2–3 和 Hybrid-Gym 的任务构造、表 3–4。SWE-bench、Multi-SWE-bench、SWE-bench Multilingual、CodeScout、ViBench、Commit0、ProgramBench、SWE-Milestone、SWT-Bench、CWM 与 GIF-MCTS 等仍主要作为讲义线索保留。目录收录不等于正文已逐篇整合；原文核验不等于代码复现，本文也不提供最新排行榜结论。
 
 <a id="ref-r01"></a>
 ### R01 — OLMo

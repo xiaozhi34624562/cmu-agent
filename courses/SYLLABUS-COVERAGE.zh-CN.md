@@ -1,8 +1,8 @@
 # 四门课程完整公开课表与目录覆盖
 
-四门课程于 2026-12-09 核对。Harvard 新增两份讲义，Stanford 新增一份讲义和两条录像链接。94 条日历记录采用稳定目录，历史占位另列。
+2026 年 12 月 12 日核对四门课程，课表与公开讲义均无变化。CMU 和 Harvard 补齐部分既有阅读及参考资料。94 条日历记录采用稳定目录，历史占位另列。
 
-[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/9 核对来源](syllabus-snapshots/2026-12-09/README.md)
+[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/12 核对来源](syllabus-snapshots/2026-12-12/README.md)
 
 ## CMU 11-768
 
@@ -12,23 +12,23 @@
 |---|---|---|---|---|
 | 2026-08-25 | Course Overview: What Is an Agent? | [1.WhatIsAnAgent](11-768/1.WhatIsAnAgent/SOURCES.md) | [第 03 步](ROADMAP.zh-CN.md#step-03) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-08-27 | Agent Capabilities 1: Tool Use | [2.ToolUse](11-768/2.ToolUse/SOURCES.md) | [第 12 步](ROADMAP.zh-CN.md#step-12) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-01 | Agent Capabilities 2: Context Management for Long-Context Agents | [3.LongContext](11-768/3.LongContext/SOURCES.md) | [第 14 步](ROADMAP.zh-CN.md#step-14) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-01 | Agent Capabilities 2: Context Management for Long-Context Agents | [3.LongContext](11-768/3.LongContext/SOURCES.md) | [第 14 步](ROADMAP.zh-CN.md#step-14) | 讲义和中文讲解已归档，补齐 Qwen3.8-Flash-Next 原文和技术报告 |
 | 2026-09-03 | Agent Capabilities 3: Skills and Memory | [4.SkillsAndMemory](11-768/4.SkillsAndMemory/SOURCES.md) | [第 15 步](ROADMAP.zh-CN.md#step-15) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-08 | Agent Capabilities 4: Planning, Task Decomposition, and Multi-Agent Coordination | [5.PlanningAndCoordination](11-768/5.PlanningAndCoordination/SOURCES.md) | [第 21 步](ROADMAP.zh-CN.md#step-21) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-10 | Domains 1: Coding Agents | [6.CodingAgents](11-768/6.CodingAgents/SOURCES.md) | [第 26 步](ROADMAP.zh-CN.md#step-26) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-10 | Domains 1: Coding Agents | [6.CodingAgents](11-768/6.CodingAgents/SOURCES.md) | [第 26 步](ROADMAP.zh-CN.md#step-26) | 讲义已归档，[中文讲解](11-768/6.CodingAgents/coding_agent_lecture06_integrated_notes.md)补入合成训练任务、迁移对照和回归测试案例 |
 | 2026-09-15 | Computer Use Agents | [7.ComputerUseAgents](11-768/7.ComputerUseAgents/SOURCES.md) | [第 33 步](ROADMAP.zh-CN.md#step-33) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-17 | Training 1: Supervised Fine-Tuning (SFT) | [8.SupervisedFineTuning](11-768/8.SupervisedFineTuning/SOURCES.md) | [第 81 步](ROADMAP.zh-CN.md#step-81) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-22 | Training 2: Reinforcement Learning Basics | [9.TrainingRLBasics](11-768/9.TrainingRLBasics/SOURCES.md) | [第 83 步](ROADMAP.zh-CN.md#step-83) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-24 | Domains 3: Deep Research Agents | [10.DeepResearchAgents](11-768/10.DeepResearchAgents/SOURCES.md) | [第 34 步](ROADMAP.zh-CN.md#step-34) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-29 | Training 3: Advanced RL Algorithms | [11.AdvancedRLAlgorithms](11-768/11.AdvancedRLAlgorithms/SOURCES.md) | [第 84 步](ROADMAP.zh-CN.md#step-84) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-29 | Training 3: Advanced RL Algorithms | [11.AdvancedRLAlgorithms](11-768/11.AdvancedRLAlgorithms/SOURCES.md) | [第 84 步](ROADMAP.zh-CN.md#step-84) | 讲义和中文讲解已归档，补齐 3 篇 OpenAI 参考文章 |
 | 2026-10-01 | Training 4: RL Systems | [12.TrainingRLSystems](11-768/12.TrainingRLSystems/SOURCES.md) | [第 86 步](ROADMAP.zh-CN.md#step-86) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-10-06 | Safety 1: Agent Safety | [13.AgentSafety](11-768/13.AgentSafety/SOURCES.md) | [第 48 步](ROADMAP.zh-CN.md#step-48) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-10-08 | Frameworks 1: OpenHands | [14.OpenHands](11-768/14.OpenHands/SOURCES.md) | [第 27 步](ROADMAP.zh-CN.md#step-27) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-10-06 | Safety 1: Agent Safety | [13.AgentSafety](11-768/13.AgentSafety/SOURCES.md) | [第 48 步](ROADMAP.zh-CN.md#step-48) | 讲义和中文讲解已归档，补齐 OpenShell 架构文档 |
+| 2026-10-08 | Frameworks 1: OpenHands | [14.OpenHands](11-768/14.OpenHands/SOURCES.md) | [第 27 步](ROADMAP.zh-CN.md#step-27) | 讲义和中文讲解已归档，补齐 9 个 SDK 示例及相关文档和演示 |
 | 2026-10-13 | Fall Break - No class | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-10-15 | Fall Break - No class | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
-| 2026-10-20 | Frameworks 2: Orchestration and Monitoring | [15.OrchestrationAndMonitoring](11-768/15.OrchestrationAndMonitoring/SOURCES.md) | [第 45 步](ROADMAP.zh-CN.md#step-45) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-10-22 | Safety 2: Observability and Monitoring | [17.ObservabilityAndMonitoring](11-768/17.ObservabilityAndMonitoring/SOURCES.md) | [第 47 步](ROADMAP.zh-CN.md#step-47) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
-| 2026-10-27 | Agents and the Future of Work | [16.AgentsAndTheFutureOfWork](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | [第 51 步](ROADMAP.zh-CN.md#step-51) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-10-20 | Frameworks 2: Orchestration and Monitoring | [15.OrchestrationAndMonitoring](11-768/15.OrchestrationAndMonitoring/SOURCES.md) | [第 45 步](ROADMAP.zh-CN.md#step-45) | 讲义、中文讲解和 4 篇指定阅读已归档，补齐 Hugging Face 事件原文 |
+| 2026-10-22 | Safety 2: Observability and Monitoring | [17.ObservabilityAndMonitoring](11-768/17.ObservabilityAndMonitoring/SOURCES.md) | [第 47 步](ROADMAP.zh-CN.md#step-47) | 指定阅读、[中文阅读导学](11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)和覆盖率算例已归档，尚无公开讲义 |
+| 2026-10-27 | Agents and the Future of Work | [16.AgentsAndTheFutureOfWork](11-768/16.AgentsAndTheFutureOfWork/SOURCES.md) | [第 51 步](ROADMAP.zh-CN.md#step-51) | 62 页讲义、5 篇指定阅读、31 项参考和中文讲解已归档 |
 | 2026-10-29 | Interaction 1: Multi-Agent Interaction | [18.MultiAgentInteraction](11-768/18.MultiAgentInteraction/SOURCES.md) | [第 25 步](ROADMAP.zh-CN.md#step-25) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-11-03 | University holiday (no class) | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-05 | Project hours | [project](11-768/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-cmu) | 公开项目要求已归档；报告12/4 23:59截止，最多3天late days至12/7 23:59，官网未注明时区 |
@@ -50,12 +50,12 @@
 | 2026-09-02 | Course overview and logistics | [1.CourseOverviewAndLogistics](2680/1.CourseOverviewAndLogistics/SOURCES.md) | [第 04 步](ROADMAP.zh-CN.md#step-04) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-07 | No class — Labor Day | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-09-09 | Agents use I: How Claude Code Works | [2.AgentsUseI.HowClaudeCodeWorks](2680/2.AgentsUseI.HowClaudeCodeWorks/SOURCES.md) | [第 07 步](ROADMAP.zh-CN.md#step-07) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-14 | Agents use II: 100x Engineer with Multi-agents | [3.AgentsUseII.100xEngineerWithMultiAgents](2680/3.AgentsUseII.100xEngineerWithMultiAgents/SOURCES.md) | [第 23 步](ROADMAP.zh-CN.md#step-23) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-14 | Agents use II: 100x Engineer with Multi-agents | [3.AgentsUseII.100xEngineerWithMultiAgents](2680/3.AgentsUseII.100xEngineerWithMultiAgents/SOURCES.md) | [第 23 步](ROADMAP.zh-CN.md#step-23) | 讲义和中文讲解已归档，补齐 OpenAI 研究进展调查 |
 | 2026-09-16 | Agents design I: context management and tool design | [4.AgentsDesignI.ContextManagementAndToolDesign](2680/4.AgentsDesignI.ContextManagementAndToolDesign/SOURCES.md) | [第 13 步](ROADMAP.zh-CN.md#step-13) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-21 | Student sharing I: Learning from Assignment 1 | [21.StudentSharingI](2680/21.StudentSharingI/SOURCES.md) | [第 09 步](ROADMAP.zh-CN.md#step-09) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
 | 2026-09-23 | Agents design II: multi-agent architecture, coordination, and communication | [5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication](2680/5.AgentsDesignII.MultiAgentArchitectureCoordinationAndCommunication/SOURCES.md) | [第 24 步](ROADMAP.zh-CN.md#step-24) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-28 | Agents design III: agent memory and reliability | [6.AgentsDesignIII.AgentMemoryAndReliability](2680/6.AgentsDesignIII.AgentMemoryAndReliability/SOURCES.md) | [第 19 步](ROADMAP.zh-CN.md#step-19) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-30 | Agent design IV: agent evaluation | [7.AgentDesignIV.AgentEvaluation](2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md) | [第 37 步](ROADMAP.zh-CN.md#step-37) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-30 | Agent design IV: agent evaluation | [7.AgentDesignIV.AgentEvaluation](2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md) | [第 37 步](ROADMAP.zh-CN.md#step-37) | 讲义和中文讲解已归档，补齐 SWE-bench Verified 审计原文 |
 | 2026-10-05 | Guest lecture: Developing and Evaluating Agents in Enterprise Setting | [19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting](2680/19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting/SOURCES.md) | [第 43 步](ROADMAP.zh-CN.md#step-43) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
 | 2026-10-07 | Advanced agent design I: Cost and performance | [8.AdvancedAgentDesignI.CostAndPerformance](2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md) | [第 54 步](ROADMAP.zh-CN.md#step-54) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-10-12 | No class — Indigenous Peoples’ Day | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
@@ -68,12 +68,12 @@
 | 2026-11-04 | Efficient LLM serving basics III: Batching, paging, and parallelism | [12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism](2680/12.EfficientLLMServingBasicsIII.BatchingPagingAndParallelism/SOURCES.md) | [第 70 步](ROADMAP.zh-CN.md#step-70) | 讲义、阅读与完整中文讲解已归档；内容审核版本见课程 REVIEW.json |
 | 2026-11-09 | Guest lecture: Why Infrastructure sets the pace of AI | [20.GuestLectureWhyInfrastructureSetsThePaceOfAI](2680/20.GuestLectureWhyInfrastructureSetsThePaceOfAI/SOURCES.md) | [第 77 步](ROADMAP.zh-CN.md#step-77) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
 | 2026-11-11 | Efficient LLM serving: speculative decoding | [13.EfficientLLMServing.SpeculativeDecoding](2680/13.EfficientLLMServing.SpeculativeDecoding/SOURCES.md) | [第 72 步](ROADMAP.zh-CN.md#step-72) | 78页推测解码讲义已归档；既有阅读保留；完整中文讲解已复读 |
-| 2026-11-16 | Efficient LLM serving: KV-cache optimization and model architectures | [16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) | [第 74 步](ROADMAP.zh-CN.md#step-74) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
+| 2026-11-16 | Efficient LLM serving: KV-cache optimization and model architectures | [16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/SOURCES.md) | [第 74 步](ROADMAP.zh-CN.md#step-74) | 论文讨论课，13 篇阅读及[完整中文讲解](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)已归档，无教师讲义 PDF |
 | 2026-11-18 | Student sharing III: Showcase your serving engine (Assignment 4) | [24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign](2680/24.StudentSharingIII.EngineOptimizationsAndAgentEngineCoDesign/SOURCES.md) | [第 78 步](ROADMAP.zh-CN.md#step-78) | 分享PDF原件已归档但需密码，正文不可读、页数未核实；不计为已取得可读讲义 |
 | 2026-11-23 | No class — final project work | 自主项目 | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 当日停课，留给期末项目 |
 | 2026-11-25 | No class — Thanksgiving recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-30 | Efficient LLM serving: quantization | [资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | [第 75 步](ROADMAP.zh-CN.md#step-75) | 64 页量化讲义与中文讲解已归档 |
-| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) / [第 76 步](ROADMAP.zh-CN.md#step-76) | 59 页 Agent 服务系统讲义与中文讲解已归档 |
+| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) / [第 76 步](ROADMAP.zh-CN.md#step-76) | 59 页讲义和中文讲解已归档，76 项阅读中 75 项有正文或资料页，含 LPC 正式版 |
 | 2026-12-07 | Final project poster and demo | [project](2680/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 公开项目要求已归档；活动安排见来源索引 |
 
 ## MIT MAS.S62
@@ -83,10 +83,10 @@
 | 日期 | 当前题目 | 稳定目录 | 学习步骤 | 状态 |
 |---|---|---|---|---|
 | 2026-09-09 | Course introduction | [1.CourseIntroduction](MAS.S62/1.CourseIntroduction/SOURCES.md) | [第 06 步](ROADMAP.zh-CN.md#step-06) | 公开讲义已归档；既有中文讲解保持原版 |
-| 2026-09-16 | Context evolution 1 | [2.ContextEvolution1](MAS.S62/2.ContextEvolution1/SOURCES.md) | [第 61 步](ROADMAP.zh-CN.md#step-61) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-09-16 | Context evolution 1 | [2.ContextEvolution1](MAS.S62/2.ContextEvolution1/SOURCES.md) | [第 61 步](ROADMAP.zh-CN.md#step-61) | 主讲、嘉宾讲义和 TextGrad 教程已归档，[中文讲解](MAS.S62/2.ContextEvolution1/notes.zh-CN.md)含 ACE 客服与故障分析案例 |
 | 2026-09-23 | Context evolution 2 | [3.ContextEvolution2](MAS.S62/3.ContextEvolution2/SOURCES.md) | [第 62 步](ROADMAP.zh-CN.md#step-62) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-30 | Project proposal presentations | [4.ProjectProposalPresentations](MAS.S62/4.ProjectProposalPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-proposal) | 项目活动；按官方要求另排个人里程碑 |
-| 2026-10-07 | Harness evolution 1 | [5.HarnessEvolution1](MAS.S62/5.HarnessEvolution1/SOURCES.md) | [第 65 步](ROADMAP.zh-CN.md#step-65) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-10-07 | Harness evolution 1 | [5.HarnessEvolution1](MAS.S62/5.HarnessEvolution1/SOURCES.md) | [第 65 步](ROADMAP.zh-CN.md#step-65) | 主讲与嘉宾讲义已归档，[中文讲解](MAS.S62/5.HarnessEvolution1/notes.zh-CN.md)含 Meta-Harness 三项实验和轨迹消融 |
 | 2026-10-14 | Harness evolution 2 | [6.HarnessEvolution2](MAS.S62/6.HarnessEvolution2/SOURCES.md) | [第 66 步](ROADMAP.zh-CN.md#step-66) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-10-21 | Model evolution 1 | [7.ModelEvolution1](MAS.S62/7.ModelEvolution1/SOURCES.md) | [第 88 步](ROADMAP.zh-CN.md#step-88) | 主讲与嘉宾讲义、10 篇当前指定阅读及修订后的中文讲解已归档，15 页旧教程保留历史页码 |
 | 2026-10-28 | Project midterm presentations | [8.ProjectMidtermPresentations](MAS.S62/8.ProjectMidtermPresentations/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-mit-midterm) | 项目活动；按官方要求另排个人里程碑 |

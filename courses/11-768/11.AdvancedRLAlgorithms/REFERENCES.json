@@ -9,5 +9,45 @@
     "pages": 8,
     "replaces_as_evidence": "Interaction-assisted_SU_2_adiabatic_holonomies_in_Josephson_phase_qubits.pdf is an unrelated quantum physics paper; retained unchanged for archive provenance",
     "source_label": "Curriculum Learning — correct ICML 2009 paper"
+  },
+  {
+    "title": "Introducing SWE-bench Verified",
+    "official_label": "Introducing SWE-bench Verified",
+    "role": "reference",
+    "url": "https://openai.com/index/introducing-swe-bench-verified/",
+    "material_type": "article_html",
+    "publication_date": "2024-08-13",
+    "path": "references/Introducing_SWE-bench_Verified.html",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 506603,
+    "sha256": "eb955366219bdae10467552142d1791291e753134af42db7aad9fcb00034fa15"
+  },
+  {
+    "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+    "official_label": "Why we no longer evaluate SWE-bench Verified",
+    "role": "reference",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "material_type": "article_html",
+    "publication_date": "2026-02-23",
+    "path": "references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 551992,
+    "sha256": "66868036d5b4e988a8a899fa889d3666751d04d74243e15ba74d3bd399c8ceb3",
+    "html_title": "Why we no longer evaluate SWE-bench Verified | OpenAI"
+  },
+  {
+    "title": "Where the goblins came from",
+    "official_label": "Where the goblins came from",
+    "role": "reference",
+    "url": "https://openai.com/index/where-the-goblins-came-from/",
+    "material_type": "article_html",
+    "publication_date": "2026-04-29",
+    "path": "references/Where_the_goblins_came_from.html",
+    "status": "saved",
+    "downloaded_at": "2026-12-12",
+    "bytes": 435052,
+    "sha256": "90185999a8416c75ee214206d711126203f69d230cb3474bd44edbd84d8e69b6"
   }
 ]

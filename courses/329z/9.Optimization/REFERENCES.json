@@ -46,5 +46,17 @@
     "reused_from": "MAS.S62/7.ModelEvolution1/references/On-Policy_Distillation_of_Language_Models_Learning_from_Self-Generated_Mistakes.pdf",
     "reused_at": "2026-10-31",
     "provenance_note": "复用既有仓库归档；不是本次重新下载，不宣称当前最新版本。"
+  },
+  {
+    "title": "Qwen3 Technical Report",
+    "url": "https://arxiv.org/abs/2505.09388v1",
+    "path": "references/Qwen3_Technical_Report.pdf",
+    "status": "saved",
+    "sha256": "84a5e2b1fa04bb774bf12ae606d1e6d9dd2147ed2ebe78a4cfeb91ba380ffdd5",
+    "pages": 35,
+    "bytes": 779424,
+    "retrieved_at": "2026-12-12",
+    "version_note": "arXiv:2505.09388v1，§§4.5、4.7 与表 21。",
+    "download_url": "https://arxiv.org/pdf/2505.09388"
   }
 ]

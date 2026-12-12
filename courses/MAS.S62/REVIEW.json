@@ -1,9 +1,9 @@
 {
   "course": "MAS.S62",
-  "review_date": "2026-12-03",
+  "review_date": "2026-12-12",
   "current_review_standard_version": "2026-12-03",
   "standard": "面向有 Java 经验的 LLM Developer：以讲义问题链组织完整中文教学；检查前置知识、机制推导、案例、自测和来源证据；修改后的最终版本完整复读两遍。",
-  "scope": "按现行写作指南修订已有八篇逐课讲解和第 12 周的阅读导学。各篇本次核查的章节、原页与版本见 latest_update_review。原有全文审核和仅路径维护的记录仍对应各自文件版本。",
+  "scope": "八篇逐课讲解和一篇阅读导学均已按现行指南核查。第 2、5、7、9、11 周讲解和第 12 周导学补充后各全文复读两遍。第 1、3、6 周抽查后沿用原审核版本。各篇 sha256 与 latest_update_review 对应当前版本，初审的 content_review_sha256、来源范围和路径维护记录保留各自版本。",
   "study_guides": [
     {
       "path": "courses/MAS.S62/1.CourseIntroduction/notes.zh-CN.md",
@@ -102,7 +102,7 @@
       "path": "courses/MAS.S62/2.ContextEvolution1/notes.zh-CN.md",
       "week": 2,
       "status": "passed",
-      "sha256": "4c456a8638bafcba3aaa23ddd840320e8821233adff73d20947a5af36ad3169e",
+      "sha256": "69d392f953d926022f3a4f957935ef9dc9233218162f109631c41c498dc687f8",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "ed358c94035f8e57c98002fc1ec3228ccea509f03b9fdb4fd293c3d0fe2f2669",
       "coverage": "覆盖47页主讲义、36页嘉宾与教程；以Context→搜索→反馈图→模块化→策略记忆→长上下文→增量更新组织，机制、实施、实验、成本、诊断与13道自测齐全。",
@@ -172,7 +172,7 @@
         "未运行TextGrad远程API、提示搜索或ACE模型实验；练习为设计。",
         "ACE warmup标签权限、两组rollout计数的完整对齐在本地来源未给出，正文如实保留。"
       ],
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "ed358c94035f8e57c98002fc1ec3228ccea509f03b9fdb4fd293c3d0fe2f2669",
@@ -190,6 +190,38 @@
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
         "remaining_issues": [],
+        "before_embedding_sha256": "d4bfe61cf641dfdb3fb5c61d30eb8d2f3a99354b11b920836258eb550c6fdcc8"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "4c456a8638bafcba3aaa23ddd840320e8821233adff73d20947a5af36ad3169e",
+        "sha256": "69d392f953d926022f3a4f957935ef9dc9233218162f109631c41c498dc687f8",
+        "content_review_sha256": "69d392f953d926022f3a4f957935ef9dc9233218162f109631c41c498dc687f8",
+        "coverage": "§4.3、§7.3、§8.5、§11.4 与第 14 道自测。补 APE、GEPA 和 ReasoningBank 实验对照，以及 ACE 在客服和故障分析中的实际案例。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/2.ContextEvolution1/readings/Large_Language_Models_Are_Human-Level_Prompt_Engineers.pdf",
+            "pages": "5–7，图 4"
+          },
+          {
+            "path": "courses/MAS.S62/2.ContextEvolution1/readings/GEPA_Reflective_Prompt_Evolution_Can_Outperform_Reinforcement_Learning.pdf",
+            "pages": "8–9，表 1"
+          },
+          {
+            "path": "courses/MAS.S62/2.ContextEvolution1/readings/ReasoningBank_Scaling_Agent_Self-Evolving_with_Reasoning_Memory.pdf",
+            "pages": "8，表 3"
+          },
+          {
+            "path": "courses/MAS.S62/2.ContextEvolution1/slides/context_guest.pdf",
+            "pages": "32–34，SCX.ai 与 AnyShift"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，核对 APE 两组任务、GEPA 搜索预算与达到指定分数的开销、ReasoningBank 的步骤和整题指标。",
+          "第二遍全文复读，客服请求与实际退款分开，AnyShift 的耗时报告有来源限制。14 道自测与参考答案对应。"
+        ],
+        "remaining_issues": [],
         "inline_figures": [
           {
             "source": "slides/lec2 - context.pdf",
@@ -204,7 +236,8 @@
           {
             "source": "readings/GEPA_Reflective_Prompt_Evolution_Can_Outperform_Reinforcement_Learning.pdf",
             "pages": [
-              6
+              6,
+              8
             ]
           },
           {
@@ -212,7 +245,10 @@
             "pages": [
               19,
               30,
-              31
+              31,
+              32,
+              33,
+              34
             ]
           },
           {
@@ -221,9 +257,20 @@
               7,
               8
             ]
+          },
+          {
+            "source": "readings/Large_Language_Models_Are_Human-Level_Prompt_Engineers.pdf",
+            "pages": [
+              6
+            ]
+          },
+          {
+            "source": "readings/ReasoningBank_Scaling_Agent_Self-Evolving_with_Reasoning_Memory.pdf",
+            "pages": [
+              8
+            ]
           }
-        ],
-        "before_embedding_sha256": "d4bfe61cf641dfdb3fb5c61d30eb8d2f3a99354b11b920836258eb550c6fdcc8"
+        ]
       }
     },
     {
@@ -359,7 +406,7 @@
       "path": "courses/MAS.S62/5.HarnessEvolution1/notes.zh-CN.md",
       "week": 5,
       "status": "passed",
-      "sha256": "68eb2f901ffb20e01eead555977f3efae0d0342505b3b3ae5ea65262f8d346b5",
+      "sha256": "48f6d176a8218b130708b2949373b18950234d04fcbb7d395e1c982996b0011a",
       "reviewed_at": "2026-10-28",
       "content_review_sha256": "e8e8631457282cef3626575d6618bfdebcfaaef815a3000783a474a2ba93fa55",
       "coverage": "两份讲义76页全部回读，保持Context/Harness分类→外部记忆→MEM1→Reflexion/ExpeL→CLM→工具和程序技能→RLM嘉宾组合观点→完整Harness搜索→评测成本及诊断主线。15篇论文按实际引用机制页段回查，3篇工具/技能来源明确复用根代理本轮MIT6审核；HarnessTax正文完整读。没有用概念列表替代机制，也没有把演示截图当作统一实验。",
@@ -610,7 +657,7 @@
         "content_review_sha256": "e8e8631457282cef3626575d6618bfdebcfaaef815a3000783a474a2ba93fa55",
         "current_sha256": "7efe2e36bb2476bbdfab3d4ffd96b84bf9539c95ed10d0756c50c84eb9ead102"
       },
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "7efe2e36bb2476bbdfab3d4ffd96b84bf9539c95ed10d0756c50c84eb9ead102",
@@ -628,6 +675,42 @@
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
         "remaining_issues": [],
+        "before_embedding_sha256": "ad450c19fe27275c3c9e616911398c547ef76c86f63c8a5046f1a5132a24096d"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "68eb2f901ffb20e01eead555977f3efae0d0342505b3b3ae5ea65262f8d346b5",
+        "sha256": "48f6d176a8218b130708b2949373b18950234d04fcbb7d395e1c982996b0011a",
+        "content_review_sha256": "48f6d176a8218b130708b2949373b18950234d04fcbb7d395e1c982996b0011a",
+        "coverage": "§4.5、§6.4、§7.5、§9.1 与第 11 道自测。补 MEM1、CLM、Voyager 的实验读图，以及 Meta-Harness 分类、数学检索、编码实验与原始轨迹消融。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/5.HarnessEvolution1/slides/lec4 - harness.pdf",
+            "pages": "18、28–30、45、48–50"
+          },
+          {
+            "path": "courses/MAS.S62/5.HarnessEvolution1/readings/MEM1_Learning_to_Synergize_Memory_and_Reasoning_for_Efficient_Long-Horizon_Agents.pdf",
+            "pages": "8，图 4、表 1"
+          },
+          {
+            "path": "courses/MAS.S62/5.HarnessEvolution1/readings/Context_Language_Models.pdf",
+            "pages": "7–9，图 5、7、8 和表 1、2"
+          },
+          {
+            "path": "courses/MAS.S62/readings/papers/VOYAGER_An_Open-Ended_Embodied_Agent_with_Large_Language_Models.pdf",
+            "pages": "7–8，表 1–2"
+          },
+          {
+            "path": "courses/MAS.S62/5.HarnessEvolution1/readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf",
+            "pages": "6–9，表 2–4、6、7"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，核对多目标问答的计数与比例、CLM 的模型与预算、Voyager 探索和迁移的区别。分类搜索、消融与留出集分开。",
+          "第二遍全文复读，核对数学检索的采样口径、跨模型反例、编码榜单与同题搜索限制。11 道自测和参考答案与正文一致。"
+        ],
+        "remaining_issues": [],
         "inline_figures": [
           {
             "source": "slides/lec4 - harness.pdf",
@@ -641,7 +724,10 @@
               30,
               35,
               45,
-              47
+              47,
+              48,
+              49,
+              50
             ]
           },
           {
@@ -650,9 +736,15 @@
               16,
               17
             ]
+          },
+          {
+            "source": "readings/Meta-Harness_End-to-End_Optimization_of_Model_Harnesses.pdf",
+            "pages": [
+              7
+            ]
           }
         ],
-        "before_embedding_sha256": "ad450c19fe27275c3c9e616911398c547ef76c86f63c8a5046f1a5132a24096d"
+        "example_check": "Python 3.11.10 重跑 versioned_memory.py 的 PASS 输出与正文一致。"
       }
     },
     {
@@ -869,7 +961,7 @@
       "path": "courses/MAS.S62/7.ModelEvolution1/notes.zh-CN.md",
       "week": 7,
       "status": "passed",
-      "sha256": "56dcfdab1c135ea42beb59e42c3d13b6b97a3f03f4efbcb4485816c4fc8c8873",
+      "sha256": "26b983e4104ebcc7b2c06c1c051a172805b584ecbd686a79700a71eba7dbaf79",
       "content_review_sha256": "1a8b0f872f855a28208b001909641833bfaceada73abe2a7676ebc3ee55b8262",
       "reviewed_at": "2026-12-02T20:44:30+08:00",
       "review_standard_version": "2026-11-30",
@@ -1030,7 +1122,7 @@
         }
       ],
       "materials_updated_at": "2026-12-02",
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "1a8b0f872f855a28208b001909641833bfaceada73abe2a7676ebc3ee55b8262",
@@ -1047,6 +1139,30 @@
           }
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
+        "remaining_issues": [],
+        "before_embedding_sha256": "e71a253308bd1a052759efe86193abbca12ea4f2c16b88715694335deecb4dbb"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "56dcfdab1c135ea42beb59e42c3d13b6b97a3f03f4efbcb4485816c4fc8c8873",
+        "sha256": "26b983e4104ebcc7b2c06c1c051a172805b584ecbd686a79700a71eba7dbaf79",
+        "content_review_sha256": "26b983e4104ebcc7b2c06c1c051a172805b584ecbd686a79700a71eba7dbaf79",
+        "coverage": "§12.1 与第 12 道自测。按三个任务的训练阶段读 SDFT 和 SFT 的遗忘曲线，补归一化算例与论文分图顺序。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/7.ModelEvolution1/slides/model_guest.pdf",
+            "pages": "33、50，训练条件与连续学习曲线"
+          },
+          {
+            "path": "courses/MAS.S62/7.ModelEvolution1/references/Self-Distillation_Enables_Continual_Learning.pdf",
+            "pages": "5、8，图 3 和连续训练解释"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，逐一对应两处图中的方法名与换任务时点，复算正负归一化成绩。",
+          "第二遍全文复读，连续任务保留和知识注入分别解释，15 页旧版与第 9 周新版教程区分清楚，12 道自测与答案一致。"
+        ],
         "remaining_issues": [],
         "inline_figures": [
           {
@@ -1077,14 +1193,14 @@
             ]
           }
         ],
-        "before_embedding_sha256": "e71a253308bd1a052759efe86193abbca12ea4f2c16b88715694335deecb4dbb"
+        "example_check": "Python 3.11.10 重跑 loss_contracts.py 的数值与 examples/RESULTS.md 一致。"
       }
     },
     {
       "path": "courses/MAS.S62/9.ModelEvolution2/notes.zh-CN.md",
       "week": 9,
       "status": "passed",
-      "sha256": "40006c25f4610bed8d8a2dfdf4f98d0948f71cccdf4c139e5180f5b8b4267cd7",
+      "sha256": "b46fb3ca0caee21636b0ec4c84a7d98c8dad2704d644db2aef1690620fc417e3",
       "content_review_sha256": "da6bb3371e0f4d4488372d5f32c33227df831e9e9e436db03afd19d827db16be",
       "reviewed_at": "2026-11-20T10:13:31+08:00",
       "coverage": "19页 RL 实践教程与63页 LLM Self-Play 双主线。第12节整合 AlphaZero、PSV、协作式出题、生成–验证差距与三篇指定阅读。补充教学生成、验证、状态和可归因的对照设计，贯穿 sum_even，14 道自测含答案。",
@@ -1736,7 +1852,7 @@
         ],
         "remaining_issues": []
       },
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "e362f06cd9d9ea66d1e6ff7c9680141e419e5ded4afc79bdd77525a21767ce15",
@@ -1753,6 +1869,30 @@
           }
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
+        "remaining_issues": [],
+        "before_embedding_sha256": "831786fc35080a1600aed20e0df8155973646643f4f12ec7fc3c3c62608440e1"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "40006c25f4610bed8d8a2dfdf4f98d0948f71cccdf4c139e5180f5b8b4267cd7",
+        "sha256": "b46fb3ca0caee21636b0ec4c84a7d98c8dad2704d644db2aef1690620fc417e3",
+        "content_review_sha256": "b46fb3ca0caee21636b0ec4c84a7d98c8dad2704d644db2aef1690620fc417e3",
+        "coverage": "§12.2 从批量生成接到 PSV 的难度标签与示例重采样消融，补奇偶端点反例。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/9.ModelEvolution2/slides/lec7 - self play.pdf",
+            "pages": "40，提示与批量采样"
+          },
+          {
+            "path": "courses/MAS.S62/9.ModelEvolution2/readings/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf",
+            "pages": "4–5、8，算法与表 2"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，核对九项平均、五个种子的标准差，以及 HumanEval 单次成功率次序反转的例子。",
+          "第二遍全文复读，区分始终加入端点和漏算端点两种错误，联系题目多样性、独立评价与 14 道自测，未见新增矛盾。"
+        ],
         "remaining_issues": [],
         "inline_figures": [
           {
@@ -1780,16 +1920,22 @@
               57,
               58
             ]
+          },
+          {
+            "source": "readings/Propose_Solve_Verify_Self-Play_Through_Formal_Verification.pdf",
+            "pages": [
+              8
+            ]
           }
         ],
-        "before_embedding_sha256": "831786fc35080a1600aed20e0df8155973646643f4f12ec7fc3c3c62608440e1"
+        "example_check": "Python 3.11.10 重跑 learning_signals.py 的结果与 examples/RESULTS.json 一致。"
       }
     },
     {
       "path": "courses/MAS.S62/10.EnvironmentEvolution1/notes.zh-CN.md",
       "week": 11,
       "status": "passed",
-      "sha256": "76b1771d96c7647bdcb9fea2c94e42b19184d4458f75be3c9a1075bc2f4f8e56",
+      "sha256": "8c11e9b198964f167ab1028d121a2564480ea24029d001c98d9b883738b345fb",
       "content_review_sha256": "d222c30eab92d332fc5c90617dd69929baf32deed420347635ca8644b31d49f3",
       "reviewed_at": "2026-12-02",
       "review_standard_version": "2026-11-30",
@@ -1845,7 +1991,7 @@
       "limitations": [
         "局部论文章节和关键图表按 sources_read 核读。未运行 Harbor、容器工作流、模型、API、GPU 验证或论文对照实验。"
       ],
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "d222c30eab92d332fc5c90617dd69929baf32deed420347635ca8644b31d49f3",
@@ -1862,6 +2008,30 @@
           }
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
+        "remaining_issues": [],
+        "before_embedding_sha256": "92b8bb89e2def56140ef209dfdc5b66a0ed342fdf1345c5b7c3e3dfe7492a7a8"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "76b1771d96c7647bdcb9fea2c94e42b19184d4458f75be3c9a1075bc2f4f8e56",
+        "sha256": "8c11e9b198964f167ab1028d121a2564480ea24029d001c98d9b883738b345fb",
+        "content_review_sha256": "8c11e9b198964f167ab1028d121a2564480ea24029d001c98d9b883738b345fb",
+        "coverage": "§3 补验收条件不完整时的错误奖励，用重复退款说明如何验证副作用。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/10.EnvironmentEvolution1/slides/env_guest.pdf",
+            "pages": "30–31，奖励与验证器"
+          },
+          {
+            "path": "courses/MAS.S62/10.EnvironmentEvolution1/readings/AutoEnvScaling_Automating_the_Data_Flywheel_with_Terminal_Agents.pdf",
+            "pages": "10–11，表 5 与 Ask-F1"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，复核一次与两次退款在两套验收条件下的评分，区分示例、嘉宾材料与论文实测。",
+          "第二遍全文复读，检查订单案例与环境状态、奖励定义、失误排查和自测的衔接，未见矛盾。"
+        ],
         "remaining_issues": [],
         "inline_figures": [
           {
@@ -1880,16 +2050,15 @@
               56
             ]
           }
-        ],
-        "before_embedding_sha256": "92b8bb89e2def56140ef209dfdc5b66a0ed342fdf1345c5b7c3e3dfe7492a7a8"
+        ]
       }
     }
   ],
   "materials_sync": {
-    "date": "2026-12-02",
+    "date": "2026-12-12",
     "notes_updated": true,
-    "scope": "W9 三篇指定阅读复用本地同版 PDF；W11 一份公开讲义及五篇指定阅读，W12 七篇指定阅读均已保存正文。W12 讲义待发布。",
-    "content_review_complete": false
+    "scope": "核对本学期官网与大纲。13 份讲义和教程 PDF 与已归档文件逐字节相同，大纲导出器版本变化未影响教学安排。已有公开讲义的 8 周均有完整讲解。第 12、14 周的讲义链接仍是占位，第 12 周按 7 篇指定阅读另作导学。",
+    "content_review_complete": true
   },
   "deferred_notes": [],
   "reading_guides": [
@@ -1897,7 +2066,7 @@
       "path": "courses/MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md",
       "week": 12,
       "status": "passed",
-      "sha256": "efe8f27531d6c02464ed7f0489dea00f9ac6a2d54ae467d918e8201b0053bdc4",
+      "sha256": "13283e7a2bc9674c43a65c4c40a062dfccd42b3a50a7bf57dbc8c4369727ec0e",
       "content_review_sha256": "ceb19d3eee363d51c28b9a4a51dd06eedd8572af125d1243757c4ad4daac54d6",
       "reviewed_at": "2026-12-02",
       "review_standard_version": "2026-11-30",
@@ -1964,7 +2133,7 @@
         "对应主题七篇论文均已归档；本导学未运行模型、仿真环境、裁判或论文实验。"
       ],
       "material_kind": "assigned_reading_guide",
-      "latest_update_review": {
+      "prior_update_review": {
         "date": "2026-12-03",
         "review_standard_version": "2026-12-03",
         "previous_sha256": "ceb19d3eee363d51c28b9a4a51dd06eedd8572af125d1243757c4ad4daac54d6",
@@ -1981,6 +2150,28 @@
           }
         ],
         "reread_result": "已回读改写段落和相邻正文，核对例子、数据口径与引用。",
+        "remaining_issues": [
+          "本周讲义尚无归档正文，覆盖范围限指定阅读。"
+        ],
+        "before_embedding_sha256": "c71492a52d3aade6b61eb0b9ed5b0dfdd2ae0cc59522d9e836f914fbfc6f1fc6"
+      },
+      "latest_update_review": {
+        "date": "2026-12-12",
+        "review_standard_version": "2026-12-03",
+        "previous_sha256": "efe8f27531d6c02464ed7f0489dea00f9ac6a2d54ae467d918e8201b0053bdc4",
+        "sha256": "13283e7a2bc9674c43a65c4c40a062dfccd42b3a50a7bf57dbc8c4369727ec0e",
+        "content_review_sha256": "13283e7a2bc9674c43a65c4c40a062dfccd42b3a50a7bf57dbc8c4369727ec0e",
+        "coverage": "指定阅读导学 §3、§5。补 Rubrics as Rewards 的评分算例、任务专用与通用标准对照和误差范围。",
+        "sources_read": [
+          {
+            "path": "courses/MAS.S62/11.EnvironmentEvolution2/readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf",
+            "pages": "3–6，评分方法与图 2"
+          }
+        ],
+        "reread_result": [
+          "首遍全文复读，复核加权算例、HealthBench 各组对照与 GPQA-Diamond 的重复采样和置信区间。",
+          "第二遍全文复读，检查七篇阅读的衔接、六道自测和证据边界。导学未将阅读材料称为讲义。"
+        ],
         "remaining_issues": [
           "本周讲义尚无归档正文，覆盖范围限指定阅读。"
         ],
@@ -2022,9 +2213,14 @@
             "pages": [
               3
             ]
+          },
+          {
+            "source": "readings/Rubrics_as_Rewards_Reinforcement_Learning_Beyond_Verifiable_Domains.pdf",
+            "pages": [
+              6
+            ]
           }
-        ],
-        "before_embedding_sha256": "c71492a52d3aade6b61eb0b9ed5b0dfdd2ae0cc59522d9e836f914fbfc6f1fc6"
+        ]
       }
     }
   ]

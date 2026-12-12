@@ -1,14 +1,15 @@
 # CS2680 来源索引
 
 - 课程：[CS2680 Modern AI Systems](https://cs2680.com/)（2026 Fall）
-- 本地同步日期：2026-12-09
+- 本地同步日期：2026-12-12
 - `site/` 保存课程网站公开页面和站内文件；网页中的站内链接已改为本地路径。
 - `readings/` 保存可获取的外部论文 PDF 和网页快照；视频保留原始链接。
 - 原始网页内容、PDF 和作业代码均未翻译或修改；网页仅调整了站内链接。
 
 ## 当前材料状态
 
-- 11/23 停课，自主推进期末项目。11/30 的[量化](15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md)与 12/2 的 [Agent 服务系统](17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md)已有教师讲义和中文讲解。量化课的 50 项阅读均有本地材料。Agent 服务系统 76 项阅读中，74 项有正文或资料页，Ayo 会议版保留链接，LPC 只取得浏览器验证页。
+- 11/16 [KV 缓存与模型架构](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)为论文讨论课，未提供教师讲义 PDF。[四组阅读](site/readings/nov-16.html)的 13 篇论文均已归档。中文讲解含原图、计算示例与[运行记录](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/examples/RUN.json)。
+- 11/23 停课，自主推进期末项目。11/30 的[量化](15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md)与 12/2 的 [Agent 服务系统](17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md)已有教师讲义和中文讲解。量化课的 50 项阅读均有本地材料。Agent 服务系统 76 项阅读中，75 项有正文或资料页，LPC 已归档 NeurIPS 2025 论文集正式版，Ayo 会议版保留链接。
 - 原先单列的调度与前缀缓存并入 12/2。旧阅读保存在[历史专题](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md)。
 - 作业 3 官网说明于 12/4 停用 starter 模型，现列 expert 和 standard。12/7 项目海报与演示在 SEC 1.402 举行，时间调整为 10:00–13:00。
 - 10/26、10/28 和 11/18 的学生分享或反馈 PDF 仍需密码。
@@ -114,7 +115,7 @@
 | Agentic Engineering Patterns | [readings/web/Agentic_Engineering_Patterns.html](readings/web/Agentic_Engineering_Patterns.html) | https://simonwillison.net/guides/agentic-engineering-patterns/ |
 | Claude Code agent teams | [readings/web/Orchestrate_teams_of_Claude_Code_sessions.html](readings/web/Orchestrate_teams_of_Claude_Code_sessions.html) | https://code.claude.com/docs/en/agent-teams |
 | Software is changing (again) | 仅链接 | https://www.youtube.com/watch?v=LCEmiRjPEtQ |
-| Research acceleration: The view inside OpenAI | 仅链接 | https://openai.com/index/research-acceleration-view-inside-openai/ |
+| Research acceleration: The view inside OpenAI | [readings/web/Research_acceleration_The_view_inside_OpenAI.html](readings/web/Research_acceleration_The_view_inside_OpenAI.html) | https://openai.com/index/research-acceleration-view-inside-openai/ |
 | ReAct | [readings/papers/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf](readings/papers/ReAct_Synergizing_Reasoning_and_Acting_in_Language_Models.pdf) | https://arxiv.org/abs/2210.03629 |
 | A practical guide to building agents, practical guide to building agents | [readings/papers/A_practical_guide_to_building_agents.pdf](readings/papers/A_practical_guide_to_building_agents.pdf) | https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents |
 | LLM Powered Autonomous Agents, LLM powered autonomous agents | [readings/web/LLM_Powered_Autonomous_Agents.html](readings/web/LLM_Powered_Autonomous_Agents.html) | https://lilianweng.github.io/posts/2023-06-23-agent |
@@ -187,7 +188,7 @@
 | agentic benchmark checklist | [readings/papers/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf](readings/papers/Establishing_Best_Practices_for_Building_Rigorous_Agentic_Benchmarks.pdf) | https://arxiv.org/abs/2507.02825 |
 | evaluation cheating examples | [readings/web/2._Examples_of_cheating_in_CAISI_s_agent_evaluations.html](readings/web/2._Examples_of_cheating_in_CAISI_s_agent_evaluations.html) | https://www.nist.gov/caisi/cheating-ai-agent-evaluations/2-examples-cheating-caisis-agent-evaluations |
 | SWE-bench | [readings/papers/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf](readings/papers/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf) | https://arxiv.org/abs/2310.06770 |
-| SWE-bench Verified audit | 仅链接 | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified |
+| SWE-bench Verified audit | [readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html](readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html) | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified |
 | AgentBench | [readings/papers/AgentBench_Evaluating_LLMs_as_Agents.pdf](readings/papers/AgentBench_Evaluating_LLMs_as_Agents.pdf) | https://arxiv.org/abs/2308.03688 |
 | METR time horizons | [readings/papers/Measuring_AI_Ability_to_Complete_Long_Software_Tasks.pdf](readings/papers/Measuring_AI_Ability_to_Complete_Long_Software_Tasks.pdf) | https://arxiv.org/abs/2503.14499 |
 | τ-bench | [readings/papers/tau-bench_A_Benchmark_for_Tool-Agent-User_Interaction_in_Real-World_Domains.pdf](readings/papers/tau-bench_A_Benchmark_for_Tool-Agent-User_Interaction_in_Real-World_Domains.pdf) | https://arxiv.org/abs/2406.12045 |
@@ -229,7 +230,7 @@
 | recurrent depth | [readings/papers/Scaling_up_Test-Time_Compute_with_Latent_Reasoning_A_Recurrent_Depth_Approach.pdf](readings/papers/Scaling_up_Test-Time_Compute_with_Latent_Reasoning_A_Recurrent_Depth_Approach.pdf) | https://arxiv.org/abs/2502.05171 |
 | LLaDA | [readings/papers/Large_Language_Diffusion_Models.pdf](readings/papers/Large_Language_Diffusion_Models.pdf) | https://arxiv.org/abs/2502.09992 |
 | Dream 7B | [readings/papers/Dream_7B_Diffusion_Large_Language_Models.pdf](readings/papers/Dream_7B_Diffusion_Large_Language_Models.pdf) | https://arxiv.org/abs/2508.15487 |
-| roofline | 仅链接 | https://doi.org/10.1145/1498765.1498785 |
+| roofline | [2008 年技术报告](11.EfficientLLMServingBasicsII.IntroToGPUs/references/Roofline_An_Insightful_Visual_Performance_Model_for_Floating-Point_Programs_and_Multicore_Architectures.pdf)，2009 年期刊版仅链接 | https://doi.org/10.1145/1498765.1498785 |
 | making DL go brrr | [readings/web/Making_Deep_Learning_go_Brrrr_From_First_Principles.html](readings/web/Making_Deep_Learning_go_Brrrr_From_First_Principles.html) | https://horace.io/brrr_intro.html |
 | FlashAttention | [readings/papers/FlashAttention_Fast_and_Memory-Efficient_Exact_Attention_with_IO-Awareness.pdf](readings/papers/FlashAttention_Fast_and_Memory-Efficient_Exact_Attention_with_IO-Awareness.pdf) | https://arxiv.org/abs/2205.14135 |
 | FlashAttention-2 | [readings/papers/FlashAttention-2_Faster_Attention_with_Better_Parallelism_and_Work_Partitioning.pdf](readings/papers/FlashAttention-2_Faster_Attention_with_Better_Parallelism_and_Work_Partitioning.pdf) | https://arxiv.org/abs/2307.08691 |
@@ -242,7 +243,7 @@
 | TVM | [readings/papers/TVM_An_Automated_End-to-End_Optimizing_Compiler_for_Deep_Learning.pdf](readings/papers/TVM_An_Automated_End-to-End_Optimizing_Compiler_for_Deep_Learning.pdf) | https://arxiv.org/abs/1802.04799 |
 | Mirage | [readings/papers/Mirage_A_Multi-Level_Superoptimizer_for_Tensor_Programs.pdf](readings/papers/Mirage_A_Multi-Level_Superoptimizer_for_Tensor_Programs.pdf) | https://arxiv.org/abs/2405.05751 |
 | MPK | [readings/papers/MPK_A_Compiler_and_Runtime_for_Mega-Kernelizing_Tensor_Programs.pdf](readings/papers/MPK_A_Compiler_and_Runtime_for_Mega-Kernelizing_Tensor_Programs.pdf) | https://arxiv.org/abs/2512.22219 |
-| PyTorch 2 | 仅链接 | https://doi.org/10.1145/3620665.3640366 |
+| PyTorch 2 | [项目官网版](11.EfficientLLMServingBasicsII.IntroToGPUs/references/PyTorch_2_Faster_Machine_Learning_Through_Dynamic_Python_Bytecode_Transformation_and_Graph_Compilation.pdf) | https://doi.org/10.1145/3620665.3640366 |
 | LLM inference characterization | [readings/papers/A_Systematic_Characterization_of_LLM_Inference_on_GPUs.pdf](readings/papers/A_Systematic_Characterization_of_LLM_Inference_on_GPUs.pdf) | https://arxiv.org/abs/2512.01644 |
 | evaluating serving systems | [readings/papers/On_Evaluating_Performance_of_LLM_Inference_Systems.pdf](readings/papers/On_Evaluating_Performance_of_LLM_Inference_Systems.pdf) | https://arxiv.org/abs/2507.09019 |
 | Sarathi-Serve | [readings/papers/Taming_Throughput-Latency_Tradeoff_in_LLM_Inference_with_Sarathi-Serve.pdf](readings/papers/Taming_Throughput-Latency_Tradeoff_in_LLM_Inference_with_Sarathi-Serve.pdf) | https://arxiv.org/abs/2403.02310 |
@@ -387,7 +388,7 @@
 | MISA-T | [readings/papers/Scheduling_Mixed_RL_Rollouts_Beyond_Prefix_Locality.pdf](readings/papers/Scheduling_Mixed_RL_Rollouts_Beyond_Prefix_Locality.pdf) | https://arxiv.org/abs/2608.11152 |
 | CachedAttention | [readings/papers/Cost-Efficient_Large_Language_Model_Serving_for_Multi-turn_Conversations_with_CachedAttention.pdf](readings/papers/Cost-Efficient_Large_Language_Model_Serving_for_Multi-turn_Conversations_with_CachedAttention.pdf) | https://arxiv.org/abs/2403.19708 |
 | Marconi | [readings/papers/Marconi_Prefix_Caching_for_the_Era_of_Hybrid_LLMs.pdf](readings/papers/Marconi_Prefix_Caching_for_the_Era_of_Hybrid_LLMs.pdf) | https://arxiv.org/abs/2411.19379 |
-| LPC | [浏览器验证页，未取得正文](readings/web/LPC_-_browser_verification_-_reading_body_unavailable.html) | https://openreview.net/forum?id=Vj48eXaQDM |
+| LPC | [readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf](readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf)（[NeurIPS 2025 正式版](https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf)，原入口为[浏览器验证页](readings/web/LPC_-_browser_verification_-_reading_body_unavailable.html)） | https://openreview.net/forum?id=Vj48eXaQDM |
 | Mooncake | [readings/papers/Mooncake_A_KVCache-centric_Disaggregated_Architecture_for_LLM_Serving.pdf](readings/papers/Mooncake_A_KVCache-centric_Disaggregated_Architecture_for_LLM_Serving.pdf) | https://arxiv.org/abs/2407.00079 |
 | MemServe | [readings/papers/MemServe_Flexible_Mem_Pool_for_Building_Disaggregated_LLM_Serving_with_Caching.pdf](readings/papers/MemServe_Flexible_Mem_Pool_for_Building_Disaggregated_LLM_Serving_with_Caching.pdf) | https://arxiv.org/abs/2406.17565 |
 | LMCache | [readings/papers/LMCache_An_Efficient_KV_Cache_Layer_for_Enterprise-Scale_LLM_Inference.pdf](readings/papers/LMCache_An_Efficient_KV_Cache_Layer_for_Enterprise-Scale_LLM_Inference.pdf) | https://arxiv.org/abs/2510.09665 |
@@ -400,7 +401,7 @@
 | InferCept | [readings/papers/InferCept_Efficient_Intercept_Support_for_Augmented_Large_Language_Model_Inference.pdf](readings/papers/InferCept_Efficient_Intercept_Support_for_Augmented_Large_Language_Model_Inference.pdf) | https://arxiv.org/abs/2402.01869 |
 | Continuum | [readings/papers/Continuum_Efficient_and_Robust_Multi-Turn_LLM_Agent_Scheduling_with_KV_Cache_Time-to-Live.pdf](readings/papers/Continuum_Efficient_and_Robust_Multi-Turn_LLM_Agent_Scheduling_with_KV_Cache_Time-to-Live.pdf) | https://arxiv.org/abs/2511.02230 |
 | KVFlow | [readings/web/KVFlow_Efficient_Prefix_Caching_for_Accelerating_LLM-Based_Multi-Agent_Workflows.html](readings/web/KVFlow_Efficient_Prefix_Caching_for_Accelerating_LLM-Based_Multi-Agent_Workflows.html) | https://papers.neurips.cc/paper_files/paper/2025/hash/b7971d31a7d5eb0f1eed2f8f6f368195-Abstract-Conference.html |
-| S3-FIFO | [readings/papers/FIFO_Queues_are_All_You_Need_for_Cache_Eviction.pdf](readings/papers/FIFO_Queues_are_All_You_Need_for_Cache_Eviction.pdf) | https://doi.org/10.1145/3600006.3613147 |
+| S3-FIFO | [readings/papers/FIFO_Queues_are_All_You_Need_for_Cache_Eviction.pdf](readings/papers/FIFO_Queues_are_All_You_Need_for_Cache_Eviction.pdf)（[作者官网](https://www.cs.cmu.edu/~rvinayak/papers/s3-fifo-sosp-2023-fifo-queues-are-all-you-need-for-cache-eviction.pdf)） | https://doi.org/10.1145/3600006.3613147 |
 | SIEVE | [readings/web/SIEVE_is_Simpler_than_LRU_an_Efficient_Turn-Key_Eviction_Algorithm_for_Web_Caches.html](readings/web/SIEVE_is_Simpler_than_LRU_an_Efficient_Turn-Key_Eviction_Algorithm_for_Web_Caches.html) | https://www.usenix.org/conference/nsdi24/presentation/zhang-yazhuo |
 | LRB | [readings/web/Learning_Relaxed_Belady_for_Content_Distribution_Network_Caching.html](readings/web/Learning_Relaxed_Belady_for_Content_Distribution_Network_Caching.html) | https://www.usenix.org/conference/nsdi20/presentation/song |
 | TinyLFU | [readings/papers/TinyLFU_A_Highly_Efficient_Cache_Admission_Policy.pdf](readings/papers/TinyLFU_A_Highly_Efficient_Cache_Admission_Policy.pdf) | https://arxiv.org/abs/1512.00727 |
@@ -431,16 +432,13 @@
 - 网站提供的原始作业归档：[`site/assignments/assignment4.tar.gz`](site/assignments/assignment4.tar.gz)；Source: https://cs2680.com/assignments/assignment4.tar.gz
 - 网站提供的原始作业归档：[`site/assignments/assignment5.tar.gz`](site/assignments/assignment5.tar.gz)；Source: https://cs2680.com/assignments/assignment5.tar.gz
 
-## 未获取的文件
+## 仍受限的来源
+
+第 11 课的 [Roofline 技术报告和 PyTorch 2 官网版](11.EfficientLLMServingBasicsII.IntroToGPUs/SOURCES.md#supplemental-primary-sources)已有本地副本。下列状态针对课程指定地址。
 
 - https://doi.org/10.1145/1498765.1498785 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/1498765.1498785
-- https://doi.org/10.1145/3600006.3613147 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/3600006.3613147
 - https://doi.org/10.1145/3620665.3640366 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/3620665.3640366
-- https://doi.org/10.1145/3676641.3716278 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/3676641.3716278
 - https://karpathy.medium.com/software-2-0-a64152b37c35 — 403 Client Error: Forbidden for url: https://karpathy.medium.com/software-2-0-a64152b37c35
 - https://medium.com/@itamar_f/software-3-0-the-era-of-intelligent-software-development-acd3cafe6cd7 — 403 Client Error: Forbidden for url: https://medium.com/@itamar_f/software-3-0-the-era-of-intelligent-software-development-acd3cafe6cd7
-- https://openai.com/index/research-acceleration-view-inside-openai/ — 403 Client Error: Forbidden for url: https://openai.com/index/research-acceleration-view-inside-openai/
-- https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified — 403 Client Error: Forbidden for url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified
-- https://openreview.net/forum?id=Vj48eXaQDM — Archived browser verification/access page; reading body not downloaded
 - https://www.uber.com/us/en/blog/efficient-software-factory — 406 Client Error: Not Acceptable for url: https://www.uber.com/us/en/blog/efficient-software-factory
 - https://doi.org/10.1145/3676641.3716278 — ACM 正式版返回 HTTP 403；[作者另列的 Teola 早期预印本](https://arxiv.org/abs/2407.00326)可供对照。

@@ -38,3 +38,5 @@
   - 版本边界：arXiv:2509.17567v2，讲义引用论文，非官网指定阅读。
 - [Orchard: An Open-Source Agentic Modeling Framework](references/Orchard_An_Open-Source_Agentic_Modeling_Framework.pdf) — saved；https://arxiv.org/abs/2605.15040v3
   - 版本边界：arXiv:2605.15040v3，讲义引用论文，非官网指定阅读。
+- [CodeMidas: Scaling Agentic Coding RL Environments from Code Itself](references/CodeMidas_Scaling_Agentic_Coding_RL_Environments_from_Code_Itself.pdf) — saved；https://arxiv.org/abs/2609.22068v1
+  - 版本边界：arXiv:2609.22068v1，§§3–5.1 与图 8。

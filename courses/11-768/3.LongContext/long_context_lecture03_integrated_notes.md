@@ -190,7 +190,7 @@ $$
 
 K/V 的具体含义在第 3 章展开，现在先把 KV Cache 理解为“为后续读取而保存的历史计算结果”。
 
-因此，要分开看两个指标：
+排查时要分开看以下三个指标。
 
 | 指标 | 定义 | 常见排查方向 |
 |---|---|---|
@@ -789,7 +789,7 @@ $$
 S_t=(I-\beta_tk_tk_t^\top)D_tS_{t-1}+\beta_tk_tv_t^\top
 $$
 
-把公式拆回第 5.6 节的动作。第一步，$\widetilde S=D_tS_{t-1}$ 缩放旧状态的每一行。第二步，以当前 Key 读取衰减后的值 $\widetilde S^\top k_t$，计算距新值 $v_t$ 还差多少。第三步，与 Delta Rule 一样，沿当前 Key 写入差额的 $\beta_t$ 倍。将这两步写作 $S_t=\widetilde S+\beta_t k_t(v_t-\widetilde S^\top k_t)^\top$，展开就得到上式。$I$ 是单位矩阵，$kk^\top$ 是同一个向量与自身的外积，描述更新朝哪个方向作用。[讲义第 23 页](lecture-03-long-context.pdf#page=23) · [Kimi Linear，实际第 4 页式 (1)](references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf#page=4)
+把公式拆回第 5.6 节的动作。第一步，$\widetilde S=D_tS_{t-1}$ 缩放旧状态的每一行。第二步，以当前 Key 读取衰减后的值 $\widetilde S^\top k_t$，计算距新值 $v_t$ 还差多少。第三步，与 Delta Rule 一样，沿当前 Key 写入差额的 $\beta_t$ 倍。将后两步合写为 $S_t=\widetilde S+\beta_t k_t(v_t-\widetilde S^\top k_t)^\top$，展开就得到上式。$I$ 是单位矩阵，$kk^\top$ 是同一个向量与自身的外积，描述更新朝哪个方向作用。[讲义第 23 页](lecture-03-long-context.pdf#page=23) · [Kimi Linear，实际第 4 页式 (1)](references/Kimi_Linear_An_Expressive_Efficient_Attention_Architecture.pdf#page=4)
 
 **把旧的 10 改成新的 12。** 仍用第 5.6 节的例子，这次多给一个方向，旧状态是两行一列 $[10,8]^\top$。新 token 的 Key 取 $[1,0]^\top$，只沿第一行更新。两行先按 0.9、0.2 衰减，得到 $[9,1.6]^\top$，所以当前 Key 读到 9。若新值为 12 且 $\beta_t=0.5$，沿第一行补 $(12-9)\times0.5=1.5$，新状态就是 $[10.5,1.6]^\top$。第二行这次只衰减，没有得到新的写入。下一 token 仍更新相同大小的两行，空间保持固定，内容却可能被覆盖、逐渐衰减或因特征重叠而串扰。真实模型通过训练学习特征及保留系数，不能把某行预先解释成“用户约束”或“日志”。
 
@@ -898,6 +898,18 @@ Kimi Linear 第 13 页图 7 使用 batch size=1：1M 长度下，Prefill 标注�
 这些实验支持“改造已有模型时，保留哪些全局层和如何适配很重要”，不证明某个层布局对所有模型最优。报告将 DSA 概括为 lossless，但 Top-K 选择并不在数学上保证与稠密注意力完全等价；应将其理解为报告所测条件下的质量保持，仍保留第 4.5 节的选择器风险。
 
 </details>
+
+#### 6.8.1 Qwen3.8-Flash-Next 怎样从原始位置读取细节
+
+假设报告中有两笔同名产品的净值，日期只差一天。递推状态可以保留走势，查某一天的精确数值还需要回到对应位置。[讲义第 16 页](lecture-03-long-context.pdf#page=16)列出 36 层 Gated DeltaNet 和 12 层 Qwen Sparse Attention（QSA）。前者持续改写有限状态，后者让当前位置选择性读取远处的 token。逐个历史位置打分也有开销，怎样少做一些查找，还能保留原文的细节？
+
+![左边先对小块打分，右边再访问被选中的原始位置](figures/qsa-block-selection.png)
+
+**沿图走一次。** 左下绿色范围表示当前查询可以打分的完整块。索引器把连续 $r$ 个 key 平均、归一化，再用块起点给部分维度施加旋转位置编码（RoPE，见 §8.3），避免先旋转再把不同相位混在一起。查询保留自己的位置，各查询头的点积经 ReLU 后相加。只允许块末尾已经出现的块参与排名。上方箭头把入选块的编号交给右侧，右下绿色格子才是主注意力实际读取的位置。压缩的是用来选位置的索引键，主注意力仍可区分同块内两天的数值。[技术报告图 3，第 5 页](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf#page=5)及[式 12–16，第 6 页](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf#page=6)
+
+**教学算例。** 从位置 0 算起，已读到 13，取 $r=4$，完整块是 0–3、4–7、8–11。若分数是 0.8、0.1、0.6，完整块的 token 预算 $K=8$，就选 $\lceil K/r\rceil=2$ 块。展开得 0–3 和 8–11，再带上尾块 12–13，共读 10 个位置。若正确日期只在 4–7，主注意力没有机会直接读它。排查时可以固定查询，先看证据块是否入选，再看入选后是否把日期和金额配对。预算和分数为示意值。
+
+训练时有个容易弄反的细节。**索引键**按块平均，**教师给出的注意力目标**按块取最大值再归一化，保住一整个块里只有一个位置很重要的信号。先让索引器模仿稠密注意力，再让主干适应稀疏读取，第二阶段只在选中的块上计算 KL 散度，用它衡量索引器与教师给出的两种块概率分布相差多大。训练监督与实际检索的覆盖范围随之改变。[技术报告式 17–20，第 6–7 页](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf#page=6)
 
 ### 6.9 Kimi K3 的有界衰减：数值范围会反过来影响模型设计
 
@@ -1199,6 +1211,12 @@ $$
 因此，修改 `max_position_embeddings` 或加一个 RoPE scaling 配置，不应当直接被描述为“获得了可靠的长上下文能力”。位置范围、训练分布与任务评测仍需一起检查。
 
 </details>
+
+**从能输入多长，回到能找对多少。** [讲义第 33 页](lecture-03-long-context.pdf#page=33)和[模型发布说明的引言](references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html)把 Qwen3.8-Flash-Next 的原生 262,144 token 与经 YaRN 扩展的 1,000,000 token 分开。第 6.8.1 节的 QSA 决定读哪些位置，YaRN 调整远距离位置怎样参与计算。两者都不能保证长文中的证据一定能被找全。
+
+![QSA 与全注意力在 RULER 分段长度和 MRCR 固定长度上的成绩](figures/qsa-retrieval.png)
+
+**读表。** 左半边按长度区间汇总 RULER，右半边是要区分多处相似信息的 8-needle MRCR。分别在右侧的 128K 和 1M 两列比较两种方法。128K 时全注意力 97.14、QSA 95.98，到 1M 时分别为 20.71 和 26.44。后一个长度上 QSA 领先，绝对分数却比短输入时低很多。上线验收要用目标长度、相似干扰项和真实字段核对任务检查漏取率。表中没有单独切换 YaRN 的对照，不能从这两行估计它贡献了多少。[技术报告第 8 页表 3](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf#page=8)
 
 ### 8.6 NoPE：没有显式位置编码，不等于没有顺序
 
@@ -2550,7 +2568,7 @@ DeltaNet 纠正关联，GDN/KDA 管理遗忘，检查点保存任务状态，证
 | $d_c,d_h^R$ | MLA 的联合 KV latent 维度与共享位置 Key 维度 |
 | $b$ | 每个缓存元素占用的字节数 |
 | $w$ | 局部窗口大小 |
-| $K$ | 稀疏注意力选中的位置数；与 Key 矩阵 $K$ 按上下文区分 |
+| $K$ | DSA 中选取的位置数。§6.8.1 的 QSA 用它表示完整块的 token 预算，另读尾块。两处都要与 Key 矩阵 $K$ 区分 |
 | $S_t$ | 按讲义约定的 $d_k\times d_v$ 快速状态 |
 | $\alpha_t$ | 标量保留系数；KDA 使用向量形式 |
 | $\beta_t$ | 当前关联的更新强度 |
@@ -2978,13 +2996,13 @@ DeltaNet 纠正关联，GDN/KDA 管理遗忘，检查点保存任务状态，证
 **原始入口**：[zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash)。
 **材料支持范围**：本地模型卡描述稀疏注意力与线性注意力的混合；不足以据此写出具体层比例或完整状态更新公式，也不能与 [R25](#ref-r25) 混作同一模型报告。
 
-### 已检查但未展开的本地资料
+### Qwen3.8 架构资料与计价快照
 
-本目录共有 42 份参考资料；以上 R01–R37 与下表 5 份对应完整文件清单。以下取舍基于本地快照的可用内容与本章主题，不把文件存在等同于正文已抓取成功。
+官网列出 42 项参考资料，对应以上 R01–R37 与下表 5 项。补充文件和历史快照见[来源索引](SOURCES.md)。
 
 | 本地文件 | 原始入口 | 本文处理 |
 |---|---|---|
-| [016_Qwen3.html](references/016_Qwen3.html) | [Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next) | 快照未提供足够的可核验文章正文；不据此补写架构、层比例或评测数字 |
+| [中文原文](references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html) · [技术报告](references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf) | [Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next) | §6.8.1、§8.5，分块选择、位置扩展、RULER 与 MRCR 的对照 |
 | [027_DeepSeek_API_Pricing.html](references/027_DeepSeek_API_Pricing.html) | [DeepSeek 定价](https://api-docs.deepseek.com/quick_start/pricing/) | 保留资料入口；正文使用一般成本模型，不固化价格 |
 | [028_Z.html](references/028_Z.html) | [Z.AI 定价](https://docs.z.ai/guides/overview/pricing) | 同上；快照中的产品表不用于跨版本架构推断 |
 | [029_Kimi_K3_Pricing.html](references/029_Kimi_K3_Pricing.html) | [Kimi K3 定价](https://www.kimi.ai/resources/kimi-k3-pricing) | 快照未提供可核验的完整定价正文；不据此写出价格 |

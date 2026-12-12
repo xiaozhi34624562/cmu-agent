@@ -98,8 +98,9 @@
   - Source: https://arxiv.org/abs/2403.19708
 - [Marconi](readings/Marconi_Prefix_Caching_for_the_Era_of_Hybrid_LLMs.pdf)
   - Source: https://arxiv.org/abs/2411.19379
-- [LPC — 浏览器验证页（未获取正文）](readings/LPC_-_browser_verification_-_reading_body_unavailable.html)
+- [LPC](readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf)
   - Source: https://openreview.net/forum?id=Vj48eXaQDM
+  - [正文来源](https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf)
 - [Mooncake](readings/Mooncake_A_KVCache-centric_Disaggregated_Architecture_for_LLM_Serving.pdf)
   - Source: https://arxiv.org/abs/2407.00079
 - [MemServe](readings/MemServe_Flexible_Mem_Pool_for_Building_Disaggregated_LLM_Serving_with_Caching.pdf)
@@ -162,6 +163,8 @@
   - Source: https://arxiv.org/abs/2605.22781
 - [BunshinRL](readings/BunshinRL_Whole-Workspace_Forking_for_Agentic_Reinforcement_Learning_Rollouts.pdf)
   - Source: https://arxiv.org/abs/2611.10453
+
+历史[浏览器验证页](readings/LPC_-_browser_verification_-_reading_body_unavailable.html)仅作获取记录，不计为阅读正文。
 
 ## Local study notes
 

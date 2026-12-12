@@ -2,8 +2,11 @@
   {
     "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-    "status": "online_only",
+    "status": "saved",
     "checked_at": "2026-10-26",
-    "note": "正文通过网页阅读核查；若本地下载被拒绝则不保存验证页。"
+    "note": "复用本课指定阅读网页副本。原正文核对日期保留在 checked_at，retrieved 为本地归档日期。",
+    "path": "readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+    "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
+    "retrieved": "2026-12-12"
   }
 ]

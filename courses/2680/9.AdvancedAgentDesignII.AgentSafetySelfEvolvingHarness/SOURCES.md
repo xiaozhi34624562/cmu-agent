@@ -5,7 +5,7 @@
 
 ## Slides
 
-- 本节为论文讨论课；截至 2026-11-20，课程主页未提供该课的公开讲义 PDF 下载链接。阅读论文列在下方，不能当作教师讲义。
+- 本节为论文讨论课；截至 2026-12-12，课程主页未提供该课的公开讲义 PDF 下载链接。阅读论文列在下方，不能当作教师讲义。
 
 ## Readings
 
@@ -48,9 +48,11 @@
 
 ## Local study notes
 
-以下为本地中文学习笔记，文件名保留现有名称；教师原始讲义见上方 Slides。
+本地中文讲解按官网的阅读分组和讨论要求组织，原文见上方 Readings。
 
 - [notes.zh-CN.md](notes.zh-CN.md)
+- [RUN.json](examples/RUN.json)
+- [policy_and_promotion.py](examples/policy_and_promotion.py)
 
 ## References
 

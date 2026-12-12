@@ -19,7 +19,7 @@
   - Source: https://www.nist.gov/caisi/cheating-ai-agent-evaluations/2-examples-cheating-caisis-agent-evaluations
 - [SWE-bench](readings/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf)
   - Source: https://arxiv.org/abs/2310.06770
-- SWE-bench Verified audit — [online source](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified)
+- [SWE-bench Verified audit](readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)
   - Source: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified
 - [AgentBench](readings/AgentBench_Evaluating_LLMs_as_Agents.pdf)
   - Source: https://arxiv.org/abs/2308.03688
@@ -55,5 +55,5 @@
 
 以下为中文讲解补充的一手资料；与上方官网指定 Readings 分开登记。版本、获取状态与校验值见 [REFERENCES.json](REFERENCES.json)。
 
-- Why SWE-bench Verified no longer measures frontier coding capabilities（未获取正文）
+- [Why SWE-bench Verified no longer measures frontier coding capabilities](readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)
   - Source: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/

@@ -21,7 +21,7 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from sync import BASE, ROOT, normalized_url, reading_destination, reading_snapshot_issue, reading_title
+from sync import BASE, ROOT, normalized_url, reading_destination, reading_snapshot_issue, reading_title, reading_titles
 from material_names import material_filename
 
 
@@ -274,21 +274,37 @@ def organize_lessons() -> None:
                     total_copies += 1
                     label = f"{title} — 浏览器验证页（未获取正文）" if issue else title
                     lines += [f"- {markdown_link(label, target, folder)}", f"  - Source: {url}"]
+                    source_url = reading_titles().get(url, {}).get("source_url")
+                    if source_url and not issue and source_url.rstrip("/") != url.rstrip("/"):
+                        lines.append(f"  - [正文来源]({source_url})")
                 else:
                     lines += [f"- {title} — [online source]({url})", f"  - Source: {url}"]
         else:
             lines.append("- None listed for this meeting.")
-        retained = sorted(path for path in (folder / "readings").glob("*")
-                          if path.is_file() and path not in expected_readings)
+        retained = []
+        for path in sorted((folder / "readings").glob("*")):
+            if not path.is_file() or path in expected_readings:
+                continue
+            if reading_snapshot_issue(path):
+                lines += ["", f"历史{markdown_link('浏览器验证页', path, folder)}仅作获取记录，不计为阅读正文。"]
+            else:
+                retained.append(path)
         if retained:
             lines += ["", "## Retained earlier reading archive", "",
                       "以下原件来自此前公开阅读清单；当前课表未在本课列出，保留历史归档，不计为本次新增指定阅读。", ""]
             lines += [f"- {markdown_link(path.name, path, folder)}" for path in retained]
         notes = sorted(path for path in folder.glob("*.md") if path.name not in {"README.md", "SOURCES.md"})
         if notes:
-            lines += ["", "## Local study notes", "", "以下为本地中文学习笔记，文件名保留现有名称；教师原始讲义见上方 Slides。", ""]
+            introduction = ("本地中文讲解按官网的阅读分组和讨论要求组织，原文见上方 Readings。"
+                            if lesson.paper_discussion else
+                            "以下为本地中文学习笔记，文件名保留现有名称；教师原始讲义见上方 Slides。")
+            lines += ["", "## Local study notes", "", introduction, ""]
             for path in notes:
                 lines.append(f"- {markdown_link(path.name, path, folder)}")
+            if lesson.paper_discussion:
+                for path in sorted((folder / "examples").glob("*")):
+                    if path.is_file() and (path.suffix == ".py" or path.name == "RUN.json"):
+                        lines.append(f"- {markdown_link(path.name, path, folder)}")
         lines += ["", "## References", ""]
         if lesson.meeting_id:
             detailed = ROOT / "site/readings" / f"{lesson.meeting_id}.html"

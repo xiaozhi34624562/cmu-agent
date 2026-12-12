@@ -3,11 +3,11 @@
 - Date: Tue, Oct 20, 2026
 - Lecturer: Daniel Fried (listed on the slide cover)
 - Course schedule: https://www.cmu-agents.com/#/schedule
-- Checked and downloaded: 2026-10-23 (Asia/Shanghai)
+- 首次归档于 2026-10-23，2026-12-12 复核官网资料。
 
 ## Archive Status
 
-官网列出 1 份讲义、4 篇 readings 和 24 项 references。讲义与 readings 已全部下载；references 保存了 22 个文件，其中 5 个为动态演示页面框架，1 个为视频网页入口，另有 2 项下载失败。所有条目均保留官网原始链接。
+官网列出 1 份讲义、4 篇指定阅读和 24 项参考。讲义与指定阅读均已归档。参考已保存 23 项，其中 5 项为动态演示页面框架，1 项为视频网页入口。Fujitsu 演讲链接仍返回 HTTP 404。
 
 HTML 文件为来源网页快照，图片、样式和交互功能可能仍需联网。LangSmith 和 Docent 的 5 个演示快照未包含实际 trace 或分析结果，不能视为完整离线资料；YouTube 快照未包含视频文件。
 
@@ -116,13 +116,13 @@ HTML 文件为来源网页快照，图片、样式和交互功能可能仍需联
   - Source: https://www.youtube.com/watch?v=87DyyMV0kCY
   - Status: 仅保存视频网页入口；未下载视频文件，播放需在线访问。
 
-- OpenAI: Hugging Face incident and the road ahead (not downloaded)
+- [The Hugging Face incident and the road ahead](references/The_Hugging_Face_incident_and_the_road_ahead.html)
   - Source: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
-  - Status: 返回 HTTP 403；未将错误页保存为文章。
+  - 2026-08-26 发布。2026-12-12 保存原文 HTML，校验值见 [REFERENCES.json](REFERENCES.json)。
 
 ## Schedule Check
 
-截至 2026-10-23，官网提供 Lecture 1-15 的 slides。后续课次已有安排，包括 2026-10-22 的 Safety 2: Observability and Monitoring，但该条目尚未提供 slides、readings 或 references 链接，因此本次未创建对应资料目录。
+10 月 22 日的 [Safety 2: Observability and Monitoring](../17.ObservabilityAndMonitoring/SOURCES.md) 已归档指定阅读，官网尚未提供该课讲义。
 
 <!-- BEGIN LOCAL LEARNING -->
 ## 中文学习讲解

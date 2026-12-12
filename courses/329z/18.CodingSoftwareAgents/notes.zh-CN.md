@@ -93,13 +93,36 @@ SWE-agent 把搜索摘要、带范围和行号的窗口、替换指定范围的�
 
 沿定位、修复和验证三个阶段读图，留意哪里会产生候选和检查证据。 [讲义实际 PDF 第 68 页](slides/lecture18.pdf#page=68)
 
+### 5.1 SWE-Search 怎样从一条走不通的修复路径退回来？
+
+沿用费用报表的例子。假设先改了展示层，手工传入金额 0 时页面已经显示正确，现有测试也通过了。可是从原始文件导入一条零金额记录，页面仍然留白。两条路径的差别在于后者经过了解析器。若测试只覆盖第一条路径，Agent 很容易提前交卷。[讲义第 69 页](slides/lecture18.pdf#page=69) · 费用报表为教学示例。
+
+![SWE-Search 扩展候选动作、沿树回传价值并提供文字反馈](figures/paper-p004-swe-search.png)
+
+中间树的节点表示状态，边表示动作。先沿黑箭头走一步，去右侧看如何评价。再沿红箭头回传数值，沿粉色虚线看文字反馈怎样帮助左侧提出另一个动作。[SWE-Search，ICLR 2025 图 1，实际 PDF 第 4 页](references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf#page=4)
+
+1. **选择和执行。** 搜索器用改进的树搜索置信上界规则（UCT）选下一处展开。它同时看已有价值和访问次数，给较少尝试的路径机会，还会根据深度调整探索。动作 Agent 在选中的工作状态上提出动作，例如修改展示层并运行已有测试。
+2. **评价。** 价值 Agent 结合这一路的操作、新的文件上下文和测试结果，给出分值与文字解释。这里的反馈可以是“只测了展示层，还不知道解析器输出的是零还是空值”。价值 Agent 看不到基准隐藏的验收测试，分值只用于指导搜索。
+3. **回溯并改试。** 分值沿树回传，影响后续选择。当搜索器再次选到先前的节点，动作 Agent 可以参考兄弟分支的尝试与反馈，改为补一条从导入到导出的测试。若发现解析器已经丢了零值，就沿这个分支修解析，并同时测真正缺失的记录。
+4. **交付。** 最后由判别模块比较至多五份候选，选一份提交。某个分支得到高分、候选里至少有一个正确、最终交付的补丁通过，三者分别要用搜索记录、候选检查和最终验收验证。
+
+原论文图 2 给出一个真实例子。处理 SymPy 的 `idiff` 问题时，已有测试通过后，价值 Agent 仍提示可能缺少测试。再次展开时新增测试失败，促成了进一步修复。实验限制每个节点最多展开 3 次，搜索总迭代上限为 100。[SWE-Search §§3.3–4 与图 2，第 5–7 页](references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf#page=5)
+
+![SWE-bench Lite 上 Moatless 与 SWE-Search 的问题解决率](figures/lecture-18-p069-swe-search-lite.png)
+
+固定 GPT-4o 这一行，取适配后的 Moatless-Adapted 作基线。SWE-bench Lite 的 300 道题中，两者最终交付一份补丁的解决率分别为 25.7% 和 31.0%，相差 **5.3 个百分点**。最右列的 +17 是论文另列的百分数，不能当作百分点差。若以基线 25.7% 为分母，用显示值算相对提升约为 20.6%。[讲义实际 PDF 第 69 页](slides/lecture18.pdf#page=69) · [ICLR 版表 1，第 8 页](references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf#page=8)
+
+同一底模的两列消耗了不同预算。论文表 3 对应的 GPT-4o API 费用分别为 40.86 和 576.00 美元。表 4 另把一次搜索的五个候选与基线独立运行五次比较，但因费用高，没有给 GPT-4o 做这项基线。现有数字能说明这套搜索配置提高了解决率，无法据此断言同等费用下搜索一定更好。比较自己的系统时，应把评价分支、候选选择和重跑测试的成本也算进去。[SWE-Search 附录 I、J，表 3–4，第 30 页](references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf#page=30)
+
+### 5.2 通用运行环境和跨会话工作怎样衔接？
+
 课程展示若干历史系统。OpenHands 指定论文 §§2–3 将 Agent 的决策、共享的事件流和 Runtime 分开。CodeActAgent 可以通过 Python 与 Bash 等操作，有按需委托给专用 Agent 的架构。§4.2 表 4 在 SWE-bench Lite 的 300 道题上测试 CodeActAgent v1.8，无 hint。GPT-4o mini 的解决率与费用为 7.0% / 0.01 美元，GPT-4o 为 22.0% / 1.72 美元，Claude 3.5 Sonnet 为 26.0% / 1.10 美元。均为该论文的平均成本和模型快照。同表 SWE-agent 的模型不同，不能直接把 26 对 18 的差解释为框架提升。[OpenHands](readings/OpenHands_An_Open_Platform_for_AI_Software_Developers.pdf)
 
 **补充阅读与工程推导。** Claude Code 的原网址归档实际落在官方 Best practices 文档，重点是把项目内规则放入可见文件，提供真实可执行的检查，把强制动作与权限约束交给 hooks、permissions 和 sandbox。长时运行案例先由初始化 Agent 留下启动脚本、特性清单、进度和 Git 初始状态，后续会话先恢复状态并跑基本验收，每轮推进一个有明确验证的功能，再写证据和进度。采用这种跨会话做法时，应按具体组件及托管环境确定进度、权限与验证方式。费用报表案例可用独立分支或工作区复现，状态保存在任务可读的工作日志，由真实验收结果更新。即使会话重启，也能定位“补丁已写但回归测试未跑”的状态。[Claude Code 文档](readings/Claude_Code_Best_Practices_for_Agentic_Coding.html) · [长时运行 Harness](readings/Effective_Harnesses_for_Long-Running_Agents.html)
 
 ## 6. 评测和训练如何互相推动，如何验证自己的界面？
 
-**讲义 pp.74–84。** 评测暴露能力空白，研究者在类似环境构造大量训练任务，模型和工具改进后再寻找当前评测没有覆盖的工作。SWE-bench 的 Verified、Multilingual、Multimodal、Pro 等变体涉及题质量、语种、输入证据和任务分布，具体比较前先核实子集与 runner。Terminal-Bench 用不同终端任务和任务专属环境扩大覆盖。MLE-bench 偏竞赛建模，PaperBench 检查论文研究复现的多项要求，PostTrainBench 考察模型后训练。Commit0、NL2Repo、ProgramBench 侧重从不同形式的规格构建代码库或还原程序行为。课件还列了面向安全能力的 CyBench、CyberGym，以及把“发现待修问题”加入任务的 SWE-sweep、SWEeper-bench。学习目的在于分清不同任务的可观察成功证据，不能把这些结果当成同一份总榜。用与评测相似的环境训练时，坚持题目、仓库族、产生时间或任务机制的持出来看泛化，避免对原评测策略过拟合。
+**讲义 pp.74–84。** 评测暴露能力空白，研究者在类似环境构造大量训练任务，模型和工具改进后再寻找当前评测没有覆盖的工作。SWE-bench 的 Verified、Multilingual、Multimodal、Pro 等变体涉及题质量、语种、输入证据和任务分布，具体比较前先核实子集与 runner。Terminal-Bench 用不同终端任务和任务专属环境扩大覆盖。MLE-bench 偏竞赛建模，PaperBench 检查论文研究复现的多项要求，PostTrainBench 考察模型后训练。Commit0、NL2Repo、ProgramBench 侧重从不同形式的规格构建代码库或还原程序行为。课件还列了面向安全能力的 CyBench、CyberGym，以及把“发现待修问题”加入任务的 SWE-sweep、SWEeper-bench。学习目的在于分清不同任务的可观察成功证据，不能把这些结果当成同一份总榜。用与评测相似的环境训练时，应按题目、仓库族、产生时间或任务机制划分留出集，检查泛化能力，避免对原评测策略过拟合。
 
 **未运行的实验设计。** 对金额报表的任务族分别比较 RAG 定位后产补丁、裸 shell 多轮和带摘要/编辑验证的 ACI。固定基础模型、任务 commit、系统指令、最大工具步数与 $k$，按同一个 verifier 评价。加一组以相同总预算比较单轨迹与分支搜索，分别记录平均成本、首个通过候选的时间、应用失败、测试失败、错误提交与长尾重试。将失败归到定位不到、推断错误、编辑无效、回归测试失败、运行设施故障，再检查是否是模型问题、反馈策略还是环境缺文件。尝试并发时让每个候选拥有独立的运行状态与日志。合并约束交给最终评测与审阅。模型的产出质量证据来自相同测试下的比较，成本变化与效用变化一起报告。
 
@@ -109,5 +132,6 @@ SWE-agent 把搜索摘要、带范围和行号的窗口、替换指定范围的�
 2. **为什么旧观测全保留可能降分？** 编辑后的代码与数轮前不同，过时输出既占 Token 又可能误导。用有限近期窗口与可追溯的外部完整记录，必要时重新观察。
 3. **A 用 20 步，B 允许 100 步且换了模型，能归因到工具接口吗？** 变量同时变化。先在匹配的模型、预算、任务与验证器下做对照，再分别测试预算和模型交互。
 4. **如何让补丁被下一次会话安全接管？** 保留初始 SHA、当前补丁、已过与未跑的检查及阻塞。接管后读取并重跑关键检查，避免把计划里的动作误记为已完成。
+5. **树里有一份正确补丁，交付的却错了，应该先扩大搜索吗？** 先查价值评估与最终选取是否漏读关键测试，再比较候选覆盖率和最终通过率。已有正确候选时，单纯增加分支未必解决选择错误。
 
 费用报表贯穿案例和实验方案为教学设计。未运行模型/API、基准、真实工作区修改或任何论文实验。

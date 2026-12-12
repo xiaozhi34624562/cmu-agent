@@ -62,6 +62,7 @@
 
 - [Gym-Anything](references/Gym-Anything_Turn_any_Software_into_an_Agent_Environment.pdf)
   - Source: https://arxiv.org/abs/2604.06126
+  - 本课保留 [v1](https://arxiv.org/abs/2604.06126v1)（69 页）。[第 16 课的 v2](../16.AgentsAndTheFutureOfWork/references/Gym-Anything_Turn_Any_Software_into_an_Agent_Environment.pdf)共 75 页，回查页码时请按版本选取。
 
 - [MolmoWeb](references/MolmoWeb_Open_Visual_Web_Agent_and_Open_Data_for_the_Open_Web.pdf)
   - Source: https://arxiv.org/abs/2604.08516

@@ -2773,9 +2773,14 @@
       "title": "Gym-Anything: Turn any Software into an Agent Environment",
       "sha256": "14c933ca460112b0b50e0d4ae17b9a5555ece5db0c767dc85627fa4c670a9c0b",
       "urls": [
+        "https://arxiv.org/abs/2604.06126v1"
+      ],
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "original_urls": [
         "https://arxiv.org/abs/2604.06126"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "version": "2604.06126v1",
+      "pages": 69
     },
     {
       "old_path": "courses/11-768/7.ComputerUseAgents/references/008_MolmoWeb.pdf",
@@ -3326,9 +3331,11 @@
       "title": "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs",
       "sha256": "0069c67600b194c4a935110889df803dd0ff8ca8caebc324ef6e13aeaa4da4cb",
       "urls": [
-        "https://arxiv.org/abs/2512.22219"
+        "https://arxiv.org/abs/2512.22219",
+        "https://arxiv.org/abs/2512.22219v2"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "version": "2512.22219v2"
     },
     {
       "old_path": "courses/2680/readings/papers/2512.22219.pdf",
@@ -3336,9 +3343,11 @@
       "title": "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs",
       "sha256": "0069c67600b194c4a935110889df803dd0ff8ca8caebc324ef6e13aeaa4da4cb",
       "urls": [
-        "https://arxiv.org/abs/2512.22219"
+        "https://arxiv.org/abs/2512.22219",
+        "https://arxiv.org/abs/2512.22219v2"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "version": "2512.22219v2"
     },
     {
       "old_path": "courses/2680/11.EfficientLLMServingBasicsII.IntroToGPUs/readings/014_LLM_inference_characterization_bc759f.pdf",
@@ -6692,9 +6701,11 @@
       "title": "Defeating Prompt Injections by Design",
       "sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
       "urls": [
-        "https://arxiv.org/abs/2503.18813"
+        "https://arxiv.org/abs/2503.18813",
+        "https://arxiv.org/abs/2503.18813v2"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "version": "2503.18813v2"
     },
     {
       "old_path": "courses/2680/readings/papers/2503.18813.pdf",
@@ -6702,9 +6713,11 @@
       "title": "Defeating Prompt Injections by Design",
       "sha256": "c3719f6ce73eecf45e3764debef8a3d8ff8c9233b37d128c558b694ec3790cc7",
       "urls": [
-        "https://arxiv.org/abs/2503.18813"
+        "https://arxiv.org/abs/2503.18813",
+        "https://arxiv.org/abs/2503.18813v2"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "version": "2503.18813v2"
     },
     {
       "old_path": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/readings/008_securing_agents_against_prompt_injection_ce553e.pdf",
@@ -7429,9 +7442,11 @@
       "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
       "sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
       "urls": [
-        "https://arxiv.org/abs/2305.18290"
+        "https://arxiv.org/abs/2305.18290",
+        "https://arxiv.org/abs/2305.18290v3"
       ],
-      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts"
+      "title_basis": "local PDF title metadata and first-page title; manually corrected extraction artifacts",
+      "version": "2305.18290v3"
     },
     {
       "old_path": "courses/MAS.S62/7.ModelEvolution1/references/2504.16084.pdf",
@@ -8031,20 +8046,24 @@
       "path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/readings/LPC_-_browser_verification_-_reading_body_unavailable.html",
       "title": "LPC - browser verification - reading body unavailable",
       "sha256": "03a18f01cbdb4c1f3db12bd5ff0d13244679f51674f0646bd267229726e8f11d",
-      "urls": [
+      "urls": [],
+      "title_basis": "archived HTML title / existing source index; verification body explicitly marked",
+      "original_urls": [
         "https://openreview.net/forum?id=Vj48eXaQDM"
       ],
-      "title_basis": "archived HTML title / existing source index; verification body explicitly marked"
+      "status": "historical_verification_page"
     },
     {
       "old_path": "courses/2680/readings/web/openreview-net-forum-f049e95e.html",
       "path": "courses/2680/readings/web/LPC_-_browser_verification_-_reading_body_unavailable.html",
       "title": "LPC - browser verification - reading body unavailable",
       "sha256": "03a18f01cbdb4c1f3db12bd5ff0d13244679f51674f0646bd267229726e8f11d",
-      "urls": [
+      "urls": [],
+      "title_basis": "archived HTML title / existing source index; verification body explicitly marked",
+      "original_urls": [
         "https://openreview.net/forum?id=Vj48eXaQDM"
       ],
-      "title_basis": "archived HTML title / existing source index; verification body explicitly marked"
+      "status": "historical_verification_page"
     },
     {
       "old_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching/readings/043_SIEVE_163c29.html",
@@ -8932,13 +8951,16 @@
       "title": "Efficient Test-Time Adaptation through Human-AI Interaction",
       "sha256": "ad19a223bd6d9f92758c536e10d6c64821f4b38e8c11a9bba8d5613a4c229675",
       "urls": [
-        "https://arxiv.org/abs/2609.04141"
+        "https://arxiv.org/abs/2609.04141v1"
       ],
       "original_filename": "2609.04141.pdf",
       "version": "2609.04141v1",
       "registered_at": "2026-10-28",
       "action": "new_archive_with_full_title",
-      "title_basis": "Full first-page title checked against original PDF; new archive, no historical path rename."
+      "title_basis": "Full first-page title checked against original PDF; new archive, no historical path rename.",
+      "original_urls": [
+        "https://arxiv.org/abs/2609.04141"
+      ]
     },
     {
       "old_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Feedback.pdf",
@@ -11466,7 +11488,679 @@
       "original_filename": "2403.07974.pdf",
       "pages": 46,
       "acquired_at": "2026-11-26"
+    },
+    {
+      "old_path": "courses/11-768/3.LongContext/references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html",
+      "path": "courses/11-768/3.LongContext/references/Qwen3.8-Flash-Next_全新架构_迈向极致性价比.html",
+      "title": "Qwen3.8-Flash-Next：全新架构，迈向极致性价比",
+      "sha256": "d55db09122da525ff6aeb4b33185474f66ee8b2bc657e2d9e7420c923fa3617f",
+      "urls": [
+        "https://qwen.ai/blog?id=qwen3.8-flash-next"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2026-08-26",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/3.LongContext/references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf",
+      "path": "courses/11-768/3.LongContext/references/On_the_Design_of_Qwen3.8-Next_Architecture_Evaluation_Efficiency_and_Training_Stability.pdf",
+      "title": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+      "sha256": "04f263446d74a35cb7cea368574e0c561f3b05c133be2c777ac884404063655d",
+      "urls": [
+        "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2026-08-26",
+      "original_filename": "tech_report.pdf",
+      "pages": 28,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/11.AdvancedRLAlgorithms/references/Introducing_SWE-bench_Verified.html",
+      "path": "courses/11-768/11.AdvancedRLAlgorithms/references/Introducing_SWE-bench_Verified.html",
+      "title": "Introducing SWE-bench Verified",
+      "sha256": "eb955366219bdae10467552142d1791291e753134af42db7aad9fcb00034fa15",
+      "urls": [
+        "https://openai.com/index/introducing-swe-bench-verified/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2024-08-13",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/11.AdvancedRLAlgorithms/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "path": "courses/11-768/11.AdvancedRLAlgorithms/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+      "sha256": "66868036d5b4e988a8a899fa889d3666751d04d74243e15ba74d3bd399c8ceb3",
+      "urls": [
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2026-02-23",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/11.AdvancedRLAlgorithms/references/Where_the_goblins_came_from.html",
+      "path": "courses/11-768/11.AdvancedRLAlgorithms/references/Where_the_goblins_came_from.html",
+      "title": "Where the goblins came from",
+      "sha256": "90185999a8416c75ee214206d711126203f69d230cb3474bd44edbd84d8e69b6",
+      "urls": [
+        "https://openai.com/index/where-the-goblins-came-from/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2026-04-29",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/15.OrchestrationAndMonitoring/references/The_Hugging_Face_incident_and_the_road_ahead.html",
+      "path": "courses/11-768/15.OrchestrationAndMonitoring/references/The_Hugging_Face_incident_and_the_road_ahead.html",
+      "title": "The Hugging Face incident and the road ahead",
+      "sha256": "1dd008015f6d52e4c5692770f4e35130c10f4a9db534e79e5e2ba52e2b1f6720",
+      "urls": [
+        "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2026-08-26",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/GDPval_Evaluating_AI_Model_Performance_on_Real-World_Economically_Valuable_Tasks.pdf",
+      "title": "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks",
+      "sha256": "a04cca8451c486d871f8d2c6c57b8bc03b45daf1b5b0269146929bc8bf688dec",
+      "urls": [
+        "https://arxiv.org/abs/2510.04374"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2510.04374v1",
+      "original_filename": "2510.04374v1.pdf",
+      "pages": 29,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/readings/Efficient_Test-Time_Adaptation_through_Human-Agent_Interaction.pdf",
+      "title": "Efficient Test-Time Adaptation through Human-Agent Interaction",
+      "sha256": "ca0936d3cc688c1a68cefb0ada837a2791311938ed10c79c72b91e8c924ac19e",
+      "urls": [
+        "https://arxiv.org/abs/2609.04141",
+        "https://arxiv.org/abs/2609.04141v2"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2609.04141v2",
+      "original_filename": "2609.04141v2.pdf",
+      "pages": 30,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/How_AI_is_transforming_work_at_Anthropic.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/How_AI_is_transforming_work_at_Anthropic.html",
+      "title": "How AI is transforming work at Anthropic",
+      "sha256": "248adb3e96d41a83716a63af63e047443406373ca92d8f3426a2a3b4f4638efd",
+      "urls": [
+        "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "Anthropic，2025-12-02",
+      "original_filename": "how-ai-is-transforming-work-at-anthropic",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_AI_Ability_to_Complete_Long_Software_Tasks.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_AI_Ability_to_Complete_Long_Software_Tasks.html",
+      "title": "Measuring AI Ability to Complete Long Software Tasks",
+      "sha256": "c6ee3b59332c720a1ab214665a211279989cce75346fe5206de9038018213bda",
+      "urls": [
+        "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "METR，2025-03-19",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/GPT-6_Astra_A_new_generation_of_intelligence.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/GPT-6_Astra_A_new_generation_of_intelligence.html",
+      "title": "GPT-6 Astra: A new generation of intelligence",
+      "sha256": "11e6872639738661f689d8f1dd2b98e938bf5553f7e7c5408148fdffc4ccea13",
+      "urls": [
+        "https://openai.com/index/gpt-6-astra/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "OpenAI，含 2026-12-11 更新",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Position_Humans_are_Missing_from_AI_Coding_Agent_Research.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Position_Humans_are_Missing_from_AI_Coding_Agent_Research.pdf",
+      "title": "Position: Humans are Missing from AI Coding Agent Research",
+      "sha256": "5b0ce4341a7a91aff5e9e461bc8dbf58ec5b9ca101b370b815adff8c943feb20",
+      "urls": [
+        "https://arxiv.org/abs/2608.12355"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2608.12355v1",
+      "original_filename": "2608.12355v1.pdf",
+      "pages": 30,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/The_GenAI_Divide_State_of_AI_in_Business_2025.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/The_GenAI_Divide_State_of_AI_in_Business_2025.pdf",
+      "title": "The GenAI Divide: State of AI in Business 2025",
+      "sha256": "dd5c5f53b9b013705c1b7377f75dd056955d3ff215c7076562c553ac8a55b68f",
+      "urls": [
+        "https://web.archive.org/web/20250818145714/https://nanda.media.mit.edu/ai_report_2025.pdf"
+      ],
+      "title_basis": "PDF title page",
+      "version": "MIT NANDA，2025 年 7 月",
+      "original_filename": "ai_report_2025.pdf",
+      "pages": 26,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/O_NET_Database_at_O_NET_Resource_Center.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/O_NET_Database_at_O_NET_Resource_Center.html",
+      "title": "O*NET Database at O*NET Resource Center",
+      "sha256": "4b3d73ed9648d8f4edac65f3ebb636226169f35c326c084ab62e9d115ad0ce57",
+      "urls": [
+        "https://www.onetcenter.org/database.html"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "O*NET 31.0 数据库说明页",
+      "original_filename": "database.html",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/JobBench_Aligning_Agent_Work_With_Human_Will.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/JobBench_Aligning_Agent_Work_With_Human_Will.pdf",
+      "title": "JobBench: Aligning Agent Work With Human Will",
+      "sha256": "c89d5c36d5c7ceb23ec2b48279fc8a5581af52064059d57165be36cb69bfe48e",
+      "urls": [
+        "https://arxiv.org/abs/2605.26329"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2605.26329v1",
+      "original_filename": "2605.26329v1.pdf",
+      "pages": 38,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+      "title": "OpenCUA: Open Foundations for Computer-Use Agents",
+      "sha256": "fd1c1e7b4d467acf63fc743c3925c7ceb015e5b1625f62c22295c0b9e2d82a70",
+      "urls": [
+        "https://arxiv.org/abs/2508.09123"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2508.09123v3",
+      "original_filename": "OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+      "pages": 44,
+      "reused_from": "courses/11-768/7.ComputerUseAgents/readings/OpenCUA_Open_Foundations_for_Computer-Use_Agents.pdf",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/BAGEL_Bootstrapping_Agents_by_Guiding_Exploration_with_Language.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/BAGEL_Bootstrapping_Agents_by_Guiding_Exploration_with_Language.pdf",
+      "title": "BAGEL: Bootstrapping Agents by Guiding Exploration with Language",
+      "sha256": "4682bf1b5aa9354be0415274a8f387bd990b7d94fad42e853f7097b37d589771",
+      "urls": [
+        "https://arxiv.org/abs/2403.08140"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2403.08140v2",
+      "original_filename": "2403.08140v2.pdf",
+      "pages": 17,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/NNetNav_Unsupervised_Learning_of_Browser_Agents_Through_Environment_Interaction_in_the_Wild.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/NNetNav_Unsupervised_Learning_of_Browser_Agents_Through_Environment_Interaction_in_the_Wild.pdf",
+      "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+      "sha256": "6e203ccd2b00202ec6abb808c8e71f2b440af731c1922099beeacf9936e24fa7",
+      "urls": [
+        "https://arxiv.org/abs/2410.02907"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2410.02907v2",
+      "original_filename": "2410.02907v2.pdf",
+      "pages": 20,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_what_Matters_Construct_Validity_in_Large_Language_Model_Benchmarks.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Measuring_what_Matters_Construct_Validity_in_Large_Language_Model_Benchmarks.pdf",
+      "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+      "sha256": "955941e3f27f584eb37f755290ffd6bf9c9db8efd0bd53a5d515c938addc9ced",
+      "urls": [
+        "https://arxiv.org/abs/2511.04703"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2511.04703v1",
+      "original_filename": "2511.04703v1.pdf",
+      "pages": 29,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/TheAgentCompany_Benchmarking_LLM_Agents_on_Consequential_Real_World_Tasks.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/TheAgentCompany_Benchmarking_LLM_Agents_on_Consequential_Real_World_Tasks.pdf",
+      "title": "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+      "sha256": "9574c7c5d4f1592dd1a0c9615cb3c2f8bd130f18b2c2cde4d0bbace4e80ef620",
+      "urls": [
+        "https://arxiv.org/abs/2412.14161"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2412.14161v3",
+      "original_filename": "2412.14161v3.pdf",
+      "pages": 24,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Gym-Anything_Turn_Any_Software_into_an_Agent_Environment.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Gym-Anything_Turn_Any_Software_into_an_Agent_Environment.pdf",
+      "title": "Gym-Anything: Turn Any Software into an Agent Environment",
+      "sha256": "720c27b9c42d5059557f586753a6b029c77d45c87660e93e11eb3ea563167868",
+      "urls": [
+        "https://arxiv.org/abs/2604.06126",
+        "https://arxiv.org/abs/2604.06126v2"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2604.06126v2",
+      "original_filename": "2604.06126v2.pdf",
+      "pages": 75,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "sha256": "f9731b92bc3d29a2ea7b5f9cb46b48540c76bc3f84a57e0c48fc37ea73107f95",
+      "urls": [
+        "https://arxiv.org/abs/2307.13854"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2307.13854v4",
+      "original_filename": "WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+      "pages": 22,
+      "reused_from": "courses/11-768/7.ComputerUseAgents/readings/WebArena_A_Realistic_Web_Environment_for_Building_Autonomous_Agents.pdf",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Terminal-Bench_Benchmarking_Agents_on_Hard_Realistic_Tasks_in_Command_Line_Interfaces.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Terminal-Bench_Benchmarking_Agents_on_Hard_Realistic_Tasks_in_Command_Line_Interfaces.pdf",
+      "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+      "sha256": "4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+      "urls": [
+        "https://arxiv.org/abs/2601.11868"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2601.11868v1",
+      "original_filename": "2601.11868v1.pdf",
+      "pages": 84,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "sha256": "f7e8e1df64129742b8199a21a042734519a823a1dafd6f48f8f3ddcfb48ee296",
+      "urls": [
+        "https://arxiv.org/abs/2310.06770"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2310.06770v3",
+      "original_filename": "2310.06770v3.pdf",
+      "pages": 52,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+      "title": "DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research",
+      "sha256": "2b8b2a83424b8f482c9710852a87e207ea99dfe0cb902a1f30cc16cd2af13824",
+      "urls": [
+        "https://arxiv.org/abs/2511.19399"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2511.19399v3",
+      "original_filename": "DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+      "pages": 56,
+      "reused_from": "courses/11-768/10.DeepResearchAgents/readings/DR_Tulu_Reinforcement_Learning_with_Evolving_Rubrics_for_Deep_Research.pdf",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Self-Preference_Bias_in_Rubric-Based_Evaluation_of_Large_Language_Models.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Self-Preference_Bias_in_Rubric-Based_Evaluation_of_Large_Language_Models.pdf",
+      "title": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models",
+      "sha256": "677edce3aa4e6de900358fbf46c2c899050df87b2e48b43a770b514f9d1a5371",
+      "urls": [
+        "https://arxiv.org/abs/2604.06996"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2604.06996v3",
+      "original_filename": "2604.06996v3.pdf",
+      "pages": 27,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+      "sha256": "66868036d5b4e988a8a899fa889d3666751d04d74243e15ba74d3bd399c8ceb3",
+      "urls": [
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "OpenAI，2026-02-23",
+      "original_filename": "Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "reused_from": "courses/11-768/11.AdvancedRLAlgorithms/references/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/LiveCodeBench_Holistic_and_Contamination_Free_Evaluation_of_Large_Language_Models_for_Code.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/LiveCodeBench_Holistic_and_Contamination_Free_Evaluation_of_Large_Language_Models_for_Code.pdf",
+      "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+      "sha256": "a9bd3f7b96ac846ac53506e7b58197d9213919f18f402a27910dcf9fc948b427",
+      "urls": [
+        "https://arxiv.org/abs/2403.07974"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2403.07974v2",
+      "original_filename": "LiveCodeBench_Holistic_and_Contamination_Free_Evaluation_of_Large_Language_Models_for_Code.pdf",
+      "pages": 46,
+      "reused_from": "courses/11-768/22.GuestLecture20261119/references/LiveCodeBench_Holistic_and_Contamination_Free_Evaluation_of_Large_Language_Models_for_Code.pdf",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CowPilot_A_Framework_for_Autonomous_and_Human-Agent_Collaborative_Web_Navigation.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/CowPilot_A_Framework_for_Autonomous_and_Human-Agent_Collaborative_Web_Navigation.pdf",
+      "title": "CowPilot: A Framework for Autonomous and Human-Agent Collaborative Web Navigation",
+      "sha256": "670a9ee9c1982c60fc9a34da1a7b71ea39e4cb731396b975d709f4f6f1f58a28",
+      "urls": [
+        "https://arxiv.org/abs/2501.16609"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2501.16609v4",
+      "original_filename": "2501.16609v4.pdf",
+      "pages": 10,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Modeling_Distinct_Human_Interaction_in_Web_Agents.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Modeling_Distinct_Human_Interaction_in_Web_Agents.pdf",
+      "title": "Modeling Distinct Human Interaction in Web Agents",
+      "sha256": "f6ab73dbcf0972d3963302eeabaa959eb62767fed4d7857dea3d73b06ddc49cd",
+      "urls": [
+        "https://arxiv.org/abs/2602.17588"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2602.17588v4",
+      "original_filename": "2602.17588v4.pdf",
+      "pages": 23,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/On_the_Navier_Stokes_Millennium_Prize_Problem.html",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/On_the_Navier_Stokes_Millennium_Prize_Problem.html",
+      "title": "On the Navier–Stokes Millennium Prize Problem",
+      "sha256": "b85ec28def9a23789c04cb5b01616c01e39e50dbd239f1c3e00708da596e9a30",
+      "urls": [
+        "https://openai.com/index/navier-stokes-solution/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "OpenAI，2026-09-08",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Into_the_Unknown_Benchmarking_AI_agents_on_open_scientific_research_problems.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Into_the_Unknown_Benchmarking_AI_agents_on_open_scientific_research_problems.pdf",
+      "title": "Into the Unknown: Benchmarking AI agents on open scientific research problems",
+      "sha256": "69baf9bc753f5f57de496d45a74faee9f3afaee13df50e7b8228db1a9aa769fb",
+      "urls": [
+        "https://arxiv.org/abs/2610.19159"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2610.19159v1",
+      "original_filename": "2610.19159v1.pdf",
+      "pages": 163,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenAgentSafety_A_Comprehensive_Framework_for_Evaluating_Real-World_AI_Agent_Safety.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/OpenAgentSafety_A_Comprehensive_Framework_for_Evaluating_Real-World_AI_Agent_Safety.pdf",
+      "title": "OpenAgentSafety: A Comprehensive Framework for Evaluating Real-World AI Agent Safety",
+      "sha256": "8036bbdb56f8ef225d928e44c4448be5c71e8663ddb48169115a98e6056e0ee5",
+      "urls": [
+        "https://arxiv.org/abs/2507.06134"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2507.06134v2",
+      "original_filename": "OpenAgentSafety_A_Comprehensive_Framework_for_Evaluating_Real-World_AI_Agent_Safety.pdf",
+      "pages": 26,
+      "reused_from": "courses/11-768/13.AgentSafety/references/OpenAgentSafety_A_Comprehensive_Framework_for_Evaluating_Real-World_AI_Agent_Safety.pdf",
+      "reused_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/When_Benign_Inputs_Lead_to_Severe_Harms_Eliciting_Unsafe_Unintended_Behaviors_of_Computer-Use_Agents.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/When_Benign_Inputs_Lead_to_Severe_Harms_Eliciting_Unsafe_Unintended_Behaviors_of_Computer-Use_Agents.pdf",
+      "title": "When Benign Inputs Lead to Severe Harms: Eliciting Unsafe Unintended Behaviors of Computer-Use Agents",
+      "sha256": "b4178cf1b74dcb71ed3777cb0cd6ea3b4bbd76f3b054a0ecb7a876ac80db60b2",
+      "urls": [
+        "https://arxiv.org/abs/2602.08235"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2602.08235v2",
+      "original_filename": "2602.08235v2.pdf",
+      "pages": 84,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Are_We_Automating_the_Joy_Out_of_Work_Designing_AI_to_Augment_Work_Not_Meaning.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Are_We_Automating_the_Joy_Out_of_Work_Designing_AI_to_Augment_Work_Not_Meaning.pdf",
+      "title": "Are We Automating the Joy Out of Work? Designing AI to Augment Work, Not Meaning",
+      "sha256": "1796326eb21fabbe518a5d921f2b9d85ac161c32bdcd546367fee3437100a8d1",
+      "urls": [
+        "https://arxiv.org/abs/2603.14963"
+      ],
+      "title_basis": "PDF title page",
+      "version": "2603.14963v1",
+      "original_filename": "2603.14963v1.pdf",
+      "pages": 46,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Automation_and_New_Tasks_How_Technology_Displaces_and_Reinstates_Labor.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Automation_and_New_Tasks_How_Technology_Displaces_and_Reinstates_Labor.pdf",
+      "title": "Automation and New Tasks: How Technology Displaces and Reinstates Labor",
+      "sha256": "7757f77583c186dbbd0945e81e286fbb3ec35ed4e633ce65b2bb22f9f1bec490",
+      "urls": [
+        "https://www.nber.org/papers/w25684"
+      ],
+      "title_basis": "PDF title page",
+      "version": "NBER Working Paper 25684，2019 年 3 月",
+      "original_filename": "52578-w25684.pdf",
+      "pages": 67,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Finite_Time_Blowup_for_Navier_Stokes.pdf",
+      "path": "courses/11-768/16.AgentsAndTheFutureOfWork/references/Finite_Time_Blowup_for_Navier_Stokes.pdf",
+      "title": "Finite Time Blowup for Navier–Stokes",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "urls": [
+        "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+      ],
+      "title_basis": "PDF title page",
+      "version": "OpenAI，2026-12-12 所取版本",
+      "original_filename": "navier-stokes.pdf",
+      "pages": 166,
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/11-768/17.ObservabilityAndMonitoring/readings/Securing_our_frontier_model_training_environment.html",
+      "path": "courses/11-768/17.ObservabilityAndMonitoring/readings/Securing_our_frontier_model_training_environment.html",
+      "title": "Securing our frontier model training environment",
+      "sha256": "c0b8989aa247b56df03a2d21cd85e993809f7a7607d1ef8b93cbd0a61df9bb10",
+      "urls": [
+        "https://openai.com/index/securing-our-frontier-model-training-environment/"
+      ],
+      "title_basis": "Article heading or page title",
+      "version": "2026-10-23",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/readings/Research_acceleration_The_view_inside_OpenAI.html",
+      "path": "courses/2680/3.AgentsUseII.100xEngineerWithMultiAgents/readings/Research_acceleration_The_view_inside_OpenAI.html",
+      "title": "Research acceleration: The view inside OpenAI",
+      "sha256": "8e543e6895a1a61f5578feca422fc24754f08ebc1d085c9335f48c4b3af41c10",
+      "urls": [
+        "https://openai.com/index/research-acceleration-view-inside-openai/"
+      ],
+      "title_basis": "Title checked against the H1 of the complete OpenAI article.",
+      "version": "OpenAI, 2026-09-06",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/2680/readings/web/Research_acceleration_The_view_inside_OpenAI.html",
+      "path": "courses/2680/readings/web/Research_acceleration_The_view_inside_OpenAI.html",
+      "title": "Research acceleration: The view inside OpenAI",
+      "sha256": "8e543e6895a1a61f5578feca422fc24754f08ebc1d085c9335f48c4b3af41c10",
+      "urls": [
+        "https://openai.com/index/research-acceleration-view-inside-openai/"
+      ],
+      "title_basis": "Title checked against the H1 of the complete OpenAI article.",
+      "version": "OpenAI, 2026-09-06",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "path": "courses/2680/7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+      "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
+      "urls": [
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      ],
+      "title_basis": "Title checked against the H1 of the complete OpenAI article.",
+      "version": "OpenAI, 2026-02-23",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/2680/readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "path": "courses/2680/readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html",
+      "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+      "sha256": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
+      "urls": [
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified",
+        "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      ],
+      "title_basis": "Title checked against the H1 of the complete OpenAI article.",
+      "version": "OpenAI, 2026-02-23",
+      "acquired_at": "2026-12-12"
+    },
+    {
+      "old_path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+      "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+      "title": "Learned Prefix Caching for Efficient LLM Inference",
+      "sha256": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
+      "urls": [
+        "https://openreview.net/forum?id=Vj48eXaQDM",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf"
+      ],
+      "title_basis": "PDF title and authors checked on page 1 of the official NeurIPS proceedings.",
+      "version": "NeurIPS 2025, proceedings, DOI 10.52202/085713-1526",
+      "acquired_at": "2026-12-12",
+      "original_filename": "414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf",
+      "pages": 23
+    },
+    {
+      "old_path": "courses/2680/readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+      "path": "courses/2680/readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf",
+      "title": "Learned Prefix Caching for Efficient LLM Inference",
+      "sha256": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
+      "urls": [
+        "https://openreview.net/forum?id=Vj48eXaQDM",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf"
+      ],
+      "title_basis": "PDF title and authors checked on page 1 of the official NeurIPS proceedings.",
+      "version": "NeurIPS 2025, proceedings, DOI 10.52202/085713-1526",
+      "acquired_at": "2026-12-12",
+      "original_filename": "414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf",
+      "pages": 23
+    },
+    {
+      "old_path": "courses/329z/9.Optimization/references/Qwen3_Technical_Report.pdf",
+      "path": "courses/329z/9.Optimization/references/Qwen3_Technical_Report.pdf",
+      "title": "Qwen3 Technical Report",
+      "sha256": "84a5e2b1fa04bb774bf12ae606d1e6d9dd2147ed2ebe78a4cfeb91ba380ffdd5",
+      "urls": [
+        "https://arxiv.org/abs/2505.09388v1",
+        "https://arxiv.org/pdf/2505.09388"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "arXiv:2505.09388v1",
+      "acquired_at": "2026-12-12",
+      "original_filename": "2505.09388.pdf",
+      "pages": 35
+    },
+    {
+      "old_path": "courses/329z/12.DataSelectionQuality/references/CodeMidas_Scaling_Agentic_Coding_RL_Environments_from_Code_Itself.pdf",
+      "path": "courses/329z/12.DataSelectionQuality/references/CodeMidas_Scaling_Agentic_Coding_RL_Environments_from_Code_Itself.pdf",
+      "title": "CodeMidas: Scaling Agentic Coding RL Environments from Code Itself",
+      "sha256": "4410d814a207002f58c8f2c1073121c2c292f8659ca09a8020bceeedc50e91ba",
+      "urls": [
+        "https://arxiv.org/abs/2609.22068v1",
+        "https://arxiv.org/pdf/2609.22068v1"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "arXiv:2609.22068v1",
+      "acquired_at": "2026-12-12",
+      "original_filename": "2609.22068v1.pdf",
+      "pages": 15
+    },
+    {
+      "old_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf",
+      "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf",
+      "title": "Autonomous Evaluation and Refinement of Digital Agents",
+      "sha256": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d",
+      "urls": [
+        "https://nlp.cs.berkeley.edu/pubs/Pan-Zhang-Tomlin-Zhou-Levine-Suhr_2024_Autonomous_paper.pdf"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "COLM 2024, author-hosted conference paper",
+      "acquired_at": "2026-12-12",
+      "original_filename": "Pan-Zhang-Tomlin-Zhou-Levine-Suhr_2024_Autonomous_paper.pdf",
+      "pages": 35
+    },
+    {
+      "old_path": "courses/329z/18.CodingSoftwareAgents/references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf",
+      "path": "courses/329z/18.CodingSoftwareAgents/references/SWE-Search_Enhancing_Software_Agents_with_Monte_Carlo_Tree_Search_and_Iterative_Refinement.pdf",
+      "title": "SWE-Search: Enhancing Software Agents with Monte Carlo Tree Search and Iterative Refinement",
+      "sha256": "9a4946f6d431c33a1e21211a5ade4ef3638c78be1e22e683bb1736f5970d68cb",
+      "urls": [
+        "https://proceedings.iclr.cc/paper_files/paper/2025/file/a1e6783e4d739196cad3336f12d402bf-Paper-Conference.pdf"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "ICLR 2025, proceedings",
+      "acquired_at": "2026-12-12",
+      "original_filename": "a1e6783e4d739196cad3336f12d402bf-Paper-Conference.pdf",
+      "pages": 31
+    },
+    {
+      "old_path": "courses/329z/11.WhatDataDoAgentsNeed/references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf",
+      "path": "courses/329z/11.WhatDataDoAgentsNeed/references/The_SWE-Bench_Illusion_When_State-of-the-Art_LLMs_Remember_Instead_of_Reason.pdf",
+      "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+      "sha256": "9316b486df6019393c6e2a566a773acf82799d0135e7621dd1b9ca3d6252936c",
+      "urls": [
+        "https://arxiv.org/abs/2506.12286v4",
+        "https://arxiv.org/pdf/2506.12286"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "arXiv:2506.12286v4",
+      "acquired_at": "2026-12-12",
+      "original_filename": "2506.12286.pdf",
+      "pages": 11
     }
   ],
-  "last_updated": "2026-11-26"
+  "last_updated": "2026-12-12"
 }

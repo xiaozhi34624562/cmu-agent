@@ -55,8 +55,9 @@
 - [Modal sandbox networking and security](references/014_Modal_sandbox_networking_and_security.html)
   - Source: https://modal.com/docs/guide/sandbox-networking
 
-- OpenShell architecture (pinned revision; not downloaded after repeated connection resets)
+- [OpenShell — Architecture](references/OpenShell/docs/about/architecture.mdx)
   - Source: https://github.com/NVIDIA/OpenShell/blob/ec49209da25be39840742df29b64ec694d159c2f/docs/about/architecture.mdx
+  - [讲义第 21 页](lecture-13-agent-safety.pdf#page=21)和[第 29 页](lecture-13-agent-safety.pdf#page=29)均指向这份固定版本。已保存 MDX 原文，配图见上游页面。[来源与校验值](REFERENCES.json)
 
 - [Modal sandboxes](references/016_Modal_sandboxes.html)
   - Source: https://modal.com/docs/guide/sandboxes
