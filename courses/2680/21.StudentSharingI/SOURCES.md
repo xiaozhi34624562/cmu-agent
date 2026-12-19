@@ -4,7 +4,7 @@
 
 ## Slides
 
-- No slides linked on the course website as of 2026-12-12.
+- No slides linked on the course website as of 2026-12-19.
 
 ## Readings
 

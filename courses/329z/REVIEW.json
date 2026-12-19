@@ -1,9 +1,9 @@
 {
   "course": "329z",
-  "review_date": "2026-12-12",
+  "review_date": "2026-12-19",
   "current_review_standard_version": "2026-12-03",
   "standard": "以主讲义问题链组织完整中文教学，串联指定阅读与辅助参考；主讲义全文阅读，实际PDF页序，高风险数字/公式/版本复核；最终全文复读，逐篇绑定原文和最终笔记SHA-256。",
-  "scope": "17 篇完整讲解、2 篇录像导读。第 1、2、6、9、11、12、15、18 课补充关键机制、原图和实验条件后，复读各篇全文并重点回查改动涉及的讲义与原文。逐篇的 content_review_sha256 记录主讲义全文审核版本，本次复核范围和最终讲解哈希见 latest_update_review。其余课保留各自的内容审核范围与时间。",
+  "scope": "17 篇完整讲解、2 篇录像导读。第 15 课已依据 ICLR 2026 正式版补入 AutoLibra、AutoMetrics 的机制和实验证据。各篇 content_review_sha256 对应整篇内容审核，latest_update_review 记录最近的变更范围和复核结论，其余课保持各自的审核版本。",
   "documents": [
     {
       "note": "courses/329z/1.IntroductionWhatAreAgenticSystems/notes.zh-CN.md",
@@ -1801,14 +1801,14 @@
       "note": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/notes.zh-CN.md",
       "lesson": 15,
       "status": "passed",
-      "final_sha256": "0622964b14f0003f10d12cc8761852d940772f3e0b9fc06ca476f413b32316df",
-      "content_review_sha256": "ebf25e44291639ba3193cb67f6f4f30cc47b5da76aaf30b1b0cc61fc0364531b",
-      "review_standard_version": "2026-11-30",
-      "reviewed_at": "2026-12-02T20:42:30+08:00",
+      "final_sha256": "6a1a10c14aa9a9f5df83d8f352f446b6172b507851d70f3b6e1b2f11d6118ee8",
+      "content_review_sha256": "6a1a10c14aa9a9f5df83d8f352f446b6172b507851d70f3b6e1b2f11d6118ee8",
+      "review_standard_version": "2026-12-03",
+      "reviewed_at": "2026-12-19T19:48:35+08:00",
       "coverage": [
         "主讲义 pp.2–23 的验证边界、错判和三类评分器对应正文 §§1–2。",
         "pp.24–68 从文本、偏好到环境与轨迹的模型评分，对应 §§3.1–3.3，注明各自的人类或 oracle 对照。",
-        "pp.69–82 的位置、长度偏差和小样本校准对应 §4。位置实验回查 ACL 论文。",
+        "pp.69–82 的位置、长度偏差和校准对应 §4。§4.1 核对 AutoMetrics 预印本及会议版表 2 的相对增幅、数据量与航空客服优化，§4.2 沿 AutoLibra 图 1、3 解释反馈匹配和正反例消融。",
         "pp.83–88 的 pass@k、pass^k 和试验条件对应 §5，指定阅读的八步路线对应 §6；采购案例、自测与实验边界已复读。"
       ],
       "sources_read": [
@@ -1833,8 +1833,10 @@
             74,
             76,
             77,
+            79,
             80,
             81,
+            82,
             85,
             86,
             87
@@ -1853,7 +1855,7 @@
         },
         {
           "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoMetrics_Approximate_Human_Judgements_with_Automatically_Generated_Evaluators.pdf",
-          "scope": "2512.17267v1 §§3–4；Fig. 2、Table 2、CoGym 差异及 τ-Bench 代理奖励。",
+          "scope": "2512.17267v1 §§3–5，图 2、表 2 的 EvalGen 与 CoGym，τ-Airline 代理奖励。",
           "sha256": "5ec16b2c6c6f99a31f8d316a84f2d72942861ab2397c8c3b82352c680d92d9e6"
         },
         {
@@ -1870,6 +1872,32 @@
           "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf",
           "scope": "§§4.2–4.3，Tables 1–3 的人工/自动成功率与 GPT-4V 和人工一致性。",
           "sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb"
+        },
+        {
+          "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf",
+          "scope": "COLM 2024 版，第 3–4、6–9、20 页，§§3–4.2、表 1–2、图 2–3 与图 8。",
+          "sha256": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d"
+        },
+        {
+          "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+          "scope": "ICLR 2026，第 3–4、6、8–9 页，复查回归、表 2、图 4 和 §5 的任务划分、试验次数、显著性比较对象。",
+          "sha256": "33271305a76b4b6125632c91215737b0b61dc7cf7825eea4c000172035f57c04",
+          "visually_checked_pdf_pages": [
+            1,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+          "scope": "ICLR 2026，第 1–6 页，图 1、图 3、§§2–3 的归纳流程、覆盖率、冗余率定义、筛选规则与消融。",
+          "sha256": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776",
+          "visually_checked_pdf_pages": [
+            1,
+            3,
+            6
+          ]
         }
       ],
       "source_sha256": {
@@ -1880,46 +1908,81 @@
         "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf": "584079f8651492bceb2bb86fdf8ae9f3cb36633833eb7b3551761ac099a620cc",
         "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Large_Language_Models_are_not_Fair_Evaluators.pdf": "e8b5a03e77b5661eae920959691613f0ef53e08d8ff0c20301c26b60b7256eae",
         "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/WebVoyager_Building_an_End-to-End_Web_Agent_with_Large_Multimodal_Models.pdf": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
-        "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d"
+        "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d",
+        "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf": "33271305a76b4b6125632c91215737b0b61dc7cf7825eea4c000172035f57c04",
+        "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776"
       },
       "source_binding_scope": "绑定本次实际核查并引用的本地原文。",
-      "reread_result": "第一轮逐段反查讲义、论文数字与归因，修正 AutoMetrics 结果表号及结果口径，核对 WebVoyager 三张表的不同条件。第二轮通读后改写评分流水、偏差校准和自测以减少行话，复读修改段落。Python 确定性算术复核 p.87 的 5/6、1/6 与自测的 9/10。",
+      "reread_result": "修订后全文复读，核对第 4 节与第 1–3 节的采购例、自测与来源。用 Python 复算 EvalGen 两组均值的相对变化、WebArena 相对改善、iOS 任务完成率与 pass@k、pass^k 示例。将航空客服案例改引 §5，明确表 2 的均值与论文百分比的边界。",
       "remaining_issues": [
-        "OpenReview 的 AutoLibra 指定入口仍未取得正文，使用本地作者预印本。讲义 pp.72–74 的重复文字与 p.86 的指标名误写按图表与对应公式解释。"
+        "AutoMetrics 会议版和预印本表 2 所述 33.4% 无法从表内同组均值直接复算，已并列原表和重算口径。",
+        "AutoLibra 图 1 左下角沿用手机示例文字，按右下角食谱两项反馈解释匹配。讲义 pp.72–74 的重复文字与 p.86 的指标名误写按图表和公式解释。"
       ],
       "limitations": [
         "未运行模型/API/GPU、原论文实验或有外部产物的工作流。已核查的范围以列出的原文页、图表和章节为准。"
       ],
       "latest_update_review": {
-        "date": "2026-12-12T09:28:38+08:00",
+        "date": "2026-12-19T19:48:35+08:00",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "c0e12521a87059d6844fccd30ebaf5eea757ec544c799754b34f6d47bdc87c29",
-        "sha256": "0622964b14f0003f10d12cc8761852d940772f3e0b9fc06ca476f413b32316df",
-        "coverage": "§3.2、§3.3、自测 5 复核 Pearson 相关、截图误读、轨迹与逐步判断、评委准确率和不同方式改进策略的分母。",
+        "previous_sha256": "0622964b14f0003f10d12cc8761852d940772f3e0b9fc06ca476f413b32316df",
+        "sha256": "6a1a10c14aa9a9f5df83d8f352f446b6172b507851d70f3b6e1b2f11d6118ee8",
+        "coverage": "复读整篇讲解，重点回查讲义第 79–82 页、§4.1–4.2 与自测第 6 题。",
         "sources_read": [
           {
             "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
-            "scope": "复核讲义实际 PDF 第 51、61、62、63 页的原图及条件。",
+            "scope": "通读讲义第 1–88 页可提取文本，重点回看第 79–82 页的流程、表格与百分比。",
             "sha256": "545ac41688dbea919ca471c93ba3dbf89ee71f85fcfd19d0a4ad65fc073f950e",
             "visually_checked_pdf_pages": [
-              51,
-              61,
-              62,
-              63
+              79,
+              80,
+              81,
+              82
             ]
           },
           {
-            "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/Autonomous_Evaluation_and_Refinement_of_Digital_Agents.pdf",
-            "scope": "COLM 2024 版，第 3–4、6–9、20 页，§§3–4.2、表 1–2、图 2–3 与图 8。",
-            "sha256": "de525b57aa0b3382e45a6ecd9aced4f484b5155bc97d46868e3cd251a58de64d"
+            "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoMetrics_Approximate_Human_Judgements_with_Automatically_Generated_Evaluators.pdf",
+            "scope": "§4.3 表 2 的两组 EvalGen 结果及 §5 使用的可验证奖励。",
+            "sha256": "5ec16b2c6c6f99a31f8d316a84f2d72942861ab2397c8c3b82352c680d92d9e6",
+            "visually_checked_pdf_pages": [
+              6
+            ]
+          },
+          {
+            "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+            "scope": "ICLR 2026，第 3–4、6、8–9 页，复查回归、表 2、图 4 和 §5 的任务划分、试验次数、显著性比较对象。",
+            "sha256": "33271305a76b4b6125632c91215737b0b61dc7cf7825eea4c000172035f57c04",
+            "visually_checked_pdf_pages": [
+              1,
+              6,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+            "scope": "ICLR 2026，第 1–6 页，图 1、图 3、§§2–3 的归纳流程、覆盖率、冗余率定义、筛选规则与消融。",
+            "sha256": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776",
+            "visually_checked_pdf_pages": [
+              1,
+              3,
+              6
+            ]
+          },
+          {
+            "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+            "scope": "核对 arXiv 2505.02820v3 的封面、版本和 67 页页数。",
+            "sha256": "584079f8651492bceb2bb86fdf8ae9f3cb36633833eb7b3551761ac099a620cc"
           }
         ],
-        "reread_result": "完成修订后两遍全文复读，检查前后文、示例、图注、适用边界与自测。复查 74.4%–92.9% 涵盖的三种方案与另列的 QWen 基线，复算 WebArena 相对改善和 iOS 任务数。未发现尚需修改的问题。",
-        "remaining_issues": [],
+        "reread_result": "修订后全文复读，核对第 4 节与第 1–3 节的采购例、自测与来源。用 Python 复算 EvalGen 两组均值的相对变化、WebArena 相对改善、iOS 任务完成率与 pass@k、pass^k 示例。将航空客服案例改引 §5，明确表 2 的均值与论文百分比的边界。",
+        "remaining_issues": [
+          "AutoMetrics 会议版和预印本表 2 所述 33.4% 无法从表内同组均值直接复算，已并列原表和重算口径。",
+          "AutoLibra 图 1 左下角沿用手机示例文字，按右下角食谱两项反馈解释匹配。讲义 pp.72–74 的重复文字与 p.86 的指标名误写按图表和公式解释。"
+        ],
         "figure_review": {
-          "date": "2026-12-12T09:28:38+08:00",
-          "scope": "清单保留现有图片的绑定。本次逐张查看新增图的裁剪、坐标轴、图例与标注，复核图注指向的实际页码。",
-          "previous_sha256": "c0e12521a87059d6844fccd30ebaf5eea757ec544c799754b34f6d47bdc87c29",
+          "date": "2026-12-19T19:48:35+08:00",
+          "scope": "保留既有讲义与论文图绑定。已检查新增三张图的裁剪、箭头、颜色、标签、轴、单位与对应原文实际页码。",
+          "previous_sha256": "0622964b14f0003f10d12cc8761852d940772f3e0b9fc06ca476f413b32316df",
           "figures": [
             {
               "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/figures/lecture-15-p028-g-eval-scoring.png",
@@ -1986,11 +2049,29 @@
               "source_pdf": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/slides/lecture15.pdf",
               "pdf_page": 63,
               "sha256": "d644fb5df048c3dd39c76285851f88595e68f1ac25bd0cf9f5802844e5d03642"
+            },
+            {
+              "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/figures/paper-p006-autometrics-tau.png",
+              "source_pdf": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+              "pdf_page": 6,
+              "sha256": "2f4c63fda8b6f46333b1fc58cb3d16908a2c8f8075a07ee7b9c97a81b7e6199d"
+            },
+            {
+              "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/figures/paper-p003-autolibra-metrics.png",
+              "source_pdf": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+              "pdf_page": 3,
+              "sha256": "0068c7bbb6af76298687b8119d0b06b27631bbea137918bf8b2ab613043e29e2"
+            },
+            {
+              "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/figures/paper-p006-autolibra-coverage.png",
+              "source_pdf": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+              "pdf_page": 6,
+              "sha256": "e42fe0109ff262ba5d4a7e7853ac06bdd3d2fc0fdf2385dac3b7e88a63b20c69"
             }
           ]
         },
         "limitations": [
-          "两遍全文复读覆盖最终讲解。原文回查限于本次增补涉及的章节及图表，未调用模型、GPU 或 API，未复现实验。"
+          "复核范围见各原文条目，未调用模型、API 或 GPU，未重现论文训练与评测。"
         ]
       }
     },
@@ -2710,10 +2791,13 @@
   ],
   "original_sources": {
     "courses/329z/site/index.html": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
-    "courses/329z/site/logistics.html": "33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224",
-    "courses/329z/site/project.html": "2b6d48a1f20829245886ee23cf5d7b2b513423f8c0b7dd27dc9c7617414b06d1",
+    "courses/329z/versions/33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224/site/logistics.html": "33626168e06a4ec8fd5439929100eab0df2bfbd37771746a5e508d33eee7d224",
+    "courses/329z/site/logistics.html": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
+    "courses/329z/versions/2b6d48a1f20829245886ee23cf5d7b2b513423f8c0b7dd27dc9c7617414b06d1/site/project.html": "2b6d48a1f20829245886ee23cf5d7b2b513423f8c0b7dd27dc9c7617414b06d1",
+    "courses/329z/site/project.html": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
     "courses/329z/site/static/images/stanford.png": "8fb3bbe22aeeef9f14ac65db6d5cb23649f7abf8cd6e2f45c2c57657a0cb739e",
-    "courses/329z/site/static/css/main.css": "59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19",
+    "courses/329z/versions/59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19/site/static/css/main.css": "59e1b8897391daa0b1c2cb622a44bf75ea28430e7bb12ae3ca0645d430a83c19",
+    "courses/329z/site/static/css/main.css": "6e0a034a3c6b629035f85ed0f77127b8f0da4cd6ca644537d3085e0b693c2533",
     "courses/329z/site/static/images/Stanford-NLP-stack.jpg": "96cb0eeffe56620e0ff50d83323225b1693ddf1e2212d0bcc39450d86dd686b1",
     "courses/329z/site/static/images/stanfordlogo.jpg": "4b6fcea8175e9a62219456c3ee674175a6db43f3890730bcda86ef0f10b07997",
     "courses/329z/site/static/images/diyiy.jpg": "50c70f6600cd222e1bcb00b7d78b8b963ce2e76c1f943bb2733b96f1cf256fa0",
@@ -2793,7 +2877,8 @@
     "courses/329z/readings/papers/Creating_General_User_Models_from_Computer_Use.pdf": "a07b815f76c3e82cc3179484b66e9f6234cfc1d23b65c0e26e9a77c59c313ce7",
     "courses/329z/readings/papers/Learning_Next_Action_Predictors_from_Human-Computer_Interaction.pdf": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b",
     "courses/329z/versions/913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a/site/index.html": "913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a",
-    "courses/329z/site/slides/lecture19.pdf": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f"
+    "courses/329z/site/slides/lecture19.pdf": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f",
+    "courses/329z/readings/papers/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776"
   },
   "video_guides": [
     {

@@ -5,6 +5,7 @@
 - 官网课表题目：**Search 1: Reranking and Critic Models**；PDF 封面题目：**Search over Trajectories**。
 - 材料同步日期：2026-11-13（Asia/Shanghai）。
 - [当前官方课表](https://www.cmu-agents.com/#/schedule) · [本次课表原件](../../syllabus-snapshots/2026-11-13/cmu/schedule.json) · [完整本地课表](../COURSE_SCHEDULE.md)。
+- [课程录像 · 20. Reranking and Critic Models](https://www.youtube.com/watch?v=0ju3yJP47JM) · Daniel Fried。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## 主讲义与中文讲解状态
 

@@ -279,6 +279,9 @@ def organize_lessons() -> None:
                         lines.append(f"  - [正文来源]({source_url})")
                 else:
                     lines += [f"- {title} — [online source]({url})", f"  - Source: {url}"]
+                    preprint = reading_titles().get(url, {}).get("author_preprint_path")
+                    if preprint and (ROOT / preprint).is_file():
+                        lines.append(f"  - {markdown_link('作者预印本', ROOT / preprint, folder)}，会议版正文仍未取得。")
         else:
             lines.append("- None listed for this meeting.")
         retained = []
@@ -373,6 +376,12 @@ def organize_assignments() -> None:
         lines = [f"# Assignment {number}", "", "## Instructions", "",
                  f"- {markdown_link('Official assignment page', source, folder)}",
                  f"  - Source: {BASE}{site_path}"]
+        if number == 3:
+            if BeautifulSoup(source.read_bytes(), "html.parser").find(id="rules"):
+                lines.append("- [Leaderboard rules](../../site/assignments/assignment3.html#rules)")
+            note = ROOT / "8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md"
+            if note.is_file():
+                lines.append(f"- [作业讲解 · 评测、计费与跨题记忆]({os.path.relpath(note, folder)}#ch17)")
         code = ROOT / "assignments/course-repo" / f"assignment{number}"
         archive = ROOT / "site/assignments" / f"assignment{number}.tar.gz"
         if archive.exists():

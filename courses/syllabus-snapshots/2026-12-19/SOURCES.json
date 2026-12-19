@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "path": "../2026-11-26/cmu/index.html",
+      "url": "https://www.cmu-agents.com/",
+      "status": "unchanged",
+      "sha256": "478b2d00d9c53b5d0a8e06ee5f4b1f744d5e0458750269eb52700376e39509ae",
+      "bytes": 688
+    },
+    {
+      "path": "../2026-11-26/cmu/app.js",
+      "url": "https://www.cmu-agents.com/assets/index-BJ2mTrgs.js",
+      "status": "unchanged",
+      "sha256": "01c6c9ebd7946093762ca2832924ed6e430901a7d4c6f3c90e819f57b4384312",
+      "bytes": 237365
+    },
+    {
+      "path": "cmu/recordings.json",
+      "url": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM",
+      "status": "extracted",
+      "retrieved_at": "2026-12-19",
+      "note": "本地提取的 21 段课程录像元数据。校验值对应 JSON 文件。",
+      "sha256": "80ef3b471506c880d30885b3588cf2eeaba82990464107a3c696e81fc1dc2f4a",
+      "bytes": 9842
+    },
+    {
+      "path": "harvard/index.html",
+      "url": "https://cs2680.com/",
+      "status": "saved",
+      "sha256": "1909ce0836d5ddc409931ebc6276f72bba36d09162afa228cf707f7bd315ae23",
+      "bytes": 37933,
+      "retrieved_at": "2026-12-19",
+      "note": "与 12 月 12 日相比，仅 Contact 行的邮箱编码不同。"
+    },
+    {
+      "path": "harvard/assignment3.html",
+      "url": "https://cs2680.com/assignments/assignment3.html",
+      "status": "saved",
+      "retrieved_at": "2026-12-19",
+      "note": "较 12 月 12 日的站内镜像增加了 Rules 一节。",
+      "sha256": "e9813946c574755fe7cf4545e622954c244e56490f56a15e23ff171b550890d9",
+      "bytes": 38829
+    },
+    {
+      "path": "../2026-12-02/mit/schedule.html",
+      "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
+      "status": "unchanged",
+      "sha256": "c615b74d46dd3f4700fcd116e0e34d0cfb442b170cca3be3c2edbec80e68609f",
+      "bytes": 26074
+    },
+    {
+      "path": "../2026-11-20/mit/syllabus.txt",
+      "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=txt",
+      "status": "unchanged",
+      "sha256": "3083c73b3203a5c31d966b2ea221ddc0670d9a6f7b2e20a0285cfe9268eb855e",
+      "bytes": 13463
+    },
+    {
+      "path": "../../MAS.S62/site/syllabus/ai4ai-syllabus.pdf",
+      "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=pdf",
+      "status": "unchanged",
+      "sha256": "770c702946f43f8f31470d6fa43ef2dfb8a6d27e25e6ebfe7d0fd033746a3f17",
+      "bytes": 158894
+    },
+    {
+      "path": "../2026-12-09/stanford/index.html",
+      "url": "https://cs329z.stanford.edu/index.html",
+      "status": "unchanged",
+      "sha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
+      "bytes": 42820
+    },
+    {
+      "path": "../2026-12-02/stanford/logistics.html",
+      "url": "https://cs329z.stanford.edu/logistics.html",
+      "status": "unchanged",
+      "sha256": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
+      "bytes": 11955
+    },
+    {
+      "path": "../2026-12-02/stanford/project.html",
+      "url": "https://cs329z.stanford.edu/project.html",
+      "status": "unchanged",
+      "sha256": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
+      "bytes": 13897
+    }
+  ]
+}

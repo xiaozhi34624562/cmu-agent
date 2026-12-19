@@ -4,7 +4,7 @@
 
 Fall 2026。按官网日期展示课程，既有目录编号保持稳定；插入新课采用追加编号。Week、目录编号、PDF Lecture 编号分别保留。官网可能调整课表，原始页面和来源版本均可追溯。
 
-本轮索引日期：2026-12-09。已核实归档 17 份讲义；57 个去重阅读入口中 56 个有有效正文。材料的复用来源和获取限制见 [SOURCES.md](SOURCES.md) 与 [manifest.json](manifest.json)。
+本轮索引日期：2026-12-19。已核实归档 17 份讲义；57 个去重阅读入口中 57 个有有效正文。材料的复用来源和获取限制见 [SOURCES.md](SOURCES.md) 与 [manifest.json](manifest.json)。
 
 [官网](https://cs329z.stanford.edu/) · [课程信息](0.CourseInformation/SOURCES.md) · [作业](assignment/SOURCES.md) · [项目](project/SOURCES.md) · [课堂代码](code/SOURCES.md)
 

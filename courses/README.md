@@ -15,4 +15,6 @@
 
 两节论文讨论课直接沿官方阅读与讨论任务学习，分别为 [Harvard 第 9 课的安全与自演化](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md)和 [Harvard 第 16 课的 KV 缓存与模型架构](2680/16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)。[CMU 第 17 课](11-768/17.ObservabilityAndMonitoring/reading-guide.zh-CN.md)与 [MIT 第 12 周](MAS.S62/11.EnvironmentEvolution2/reading-guide.zh-CN.md)已有阅读导学，主讲义仍待公开。
 
-[当前目录映射](COURSE_LAYOUT.json) · [12/12 核对来源](syllabus-snapshots/2026-12-12/README.md)
+[CMU 课程录像](11-768/COURSE_SCHEDULE.md)已按授课日期列出 21 段。准备做 Harvard 作业 3 时，先看[第 8 课的评测规则与算例](2680/8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md#ch17)。学习评分器校准时，可在 [Stanford 第 15 课](329z/15.LLMAsJudgeEvaluationInfrastructure/notes.zh-CN.md)对照 AutoMetrics 与 AutoLibra 的论文原图。
+
+[当前目录映射](COURSE_LAYOUT.json) · [12/19 核对来源](syllabus-snapshots/2026-12-19/README.md)

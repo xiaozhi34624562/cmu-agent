@@ -1,6 +1,7 @@
 # 11. Training 3: Advanced RL Algorithms
 
 - Date: Tue, Sep 29
+- [课程录像 · 11. Advanced RL Algorithms](https://www.youtube.com/watch?v=jKx7_fOZRzg&list=PLSN0qpDfUvTM&index=11) · Graham Neubig。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Slides
 

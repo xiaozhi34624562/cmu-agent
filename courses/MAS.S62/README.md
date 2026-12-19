@@ -8,7 +8,7 @@
 
 本资料库目录编号保持稳定，当前官方Week和日期单独记录。Lecture 构成中文讲解主线，Readings 补充机制与实验，References 补背景和实现。正文区分原文结论、教学推导与工程建议。
 
-资料同步日期：**2026-12-12**。已归档 13 份课程 PDF；课表有 56 个去重阅读入口，其中 56 个已保存正文。
+资料同步日期：**2026-12-19**。已归档 13 份课程 PDF；课表有 56 个去重阅读入口，其中 56 个已保存正文。
 
 [官网](https://mit-mi.github.io/how2ai-course/fall2026/) · [官方课表](https://mit-mi.github.io/how2ai-course/fall2026/schedule/) · [全部来源](SOURCES.md) · [课程大纲](0.CourseInformation/SOURCES.md) · [作业](assignment/SOURCES.md) · [项目](project/SOURCES.md)
 

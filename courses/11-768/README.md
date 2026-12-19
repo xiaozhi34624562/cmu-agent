@@ -34,7 +34,9 @@
 
 第 10 课还保留[通用设计](10.DeepResearchAgents/Deep_Research_Agent_General_Design.md)、[来源核对](10.DeepResearchAgents/Deep_Research_Agent_Design_Source_Checks.md)与[金融 Agent 三篇论文研究](10.DeepResearchAgents/Finance_Agent_Research_2026_Three_Papers.md)。这些是专题补充，不是新增课次。
 
-2026 年 12 月 12 日核对了 21 份讲义和三份作业，均与现有归档一致。[第 16 课](16.AgentsAndTheFutureOfWork/SOURCES.md)已按官网清单收齐 5 篇指定阅读和 31 项参考。对照讲解时请注意 GDPval 的两种分页以及 TAHI 的题名变化。[第 14 课](14.OpenHands/SOURCES.md#sdk-examples)可按讲义页码直接打开 9 个 SDK 示例。更多补充阅读与待获取事项见[来源总入口](SOURCES.md)。
+[课程录像](https://www.youtube.com/playlist?list=PLSN0qpDfUvTM)共 21 段。[完整课表](COURSE_SCHEDULE.md)可按授课日期直接播放。录像第 17 讲是 Zora Wang 的 *AI Agents for Human Work*，对应本地第 16 课。第 17、23 课仍缺讲义与录像。
+
+2026 年 12 月 19 日核对了 21 份讲义和三份作业，均与现有归档一致。[第 16 课](16.AgentsAndTheFutureOfWork/SOURCES.md)已按官网清单收齐 5 篇指定阅读和 31 项参考。对照讲解时请注意 GDPval 的两种分页以及 TAHI 的题名变化。[第 14 课](14.OpenHands/SOURCES.md#sdk-examples)可按讲义页码直接打开 9 个 SDK 示例。更多补充阅读与待获取事项见[来源总入口](SOURCES.md)。
 
 [官方研究项目指南](project/SOURCES.md)已同步：报告 12/4 23:59 截止，可用最多 3 天 late days，最迟 12/7 23:59，之后不接受；官网未注明时区。
 

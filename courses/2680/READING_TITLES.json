@@ -545,7 +545,8 @@
     "status": "link_only",
     "reason": "ACM 正式版返回 HTTP 403。",
     "author_preprint_url": "https://arxiv.org/abs/2407.00326",
-    "version_note": "作者另列早期预印本 Teola；标题和作者表与 ASPLOS 2025 正式版不同。"
+    "version_note": "作者在 Ayo 条目下另列 Teola 预印本。v3 的四位作者与 ASPLOS 2025 会议记录一致，PDF 标题不同，不计作会议原文。",
+    "author_preprint_path": "17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf"
   },
   "https://arxiv.org/abs/2402.01869": {
     "title": "InferCept: Efficient Intercept Support for Augmented Large Language Model Inference",
@@ -703,5 +704,17 @@
     "title_verified_against": "PDF title and authors checked on page 1 of the official NeurIPS proceedings.",
     "page_count": 23,
     "version_note": "OpenReview 课程链接返回浏览器验证页。归档 NeurIPS 2025 论文集正式 PDF，历史验证页不计入正文。"
+  },
+  "https://www.uber.com/us/en/blog/efficient-software-factory": {
+    "title": "Running a Software Factory Efficiently at Uber Scale",
+    "official_index_title": "software factory at Uber scale",
+    "official_index_title_source": "https://cs2680.com/readings.html#oct-07",
+    "status": "saved",
+    "archive_path": "readings/web/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+    "sha256": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+    "acquired_on": "2026-12-19",
+    "version": "Uber Engineering, 2026-08-27",
+    "source_url": "https://www.uber.com/us/en/blog/efficient-software-factory/",
+    "title_verified_against": "核对 HTML 标题、署名、发布日期、SQL 对照表和缓存策略段落。"
   }
 }

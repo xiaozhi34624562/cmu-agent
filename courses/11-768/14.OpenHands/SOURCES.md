@@ -2,6 +2,7 @@
 
 - Date: Thu, Oct 8
 - Lecturer: Graham Neubig
+- [课程录像 · 14. Lessons from Building OpenHands](https://www.youtube.com/watch?v=VAzZkT68h2Q&list=PLSN0qpDfUvTM&index=14) · Graham Neubig。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Slides
 
@@ -30,13 +31,13 @@
 - [SWE-bench](references/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf)
   - Source: https://arxiv.org/abs/2310.06770v1
 
-- Devin launch demo (not downloaded; YouTube connection timed out)
+- [Introducing Devin, the first AI software engineer](https://www.youtube.com/watch?v=fjHtjT7GO1c)（2026-12-19 已核对 Cognition 发布的演示入口，未下载视频）
   - Source: https://www.youtube.com/watch?v=fjHtjT7GO1c
 
-- OpenDevin: original callout (not downloaded; X connection timed out)
+- OpenDevin: original callout（2026-12-19 仅取得 X 页面框架，未保存帖子正文）
   - Source: https://x.com/JustinLin610/status/1767769034186211557
 
-- OpenDevin: early frontend demo (not downloaded; X connection timed out)
+- OpenDevin: early frontend demo（2026-12-19 仅取得 X 页面框架，未保存帖子正文）
   - Source: https://x.com/gneubig/status/1772735837479792761
 
 - [SWE-agent](references/SWE-agent_Agent-Computer_Interfaces_Enable_Automated_Software_Engineering.pdf)

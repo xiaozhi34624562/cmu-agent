@@ -80,6 +80,7 @@
   - Source: https://arxiv.org/abs/2509.02121
 - Ayo (formerly Teola) — [online source](https://doi.org/10.1145/3676641.3716278)
   - Source: https://doi.org/10.1145/3676641.3716278
+  - [作者预印本](references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf)，会议版正文仍未取得。
 - [Helium](readings/Efficient_LLM_Serving_for_Agentic_Workflows_A_Data_Systems_Perspective.pdf)
   - Source: https://arxiv.org/abs/2603.16104
 - [HexAGenT](readings/HexAGenT_Efficient_Agentic_LLM_Serving_via_Workflow-_and_Heterogeneity-Aware_Scheduling.pdf)
@@ -187,3 +188,5 @@
   - Source: https://www.usenix.org/system/files/nsdi26-luo.pdf
 - [Parrot: Efficient Serving of LLM-based Applications with Semantic Variable](references/Parrot_Efficient_Serving_of_LLM-based_Applications_with_Semantic_Variable.pdf)
   - Source: https://www.usenix.org/system/files/osdi24-lin-chaofan.pdf
+- [Teola: Towards End-to-End Optimization of LLM-based Applications](references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf)
+  - Source: https://arxiv.org/pdf/2407.00326v3

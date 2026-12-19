@@ -1,6 +1,6 @@
 # Stanford CS329Z：完整课表与目录
 
-核对日期：2026-12-09。目录编号保持稳定，授课顺序以官方日期为准。下表包括教学、嘉宾、分享、项目和停课。
+2026 年 12 月 19 日核对[官网课表](site/index.html#schedule)、[课程要求](site/logistics.html)和[项目说明](site/project.html)，19 个录像入口、17 份讲义和 1 份作业手册均未变。目录编号保持稳定，授课顺序以官方日期为准。
 
 | 日期 | 官方题目 | 目录 | 材料状态 | 学习阶段 |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 2026-11-02 | Data Selection & Quality | [12.DataSelectionQuality](12.DataSelectionQuality/SOURCES.md) | 70 页讲义和中文讲解已归档；[官网录像](https://youtu.be/y2cwbmOy12U) | P3 |
 | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [13.EvaluationFundamentalsBenchmarkDesign](13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | 71 页讲义和中文讲解已归档；[官网录像](https://youtu.be/_iVIugwpiUI) | P3 |
 | 2026-11-09 | 📺 Fireside Chat with Andrew Ng | [14.FiresideChatWithAndrewNg](14.FiresideChatWithAndrewNg/SOURCES.md) | [官网录像](https://youtu.be/aDHf1r6ZZRA)；[中文录像导读](14.FiresideChatWithAndrewNg/video-guide.zh-CN.md) | PENDING |
-| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | 88 页讲义和中文讲解已归档；[官网录像](https://youtu.be/J61-q-mk9y0) | P3 |
+| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | 88 页讲义及[中文讲解](15.LLMAsJudgeEvaluationInfrastructure/notes.zh-CN.md)，补齐 AutoLibra、AutoMetrics 的 ICLR 2026 正式版；[官网录像](https://youtu.be/J61-q-mk9y0) | P3 |
 | 2026-11-16 | 📺 Guest Lecture: SWE-bench | [16.GuestLectureSWEBench](16.GuestLectureSWEBench/SOURCES.md) | [官网录像](https://youtu.be/heiGKFgvJvk)；[中文录像导读](16.GuestLectureSWEBench/video-guide.zh-CN.md) | P2/P3 |
 | 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](17.AgentSafetyGuardrails/SOURCES.md) | 64 页讲义和中文讲解已归档；[官网录像](https://youtu.be/svGRZtwuUs4) | P4 |
 | 2026-11-23 | No Class — Thanksgiving Recess | 停课 | 停课；保留日历记录 | BREAK |
@@ -27,7 +27,7 @@
 | 2026-12-02 | Proactive Agents | [19.ProactiveAgents](19.ProactiveAgents/SOURCES.md) | 59 页讲义和中文讲解已归档；[官网录像](https://youtu.be/qGPH0rxoBwE) | P4 |
 | 2026-12-09 | Final Project Demo Day | [project](project/SOURCES.md) | 项目活动；按官方要求另排个人里程碑 | PROJECT |
 
-[四课路线](../ROADMAP.zh-CN.md) · [全部课程映射](../COURSE_LAYOUT.json) · [本次来源](../syllabus-snapshots/2026-12-09/README.md)
+[四课路线](../ROADMAP.zh-CN.md) · [全部课程映射](../COURSE_LAYOUT.json) · [本次来源](../syllabus-snapshots/2026-12-19/README.md)
 
 ## 官方截止安排
 

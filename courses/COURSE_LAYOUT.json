@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-19",
   "timezone": "Asia/Shanghai",
   "scope": "完整公开日历；phase/local_path/status 为规划与本地核对字段，不是官方学习顺序",
   "phases": {
@@ -28,6 +28,11 @@
         {
           "label": "Lecture 1 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-01-agents.pdf"
+        },
+        {
+          "label": "Lecture 1 recording",
+          "url": "https://www.youtube.com/watch?v=UwfjzyLnvMg",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -90,6 +95,11 @@
         {
           "label": "Lecture 2 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-02-tool-use.pdf"
+        },
+        {
+          "label": "Lecture 2 recording",
+          "url": "https://www.youtube.com/watch?v=jXChFB4JSyw",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -371,6 +381,11 @@
         {
           "label": "Lecture 3 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-03-long-context.pdf"
+        },
+        {
+          "label": "Lecture 3 recording",
+          "url": "https://www.youtube.com/watch?v=AiwCCvFW1uE",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -745,6 +760,11 @@
         {
           "label": "Lecture 4 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-04-memory-and-skills.pdf"
+        },
+        {
+          "label": "Lecture 4 recording",
+          "url": "https://www.youtube.com/watch?v=6zigF2a-2Pw",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -986,6 +1006,11 @@
         {
           "label": "Lecture 5 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-05-planning.pdf"
+        },
+        {
+          "label": "Lecture 5 recording",
+          "url": "https://www.youtube.com/watch?v=S8v-dR4s29M",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -1315,6 +1340,11 @@
         {
           "label": "Lecture 6 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-06-coding-agents.pdf"
+        },
+        {
+          "label": "Lecture 6 recording",
+          "url": "https://www.youtube.com/watch?v=1BWeH1oOM7k",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -1682,6 +1712,11 @@
         {
           "label": "Lecture 7 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-07-computer-use-agents.pdf"
+        },
+        {
+          "label": "Lecture 7 recording",
+          "url": "https://www.youtube.com/watch?v=jwGluLrrqjQ",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -1839,6 +1874,11 @@
         {
           "label": "Lecture 8 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-08-sft.pdf"
+        },
+        {
+          "label": "Lecture 8 recording",
+          "url": "https://www.youtube.com/watch?v=O3HSU0AoILc",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -2033,6 +2073,11 @@
         {
           "label": "Lecture 9 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-09-rl-basics.pdf"
+        },
+        {
+          "label": "Lecture 9 recording",
+          "url": "https://www.youtube.com/watch?v=paAcPaaYZGM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -2122,6 +2167,11 @@
         {
           "label": "Lecture 10 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-10-deep-research-agents.pdf"
+        },
+        {
+          "label": "Lecture 10 recording",
+          "url": "https://www.youtube.com/watch?v=nKUBrXFQBUM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -2359,6 +2409,11 @@
         {
           "label": "Lecture 11 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-11-rl-advanced.pdf"
+        },
+        {
+          "label": "Lecture 11 recording",
+          "url": "https://www.youtube.com/watch?v=jKx7_fOZRzg",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -2597,6 +2652,11 @@
         {
           "label": "Lecture 12 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-12-rl-systems.pdf"
+        },
+        {
+          "label": "Lecture 12 recording",
+          "url": "https://www.youtube.com/watch?v=dwR6NP9nI-8",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -2637,6 +2697,11 @@
         {
           "label": "Lecture 13 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-13-agent-safety.pdf"
+        },
+        {
+          "label": "Lecture 13 recording",
+          "url": "https://www.youtube.com/watch?v=Mbonnq-PUGM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -2915,6 +2980,11 @@
         {
           "label": "Lecture 14 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-14-openhands.pdf"
+        },
+        {
+          "label": "Lecture 14 recording",
+          "url": "https://www.youtube.com/watch?v=VAzZkT68h2Q",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [],
@@ -3161,6 +3231,11 @@
         {
           "label": "Lecture 15 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-15-orchestration-and-monitoring.pdf"
+        },
+        {
+          "label": "Lecture 15 recording",
+          "url": "https://www.youtube.com/watch?v=qX8_ct9cqC0",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -3459,6 +3534,11 @@
         {
           "label": "Zora Wang lecture slides",
           "url": "https://www.cmu-agents.com/slides/2026-10-27-zora-wang.pdf"
+        },
+        {
+          "label": "Lecture 17 recording",
+          "url": "https://www.youtube.com/watch?v=rhj9AdsWDYM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -3788,6 +3868,11 @@
         {
           "label": "Lecture 18 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-18-multi-agent-systems.pdf"
+        },
+        {
+          "label": "Lecture 18 recording",
+          "url": "https://www.youtube.com/watch?v=t3zeTlQBt3Y",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -4060,6 +4145,11 @@
         {
           "label": "Valerie Chen lecture slides",
           "url": "https://www.cmu-agents.com/slides/2026-11-10-valerie-chen.pdf"
+        },
+        {
+          "label": "Lecture 19 recording",
+          "url": "https://www.youtube.com/watch?v=BpIVqnbSwuM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -4222,6 +4312,11 @@
         {
           "label": "Lecture 20 slides",
           "url": "https://www.cmu-agents.com/slides/lecture-20-search-basics.pdf"
+        },
+        {
+          "label": "Lecture 20 recording",
+          "url": "https://www.youtube.com/watch?v=0ju3yJP47JM",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -4475,6 +4570,11 @@
         {
           "label": "JY Koh lecture slides: Search and Planning",
           "url": "https://www.cmu-agents.com/slides/2026-11-17-jy-koh.pdf"
+        },
+        {
+          "label": "Lecture 21 recording",
+          "url": "https://www.youtube.com/watch?v=ynZna2zE-Dk",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -4724,6 +4824,11 @@
         {
           "label": "Karthik Narasimhan lecture slides: How to Trust Your AI Agents",
           "url": "https://www.cmu-agents.com/slides/2026-11-19-karthik-narasimhan.pdf"
+        },
+        {
+          "label": "Lecture 22 recording",
+          "url": "https://www.youtube.com/watch?v=Npwta2MZFEk",
+          "source": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
         }
       ],
       "readings": [
@@ -5449,7 +5554,7 @@
         "Cost-effective agents",
         "Pre-proposal due (optional and only submit if you want to discuss your ideas)"
       ],
-      "material_status": "公开讲义已归档；既有中文讲解保持原版",
+      "material_status": "补齐 Uber 工程文章，中文讲解第 17 章已按作业 3 官网更新评测、计费和跨题记忆规则",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 6
     },
@@ -6022,7 +6127,7 @@
         "Preble ; LMetric ; SMetric ; FreeInference Agentic Dataset ; Parrot ; Agentix ; When Fancy Eviction Fails ; more reading →",
         ""
       ],
-      "material_status": "59 页讲义和中文讲解已归档，76 项阅读中 75 项有正文或资料页，含 LPC 正式版",
+      "material_status": "59 页讲义与中文讲解已归档，76 项阅读中 75 项有正文或资料页。另存 Teola v3 预印本，Ayo 会议版仍未取得",
       "learning_status": "unknown_to_be_confirmed_by_learner",
       "week": 14
     },
@@ -7373,7 +7478,7 @@
         "LLM-as-Judge & Evaluation Infrastructure The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap. Slides Video",
         "Readings : Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026). Zheng et al. \"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.\" NeurIPS (2023). Ryan et al. \"AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators.\" ICLR (2026). Additional readings Zhu et al. \"AutoLibra: Agent Metric Induction from Open-Ended Human Feedback.\" ICLR (2026)."
       ],
-      "material_status": "88 页讲义与中文讲解已归档，官网列有录像链接",
+      "material_status": "88 页讲义、录像入口与中文讲解，补齐 AutoLibra、AutoMetrics 的 ICLR 2026 正式版",
       "learning_status": "unknown_to_be_confirmed_by_learner"
     },
     {
@@ -7632,8 +7737,8 @@
       "description": "3:30–6:30 p.m. Pacific Time; location TBA"
     }
   ],
-  "layout_updated_at": "2026-12-12",
-  "source_snapshot": "courses/syllabus-snapshots/2026-12-12/README.md",
+  "layout_updated_at": "2026-12-19",
+  "source_snapshot": "courses/syllabus-snapshots/2026-12-19/README.md",
   "legacy_items": [
     {
       "local_path": "courses/2680/14.EfficientAgenticSystems.SchedulingAndPrefixCaching",
@@ -7658,10 +7763,10 @@
     "courses/MAS.S62/assignment/assignment-4"
   ],
   "course_checked_at": {
-    "CMU 11-768": "2026-12-12",
-    "Harvard CS2680": "2026-12-12",
-    "MIT MAS.S62": "2026-12-12",
-    "Stanford CS329Z": "2026-12-12"
+    "CMU 11-768": "2026-12-19",
+    "Harvard CS2680": "2026-12-19",
+    "MIT MAS.S62": "2026-12-19",
+    "Stanford CS329Z": "2026-12-19"
   },
   "homework_uncertainties": [
     {

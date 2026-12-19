@@ -1,6 +1,6 @@
 # 0. Course information
 
-- Snapshot date: 2026-12-12
+- Snapshot date: 2026-12-19
 
 ## Course pages
 

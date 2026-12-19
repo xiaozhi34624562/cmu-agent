@@ -393,6 +393,9 @@ def build_resources(lessons, previous, pages=None):
             download_url = ('https://arxiv.org/pdf/' + match[1] if match else
                             'https://aclanthology.org/' + acl[1] + '.pdf' if acl else
                             url.replace('/forum?', '/pdf?') if openreview else url)
+            # Keep a verified proceedings PDF separate from the course's forum link.
+            if old.get(url, {}).get('publication_url'):
+                download_url = old[url]['download_url']
             add(title, url, 'reading', 'readings/' + ('papers/' if extension == '.pdf' else 'web/') + name,
                 lesson['number'], download_url)
     return list(resources.values())
@@ -485,6 +488,9 @@ def organize(manifest):
                         shutil.copy2(source, target)
                     lines.extend([f"- [{item['title']}]({local_link(target, folder)})",
                                   f"  - Source: {item['url']}", f"  - SHA-256: `{item['sha256']}`"])
+                    if item.get('publication_url'):
+                        lines.append(f"  - [{item.get('publication', '出版方')}]({item['publication_url']})，"
+                                     f"[正文下载地址]({item['download_url']})。{item.get('publication_note', '')}")
                     if item.get('pdf_version'):
                         lines.append(f"  - 实际归档版本：{item['pdf_version']}；不将官网的会议/期刊年份视为该 PDF 已是最终发表版。")
                     if item.get('html_title'):
@@ -592,7 +598,10 @@ Python HTTP 不可用时，可选用 `node courses/329z/download.mjs /tmp/cs329z
              '| 类型 | 标题 | 本地文件 / 状态 | 来源 |','|---|---|---|---|']
     for r in manifest['resources']:
         state = f"[{r['status']}]({quote(r['path'],safe='/._-')})" if r['status']=='saved' else r['status']
-        lines.append(f"| {r['kind']} | {r['title'].replace('|','/')} | {state} | {r['url']} |")
+        source = r['url']
+        if r.get('publication_url'):
+            source = f"[课表入口]({source}) · [{r.get('publication', '出版方')}]({r['publication_url']})"
+        lines.append(f"| {r['kind']} | {r['title'].replace('|','/')} | {state} | {source} |")
     lines += ['', '## 非教学事件', '']
     lines.extend('- '+e['date_label']+'：'+e['title'] for e in manifest['events'])
     video_count = sum(material['label']=='Video' for lesson in manifest['lessons']

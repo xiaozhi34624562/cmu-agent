@@ -5,6 +5,7 @@
 - 官网题目：**Interaction 2: Human-Agent Interaction**；PDF 封面：**Rethinking Human-AI Collaboration in the Agentic Era**。
 - 材料同步日期：2026-11-20（Asia/Shanghai）。
 - [官方课表](https://www.cmu-agents.com/#/schedule) · [本轮原始课表](../../syllabus-snapshots/2026-11-20/cmu/schedule.json) · [完整课表](../COURSE_SCHEDULE.md)。
+- [课程录像 · 19. Rethinking Human-AI Collaboration in the Agentic Era](https://www.youtube.com/watch?v=BpIVqnbSwuM) · Valerie Chen。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## 主讲义与讲解状态
 

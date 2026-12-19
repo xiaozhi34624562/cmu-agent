@@ -1,12 +1,12 @@
 # 四门课程完整公开课表与目录覆盖
 
-2026 年 12 月 12 日核对四门课程，课表与公开讲义均无变化。CMU 和 Harvard 补齐部分既有阅读及参考资料。94 条日历记录采用稳定目录，历史占位另列。
+2026 年 12 月 19 日核对四门课程，94 条日历记录与已归档讲义均未变。CMU 补入 7 段课程录像入口，Harvard 补入[作业 3 评测规则](2680/site/assignments/assignment3.html#rules)。各校的补充阅读和资料限制见本次核对记录。
 
-[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/12 核对来源](syllabus-snapshots/2026-12-12/README.md)
+[逐讲路线](ROADMAP.zh-CN.md) · [当前映射](COURSE_LAYOUT.json) · [12/19 核对来源](syllabus-snapshots/2026-12-19/README.md)
 
 ## CMU 11-768
 
-[课程完整索引](11-768/COURSE_SCHEDULE.md)
+[课程完整索引与 21 段录像](11-768/COURSE_SCHEDULE.md)。录像第 17 讲是 10 月 27 日的工作与职业任务专题，对应本地第 16 课。
 
 | 日期 | 当前题目 | 稳定目录 | 学习步骤 | 状态 |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@
 | 2026-09-28 | Agents design III: agent memory and reliability | [6.AgentsDesignIII.AgentMemoryAndReliability](2680/6.AgentsDesignIII.AgentMemoryAndReliability/SOURCES.md) | [第 19 步](ROADMAP.zh-CN.md#step-19) | 公开讲义已归档；既有中文讲解保持原版 |
 | 2026-09-30 | Agent design IV: agent evaluation | [7.AgentDesignIV.AgentEvaluation](2680/7.AgentDesignIV.AgentEvaluation/SOURCES.md) | [第 37 步](ROADMAP.zh-CN.md#step-37) | 讲义和中文讲解已归档，补齐 SWE-bench Verified 审计原文 |
 | 2026-10-05 | Guest lecture: Developing and Evaluating Agents in Enterprise Setting | [19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting](2680/19.GuestLectureDevelopingAndEvaluatingAgentsInEnterpriseSetting/SOURCES.md) | [第 43 步](ROADMAP.zh-CN.md#step-43) | 官网尚无公开讲义正文；已有阅读与获取状态见来源索引 |
-| 2026-10-07 | Advanced agent design I: Cost and performance | [8.AdvancedAgentDesignI.CostAndPerformance](2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md) | [第 54 步](ROADMAP.zh-CN.md#step-54) | 公开讲义已归档；既有中文讲解保持原版 |
+| 2026-10-07 | Advanced agent design I: Cost and performance | [8.AdvancedAgentDesignI.CostAndPerformance](2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md) | [第 54 步](ROADMAP.zh-CN.md#step-54) | 补齐 Uber 工程文章，中文讲解第 17 章已按作业 3 官网更新评测、计费和跨题记忆规则 |
 | 2026-10-12 | No class — Indigenous Peoples’ Day | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-10-14 | Advanced agent design II: agent safety, self-evolving harness | [9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness](2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/SOURCES.md) | [第 49 步](ROADMAP.zh-CN.md#step-49) / [第 64 步](ROADMAP.zh-CN.md#step-64) | 官方论文讨论课，无教师讲义PDF；阅读及原讲解已保留 |
 | 2026-10-19 | Efficient LLM serving basics I: intro to LLMs | [10.EfficientLLMServingBasicsI.IntroToLLMs](2680/10.EfficientLLMServingBasicsI.IntroToLLMs/SOURCES.md) | [第 05 步](ROADMAP.zh-CN.md#step-05) / [第 68 步](ROADMAP.zh-CN.md#step-68) | 公开讲义已归档；既有中文讲解保持原版 |
@@ -73,7 +73,7 @@
 | 2026-11-23 | No class — final project work | 自主项目 | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 当日停课，留给期末项目 |
 | 2026-11-25 | No class — Thanksgiving recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |
 | 2026-11-30 | Efficient LLM serving: quantization | [资料](2680/15.EfficientLLMServing.PruningAndQuantization/SOURCES.md) | [第 75 步](ROADMAP.zh-CN.md#step-75) | 64 页量化讲义与中文讲解已归档 |
-| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) / [第 76 步](ROADMAP.zh-CN.md#step-76) | 59 页讲义和中文讲解已归档，76 项阅读中 75 项有正文或资料页，含 LPC 正式版 |
+| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [资料](2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/SOURCES.md) | [第 73 步](ROADMAP.zh-CN.md#step-73) / [第 76 步](ROADMAP.zh-CN.md#step-76) | 59 页讲义与中文讲解已归档，76 项阅读中 75 项有正文或资料页。另存 Teola v3 预印本，Ayo 会议版仍未取得 |
 | 2026-12-07 | Final project poster and demo | [project](2680/project/SOURCES.md) | [项目节点](ROADMAP.zh-CN.md#project-harvard) | 公开项目要求已归档；活动安排见来源索引 |
 
 ## MIT MAS.S62
@@ -117,7 +117,7 @@
 | 2026-11-02 | Data Selection & Quality | [12.DataSelectionQuality](329z/12.DataSelectionQuality/SOURCES.md) | [第 36 步](ROADMAP.zh-CN.md#step-36) | 70 页讲义与中文讲解已归档，官网列有录像链接 |
 | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [13.EvaluationFundamentalsBenchmarkDesign](329z/13.EvaluationFundamentalsBenchmarkDesign/SOURCES.md) | [第 39 步](ROADMAP.zh-CN.md#step-39) | 71 页讲义与中文讲解已归档，官网列有录像链接 |
 | 2026-11-09 | 📺 Fireside Chat with Andrew Ng | [14.FiresideChatWithAndrewNg](329z/14.FiresideChatWithAndrewNg/SOURCES.md) | [待定位](ROADMAP.zh-CN.md#pending-s14) | 官网录像链接及中文录像导读已登记，讲义、录像文件与逐字稿未归档 |
-| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | [第 40 步](ROADMAP.zh-CN.md#step-40) | 88 页讲义与中文讲解已归档，官网列有录像链接 |
+| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [15.LLMAsJudgeEvaluationInfrastructure](329z/15.LLMAsJudgeEvaluationInfrastructure/SOURCES.md) | [第 40 步](ROADMAP.zh-CN.md#step-40) | 88 页讲义、录像入口与中文讲解，补齐 AutoLibra、AutoMetrics 的 ICLR 2026 正式版 |
 | 2026-11-16 | 📺 Guest Lecture: SWE-bench | [16.GuestLectureSWEBench](329z/16.GuestLectureSWEBench/SOURCES.md) | [第 29 步](ROADMAP.zh-CN.md#step-29) / [第 42 步](ROADMAP.zh-CN.md#step-42) | 官网录像链接及中文录像导读已登记，讲义、录像文件与逐字稿未归档 |
 | 2026-11-18 | Agent Safety & Guardrails | [17.AgentSafetyGuardrails](329z/17.AgentSafetyGuardrails/SOURCES.md) | [第 50 步](ROADMAP.zh-CN.md#step-50) | 64 页讲义与中文讲解已归档，官网列有录像链接 |
 | 2026-11-23 | No Class — Thanksgiving Recess | 停课 | 停课，无学习任务 | 停课；保留日历记录 |

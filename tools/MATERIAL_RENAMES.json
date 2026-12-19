@@ -12160,7 +12160,110 @@
       "acquired_at": "2026-12-12",
       "original_filename": "2506.12286.pdf",
       "pages": 11
+    },
+    {
+      "old_path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+      "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+      "title": "Running a Software Factory Efficiently at Uber Scale",
+      "sha256": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+      "urls": [
+        "https://www.uber.com/us/en/blog/efficient-software-factory",
+        "https://www.uber.com/us/en/blog/efficient-software-factory/"
+      ],
+      "title_basis": "Title and author checked against the full Uber Engineering article.",
+      "version": "Uber Engineering, 2026-08-27",
+      "acquired_at": "2026-12-19"
+    },
+    {
+      "old_path": "courses/2680/readings/web/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+      "path": "courses/2680/readings/web/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+      "title": "Running a Software Factory Efficiently at Uber Scale",
+      "sha256": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+      "urls": [
+        "https://www.uber.com/us/en/blog/efficient-software-factory",
+        "https://www.uber.com/us/en/blog/efficient-software-factory/"
+      ],
+      "title_basis": "Title and author checked against the full Uber Engineering article.",
+      "version": "Uber Engineering, 2026-08-27",
+      "acquired_at": "2026-12-19"
+    },
+    {
+      "old_path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf",
+      "path": "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf",
+      "title": "Teola: Towards End-to-End Optimization of LLM-based Applications",
+      "sha256": "445aad6b551f39c7095ce87d92b117dbe2284624ed7e74f85e751849f969c81f",
+      "urls": [
+        "https://arxiv.org/abs/2407.00326",
+        "https://arxiv.org/pdf/2407.00326v3"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "arXiv:2407.00326v3",
+      "acquired_at": "2026-12-19",
+      "original_filename": "2407.00326v3.pdf",
+      "pages": 15
+    },
+    {
+      "old_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+      "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/readings/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+      "title": "AutoLibra: Agent Metric Induction from Open-Ended Human Feedback",
+      "sha256": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776",
+      "urls": [
+        "https://openreview.net/forum?id=4BjGVZ7Bxn",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "ICLR 2026, proceedings",
+      "acquired_at": "2026-12-19",
+      "original_filename": "20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf",
+      "pages": 59
+    },
+    {
+      "old_path": "courses/329z/readings/papers/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+      "path": "courses/329z/readings/papers/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
+      "title": "AutoLibra: Agent Metric Induction from Open-Ended Human Feedback",
+      "sha256": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776",
+      "urls": [
+        "https://openreview.net/forum?id=4BjGVZ7Bxn",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "ICLR 2026, proceedings",
+      "acquired_at": "2026-12-19",
+      "original_filename": "20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf",
+      "pages": 59
+    },
+    {
+      "old_path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+      "path": "courses/329z/15.LLMAsJudgeEvaluationInfrastructure/references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+      "title": "AutoMetrics: Approximate Human Judgments with Automatically Generated Evaluators",
+      "sha256": "33271305a76b4b6125632c91215737b0b61dc7cf7825eea4c000172035f57c04",
+      "urls": [
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff73debb82d7581d10363e6ae64e6cba-Abstract-Conference.html",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff73debb82d7581d10363e6ae64e6cba-Paper-Conference.pdf"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "ICLR 2026, proceedings",
+      "acquired_at": "2026-12-19",
+      "original_filename": "ff73debb82d7581d10363e6ae64e6cba-Paper-Conference.pdf",
+      "pages": 56
+    },
+    {
+      "old_path": "courses/MAS.S62/readings/papers/Multimodal_Behavioral_Markers_Exploring_Suicidal_Intent_in_Social_Media_Videos.pdf",
+      "path": "courses/MAS.S62/readings/papers/Multimodal_Behavioral_Markers_Exploring_Suicidal_Intent_in_Social_Media_Videos.pdf",
+      "title": "Multimodal Behavioral Markers Exploring Suicidal Intent in Social Media Videos",
+      "sha256": "dcd6d9a1b068ed22c33b53914b99d942c172c61d98a27abdb56af4191476929a",
+      "urls": [
+        "https://dl.acm.org/doi/10.1145/3340555.3353718",
+        "https://par.nsf.gov/servlets/purl/10169726"
+      ],
+      "title_basis": "Title checked on the first page of the archived PDF.",
+      "version": "ICMI 2019, NSF PAR, DOI 10.1145/3340555.3353718",
+      "acquired_at": "2026-12-19",
+      "original_filename": "10169726",
+      "pages": 5,
+      "download_url": "https://par.nsf.gov/servlets/purl/10169726",
+      "source_note": "NSF 公开版第 1 页的 DOI 与课程链接一致。官网项目页题名用 Behavior，存档按论文原题使用 Behavioral。"
     }
   ],
-  "last_updated": "2026-12-12"
+  "last_updated": "2026-12-19"
 }

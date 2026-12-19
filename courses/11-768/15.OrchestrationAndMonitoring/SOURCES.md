@@ -3,7 +3,8 @@
 - Date: Tue, Oct 20, 2026
 - Lecturer: Daniel Fried (listed on the slide cover)
 - Course schedule: https://www.cmu-agents.com/#/schedule
-- 首次归档于 2026-10-23，2026-12-12 复核官网资料。
+- 首次归档于 2026-10-23，2026-12-19 复核课表、课程录像与 Fujitsu 演讲入口。
+- [课程录像 · 15. Orchestration and Monitoring](https://www.youtube.com/watch?v=qX8_ct9cqC0) · Daniel Fried。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Archive Status
 

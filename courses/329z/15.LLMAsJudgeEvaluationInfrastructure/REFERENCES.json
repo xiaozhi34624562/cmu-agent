@@ -9,7 +9,7 @@
     "retrieved_at": "2026-10-31T23:07:00.021Z",
     "sha256": "584079f8651492bceb2bb86fdf8ae9f3cb36633833eb7b3551761ac099a620cc",
     "bytes": 8381946,
-    "version_note": "Author preprint obtained as alternative; original OpenReview endpoint returned403, not asserted identical to final publication",
+    "version_note": "保留 67 页的 arXiv v3 作者预印本，供版本对照。本课另在 readings/ 归档 59 页的 ICLR 2026 会议版，二者页码不可混用。",
     "pages": 67,
     "pdf_version": "2505.02820v3",
     "cover_date": "2025-10-31"
@@ -41,5 +41,17 @@
     "bytes": 13688312,
     "retrieved_at": "2026-12-12",
     "version_note": "COLM 2024，作者页面存档版。表 1 的两行是 WebArena、Android，iOS 的策略实验见表 2。"
+  },
+  {
+    "title": "AutoMetrics: Approximate Human Judgments with Automatically Generated Evaluators",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff73debb82d7581d10363e6ae64e6cba-Abstract-Conference.html",
+    "download_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff73debb82d7581d10363e6ae64e6cba-Paper-Conference.pdf",
+    "path": "references/AutoMetrics_Approximate_Human_Judgments_with_Automatically_Generated_Evaluators.pdf",
+    "status": "saved",
+    "sha256": "33271305a76b4b6125632c91215737b0b61dc7cf7825eea4c000172035f57c04",
+    "pages": 56,
+    "bytes": 4686828,
+    "retrieved_at": "2026-12-19",
+    "version_note": "ICLR 2026 正式版。第 6 页表 2 与指定阅读 arXiv v1 的 EvalGen 两组行值一致，第 8–9 页 §5 为航空客服案例。"
   }
 ]

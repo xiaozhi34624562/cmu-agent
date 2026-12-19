@@ -1,6 +1,6 @@
 # MAS.S62 全部来源
 
-- 同步日期：2026-12-12
+- 同步日期：2026-12-19
 - 本学期官网：https://mit-mi.github.io/how2ai-course/fall2026/
 - 下载状态及 SHA256 见 [manifest.json](manifest.json)；HTTP 200 的登录/验证页面不计为阅读正文。
 - [完整课表](COURSE_SCHEDULE.md)可能更新于此归档；新发布但未取得的资料入口保留在逐周 SOURCES.md。
@@ -103,7 +103,7 @@
 | previous_project | Language Models Get a Gender Makeover: Mitigating Gender Bias with Few-Shot Data Interventions | [Language_Models_Get_a_Gender_Makeover_Mitigating_Gender_Bias_with_Few-Shot_Data_Interventions.pdf](readings/papers/Language_Models_Get_a_Gender_Makeover_Mitigating_Gender_Bias_with_Few-Shot_Data_Interventions.pdf) | https://arxiv.org/abs/2306.04597 |
 | previous_project | Cross-modal Attention Congruence Regularization for Vision-Language Relation Alignment | [Cross-modal_Attention_Congruence_Regularization_for_Vision-Language_Relation_Alignment.html](readings/web/Cross-modal_Attention_Congruence_Regularization_for_Vision-Language_Relation_Alignment.html) | https://aclanthology.org/2023.acl-long.298/ |
 | previous_project | Diverse and Admissible Trajectory Forecasting through Multimodal Context Understanding | [Diverse_and_Admissible_Trajectory_Forecasting_through_Multimodal_Context_Understanding.pdf](readings/papers/Diverse_and_Admissible_Trajectory_Forecasting_through_Multimodal_Context_Understanding.pdf) | https://arxiv.org/abs/2003.03212 |
-| previous_project | Multimodal Behavior Markers Exploring Suicidal Intent in Social Media Videos | 未获取正文：403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/3340555.3353718 | https://dl.acm.org/doi/10.1145/3340555.3353718 |
+| previous_project | Multimodal Behavioral Markers Exploring Suicidal Intent in Social Media Videos | [Multimodal_Behavioral_Markers_Exploring_Suicidal_Intent_in_Social_Media_Videos.pdf](readings/papers/Multimodal_Behavioral_Markers_Exploring_Suicidal_Intent_in_Social_Media_Videos.pdf) | https://dl.acm.org/doi/10.1145/3340555.3353718 |
 | previous_project | Attend and Attack: Attention Guided Adversarial Attacks on Visual Question Answering Models | [Attend_and_Attack_Attention_Guided_Adversarial_Attacks_on_Visual_Question_Answering_Models.pdf](readings/papers/Attend_and_Attack_Attention_Guided_Adversarial_Attacks_on_Visual_Question_Answering_Models.pdf) | https://nips2018vigil.github.io/static/papers/accepted/33.pdf |
 | previous_project | Self-Supervised Visual Representations for Cross-Modal Retrieval | [Self-Supervised_Visual_Representations_for_Cross-Modal_Retrieval.pdf](readings/papers/Self-Supervised_Visual_Representations_for_Cross-Modal_Retrieval.pdf) | https://arxiv.org/abs/1902.00378 |
 | previous_project | Found in Translation: Learning Robust Joint Representations by Cyclic Translations Between Modalities | [Found_in_Translation_Learning_Robust_Joint_Representations_by_Cyclic_Translations_Between_Modalities.pdf](readings/papers/Found_in_Translation_Learning_Robust_Joint_Representations_by_Cyclic_Translations_Between_Modalities.pdf) | https://arxiv.org/abs/1812.07809 |

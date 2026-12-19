@@ -1,6 +1,6 @@
 # CS329Z 全部来源
 
-- 学期：Fall 2026；索引日期：2026-12-09
+- 学期：Fall 2026；索引日期：2026-12-19
 - saved 表示已检查正文；reused_from 表示复用旧归档，不是本次新下载。
 - 未公开、登录限制、下载失败分别保留；页面 HTTP 200 不足以证明有正文。
 
@@ -80,7 +80,7 @@
 | reading | Demystifying Evals for AI Agents | [saved](readings/web/Demystifying_Evals_for_AI_Agents.html) | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents |
 | reading | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena | [saved](readings/papers/Judging_LLM-as-a-Judge_with_MT-Bench_and_Chatbot_Arena.pdf) | https://arxiv.org/abs/2306.05685 |
 | reading | AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators | [saved](readings/papers/AutoMetrics_Approximate_Human_Judgements_with_Automatically_Generated_Evaluators.pdf) | https://arxiv.org/abs/2512.17267 |
-| reading | AutoLibra: Agent Metric Induction from Open-Ended Human Feedback | unavailable | https://openreview.net/forum?id=4BjGVZ7Bxn |
+| reading | AutoLibra: Agent Metric Induction from Open-Ended Human Feedback | [saved](readings/papers/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf) | [课表入口](https://openreview.net/forum?id=4BjGVZ7Bxn) · [ICLR 2026 官方论文集](https://proceedings.iclr.cc/paper_files/paper/2026/hash/20cb0454d5d9afca1c945d25e439659c-Abstract-Conference.html) |
 | reading | SWE-bench: Can Language Models Resolve Real-World GitHub Issues? | [saved](readings/papers/SWE-bench_Can_Language_Models_Resolve_Real-World_GitHub_Issues.pdf) | https://arxiv.org/abs/2310.06770 |
 | lecture | Agent Safety & Guardrails | [saved](site/slides/lecture17.pdf) | https://web.stanford.edu/class/cs329z/slides/lecture17.pdf |
 | reading | PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action | [saved](readings/papers/PrivacyLens_Evaluating_Privacy_Norm_Awareness_of_LMs_in_Action.pdf) | https://arxiv.org/abs/2409.00138 |

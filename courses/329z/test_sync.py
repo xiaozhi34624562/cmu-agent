@@ -31,6 +31,18 @@ def test_official_timetable_separates_week_lesson_and_events():
     assert [x['role'] for x in lessons[5]['readings']]==['assigned']*3+['additional']*2
 
 
+def test_sync_preserves_published_pdf_and_course_link():
+    course_url = 'https://openreview.net/forum?id=study'
+    pdf_url = 'https://proceedings.iclr.cc/example.pdf'
+    lesson = dict(number=15, materials=[], readings=[dict(label='"Example"', url=course_url)])
+    previous = dict(resources=[dict(url=course_url, download_url=pdf_url,
+                                   publication_url='https://proceedings.iclr.cc/example.html')])
+    reading = next(r for r in sync.build_resources([lesson], previous) if r['kind']=='reading')
+    assert reading['url'] == course_url
+    assert reading['download_url'] == pdf_url
+    assert reading['lessons'] == [15]
+
+
 def test_invalid_pdf_refresh_preserves_verified_original(tmp_path,monkeypatch):
     monkeypatch.setattr(sync,'ROOT',tmp_path)
     original=tmp_path/'lecture.pdf'

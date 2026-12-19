@@ -4,6 +4,7 @@
 - 官方课表标题：**Agents and the Future of Work**；PDF 封面标题：**AI Agents for Human Work**。
 - 官网：[CMU 11-768 AI Agents](https://www.cmu-agents.com/#/schedule)。本地编号 16 是归档次序，不等于官方 Lecture 编号。
 - 2026-12-12 核对[官网课表 10a 原始字段](../../syllabus-snapshots/2026-11-26/cmu/schedule.json)。2026-10-28 归档的讲义和 9 份研究材料保留原文件与取得记录。日期采用 Asia/Shanghai。
+- [课程录像 · 17. AI Agents for Human Work](https://www.youtube.com/watch?v=rhj9AdsWDYM) · Zora Wang。录像第 17 讲对应本地第 16 课，按讲者、主题和讲义封面核对。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## 原始讲义与学习入口
 

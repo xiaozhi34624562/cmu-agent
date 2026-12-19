@@ -6,10 +6,10 @@
 - 学习阶段：PENDING
 - 材料状态：题目和嘉宾已公开；官网未列出讲义、指定阅读、参考资料，保留等待状态。
 - 官网讲者：[Sasha Rush](https://rush-nlp.com/)
-- 状态核对日期为 2026-12-12（Asia/Shanghai）。
+- 2026-12-19 核对[教师播放列表](https://www.youtube.com/playlist?list=PLSN0qpDfUvTM)，尚未列出本课录像。
 
 - [官方课表](https://www.cmu-agents.com/#/schedule)
-- [官网课表原件提取结果](../../syllabus-snapshots/2026-11-26/cmu/schedule.json) · [核对依据](../../syllabus-snapshots/2026-12-12/README.md)
+- [官网课表原件提取结果](../../syllabus-snapshots/2026-11-26/cmu/schedule.json) · [核对依据](../../syllabus-snapshots/2026-12-19/README.md)
 - [课程完整目录](../COURSE_SCHEDULE.md)
 - [学习路线](../../ROADMAP.zh-CN.md)
 

@@ -1,7 +1,7 @@
 {
   "course": "Stanford CS329Z — Engineering AI Agents",
   "semester": "Fall 2026",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-19",
   "base_url": "https://cs329z.stanford.edu/",
   "lessons": [
     {
@@ -696,10 +696,10 @@
       "html_title": "Stanford CS329Z | Engineering AI Agents",
       "sha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
       "bytes": 42820,
-      "retrieved_at": "2026-12-09T17:29:20+08:00",
+      "retrieved_at": "2026-12-19T19:45:50+08:00",
       "final_url": "https://cs329z.stanford.edu/index.html",
       "content_type": "text/html; charset=utf-8",
-      "transport": "Python requests; checked against archived schedule and deadlines",
+      "transport": "Python requests; complete course-page batch validated",
       "history": [
         {
           "path": "versions/913a24331bbf0bd7198854e3c00e6e3fbcf84dd9af32510ceb5c9fbb8a460a2a/site/index.html",
@@ -732,7 +732,7 @@
       "html_title": "Logistics | Stanford CS329Z",
       "sha256": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
       "bytes": 11955,
-      "retrieved_at": "2026-12-02T20:25:18+08:00",
+      "retrieved_at": "2026-12-19T19:45:50+08:00",
       "final_url": "https://cs329z.stanford.edu/logistics.html",
       "content_type": "text/html; charset=utf-8",
       "transport": "Python requests; complete course-page batch validated",
@@ -756,7 +756,7 @@
       "html_title": "Project | Stanford CS329Z",
       "sha256": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
       "bytes": 13897,
-      "retrieved_at": "2026-12-02T20:25:19+08:00",
+      "retrieved_at": "2026-12-19T19:45:52+08:00",
       "final_url": "https://cs329z.stanford.edu/project.html",
       "content_type": "text/html; charset=utf-8",
       "transport": "Python requests; complete course-page batch validated",
@@ -2165,16 +2165,29 @@
       "url": "https://openreview.net/forum?id=4BjGVZ7Bxn",
       "kind": "reading",
       "path": "readings/papers/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.pdf",
-      "download_url": "https://openreview.net/pdf?id=4BjGVZ7Bxn",
+      "download_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf",
       "lessons": [
         15
       ],
-      "status": "unavailable",
-      "error": "403 Client Error: Forbidden for url: https://openreview.net/pdf?id=4BjGVZ7Bxn",
-      "checked_at": "2026-12-02T20:25:20+08:00",
-      "landing_snapshot": {
-        "path": "readings/web/AutoLibra_Agent_Metric_Induction_from_Open-Ended_Human_Feedback.html"
-      }
+      "status": "saved",
+      "course_pdf_check": {
+        "url": "https://openreview.net/pdf?id=4BjGVZ7Bxn",
+        "checked_at": "2026-12-19T19:43:44+08:00",
+        "status": "unavailable",
+        "error": "403 Client Error: Forbidden for url: https://openreview.net/pdf?id=4BjGVZ7Bxn"
+      },
+      "publication": "ICLR 2026 官方论文集",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/20cb0454d5d9afca1c945d25e439659c-Abstract-Conference.html",
+      "publication_note": "课表所列 OpenReview 的 PDF 接口在 2026-12-19 返回 HTTP 403。归档的是会议论文集的 59 页正式版。",
+      "pages": 59,
+      "cover": "Published as a conference paper at ICLR 2026 AUTOLIBRA: AGENT METRIC INDUCTION FROM OPEN- ENDED HUMAN FEEDBACK Hao Zhu Phil Cuvin Xinkai Yu Charlotte Ka Yee Yan Jason Zhang Diyi Yang Stanford University University of Toronto University of Pennsylvania zhuhao@stanford.edu Code Data Website: https://autolibra.org ABSTRACT Agents are predominantly evaluated and optimized via task success metrics, which are coarse, rely on manual design from experts, and fail to reward intermediate emergent behaviors. We propose AutoLibra , a framework for agent evaluation, that transforms open-ended human feedback e.g. “If you find that the button is disabled, don’t click it again”, or “This agent has too much autonomy to decide what to do on its own” into metrics for evaluating fine-grained behaviors in agent trajectories. AutoLibra accomplishes this by grounding feedback to an agent’s behavior, clustering similar positive and negative behaviors, and creating con- crete metrics with clear definitions and concrete examples, which can be used for prompting LLM-as-a-Judge as evaluators. We further propose two meta-metrics to evaluate the alignment of a set of (induced) metrics with open feedback: “coverage” and “redundancy”. Through optimizing these meta-metrics, we experimentally demonstrate AutoLibra’s ability to induce more concrete agent evaluation metrics than the ones proposed in previous agent evaluation benchmarks and discover new metrics to analyze agents. We also present two applications of AutoLibra in agent improvement: First, we show that AutoLibra serve human prompt engineers for diagonalize agent failures and improve prompts iterative. Moreover, we find that AutoLibra can induce metrics for automatic optimization for agents, which makes agents improve through self-regulation. Our results suggest that AutoLibra is a powerful task-agnostic tool for evaluating and improving language agents. 1 INTRODUCTION Humans readily acquire skills from open-ended instructions and feedback from others (Tomasello et al., 1993). These instructions and feedback are internalized for self-regulated learning (Pintrich & Zusho, 2002; Nicol & Macfarlane-Dick, 2006), providing internal signals for continuous improvement. Drawing inspiration from this process, we investigate how well AI agents can benefit from open-ended human feedback through induction of generalizable metrics. In this paper, we introduce AutoLibra , a metric induction method, as a novel agent evaluation framework that mitigates the limitations of current evaluation paradigms. AutoLibra is an evaluation tool that induces interpretable metrics for AI agents from open-ended human feedback, which can be collected from end users of AI agents or experts. This offers two advantages: (1) It is much easier to provide concrete feedback for trajectories than creating metrics, and (2) AutoLibra allows us to evaluate agents from the perspective of the users. AutoLibra-induced metrics provide concrete definitions of behaviors that the model-based evaluation method should look for, which could be used to understand agent behavior, as well as optimization targets to improve agents. Inspired by the code-theme steps of thematic analysis conducted by experts in social sciences (Braun & Clarke, 2006), we design the AutoLibra induction process (§2.2) as two steps: (1) feedback grounding: where we ground every aspect of human feedback on some behavior in the entire agent trajectory, and (2) behavior clustering: where we cluster the aspects into multiple clusters of similar behaviors to summarize into metrics. As illustrated in Fig. 1, the user gives a web agent feedback “the agent did not choose iPhone 14/15” which is grounded to the agent’s behavior, choosing “iPhone 16 1",
+      "sha256": "162358ef8ee3233e3d588282d24ef2c520d45c1ea00588432ab51dfe41789776",
+      "bytes": 8252073,
+      "retrieved_at": "2026-12-19T19:45:56+08:00",
+      "final_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/20cb0454d5d9afca1c945d25e439659c-Paper-Conference.pdf",
+      "content_type": "application/pdf",
+      "content_disposition": "inline; filename=ICLR-2026-autolibra-agent-metric-induction-from-open-ended-human-feedback-Paper-Conference.pdf",
+      "transport": "Python requests; original response bytes validated"
     },
     {
       "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",

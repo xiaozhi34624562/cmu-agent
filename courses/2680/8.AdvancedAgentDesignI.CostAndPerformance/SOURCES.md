@@ -20,7 +20,7 @@
   - Source: https://arxiv.org/abs/2406.18665
 - [tool-use inefficiency](readings/Beyond_Accuracy_Unveiling_Inefficiency_Patterns_in_Tool-Integrated_Reasoning.pdf)
   - Source: https://arxiv.org/abs/2604.05404
-- software factory at Uber scale — [online source](https://www.uber.com/us/en/blog/efficient-software-factory)
+- [software factory at Uber scale](readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html)
   - Source: https://www.uber.com/us/en/blog/efficient-software-factory
 
 ## Local study notes

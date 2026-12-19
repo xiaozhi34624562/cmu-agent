@@ -4,6 +4,8 @@
 
 - [Official assignment page](../../site/assignments/assignment3.html)
   - Source: https://cs2680.com/assignments/assignment3.html
+- [Leaderboard rules](../../site/assignments/assignment3.html#rules)
+- [作业讲解 · 评测、计费与跨题记忆](../../8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md#ch17)
 
 ## Starter code
 

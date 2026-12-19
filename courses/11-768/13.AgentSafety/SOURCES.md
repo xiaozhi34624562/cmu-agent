@@ -1,6 +1,7 @@
 # 13. Safety 1: Agent Safety
 
 - Date: Tue, Oct 6
+- [课程录像 · 13. Agentic Safety](https://www.youtube.com/watch?v=Mbonnq-PUGM&list=PLSN0qpDfUvTM&index=13) · Graham Neubig。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Slides
 
@@ -13,7 +14,7 @@
 
 ## References
 
-- OpenClaw incident report (not downloaded; X source timed out)
+- OpenClaw incident report（2026-12-19 仅取得 X 页面框架，未保存帖子正文）
   - Source: https://x.com/summeryue0/status/2025774069124399363
 
 - [PocketOS database-deletion incident](references/002_PocketOS_database-deletion_incident.html)
@@ -37,7 +38,7 @@
 - [Introducing Docent](references/008_Introducing_Docent.html)
   - Source: https://transluce.org/docent/blog/introducing-docent
 
-- Gray Swan Arena: Agent Red-Teaming Challenge (not downloaded; server returned HTTP 429)
+- Gray Swan Arena: Agent Red-Teaming Challenge（2026-12-19 仍返回 HTTP 429 验证页，未取得榜单）
   - Source: https://app.grayswan.ai/arena/challenge/agent-red-teaming/leaderboard
 
 - [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](references/Security_Challenges_in_AI_Agent_Deployment_Insights_from_a_Large_Scale_Public_Competition.pdf)

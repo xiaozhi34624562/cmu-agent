@@ -6,6 +6,7 @@
 - 官网题目和封面主标题均为 **How to Trust Your AI Agents**，封面副标题为 **Evaluation when generation is cheap**。
 - 材料核对与同步日期为 2026-11-26（Asia/Shanghai）。
 - [官方课表](https://www.cmu-agents.com/#/schedule) · [本轮原始课表](../../syllabus-snapshots/2026-11-26/cmu/schedule.json) · [课程完整课表](../COURSE_SCHEDULE.md) · [学习路线](../../ROADMAP.zh-CN.md)。
+- [课程录像 · 22. How to Trust Your AI Agents](https://www.youtube.com/watch?v=Npwta2MZFEk) · Karthik Narasimhan。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## 主讲义与中文讲解
 

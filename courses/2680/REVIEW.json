@@ -1,9 +1,9 @@
 {
   "course": "2680",
-  "review_date": "2026-12-12",
+  "review_date": "2026-12-19",
   "current_review_standard_version": "2026-12-03",
   "standard": "按《中文课程讲解怎么写》从课程原材料核对难点、图表、机制、证据与技术边界，记录逐篇实际审核范围及最终文件校验值。",
-  "scope": "17 个有公开讲义或正式论文讨论材料的课次，18 篇中文讲解。第 9、16 课均按官方讨论分组讲解。第 16 课核对四组 13 篇原文。第 3 课 Codex、第 7 课 SWE-bench 审计、第 13 课放宽核验与负载、第 15 课码本和低精度训练、第 17 课调度、准入与沙箱的核查范围见各篇记录。",
+  "scope": "17 个有公开讲义或正式论文讨论材料的课次，18 篇中文讲解。第 9、16 课均按官方讨论分组讲解。第 16 课核对四组 13 篇原文。第 3 课 Codex、第 7 课 SWE-bench 审计、第 8 课作业 3 与 Uber 阅读、第 13 课放宽核验与负载、第 15 课码本和低精度训练、第 17 课调度、准入与沙箱的核查范围见各篇记录。",
   "documents": [
     {
       "note": "courses/2680/1.CourseOverviewAndLogistics/notes.zh-CN.md",
@@ -1486,21 +1486,21 @@
       "note": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md",
       "lesson": 8,
       "status": "passed",
-      "final_sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
-      "reviewed_at": "2026-10-28",
-      "content_review_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
+      "final_sha256": "b7015efd5205603ffe331e0833db04b518d568e452984465660ee4688598b01e",
+      "reviewed_at": "2026-12-19",
+      "content_review_sha256": "b7015efd5205603ffe331e0833db04b518d568e452984465660ee4688598b01e",
       "coverage": {
         "lecture": "54页全部覆盖：会话成本分解、步骤/上下文/输出/单价、反向成本、预算、关键路径与投机、三种Harness责任划分及八种历史案例；实际PDF页序与幻灯片编号明确区分。",
         "mechanisms": "PTE模型及其参数不一致、四种路由器训练/推理、质量差距指标与实验基线、缓存回本和模型切换、验证升级分母均逐项解释。",
-        "implementation": "从任务验收到调用账、预算预留、工具状态、压缩、路由、并行、回归评测；作业限制与教学策略分开。"
+        "implementation": "从任务验收到调用账、预算预留、工具状态、压缩、路由、并行、回归评测；作业限制与教学策略分开。",
+        "assignment": "作业讲义与官网版本分开说明。按日期解析案例区分运行环境与评分环境，核对计时、预算、取消、Skyline、基线和跨题记忆边界。"
       },
       "sources_read": [
         {
           "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md",
-          "sha256": "6b03ab54f15bbd694ddfc286ee776e0e67ef290a19f5bf12d87e5b86c81889fa",
-          "version": "本地索引",
-          "range": "全文，正文阅读前；无README/REFERENCES.json",
-          "visually_inspected_pdf_pages": []
+          "sha256": "39cdc09c15df162a37800a39053172d9be572d607da10b90255688ac317c7b4d",
+          "scope": "核对主讲义、作业与四项阅读入口。",
+          "checked_at": "2026-12-19"
         },
         {
           "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
@@ -1516,10 +1516,11 @@
             29,
             40,
             45
-          ]
+          ],
+          "checked_at": "2026-10-28"
         },
         {
-          "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/../assignment/assignment-3/8_assignment3.pdf",
+          "path": "courses/2680/assignment/assignment-3/8_assignment3.pdf",
           "sha256": "aad61822cdb769afe289b19994312923bb9dc582cb428c0e734cb2659db38550",
           "version": "7页官方Assignment 3",
           "range": "PDF pp.1–7全文",
@@ -1527,14 +1528,16 @@
             2,
             3,
             7
-          ]
+          ],
+          "checked_at": "2026-10-28"
         },
         {
           "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Reducing_cost_and_improving_performance_with_Claude_Platform.html",
           "sha256": "d305ca40ee74907797e8985976e6fa3f2ca9cb6c2ae30bfc885f902ad9aad44a",
           "version": "2026-09-08发布、后续模型更新的本地快照",
           "range": "文章全文：缓存、指令反模式、effort、配置搜索和成本优化；文本提取244行全文",
-          "visually_inspected_pdf_pages": []
+          "visually_inspected_pdf_pages": [],
+          "checked_at": "2026-10-28"
         },
         {
           "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/RouteLLM_Learning_to_Route_LLMs_with_Preference_Data.pdf",
@@ -1547,7 +1550,8 @@
             7,
             9,
             10
-          ]
+          ],
+          "checked_at": "2026-10-28"
         },
         {
           "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Beyond_Accuracy_Unveiling_Inefficiency_Patterns_in_Tool-Integrated_Reasoning.pdf",
@@ -1561,79 +1565,157 @@
             14,
             16,
             17
-          ]
+          ],
+          "checked_at": "2026-10-28"
         },
         {
+          "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+          "sha256": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+          "scope": "核对正文日期、Code-Mode 的 SQL 表与 Prompt Caching Strategy 的主、子会话 TTL。",
           "url": "https://www.uber.com/us/en/blog/efficient-software-factory/",
-          "version": "2026-08-27；本轮2026-10-28在线查阅",
-          "range": "正文lines15–239；引用重点lines126–162 Code-Mode和Prompt Caching Strategy；无本地下载"
+          "version": "2026-08-27",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "path": "courses/2680/site/assignments/assignment3.html",
+          "sha256": "fcc1b43314352478629dbcc675633df951efb8ada09836df87302364634429c5",
+          "scope": "Part 0–3 与页首更新，核对提交、排名、计费、模型和评测规则。",
+          "version": "2026-12-19",
+          "checked_at": "2026-12-19"
         }
       ],
       "reread_result": [
-        "实际全文完成，问题链、符号先后、计算、案例、自测和证据边界一致，无新增实质问题。",
-        "实际全文完成，问题链、符号先后、计算、案例、自测和证据边界一致，无新增实质问题。"
+        "逐段复读全文，复查第 17 章和引用附录。已将 12 月 4 日公告与三档模型旧示例分开，区分排队取消、评分中取消和 51 题适用范围。",
+        "核对作业讲义原图、分层排名算例和跨题记忆自测。复算 PTE 的参数与倍率、RouteLLM 的调用比例、TTL 两种间隔和教学算例，保留论文原文差异。"
       ],
       "remaining_issues": [],
       "limitations": [
-        "主讲义54页、作业7页全文；辅助论文只声明实际页范围。",
-        "22张关键PDF页渲染目视；Anthropic远程图像未核验，仅使用正文可复核数字。",
-        "产品/API/Harness仅按归档版本解释，未进行当前源码或硬件厂商规格审计。",
-        "未复现GPU、模型、Router、Assignment或业务实验；只实际运行确定性成本代码。",
-        "原始资料未改，无新增原文下载，未运行sync/organize或修改课程根记录。"
+        "未运行课程 API、排行榜、容器、模型、路由器或 GPU 实验。只复跑附录 B.3 的独立计费示例。",
+        "远程插图未离线归档。对既有阅读按关键数字、公式与图表回查，未复现原论文实验。"
       ],
       "latest_update_review": {
-        "date": "2026-12-03",
+        "date": "2026-12-19",
         "review_standard_version": "2026-12-03",
-        "previous_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
-        "sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
-        "coverage": "§3.3 补 p.13 的累计分布轴和分位解释，接到 p.15 的计费拆解。 同一终稿在相关段落内嵌 5 处归档原图，逐张复核图注、来源、页码及裁图。",
+        "previous_sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
+        "sha256": "b7015efd5205603ffe331e0833db04b518d568e452984465660ee4688598b01e",
+        "coverage": "第 17 章、附录 B.3、D、E.12 与第 6.3 节来源。旧版五张主讲义原图保留，新增作业第 2 页原图。",
         "sources_read": [
           {
             "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/SOURCES.md",
-            "sha256": "d1c2c1f7214a80341886bcd05341186b57ecceb4d5ce845f83c6a14f76178b91",
-            "scope": "核对本次使用的主材料与阅读入口。"
+            "sha256": "39cdc09c15df162a37800a39053172d9be572d607da10b90255688ac317c7b4d",
+            "scope": "核对主讲义、作业与四项阅读入口。"
           },
           {
             "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
             "sha256": "0ca8e326cd72fe52e9d676e19c30837bf718e63867f6f1ce7b3f7c3749db8e0e",
-            "scope": "实际 PDF pp.13–15、29。目视样本分布坐标、曲线图例、缓存构成和关键路径。",
+            "scope": "通读主讲义第 1–54 页文字，回查成本分解、累计分布、缓存读、关键路径和架构图。",
             "visually_checked_pdf_pages": [
+              7,
               13,
               15,
-              29
+              29,
+              40
             ]
+          },
+          {
+            "path": "courses/2680/assignment/assignment-3/8_assignment3.pdf",
+            "sha256": "aad61822cdb769afe289b19994312923bb9dc582cb428c0e734cb2659db38550",
+            "scope": "通读作业讲义第 1–7 页，核对环境、时间、金额、提交与评分。",
+            "visually_checked_pdf_pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          {
+            "path": "courses/2680/site/assignments/assignment3.html",
+            "sha256": "fcc1b43314352478629dbcc675633df951efb8ada09836df87302364634429c5",
+            "scope": "Part 0–3 与页首更新，核对提交、排名、计费、模型和评测规则。",
+            "version": "2026-12-19"
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html",
+            "sha256": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+            "scope": "核对正文日期、Code-Mode 的 SQL 表与 Prompt Caching Strategy 的主、子会话 TTL。",
+            "url": "https://www.uber.com/us/en/blog/efficient-software-factory/",
+            "version": "2026-08-27"
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Beyond_Accuracy_Unveiling_Inefficiency_Patterns_in_Tool-Integrated_Reasoning.pdf",
+            "sha256": "5bfd78d749a79762d2be401889e2c84f9c99dde2d453e890d0f6c5a95bca6e86",
+            "scope": "实际 PDF 第 6、12–13、16–17 页，核对 HOI、Qwen 复算差异、SimpleQA、AIME25、低效倍率与偏相关系数。"
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/RouteLLM_Learning_to_Route_LLMs_with_Preference_Data.pdf",
+            "sha256": "c9bc9c8171cab95bb3832cde8767c6b5e0925cd62930e51ddbd60d7cb2616741",
+            "scope": "实际 PDF 第 7、9–10 页，核对 MT Bench、数据相似度、经济分析与路由开销。"
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Reducing_cost_and_improving_performance_with_Claude_Platform.html",
+            "sha256": "d305ca40ee74907797e8985976e6fa3f2ca9cb6c2ae30bfc885f902ad9aad44a",
+            "scope": "对照正文的 effort、配置搜索和成本变化数字。"
           }
         ],
-        "reread_result": "按原材料回查本轮修改和前后段落，核对术语、条件、引用与数字。",
+        "reread_result": [
+          "逐段复读全文，复查第 17 章和引用附录。已将 12 月 4 日公告与三档模型旧示例分开，区分排队取消、评分中取消和 51 题适用范围。",
+          "核对作业讲义原图、分层排名算例和跨题记忆自测。复算 PTE 的参数与倍率、RouteLLM 的调用比例、TTL 两种间隔和教学算例，保留论文原文差异。"
+        ],
         "remaining_issues": [],
         "limitations": [
-          "核查归档课件图和图例；未独立重算原始学生日志。",
-          "仅复核所列改动及相关原材料，既有整课复核事实按本条原审核日期、content_review_sha256 和来源范围保留。"
+          "未运行课程 API、排行榜、容器、模型、路由器或 GPU 实验。只复跑附录 B.3 的独立计费示例。",
+          "远程插图未离线归档。对既有阅读按关键数字、公式与图表回查，未复现原论文实验。"
         ],
-        "before_embedding_sha256": "f30e90d01da5ee4c3264e9baba48c716181a8698830843c277cea1f768625426",
-        "embedded_figures": {
-          "coverage": "在相关讲解处插入原页裁图并标出读图顺序、来源与实际 PDF 页码。",
-          "sources_read": [
-            {
-              "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
-              "sha256": "0ca8e326cd72fe52e9d676e19c30837bf718e63867f6f1ce7b3f7c3749db8e0e",
-              "visually_checked_pdf_pages": [
-                7,
-                13,
-                15,
-                29,
-                40
-              ]
-            }
-          ],
-          "figure_count": 5,
-          "remaining_issues": [],
-          "reread_result": [
-            "目视检查这些裁图并复查相邻段落、图注、来源链接和页码。"
-          ],
-          "limitations": "本轮复核覆盖图、引用与相邻内容。整课和前一轮正文复核的哈希及实际范围按原记录保留。"
-        }
-      }
+        "embedded_figures": [
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/assignment3-p02-containers.png",
+            "sha256": "73f0cdbb2a23f4b88e05042abf20487744593193b7352f3787168356bd7b4301",
+            "source": "courses/2680/assignment/assignment-3/8_assignment3.pdf",
+            "pdf_page": 2
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/lecture-p07-cost-factors.png",
+            "sha256": "67991c8c4adf3412929e8dd36b2705a93011999f8c1c888b3507b8b028e878fc",
+            "source": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "pdf_page": 7
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/lecture-p13-tokens-per-step-cdf.png",
+            "sha256": "0280bf909963fbd59d1dd75a2e2856295fd1419e419e36866901228cee9a8bf1",
+            "source": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "pdf_page": 13
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/lecture-p15-cache-read-share-and-pricing.png",
+            "sha256": "3683184868da476e92ace41a2849b4f3231db2795339584bff642426347a2425",
+            "source": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "pdf_page": 15
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/lecture-p29-agent-latency-critical-path.png",
+            "sha256": "a56fd100dbdfc44bd2753ef3312c2bdc2cdd1d4b0ca1f04bca45b7ba70a602aa",
+            "source": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "pdf_page": 29
+          },
+          {
+            "path": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/figures/lecture-p40-harness-architecture-options.png",
+            "sha256": "c0c94c28bf85aada9d8e25ed4936b6c717588a80f010bd50b61359d7cc23e51a",
+            "source": "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/8_agent_design_5.pdf",
+            "pdf_page": 40
+          }
+        ],
+        "example_result": "在 Python 3.11.10 中原样执行附录 B.3，两个 Decimal 断言通过，金额分别为 0.011、0.0252 美元。"
+      },
+      "prior_version": {
+        "reviewed_at": "2026-10-28",
+        "content_review_sha256": "153aa3abd2915777c0595fa352524918e00a45cbc1daa6bbbfec7dbad34b8e4b",
+        "last_update": "2026-12-03",
+        "last_update_sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e",
+        "previous_sha256": "e865915bbe0c9a5aa5b4762782066ab63c6bac56c61a01b2d001460fab7b778e"
+      },
+      "content_review_status": "passed",
+      "review_standard_version": "2026-12-03"
     },
     {
       "note": "courses/2680/9.AdvancedAgentDesignII.AgentSafetySelfEvolvingHarness/notes.zh-CN.md",
@@ -4828,7 +4910,7 @@
         {
           "title": "Ayo",
           "url": "https://doi.org/10.1145/3676641.3716278",
-          "status": "正式版访问返回 403；已在来源索引注明作者的 Teola 早期版本。"
+          "status": "会议版仍返回 403。已另存第一作者列出的 Teola 预印本 arXiv:2407.00326v3，未将其视为会议原文。"
         }
       ],
       "reading_review_scope": "逐论点核对 Preble、DualMap、Llumnix、SMetric、LMetric §1、5–6、PPD §4–6，Agentix §3–5 和附录、Parrot §3–5、Pythia、ThunderAgent、PASTE；核对 InferCept、Continuum、KVFlow、RR-Evict、Penelope、CONCUR、BASIN 的方法和部分对照，以及 SpecBox、Readie、TenonAgent、Ambar、YoloFS、Crab、DeltaBox、BunshinRL。 另核对 Agentix 第 11–12 页、LPC 第 4–9 页、Ambar 第 9–10 页。CONCUR 与 BASIN 具体对照见 latest_update_review。",
@@ -6160,7 +6242,7 @@
     "courses/2680/site/assignments/assignment2.tar.gz": "b3c150a27dd774133f4f2f76c656c54d1c116c54d589fe37892ce2793e6a122a",
     "courses/2680/site/assignments/assignment2.html": "ea8667c4c6a71d01cfe3b97ac836c821b3e598026a60ac906685765ab1fb7c4c",
     "courses/2680/site/assignments/index.html": "94767dded9d6d1ef2c94d35b82ecb25d65acde01669f9969236c6898179c5a8c",
-    "courses/2680/site/assignments/assignment3.html": "54a498fd42bf6ec2b253fca276c10134a84f5b8da26b803788a866d002887dff",
+    "courses/2680/site/assignments/assignment3.html": "fcc1b43314352478629dbcc675633df951efb8ada09836df87302364634429c5",
     "courses/2680/site/assignments/assignment4.html": "bb32d531057b744b4400e6d9e82c5c74ee19add37c1e3418693db16416761ccf",
     "courses/2680/site/assignments/assignment4.tar.gz": "5165475e1ae37b0581bcb2b1a17acef5d8839944ea0f0f6dc6f11f1e26a12b62",
     "courses/2680/site/assignments/assignment3.tar.gz": "6da8e16187337ee631532d7a01f67a44f5ac4903f6cb85ea6ebecb120c01ae87",
@@ -6312,10 +6394,13 @@
     "courses/2680/readings/web/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html": "75ef83f30d1a880801bb4c84a44fede81c0896444a25d89234f7bfa559ac743d",
     "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
     "courses/2680/readings/papers/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf": "3685df86e13324994a540ad0c34216b2af96622881f67e555eab5ee5520d9382",
-    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf": "8241b46c3087c306771c0ee625ca21a44d68d31b800d31bbed485c2aa14bebae"
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Ambar_Memory_Management_for_Agentic_AI_Sandboxes_at_Scale.pdf": "8241b46c3087c306771c0ee625ca21a44d68d31b800d31bbed485c2aa14bebae",
+    "courses/2680/8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+    "courses/2680/readings/web/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html": "6eb9542b1f6f8b65e901864e26aecbebb900e23e54b2e38b3533f5a3bda55e38",
+    "courses/2680/17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf": "445aad6b551f39c7095ce87d92b117dbe2284624ed7e74f85e751849f969c81f"
   },
   "source_version_maintenance": {
-    "updated_at": "2026-12-09",
+    "updated_at": "2026-12-19",
     "scope": "Current source integrity and preserved reviewed source versions; does not re-review Chinese note content",
     "sources": [
       {
@@ -6426,8 +6511,9 @@
         "path": "courses/2680/site/assignments/assignment3.html",
         "reviewed_source_path": "courses/2680/source-versions/5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe/assignment3.html",
         "reviewed_sha256": "5d7041419365c9c66acb3e54cb4f5580fce443d8f3a4cf6de555048562fb6ffe",
-        "current_sha256": "54a498fd42bf6ec2b253fca276c10134a84f5b8da26b803788a866d002887dff",
-        "reason": "保存先前归档的官网页面，网页更新不改变旧笔记的审核版本。"
+        "current_sha256": "fcc1b43314352478629dbcc675633df951efb8ada09836df87302364634429c5",
+        "reason": "本次网页较 12 月 12 日归档新增 Part 2 Rules。早期审核原件仍保留，第 8 课第 17 章已按现行官网规则复核。",
+        "previous_sha256": "54a498fd42bf6ec2b253fca276c10134a84f5b8da26b803788a866d002887dff"
       },
       {
         "path": "courses/2680/site/project.html",

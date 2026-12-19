@@ -1,7 +1,7 @@
 # CS2680 来源索引
 
 - 课程：[CS2680 Modern AI Systems](https://cs2680.com/)（2026 Fall）
-- 本地同步日期：2026-12-12
+- 本地同步日期：2026-12-19
 - `site/` 保存课程网站公开页面和站内文件；网页中的站内链接已改为本地路径。
 - `readings/` 保存可获取的外部论文 PDF 和网页快照；视频保留原始链接。
 - 原始网页内容、PDF 和作业代码均未翻译或修改；网页仅调整了站内链接。
@@ -11,7 +11,8 @@
 - 11/16 [KV 缓存与模型架构](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)为论文讨论课，未提供教师讲义 PDF。[四组阅读](site/readings/nov-16.html)的 13 篇论文均已归档。中文讲解含原图、计算示例与[运行记录](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/examples/RUN.json)。
 - 11/23 停课，自主推进期末项目。11/30 的[量化](15.EfficientLLMServing.PruningAndQuantization/notes.zh-CN.md)与 12/2 的 [Agent 服务系统](17.EfficientAgenticSystem.RoutingAndLoadBalancing/notes.zh-CN.md)已有教师讲义和中文讲解。量化课的 50 项阅读均有本地材料。Agent 服务系统 76 项阅读中，75 项有正文或资料页，LPC 已归档 NeurIPS 2025 论文集正式版，Ayo 会议版保留链接。
 - 原先单列的调度与前缀缓存并入 12/2。旧阅读保存在[历史专题](14.EfficientAgenticSystems.SchedulingAndPrefixCaching/SOURCES.md)。
-- 作业 3 官网说明于 12/4 停用 starter 模型，现列 expert 和 standard。12/7 项目海报与演示在 SEC 1.402 举行，时间调整为 10:00–13:00。
+- 作业 3 的[官网规则](site/assignments/assignment3.html#rules)列明，排行榜的 26 题来自 HARD-51。全部 51 题的离线试题经验都不得带入评测。同一次评测可以跨题保留操作笔记，禁止复制项目代码。12/4 页首更新停用 starter 模型，保留 expert 和 standard。[第 8 课作业讲解](8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md#ch17)说明容器、计费、排名与跨题记忆的边界。
+- 12/7 项目海报与演示在 SEC 1.402 举行，时间为 10:00–13:00。
 - 10/26、10/28 和 11/18 的学生分享或反馈 PDF 仍需密码。
 
 ## 课程网站
@@ -200,7 +201,7 @@
 | cost and performance on Claude Platform | [readings/web/Reducing_cost_and_improving_performance_with_Claude_Platform.html](readings/web/Reducing_cost_and_improving_performance_with_Claude_Platform.html) | https://claude.com/blog/reducing-cost-and-improving-performance-with-claude-platform |
 | RouteLLM | [readings/papers/RouteLLM_Learning_to_Route_LLMs_with_Preference_Data.pdf](readings/papers/RouteLLM_Learning_to_Route_LLMs_with_Preference_Data.pdf) | https://arxiv.org/abs/2406.18665 |
 | tool-use inefficiency | [readings/papers/Beyond_Accuracy_Unveiling_Inefficiency_Patterns_in_Tool-Integrated_Reasoning.pdf](readings/papers/Beyond_Accuracy_Unveiling_Inefficiency_Patterns_in_Tool-Integrated_Reasoning.pdf) | https://arxiv.org/abs/2604.05404 |
-| software factory at Uber scale | 仅链接 | https://www.uber.com/us/en/blog/efficient-software-factory |
+| software factory at Uber scale | [Uber 原文快照](readings/web/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html) | https://www.uber.com/us/en/blog/efficient-software-factory |
 | indirect prompt injection | [readings/papers/Not_what_you_ve_signed_up_for_Compromising_Real-World_LLM-Integrated_Applications_with_Indirect_Prompt_Injection.pdf](readings/papers/Not_what_you_ve_signed_up_for_Compromising_Real-World_LLM-Integrated_Applications_with_Indirect_Prompt_Injection.pdf) | https://arxiv.org/abs/2302.12173 |
 | AgentPoison | [readings/papers/AgentPoison_Red-teaming_LLM_Agents_via_Poisoning_Memory_or_Knowledge_Bases.pdf](readings/papers/AgentPoison_Red-teaming_LLM_Agents_via_Poisoning_Memory_or_Knowledge_Bases.pdf) | https://arxiv.org/abs/2407.12784 |
 | multi-agent code execution | [readings/papers/Multi-Agent_Systems_Execute_Arbitrary_Malicious_Code.pdf](readings/papers/Multi-Agent_Systems_Execute_Arbitrary_Malicious_Code.pdf) | https://arxiv.org/abs/2503.12188 |
@@ -379,7 +380,7 @@
 | ThunderAgent | [readings/papers/ThunderAgent_A_Simple_Fast_and_Program-Aware_Agentic_Inference_System.pdf](readings/papers/ThunderAgent_A_Simple_Fast_and_Program-Aware_Agentic_Inference_System.pdf) | https://arxiv.org/abs/2602.13692 |
 | PASTE | [readings/papers/Parallelizing_Tool_Execution_and_LLM_Generation_for_Low-Latency_Agent_Serving.pdf](readings/papers/Parallelizing_Tool_Execution_and_LLM_Generation_for_Low-Latency_Agent_Serving.pdf) | https://arxiv.org/abs/2603.18897 |
 | agentic batch query optimization | [readings/papers/Batch_Query_Processing_and_Optimization_for_Agentic_Workflows.pdf](readings/papers/Batch_Query_Processing_and_Optimization_for_Agentic_Workflows.pdf) | https://arxiv.org/abs/2509.02121 |
-| Ayo (formerly Teola) | 仅链接 | https://doi.org/10.1145/3676641.3716278 |
+| Ayo (formerly Teola) | 会议版仅链接，另存[作者预印本 Teola v3](17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf) | https://doi.org/10.1145/3676641.3716278 |
 | Helium | [readings/papers/Efficient_LLM_Serving_for_Agentic_Workflows_A_Data_Systems_Perspective.pdf](readings/papers/Efficient_LLM_Serving_for_Agentic_Workflows_A_Data_Systems_Perspective.pdf) | https://arxiv.org/abs/2603.16104 |
 | HexAGenT | [readings/papers/HexAGenT_Efficient_Agentic_LLM_Serving_via_Workflow-_and_Heterogeneity-Aware_Scheduling.pdf](readings/papers/HexAGenT_Efficient_Agentic_LLM_Serving_via_Workflow-_and_Heterogeneity-Aware_Scheduling.pdf) | https://arxiv.org/abs/2605.16637 |
 | rollout infrastructure tax | [readings/papers/The_Rollout_Infrastructure_Tax_in_Coding-Agent_Reinforcement_Learning.pdf](readings/papers/The_Rollout_Infrastructure_Tax_in_Coding-Agent_Reinforcement_Learning.pdf) | https://arxiv.org/abs/2607.01415 |
@@ -434,11 +435,10 @@
 
 ## 仍受限的来源
 
-第 11 课的 [Roofline 技术报告和 PyTorch 2 官网版](11.EfficientLLMServingBasicsII.IntroToGPUs/SOURCES.md#supplemental-primary-sources)已有本地副本。下列状态针对课程指定地址。
+第 11 课的 [Roofline 技术报告和 PyTorch 2 官网版](11.EfficientLLMServingBasicsII.IntroToGPUs/SOURCES.md#supplemental-primary-sources)已有本地副本。下列状态针对课程指定地址的直接下载。两篇 Medium 文章可在线查看，本地未保存正文。
 
 - https://doi.org/10.1145/1498765.1498785 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/1498765.1498785
 - https://doi.org/10.1145/3620665.3640366 — 403 Client Error: Forbidden for url: https://dl.acm.org/doi/10.1145/3620665.3640366
 - https://karpathy.medium.com/software-2-0-a64152b37c35 — 403 Client Error: Forbidden for url: https://karpathy.medium.com/software-2-0-a64152b37c35
 - https://medium.com/@itamar_f/software-3-0-the-era-of-intelligent-software-development-acd3cafe6cd7 — 403 Client Error: Forbidden for url: https://medium.com/@itamar_f/software-3-0-the-era-of-intelligent-software-development-acd3cafe6cd7
-- https://www.uber.com/us/en/blog/efficient-software-factory — 406 Client Error: Not Acceptable for url: https://www.uber.com/us/en/blog/efficient-software-factory
-- https://doi.org/10.1145/3676641.3716278 — ACM 正式版返回 HTTP 403；[作者另列的 Teola 早期预印本](https://arxiv.org/abs/2407.00326)可供对照。
+- https://doi.org/10.1145/3676641.3716278 — ACM 正式版返回 HTTP 403；[第一作者](https://txxx926.github.io/#ayo)另列的 [Teola 预印本](17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf)已归档。该 PDF 是 arXiv:2407.00326v3，未核对与会议版的全文差异。

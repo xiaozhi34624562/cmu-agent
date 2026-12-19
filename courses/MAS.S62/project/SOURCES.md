@@ -25,8 +25,9 @@
   - Source: https://aclanthology.org/2023.acl-long.298/
 - [Diverse and Admissible Trajectory Forecasting through Multimodal Context Understanding](../readings/papers/Diverse_and_Admissible_Trajectory_Forecasting_through_Multimodal_Context_Understanding.pdf)
   - Source: https://arxiv.org/abs/2003.03212
-- Multimodal Behavior Markers Exploring Suicidal Intent in Social Media Videos — 未取得正文
+- [Multimodal Behavioral Markers Exploring Suicidal Intent in Social Media Videos](../readings/papers/Multimodal_Behavioral_Markers_Exploring_Suicidal_Intent_in_Social_Media_Videos.pdf)
   - Source: https://dl.acm.org/doi/10.1145/3340555.3353718
+  - [公开原文](https://par.nsf.gov/servlets/purl/10169726)。NSF 公开版第 1 页的 DOI 与课程链接一致。官网项目页题名用 Behavior，存档按论文原题使用 Behavioral。
 - [Attend and Attack: Attention Guided Adversarial Attacks on Visual Question Answering Models](../readings/papers/Attend_and_Attack_Attention_Guided_Adversarial_Attacks_on_Visual_Question_Answering_Models.pdf)
   - Source: https://nips2018vigil.github.io/static/papers/accepted/33.pdf
 - [Self-Supervised Visual Representations for Cross-Modal Retrieval](../readings/papers/Self-Supervised_Visual_Representations_for_Cross-Modal_Retrieval.pdf)

@@ -6,7 +6,7 @@
 
 本目录按 CMU 11-768 资料库的方式，**以课次为单位**整理 Harvard CS2680: Modern AI Systems: Agents and System Optimizations（2026 年秋季学期）。目录保持稳定编号，当前授课顺序以官方日期为准；名称保留官网课程原题的词语及 I、II、III 等分节标记，课表后续改题时保留既有目录路径。逐课 `SOURCES.md` 记录讲义与 `readings/` 中的阅读材料。第 9、16 课按官方分组讨论论文，没有教师讲义 PDF。目录编号和官网 PDF 编号分别保留。
 
-官网同步日期：**2026-12-12**。[原课程网站](https://cs2680.com/) · [完整来源索引](SOURCES.md) · [课程信息](0.CourseInformation/SOURCES.md)
+官网同步日期：**2026-12-19**。[原课程网站](https://cs2680.com/) · [完整来源索引](SOURCES.md) · [课程信息](0.CourseInformation/SOURCES.md)
 
 <!-- BEGIN COURSE INDEX -->
 
@@ -77,11 +77,11 @@
 
 ## 原始归档与更新
 
-官网页面最近同步于 2026-12-12；完整学期安排见 [COURSE_SCHEDULE.md](COURSE_SCHEDULE.md)。已有外部阅读复用此前归档，获取状态见 [SOURCES.md](SOURCES.md)，不将页面同步日期当作论文重新下载日期。部分 PDF 存在非致命解析告警；原始字节保留，局部渲染抽查可读不代表每张图均已检查。
+官网页面最近同步于 2026-12-19，完整学期安排见 [COURSE_SCHEDULE.md](COURSE_SCHEDULE.md)。已有外部阅读复用此前归档，获取状态见 [SOURCES.md](SOURCES.md)，不将页面同步日期当作论文重新下载日期。部分 PDF 存在非致命解析告警；原始字节保留，局部渲染抽查可读不代表每张图均已检查。
 
 - `site/`：课程网站的网页、幻灯片、样式和图片，保留原站目录结构。
 - `readings/`：外部论文与网页的原始下载归档；编号课次目录中有按主题命名的学习副本。
-- `assignments/course-repo/`：作业仓库的既有快照。2026-12-12 上游仓库仍不可访问，保留 2026-10-13 的固定提交；状态见 [SNAPSHOT.json](assignments/SNAPSHOT.json)。作业 4、5 使用课程网站的官方归档。
+- `assignments/course-repo/`：作业仓库的既有快照。2026-12-19 上游仓库仍不可访问，保留 2026-10-13 的固定提交；状态见 [SNAPSHOT.json](assignments/SNAPSHOT.json)。作业 4、5 使用课程网站的官方归档。
 - [CHECKSUMS.sha256](CHECKSUMS.sha256)：原始归档文件的校验值。
 
 视频和无法自动下载的网页保留在对应课次的 `SOURCES.md` 中；失败原因汇总于根目录 [SOURCES.md](SOURCES.md)。
@@ -92,9 +92,11 @@
 
 稳定目录 1–13、15–17 和 26 均有完整中文讲解。第 9 课和[第 16 课](16.EfficientLLMServing.KVCacheOptimizationAndModelArchitectures/notes.zh-CN.md)为论文讨论课，无教师讲义 PDF。讲解分别按官网的 18 篇、13 篇阅读与讨论要求组织。第 2 课另保留一篇补充工程讲解。当前讲解版本、内容审核范围和限制见 [REVIEW.json](REVIEW.json)。运行 `python3 tools/verify_course_notes.py --course 2680` 检查讲解覆盖、引用和资料完整性。后续更新需同步维护讲解与补充资料索引；自动检查不能代替原文精读。
 
-## 本次更新（2026-12-12）
+## 本次更新（2026-12-19）
 
-课表、讲义、作业和项目要求与 12 月 9 日归档一致。补齐第 3 课的 [OpenAI 研究进展调查](3.AgentsUseII.100xEngineerWithMultiAgents/readings/Research_acceleration_The_view_inside_OpenAI.html)、第 7 课的 [SWE-bench Verified 审计](7.AgentDesignIV.AgentEvaluation/readings/Why_SWE-bench_Verified_no_longer_measures_frontier_coding_capabilities.html)和第 17 课的 [LPC 论文集正式版](17.EfficientAgenticSystem.RoutingAndLoadBalancing/readings/Learned_Prefix_Caching_for_Efficient_LLM_Inference.pdf)。
+[核对记录](../syllabus-snapshots/2026-12-19/README.md)显示课表、22 份站内 PDF 和 4 个作业包与 12 月 12 日归档一致。作业 3 的网页补入了[排行榜规则](site/assignments/assignment3.html#rules)。[第 8 课第 17 章](8.AdvancedAgentDesignI.CostAndPerformance/lecture-08_agent_cost_and_performance.md#ch17)用日期解析案例说明评分环境为什么可能与本地测试不同，以及哪些经验可以跨题保留。
+
+第 8 课已归档 [Uber 成本优化原文](8.AdvancedAgentDesignI.CostAndPerformance/readings/Running_a_Software_Factory_Efficiently_at_Uber_Scale.html)。第 17 课另存 [Teola v3 预印本](17.EfficientAgenticSystem.RoutingAndLoadBalancing/references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf)供对照，指定的 Ayo 会议版仍未取得。
 
 ## 期末两讲
 

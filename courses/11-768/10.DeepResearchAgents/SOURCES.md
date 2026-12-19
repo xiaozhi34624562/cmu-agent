@@ -2,6 +2,7 @@
 
 - Date: Thu, Sep 24
 - Lecturer: Akari Asai
+- [课程录像 · 10. Deep Research](https://www.youtube.com/watch?v=nKUBrXFQBUM&list=PLSN0qpDfUvTM&index=10) · Akari Asai。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Slides
 

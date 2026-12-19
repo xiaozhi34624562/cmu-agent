@@ -40,5 +40,20 @@
     "sha256": "ce334df62516ea037233b77650cd5303c6ae254e0cf7c267f86a92f69f2386ff",
     "original_filename": "osdi24-lin-chaofan.pdf",
     "scope": "§3–5，实际 PDF 第 4–11 页，核对语义变量、依赖图和共享前缀。"
+  },
+  {
+    "title": "Teola: Towards End-to-End Optimization of LLM-based Applications",
+    "url": "https://arxiv.org/pdf/2407.00326v3",
+    "path": "references/Teola_Towards_End-to-End_Optimization_of_LLM-based_Applications.pdf",
+    "status": "saved",
+    "role": "author_preprint",
+    "checked_at": "2026-12-19",
+    "version": "arXiv:2407.00326v3，2025-03-31",
+    "pages": 15,
+    "sha256": "445aad6b551f39c7095ce87d92b117dbe2284624ed7e74f85e751849f969c81f",
+    "original_filename": "2407.00326v3.pdf",
+    "related_reading": "https://doi.org/10.1145/3676641.3716278",
+    "author_index": "https://txxx926.github.io/#ayo",
+    "scope": "核对第 1–2 页标题、作者、版本、摘要与工作流示例。作者在 Ayo 条目下列出此预印本，PDF 题名仍为 Teola，未核对两版全文差异。"
   }
 ]

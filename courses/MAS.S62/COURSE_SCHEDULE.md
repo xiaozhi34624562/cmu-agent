@@ -1,6 +1,6 @@
 # MIT MAS.S62：完整课表与目录
 
-2026 年 12 月 12 日核对了[官网课表](site/schedule/index.html)和[官方大纲第 2 页](site/syllabus/ai4ai-syllabus.pdf#page=2)。13 份讲义和教程 PDF 与归档逐字节一致。大纲 PDF 仅变更导出器版本，课表和作业安排未变。
+2026 年 12 月 19 日核对了[官网课表](site/schedule/index.html)和[官方大纲第 2 页](site/syllabus/ai4ai-syllabus.pdf#page=2)。与 12 月 12 日相比，课表、大纲、13 份讲义和教程 PDF、TextGrad 教程与 OpenEvolve 作业 notebook 均逐字节一致。第 12、14 周的讲义链接仍指回课表。
 
 [MIT 校历](https://registrar.mit.edu/calendar/current-key-dates)与大纲均列明 11 月 11 日停课。按大纲，Environment evolution 1、2 分别安排在 11 月 18 日和 25 日，对应 Week 11、12，保留目录 10、11。旧目录 12.FutureTopics 的主题已并入 Week 14。网页与大纲的差异见 [SCHEDULE_OVERRIDES.json](SCHEDULE_OVERRIDES.json)。
 

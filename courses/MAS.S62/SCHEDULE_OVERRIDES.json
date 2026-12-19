@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-19",
   "purpose": "Use explicit official syllabus closure/date plan while retaining conflicting official HTML verbatim. This is a documented source-priority decision, not an upstream correction.",
   "authority": {
     "url": "https://docs.google.com/document/d/1H1vs32fhWaxEuP6-nA2GP-a1aFuEmjOXNMcer2UyKpM/export?format=pdf",
@@ -17,7 +17,7 @@
       "change": "Only the Google Docs PDF producer number changed from m160 to m161 (one byte).",
       "checked_at": "2026-12-12"
     },
-    "rechecked_at": "2026-12-12"
+    "rechecked_at": "2026-12-19"
   },
   "conflicting_source": {
     "url": "https://mit-mi.github.io/how2ai-course/fall2026/schedule/",
@@ -30,7 +30,7 @@
       "Syllabus merges four Future topics at W14 Dec9"
     ],
     "semantic_sha256": "91518fea4728c5c4e834b5c89f996bfe20248854a5362f16741bf83dc46eed23",
-    "rechecked_at": "2026-12-12",
+    "rechecked_at": "2026-12-19",
     "change_scope": "The HTML is unchanged since 2026-12-02. It still places both Environment evolution topics one week earlier than the syllabus. The syllabus assigns them to Weeks 11 and 12 and combines all four Future topics in Week 14."
   },
   "directory_policy": "Stable topic folders do not equal current official Week numbers. Existing directories are retained; W10 no-class is a schedule-only row.",
@@ -85,7 +85,7 @@
       "title": "MIT Registrar 2026-2027 key dates",
       "url": "https://registrar.mit.edu/calendar/current-key-dates",
       "scope": "The MIT Registrar lists November 11, 2026 as a Veterans Day holiday. The course syllabus supplies the subsequent topic dates.",
-      "checked_at": "2026-12-12"
+      "checked_at": "2026-12-19"
     }
   ]
 }

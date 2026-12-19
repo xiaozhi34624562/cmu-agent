@@ -2,6 +2,7 @@
 
 - Date: Thu, Oct 1
 - Lecturer: Apurva Gandhi
+- [课程录像 · 12. RL Systems](https://www.youtube.com/watch?v=dwR6NP9nI-8&list=PLSN0qpDfUvTM&index=12) · Apurva Gandhi。时长与发布信息见[教师播放列表索引](../../syllabus-snapshots/2026-12-19/cmu/recordings.json)。
 
 ## Slides
 

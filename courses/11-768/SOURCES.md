@@ -2,11 +2,15 @@
 
 - [官方课程](https://www.cmu-agents.com/) · [官方课表](https://www.cmu-agents.com/#/schedule) · [官方作业](https://www.cmu-agents.com/#/assignments)。
 - [课程入口](README.md) · [完整课表与待更新目录](COURSE_SCHEDULE.md) · [官方大纲来源](../syllabus-snapshots/2026-11-26/README.md)。
-- [2026 年 12 月 12 日核对依据](../syllabus-snapshots/2026-12-12/README.md)。各课 SOURCES.md 和 REFERENCES.json 记录原始链接、取得方式与文件版本。
+- [2026 年 12 月 19 日核对依据](../syllabus-snapshots/2026-12-19/README.md)。各课 SOURCES.md 和 REFERENCES.json 记录原始链接、取得方式与文件版本。
 
 ## 当前归档与材料状态
 
-[官网课表](../syllabus-snapshots/2026-11-26/cmu/schedule.json)与 21 份讲义保持不变。第 17、23 课尚未公开讲义。此次补充了以下原文和示例。
+[官网课表](../syllabus-snapshots/2026-11-26/cmu/schedule.json)与 21 份讲义保持不变。第 17、23 课尚未公开讲义。
+
+[教师播放列表](https://www.youtube.com/playlist?list=PLSN0qpDfUvTM)列有 21 段录像。[网页课表](https://www.cmu-agents.com/#/schedule)只链接前 14 段。北京时间 12 月 13 日发布的 7 段录像对应本地第 15、16、18–22 课。按[本地课表](COURSE_SCHEDULE.md)可直接播放，[录像索引](../syllabus-snapshots/2026-12-19/cmu/recordings.json)保留题名、讲者、编号、发布时间和时长。核对范围为公开元数据，未下载视频或字幕，未将录像内容计入中文讲解审核。
+
+以下是各课已归档的补充资料与仍待获取的内容。
 
 | 课次 | 资料与使用说明 |
 |---|---|

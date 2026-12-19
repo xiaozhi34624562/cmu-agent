@@ -226,6 +226,14 @@ def parse_schedule(html):
 
 def paper_resource(title, url, kind, weeks=()):
     entry = registered_material(url)
+    # The course can link to a landing page while an archive hosts the verified PDF.
+    if entry and entry.get("download_url") and entry["path"].endswith(".pdf"):
+        item = resource(entry["title"], url, kind, weeks, "readings/papers/" + Path(entry["path"]).name,
+                        entry["download_url"])
+        item["source_label"] = title
+        if entry.get("source_note"):
+            item["source_note"] = entry["source_note"]
+        return item
     if entry:
         title = entry["title"]
     title = PAPER_TITLES.get(url_key(url), title)
@@ -562,6 +570,8 @@ def write_indexes(manifest, updates):
         if r["kind"] in {"previous_project", "project_attachment"}:
             label = link(r["title"], ROOT/r["path"], project) if r["status"] == "saved" else r["title"]+" — 未取得正文"
             lines += [f"- {label}", f"  - Source: {r['url']}"]
+            if r.get("source_note"):
+                lines.append(f"  - [公开原文]({r['download_url']})。{r['source_note']}")
     (project/"SOURCES.md").write_text("\n".join(lines)+"\n")
     assignment = ROOT / "assignment"
     assignment.mkdir(exist_ok=True)
